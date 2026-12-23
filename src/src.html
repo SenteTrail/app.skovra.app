@@ -1250,7 +1250,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="164";
+const APPV="165";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -1862,9 +1862,19 @@ function fitCourse(name,trk){
   const hc=crc(h);const head=[...h,hc&255,hc>>8];const all=[...head,...out];const c=crc(all);all.push(c&255,c>>8);return new Uint8Array(all)}
 function gpxRoute(r){const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Sente" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>${e(r.n)}</name></metadata><trk><name>${e(r.n)}</name><type>trail_running</type><trkseg>\n`+r.trk.map(p=>`<trkpt lat="${p[0]}" lon="${p[1]}">${p[2]!=null?`<ele>${p[2]}</ele>`:""}</trkpt>`).join("\n")+`\n</trkseg></trk></gpx>`}
-async function sendFile(blob,fname,mime){const f=new File([blob],fname,{type:mime});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return"shared"}catch(e){if(e.name==="AbortError")return"cancel"}}
-  const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=fname;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);return"download"}
+// Eén weg voor elk bestand (GPX, FIT, deelbeeld, gegevens). Geeft terug wat er echt gebeurde, zodat de app nooit "gedownload" zegt als er niets bewaard is:
+// shared = via het deelvenster, cancel = venster weggeklikt, download = gewone download, fail = niets.
+// In de store-app doet <a download> niets: daar het deelvenster van de telefoon (plugins Share + Filesystem als de versie ze heeft, anders de browser zelf).
+async function sendFile(blob,fname,mime,save){const type=mime||blob.type,has=n=>{try{return NATIVE&&window.Capacitor.isPluginAvailable?.(n)}catch{return false}};
+  if(has("Share")&&has("Filesystem"))try{const data=await new Promise((ok,no)=>{const q=new FileReader();q.onload=()=>ok(String(q.result).split(",")[1]||"");q.onerror=no;q.readAsDataURL(blob)}),
+      w=await CP.Filesystem.writeFile({path:fname,data,directory:"CACHE"});try{await CP.Share.share({files:[w.uri]});return"shared"}catch(e){if(/cancel/i.test(e&&(e.message||e.code)||""))return"cancel";throw e}}catch(e){console.warn("delen",e)}
+  if(NATIVE||!save)for(const m of NATIVE?[type,"text/plain","application/octet-stream"]:[type]){const f=new File([blob],fname,{type:m});let k=false;try{k=!!(navigator.canShare&&navigator.canShare({files:[f]}))}catch{}if(!k)continue;
+    try{await navigator.share({files:[f]});return"shared"}catch(e){if(e&&e.name==="AbortError")return"cancel";break}}
+  if(NATIVE)return"fail";
+  const a=document.createElement("a");a.href=URL.createObjectURL(new File([blob],fname,{type}));a.download=fname;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);return"download"}
+// save = in een gewone browser meteen downloaden; m = melding bij een download
+async function saveFile(blob,fname,mime,m){const x=await sendFile(blob,fname,mime,true);if(x==="download")toast(m||"GPX gedownload.");else if(x==="fail")toast("Bewaren lukte niet. Probeer opnieuw.");return x}
+const fileNm=(n,d)=>String(n||"").replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").slice(0,40)||d;
 const WATCH={garmin:["Garmin","gpx",[/iPhone|iPad/.test(navigator.userAgent)?"Tik op <b>Stuur naar Garmin</b>: de koers wordt bewaard in de app <b>Bestanden</b> (map Downloads).":"Tik op <b>Stuur naar Garmin</b> en kies <b>Connect</b> in het deelmenu.",/iPhone|iPad/.test(navigator.userAgent)?"Open Bestanden, houd het bestand ingedrukt, tik op <b>Deel</b> en kies <b>Connect</b>. (iPhone toont Garmin Connect niet rechtstreeks vanuit een webapp.)":"Staat Connect er niet tussen: tik op <b>Bewaar in Bestanden</b> en open het bestand daarna in Garmin Connect.","Garmin Connect opent de koers: tik op <b>Opslaan</b> en daarna op <b>Stuur naar toestel</b>. Op je horloge: <b>Navigatie &gt; Koersen</b>."]],
   coros:["COROS","gpx",["Tik op <b>Stuur naar COROS</b> en kies de <b>COROS</b>-app in het deelmenu.","In COROS: de route wordt geïmporteerd, tik op <b>Opslaan</b> en dan <b>Sync naar horloge</b>.","Op je horloge: kies Trail Run, scroll naar <b>Navigatie</b> en kies de route."]],
   suunto:["Suunto","gpx",["Tik op <b>Stuur naar Suunto</b> en kies de <b>Suunto</b>-app in het deelmenu.","In Suunto: <b>Route opslaan</b> en zet <b>Gebruik in horloge</b> aan.","Op je horloge: kies Trail Running, <b>Navigatie</b> en de route."]],
@@ -1876,10 +1886,10 @@ function watchSheet(r){let br=store.get("watch.brand","garmin");const sh=documen
     <button class="btn p" id="wgo" style="width:100%">${br==="ander"?"Download GPX":"Stuur naar "+W[0]}</button>${br!=="ander"?`<button class="btn s" id="wsave" style="width:100%${br==="garmin"&&/iPhone|iPad/.test(navigator.userAgent)?";display:none":""}">Bewaar in Bestanden</button>`:""}
     <p class="sample" style="font-size:12px;margin:0">${br==="garmin"?"Een GPX-koers met hoogteprofiel en afstand. Rechtstreeks syncen zonder deelmenu komt zodra Garmin Sente goedkeurt.":"Een GPX-route met hoogteprofiel."} Werkt ook offline op je horloge.</p></div>`;
     sh.querySelector("#wcl").onclick=()=>sh.remove();sh.querySelectorAll("[data-br]").forEach(b=>b.onclick=()=>{br=b.dataset.br;store.set("watch.brand",br);draw()});
-    sh.querySelector("#wgo").onclick=async()=>{if(br==="garmin"&&/iPhone|iPad/.test(navigator.userAgent)){sh.querySelector("#wsave")?.click();return}const safe=r.n.replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").slice(0,40)||"Sente-route";
+    sh.querySelector("#wgo").onclick=async()=>{if(!NATIVE&&br==="garmin"&&/iPhone|iPad/.test(navigator.userAgent)){sh.querySelector("#wsave")?.click();return}const safe=r.n.replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").slice(0,40)||"Sente-route";
       const res=WATCH[br][1]==="fit"?await sendFile(new Blob([fitCourse(r.n,r.trk)],{type:"application/vnd.ant.fit"}),safe+".fit","application/vnd.ant.fit"):await sendFile(new Blob([gpxRoute(r)],{type:"application/gpx+xml"}),safe+".gpx","application/gpx+xml");
-      if(res==="download")toast(br==="garmin"?"Koers gedownload. Open hem in Garmin Connect (of via connect.garmin.com > Koersen > Importeer).":"GPX gedownload. Open hem in de app van je horloge.")}};
-    const ws=sh.querySelector("#wsave");if(ws)ws.onclick=()=>{const safe=r.n.replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").slice(0,40)||"Sente-route",u=URL.createObjectURL(new Blob([gpxRoute(r)],{type:"application/gpx+xml"})),a=document.createElement("a");a.href=u;a.download=safe+".gpx";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("Bewaard. Open het in Bestanden, tik op delen en kies Connect.")};
+      if(res==="fail")toast("Bewaren lukte niet. Probeer opnieuw.");if(res==="download")toast(br==="garmin"?"Koers gedownload. Open hem in Garmin Connect (of via connect.garmin.com > Koersen > Importeer).":"GPX gedownload. Open hem in de app van je horloge.")}};
+    const ws=sh.querySelector("#wsave");if(ws)ws.onclick=()=>{saveFile(new Blob([gpxRoute(r)],{type:"application/gpx+xml"}),fileNm(r.n,"Sente-route")+".gpx","application/gpx+xml","Bewaard. Open het in Bestanden, tik op delen en kies Connect.")};
   draw();sh.onclick=e=>{if(e.target===sh)sh.remove()};document.body.appendChild(sh)}
 
 // ---------- routestatus door lopers ----------
@@ -2011,8 +2021,7 @@ function supInbox(list){const sh=document.createElement("div");sh.className="she
   draw()}
 async function supExport(){if(!sbUser){toast("Log eerst in om je gegevens te downloaden");location.hash="lopers";return}toast("Je gegevens verzamelen…");
   try{const j=await supCall({action:"export"});if(!j.ok)throw 0;const{data:vol}=await sb.from("run_tracks_full").select("run_id,track");const f=new File([JSON.stringify({...j.data,runs_volledig_spoor:vol||[],loopprofiel:store.get("pace",{}),runs_voor_tempo:[...store.get("pace.runs",[]),...store.get("pace.flat",[])],runs_op_dit_toestel:ACTS},null,2)],BESTAND+"-mijn-gegevens.json",{type:"application/json"});
-    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Mijn Sente-gegevens"}).catch(()=>{})}
-    else{const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}toast("Je gegevens staan klaar")}
+    const u=await sendFile(f,f.name,"application/json");if(u==="fail")throw 0;if(u!=="cancel")toast("Je gegevens staan klaar")}
   catch{toast("Downloaden lukte niet. Probeer opnieuw.")}}
 function wisLokaal(){const weg=/^trail\.(sente\.recs|sente\.strava|rec\.|favs$|mine$|plan\.draft|nav\.cur|sb\.|prof\.|ec\.|safe\.|reviews$|reports$|pace|health\.|hr\.|ev\.|sup\.|blk$|chk\.|lv$|comm$|strava\.|sos\.q|swh\.|promo\.|trial\.)/;recs._a=[];recs._x=null;Object.keys(localStorage).forEach(k=>{if(weg.test(k)&&!/^trail\.(ev\.off)$/.test(k))localStorage.removeItem(k)})}
 function supDelete(){if(!sbUser){toast("Log eerst in om je account te verwijderen");location.hash="lopers";return}
@@ -2478,7 +2487,7 @@ function idleAsk(o,since,fast){if(o.asked||document.getElementById("idle"))retur
 // alles na dit moment weglaten (stilstaan of de rit naar huis)
 function trkCut(o,t){while(o.pts.length>2&&o.pts[o.pts.length-1][3]>t){const b=o.pts.pop(),a=o.pts[o.pts.length-1];o.dist=Math.max(0,o.dist-hav(a,b))}
   if(o.moving!=null&&o.lastT){o.moving=Math.max(0,recTime()-(Date.now()-t)/1000);o.lastT=null;o.state="pause"}}
-function recPos(q){const c=q.coords,ll=[c.latitude,c.longitude],t=q.timestamp||Date.now();if(!rec)return;rec.deny=0;if(c.accuracy<=35)rec.okT=Date.now();if(c.accuracy<=35)rec.fix=[+ll[0].toFixed(6),+ll[1].toFixed(6),c.altitude!=null?Math.round(c.altitude*10)/10:null,t];
+function recPos(q){const c=q.coords,ll=[c.latitude,c.longitude],t=q.timestamp||Date.now();if(!rec)return;rec.deny=0;if(rec.state==="run"){const g=rec.g=rec.g||{n:0,uit:0,stil:0,laat:0};g.n++;if(document.hidden)g.uit++;if(g.t)g.stil=Math.max(g.stil,t-g.t);g.t=t;g.laat=Math.max(g.laat,Date.now()-t)}if(c.accuracy<=35)rec.okT=Date.now();if(c.accuracy<=35)rec.fix=[+ll[0].toFixed(6),+ll[1].toFixed(6),c.altitude!=null?Math.round(c.altitude*10)/10:null,t];
   $("racc").textContent=Math.round(c.accuracy)+" m";$("rgps").className="gpsq "+(c.accuracy<=10?"q3":c.accuracy<=25?"q2":"q1");if(c.altitude!=null)$("ralt").textContent=Math.round(c.altitude);
   const hd=c.heading!=null&&!isNaN(c.heading)&&c.speed>0.5?c.heading:rec.hd;rec.hd=hd;
   const ic=L.divIcon({className:"",iconSize:[34,34],iconAnchor:[17,17],html:`<div class="meh">${hd!=null?`<svg style="transform:rotate(${hd}deg)" viewBox="0 0 34 34"><path d="M17 2l7 13H10z" fill="#4ea3ff" opacity=".9"/></svg>`:""}<i></i></div>`});
@@ -2522,7 +2531,7 @@ function recWeak(){return rec.state==="run"&&Date.now()-Math.max(rec.okT||0,rec.
 function recUI2(){if(rec.state==="run"){const z=recWeak();$("rstt").textContent=z?"Zwak gps-signaal":"Opname loopt";$("rdot").classList.toggle("p",z);if(z&&Date.now()-(rec.okT||0)>25e3){$("rgps").className="gpsq";$("racc").textContent="–"}}
   $("rdist").textContent=nf(rec.dist,2);$("rup").textContent=Math.round(rec.up);$("rtime").textContent=fmtT(recTime());const tm=recTime();$("rpace").textContent=rec.dist>.05?fmtT(tm/rec.dist):"–"}
 function recSave(draft){if(!rec)return;const r=rec.route&&R.find(x=>x.id===rec.route);
-  recs.put({id:rec.id,route:rec.route||null,name:rec.name||(r?ownN(r):"Trailrun"),t0:rec.t0||Date.now(),dist:Math.round(rec.dist*1000),dur:Math.round(recTime()),up:Math.round(rec.up),pts:rec.pts,draft:!!draft,upd:Date.now(),strava:null})}
+  recs.put({id:rec.id,route:rec.route||null,name:rec.name||(r?ownN(r):"Trailrun"),t0:rec.t0||Date.now(),dist:Math.round(rec.dist*1000),dur:Math.round(recTime()),up:Math.round(rec.up),pts:rec.pts,draft:!!draft,upd:Date.now(),strava:null,g:rec.g})}
 // iPhone sluit Safari soms tijdens een lange loop: een onderbroken opname kan je na het heropenen gewoon verder zetten
 function recResumeCheck(){if(rec&&rec.state!=="idle"||nav)return;const d=recs.all().filter(x=>x.draft&&x.pts&&x.pts.length>1&&x.dist>50&&Date.now()-(x.upd||x.t0)<6*3600e3).sort((a,b)=>(b.upd||0)-(a.upd||0))[0];if(!d||store.get("rec.skip",null)===d.id)return;
   const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0">Je opname werd onderbroken</h2>
@@ -2596,6 +2605,7 @@ function recSheet(id){const x=recs.get(id);if(!x)return runSheet(id);$("rsheet")
   $("rstrava").textContent=x.strava?"✓ Op Strava":"Upload naar Strava";$("rstrava").disabled=!!x.strava;
   {const lk=!!store.get("strava.linked",null)||!!x.strava;$("rstrava").hidden=!lk;$("rcws").hidden=lk;vosSet(x.strava)}
   $("rinfo").textContent=sbUser?!x.cloud&&(x.cu||!navigator.onLine)?"Bewaard op dit toestel. Komt in je account zodra er internet is.":"Bewaard op dit toestel en in je Sente-account.":"Bewaard op dit toestel. Log in via Profiel om je runs ook in je account te bewaren.";
+  /* enkel voor de eigenaar: kwam de locatie ook met het scherm uit binnen? */if(NATIVE&&sbProf&&sbProf.founder)$("rinfo").insertAdjacentHTML("beforeend",`<br><span>${x.g?`Locatie: ${x.g.n} metingen, ${x.g.uit} met het scherm uit. Langste stilte ${Math.round(x.g.stil/1000)} s, grootste vertraging ${Math.round(x.g.laat/1000)} s.`:"Locatie: geen metingen tijdens deze run."}</span>`);
   runSheet(id);recPhotosUI(x);if(sbUser&&!x.cloud)recCloud(x);recNewUI(x)}
 // Na elke run: hoeveel pad was nieuw voor jou + meteen een voorbeeld van je deelkaart (elke run wordt zo reclame)
 async function recNewUI(x){const b=$("rnewb");if(!x.pts||x.pts.length<2||x.dist<500){b.hidden=true;return}const D=shareRec(x);b.hidden=!D;if(!D)return;
@@ -2779,6 +2789,8 @@ async function runSheet(id){const my=++rsSeq,ok=()=>my===rsSeq&&$("rsheet").clas
   $("rttl").textContent=actName({n:e.name,km:(e.dist||0)/1000,local:rec1,route:e.route});$("rttl")[$("rttl").textContent===e.name?"setAttribute":"removeAttribute"]("translate","no");$("rname").value=e.name;requestAnimationFrame(rnFit);$("rwhen").textContent=new Date(e.t0).toLocaleDateString(window.DLC||"nl-BE",e.k==="rt"?{weekday:"long",day:"numeric",month:"long",year:"numeric"}:{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
   document.querySelectorAll("#rsheet [data-ro]").forEach(b=>b.hidden=!b.dataset.ro.split(" ").includes(e.k));$("rdel").hidden=e.k==="rt"||e.k==="run"&&(!/^c/.test(id)||!!((sbData.myRuns||[]).find(y=>"c"+y.id===id)||{}).bron);$("rroutego").hidden=!(e.route&&R.some(y=>y.id===e.route));$("rroutego").dataset.rt=e.route||"";
   if(!(e.dist>=500)){$("rnewb").hidden=true;$("rpub").hidden=true}
+  // geen gps-spoor: dan valt er niets te delen, te uploaden of te downloaden
+  if((e.k==="rec"||e.k==="act")&&!hasTrk(e)){document.querySelectorAll('#racts [data-rq=rshare],#racts [data-rq=strava],#racts [data-rq=rgpx],#rgpx,#rpub').forEach(b=>b.hidden=true);[$("rtag"),$("rstrava")].forEach(x=>x.closest("[data-ro]").hidden=true)}
   $("racts").hidden=$("racts").querySelectorAll("[data-ro]:not([hidden])").length<2; // één losse knop "Bewerk" is overbodig: het naamveld staat eronder
   $("rdel").textContent="Wis deze run";if(!full)$("rinfo").textContent=e.sapi?"Deze run kwam van Strava en is enkel voor jou zichtbaar.":"Bewaard in je Sente-account.";else if(!rec1)$("rinfo").textContent="Deze run staat enkel op dit toestel.";
   RSX=full?{id,name:e.name,t0:e.t0,dist:e.dist,dur:e.dur,up:e.up,pts:e.pts,route:e.route,fix:1}:null;if(e.k==="act")recNewUI(RSX);
@@ -2908,7 +2920,8 @@ $("rpub").onclick=()=>{const x=recs.get($("rsheet").dataset.id);if(!x||!x.pts||x
 if(location.hostname==="localhost")window.__shr=(i,rec)=>rec?openShareD(shareRec({name:"Ochtendloop",t0:Date.now(),dist:8400,dur:3000,up:210,pts:R[i].trk})):openShare(R[i]);
 $("rnewb").onclick=()=>$("rshare").click();
 $("rshare").onclick=()=>{const x=recs.get($("rsheet").dataset.id)||RSX;if(x&&x.pts&&x.pts.length>1)openShareD(shareRec(x));else toast("Deze opname heeft nog geen spoor")};
-$("rgpx").onclick=()=>{const x=recs.get($("rsheet").dataset.id)||RSX;if(!x)return;const b=new Blob([gpxOf(x)],{type:"application/gpx+xml"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=(x.name||BESTAND).replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-")+".gpx";document.body.appendChild(a);a.click();a.remove();toast("GPX gedownload. Importeer hem in Komoot via komoot.com > Plannen > GPX importeren.")};
+const hasTrk=x=>!!x&&!!x.pts&&x.pts.length>1&&x.dist>=50;
+$("rgpx").onclick=()=>{const x=recs.get($("rsheet").dataset.id)||RSX;if(!x)return;if(!hasTrk(x)){toast("Deze run heeft geen gps-spoor om te bewaren.");return}saveFile(new Blob([gpxOf(x)],{type:"application/gpx+xml"}),fileNm(x.name,BESTAND)+".gpx","application/gpx+xml")};
 $("rdel").onclick=async()=>{const id=$("rsheet").dataset.id,x=recs.get(id);if(!confirm("Deze run definitief wissen?"))return;
   try{if(!x&&/^c/.test(id)){const {error}=await sb.from("runs").delete().eq("id",id.slice(1));if(error)throw error;sbData.myRuns=sbData.myRuns.filter(y=>"c"+y.id!==id)}
     else if(x){if(x.cloud&&sbUser){const t=new Date(x.t0).toISOString(),{error}=await sb.from("runs").delete().eq("user_id",sbUser.id).eq("started_at",t);if(error)throw error;sbData.myRuns=sbData.myRuns.filter(y=>Date.parse(y.started_at||0)!==x.t0)}recs.del(id)}
@@ -3201,7 +3214,7 @@ $("pclear").onclick=planClear;
 $("phere").onclick=()=>{if(!plan.wp.length){startMe();return}const go=p=>{pmap.setView([p[0],p[1]],Math.max(pmap.getZoom(),15));planAdd([p[0],p[1]])};if(gpsPos){go(gpsPos);return}toast("Locatie zoeken…");let d=false;gpsStart(p=>{if(d||plan.mode==="disc")return;d=true;go(p)})};
 $("pgpx").onclick=()=>{const t=planTrack();if(t.length<2){toast("Plan eerst een route");return}
   const g=`<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Sente" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>Sente-route</name><trkseg>\n`+t.map((q,i)=>`<trkpt lat="${q[0].toFixed(6)}" lon="${q[1].toFixed(6)}">${plan.z[i]!=null?`<ele>${plan.z[i].toFixed(1)}</ele>`:""}</trkpt>`).join("\n")+`\n</trkseg></trk></gpx>`;
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([g],{type:"application/gpx+xml"}));a.download=BESTAND+"-route.gpx";document.body.appendChild(a);a.click();a.remove()};
+  saveFile(new Blob([g],{type:"application/gpx+xml"}),BESTAND+"-route.gpx","application/gpx+xml")};
 // Bewaren zonder vragen: naam = dichtste plaats + afstand (aanpassen kan later)
 async function planReady(b){if(!planBusy())return true;const o=b&&b.innerHTML;if(b){b.disabled=true;b.textContent="Even wachten…"}const t0=Date.now();while(planBusy()&&Date.now()-t0<45e3)await new Promise(r=>setTimeout(r,150));if(b){b.disabled=false;b.innerHTML=o}
   if(planBusy()){toast("De route is nog niet klaar. Probeer zo opnieuw.");return false}return location.hash==="#plannen"}
@@ -4285,11 +4298,9 @@ document.querySelectorAll("#sharesheet [data-f]").forEach(b=>b.onclick=()=>{SH.f
 $("sharec").onclick=()=>$("sharesheet").classList.remove("on");
 $("sharef").onsubmit=e=>e.preventDefault();
 const shName=()=>BESTAND+"-"+String(SH.d.n).toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,40)+(SH.f==="sq"?"-vierkant":SH.f==="ov"?"-overlay":"")+".png";
-$("shgo").onclick=async()=>{if(!SH.blob)return;try{await navigator.clipboard.writeText($("shtxt").value)}catch{}
-  const f=new File([SH.blob],shName(),{type:"image/png"});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==="AbortError")return}}
-  $("shsave").click();toast("Afbeelding bewaard. Open Instagram of Facebook en kies ze in je verhaal.")};
-$("shsave").onclick=()=>{if(!SH.blob)return;const a=document.createElement("a");a.href=URL.createObjectURL(SH.blob);a.download=shName();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)};
+$("shgo").onclick=async()=>{if(!SH.blob)return;/* niet op het klembord wachten: het deelvenster mag enkel vlak na de tik open */try{navigator.clipboard.writeText($("shtxt").value).catch(()=>{})}catch{}
+  const u=await sendFile(SH.blob,shName(),"image/png");if(u==="download")toast("Afbeelding bewaard. Open Instagram of Facebook en kies ze in je verhaal.");else if(u==="fail")toast("Bewaren lukte niet. Probeer opnieuw.")};
+$("shsave").onclick=()=>{if(SH.blob)saveFile(SH.blob,shName(),"image/png","Afbeelding bewaard.")};
 $("shlink").onclick=async()=>{try{await navigator.clipboard.writeText(SH.d.url);toast("Link gekopieerd")}catch{toast(SH.d.url)}};
 $("shtxt").onfocus=()=>$("shtxt").select();
 
@@ -4571,16 +4582,20 @@ let instEv=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();in
 addEventListener("appinstalled",()=>{$("ibar").hidden=true});
 /* Meldingen: één component (toastSpot) die altijd een vrije plek boven de onderste bediening zoekt, nooit over knoppen */
 function toastFree(el){return !!el&&!!el.closest(".leaflet-container,.maplibregl-map")&&!el.closest("button,a,input,label,.leaflet-control,.maplibregl-ctrl,.chip,.pill,.rcard,.rc")}
-function toastSpot(t){const H=innerHeight,W=innerWidth,w=Math.min(t.offsetWidth||300,W-20)+16,xs=[];for(let x=(W-w)/2;x<=(W+w)/2;x+=24)xs.push(x);xs.push((W+w)/2);t.classList.remove("smal");t.style.visibility="hidden";let b=null;
+function toastBack(){const a=toastSpot.pn;if(!a)return;toastSpot.pn=null;a[0].style.removeProperty("max-height");a[0].style.marginTop="";if(a[1])a[0].scrollTop-=a[1]}
+function toastSpot(t){toastBack();const H=innerHeight,W=innerWidth,w=Math.min(t.offsetWidth||300,W-20)+16,xs=[];for(let x=(W-w)/2;x<=(W+w)/2;x+=24)xs.push(x);xs.push((W+w)/2);t.classList.remove("smal");t.style.visibility="hidden";let b=null;
   const hh=(t.offsetHeight||44)+8;for(let y=H-40;y>H*.3;y-=6){if([0,hh/2,hh].every(d=>xs.every(x=>toastFree(document.elementFromPoint(x,y-d))))){b=H-y+4;break}}
-  t.style.top="";if(b==null&&document.querySelector(".sheet.on,.locsheet.on,#lsheet:not([hidden])")){t.style.visibility="";t.style.bottom="auto";t.style.top="calc(14px + var(--st))";return}
+  t.style.top="";if(b==null&&document.querySelector(".sheet.on,.locsheet.on,#lsheet:not([hidden])")){t.style.visibility="";t.style.bottom="auto";t.style.top="calc(6px + var(--st))";
+    /* blad reikt tot onder de melding: zolang ze er staat wat lager laten beginnen, zodat titel en Sluiten vrij blijven */
+    const s=[...document.querySelectorAll(".sheet.on")].pop(),pn=s&&s.firstElementChild,q=pn&&pn.getBoundingClientRect(),need=Math.ceil(t.offsetTop+t.offsetHeight+8);
+    if(q&&q.top<need){const y=pn.scrollTop;if(s.classList.contains("rpage"))pn.style.marginTop=need+"px";pn.style.setProperty("max-height",H-need+"px","important");if(y>0)pn.scrollTop=y+need-q.top;toastSpot.pn=[pn,y>0?need-q.top:0]}return}
   // planner op een klein scherm: smaller, links van de knoppenbalk en net boven het paneel
   {const nb=b==null&&$("v-plan").classList.contains("on")&&document.querySelector("#v-plan .nbot");if(nb){t.classList.add("smal");b=H-nb.getBoundingClientRect().top+8}}
   if(b==null){const n=document.querySelector("nav.tabs");const r=n&&getComputedStyle(n).display!=="none"&&!document.body.classList.contains("lyopen")?n.getBoundingClientRect():null;b=r&&r.height?H-r.top+12:24;/* vaste knop boven de tabs (routepagina) */const k=document.querySelector(".view.on .sticky"),kr=k&&k.getBoundingClientRect();if(kr&&kr.height&&!(w<kr.left||kr.width<w*.5))b=Math.max(b,H-kr.top+4)}
   t.style.visibility="";t.style.bottom=b+"px"}
 let tt;function toast(m){const t=$("toast");if(!m)return;const same=t.classList.contains("on")&&t.textContent===m;t.textContent=m;if(!same){t.classList.remove("on");toastSpot(t);void t.offsetWidth}t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),Math.min(7000,2400+m.length*45))}
 // melding blokkeert nooit een knop (pointer-events:none); een tik ergens of een schermwissel haalt ze weg
-(()=>{const t=$("toast"),off=()=>{clearTimeout(tt);t.classList.remove("on")};let shown=0;new MutationObserver(()=>{if(t.classList.contains("on"))shown=Date.now()}).observe(t,{attributes:true,attributeFilter:["class"]});
+(()=>{const t=$("toast"),off=()=>{clearTimeout(tt);t.classList.remove("on")};let shown=0;new MutationObserver(()=>{if(t.classList.contains("on"))shown=Date.now();else toastBack()}).observe(t,{attributes:true,attributeFilter:["class"]});
   document.addEventListener("pointerdown",e=>{if(!t.classList.contains("on")||Date.now()-shown<700)return;const r=t.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)off()},true);
   addEventListener("hashchange",off)})();
 document.querySelectorAll("nav.tabs button[data-v]").forEach(b=>b.onclick=()=>{if((location.hash.slice(1)||"kaart")===b.dataset.v){scrollTo({top:0,behavior:"smooth"});return}location.hash=b.dataset.v});

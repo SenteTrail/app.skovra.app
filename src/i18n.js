@@ -1286,7 +1286,7 @@ Object.assign(window.I18N,{"Dit overzicht zie alleen jij. Tik een soort aan of u
 "bewaard":["enregistré", "saved", "gespeichert"],
 "Kans op onweer rond":["Risque d'orage vers", "Risk of thunderstorms around", "Gewittergefahr gegen"],
 "met goede grip":["à bonne accroche", "with good grip", "mit gutem Grip"],
-"GPX gedownload. Importeer hem in Komoot via komoot.com > Plannen > GPX importeren.":["GPX téléchargé. Importe-le dans Komoot via komoot.com > Planifier > Importer un GPX.", "GPX downloaded. Import it in Komoot via komoot.com > Plan > Import GPX.", "GPX heruntergeladen. Importiere es in Komoot über komoot.com > Planen > GPX importieren."],
+"GPX gedownload.":["GPX téléchargé.","GPX downloaded.","GPX heruntergeladen."],"Afbeelding bewaard.":["Image enregistrée.","Image saved.","Bild gespeichert."],"Deze run heeft geen gps-spoor om te bewaren.":["Cette sortie n'a pas de trace GPS à enregistrer.","This run has no GPS track to save.","Dieser Lauf hat keine GPS-Spur zum Speichern."],
 "Je hebt nog geen foto op Strava":["Tu n'as pas encore de photo sur Strava", "You don't have a photo on Strava yet", "Du hast noch kein Foto auf Strava"],
 "Gebruik een link van utmb.world":["Utilise un lien d'utmb.world", "Use a link from utmb.world", "Nutze einen Link von utmb.world"],
 "Maximaal # foto's per opname":["Maximum # photos par enregistrement", "Up to # photos per recording", "Maximal # Fotos pro Aufzeichnung"],
