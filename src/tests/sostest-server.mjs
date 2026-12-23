@@ -22,6 +22,7 @@ r=await call({action:'sos',id:id(1),...P},'fout');ok(r.st===401&&!out.length,'zo
 r=await call({action:'sos',id:id(1),...P});const s=out.find(x=>/twilio/.test(x.u)),m=out.find(x=>/resend/.test(x.u));
 ok(r.ok&&r.sms===1&&r.email===1&&out.length===2,'val: één sms (enkel nummers met landcode) en één mail, nooit naar contacten van een ander',[r,out.length]);
 ok(s&&s.v.To==='+32470000000'&&/50\.18345,5\.57512/.test(s.v.Body)&&/Test \$& Loper is misschien gevallen/.test(s.v.Body)&&s.v.Body.includes('#volg-'+r.token),'sms bevat naam, plek en volglink',s&&s.v);
+ok(s&&!/[^\x20-\x7e\n£èéùìòÇØøÅåÆæßÉÄÖÑÜäöñüà§¿¡¤¥]/.test(s.v.Body)&&s.v.Body.length<=306&&s.v.Body.includes('+/-'),'sms past in hoogstens 2 delen (enkel gsm-tekens)',s&&[s.v.Body.length,s.v.Body]);
 ok(m&&m.v.to==='a@example.com','mail naar het juiste adres',m&&m.v);
 r=await call({action:'sos',id:id(1),...P});ok(r.ok&&r.sms===1&&out.length===2,'opnieuw proberen stuurt geen dubbel bericht',out.length);
 r=await call({action:'sos',id:id(1),...P},'ander');ok(r.st===400,'een ander kan jouw melding niet overnemen',r);

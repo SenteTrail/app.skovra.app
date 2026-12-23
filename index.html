@@ -211,7 +211,12 @@ window.I18N={
 "Zonder toegang tot beweging werkt valdetectie niet. Sluit de app, open ze opnieuw en kies Sta toe.":["Sans accès au mouvement, la détection de chute ne marche pas. Ferme l'app, rouvre-la et choisis Autoriser.", "Fall detection doesn't work without motion access. Close the app, open it again and choose Allow.", "Ohne Zugriff auf Bewegung funktioniert die Sturzerkennung nicht. Schließe die App, öffne sie erneut und wähle Erlauben."],
 "Valdetectie werkt nu niet: je telefoon geeft geen beweging door.":["La détection de chute ne marche pas : ton téléphone ne transmet aucun mouvement.", "Fall detection isn't working: your phone isn't reporting any motion.", "Sturzerkennung funktioniert gerade nicht: Dein Handy meldet keine Bewegung."],
 "Voor de SOS-knop en Veilig onderweg. Bij de start van een run kan je hen een link sturen met je route, verwachte terugkeer en laatst bekende plek.":["Pour le bouton SOS et En sécurité. Au départ d'une sortie, tu peux leur envoyer un lien avec ton parcours, ton retour prévu et ta dernière position connue.", "For the SOS button and Safe on the trail. When you start a run you can send them a link with your route, expected return and last known position.", "Für den SOS-Button und Sicher unterwegs. Beim Start eines Laufs kannst du ihnen einen Link mit Route, erwarteter Rückkehr und letztem bekannten Ort schicken."],
-"Ben je # minuten te laat, dan krijgen ze een mail.":["Si tu as # minutes de retard, ils reçoivent un e-mail.", "If you're # minutes late, they get an email.", "Bist du # Minuten zu spät, bekommen sie eine E-Mail."],
+"Wie een e-mailadres heeft, krijgt een mail als je # minuten te laat bent.":["Ceux qui ont une adresse e-mail reçoivent un e-mail si tu as # minutes de retard.","Anyone with an email address gets an email if you're # minutes late.","Wer eine E-Mail-Adresse hat, bekommt eine E-Mail, wenn du # Minuten zu spät bist."],
+"Krijgt nog geen automatisch alarm. Tik om aan te vullen.":["Ne reçoit pas encore d'alerte automatique. Touche pour compléter.","Doesn't get an automatic alarm yet. Tap to complete.","Bekommt noch keinen automatischen Alarm. Tippe zum Ergänzen."],
+"E-mail, voor het automatische alarm":["E-mail, pour l'alerte automatique","Email, for the automatic alarm","E-Mail, für den automatischen Alarm"],
+"Verwijder":["Supprimer","Delete","Löschen"],
+"Noodcontact aangepast":["Contact d'urgence modifié","Emergency contact updated","Notfallkontakt geändert"],
+"Aanpassen lukte niet. Probeer opnieuw met internet.":["La modification a échoué. Réessaie avec internet.","Couldn't save the change. Try again with internet.","Ändern hat nicht geklappt. Versuch es mit Internet erneut."],
 "E-mail (mag leeg blijven)":["E-mail (facultatif)", "Email (optional)", "E-Mail (optional)"],
 "Gsm, met landcode":["Portable, avec l'indicatif du pays", "Mobile, with country code", "Handy, mit Ländervorwahl"],
 "Begin het nummer met de landcode, bv. +#. Dan werkt het ook in het buitenland.":["Commence le numéro par l'indicatif du pays, p. ex. +#. Il marche alors aussi à l'étranger.", "Start the number with the country code, e.g. +#. Then it also works abroad.", "Beginne die Nummer mit der Ländervorwahl, z. B. +#. Dann klappt es auch im Ausland."],
@@ -1767,7 +1772,7 @@ nav.tabs button[aria-current=page] svg{filter:drop-shadow(0 0 8px rgba(232,116,5
 .sosc{display:flex;flex-direction:column;align-items:center;gap:2px;background:#c9313a;color:#fff;border-radius:18px;padding:16px 14px;text-decoration:none;text-align:center}.sosc b{font:700 30px "Space Grotesk",sans-serif}.sosc span{font-size:14px}
 .sosp{background:#121513;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;min-width:0}.sosp b{display:block;font:700 24px "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}.sosp small{display:block;margin-top:2px;font-size:13px;color:var(--mute)}
 .sosh{font-size:13px;color:var(--mute);text-align:center;margin-top:-4px}#sosau{display:grid;gap:10px}#sosau:empty{display:none}.sosw{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sossms>span:first-child{flex:none}#sossms:has(.sosw){flex-wrap:wrap;gap:0 6px}
-.sosm{margin:0;background:#121513;border-radius:14px;padding:12px;font-size:14px;border-left:4px solid var(--line)}.sosm.ok{border-color:#3ddc84}.sosm.bad{border-color:#e5484d}
+.sosm{margin:0;background:#121513;border-radius:14px;padding:12px;font-size:14px;border-left:4px solid var(--line)}.sosm.ok{border-color:#3ddc84}.sosm.bad{border-color:#e5484d}.sti small.ecw{display:block;color:#ffb35c;white-space:normal}
 .sos2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sos2 .btn{margin:0;font-size:14px;padding-left:8px;padding-right:8px}#sosir[aria-pressed=true]{background:#c9313a;color:#fff;box-shadow:none}
 .sheet.falls{z-index:1400;align-items:center;background:#7d1218f2}.sheet.falls .rsum{border-radius:22px;margin:0 14px;width:auto;flex:1}.sheet.falls .rsum::before{display:none!important}.sheet.falls h2{text-align:center}.falln{font:700 92px/1 "Space Grotesk",sans-serif;text-align:center;font-variant-numeric:tabular-nums}.sheet.falls .btn{min-height:64px;font-size:20px;margin:0}
 .flinf{margin:0}.flinf>div{display:block!important}.flinf dd{text-align:left!important;margin-top:2px;font-size:15px}
@@ -2758,7 +2763,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="159";
+const APPV="160";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -3435,21 +3440,26 @@ let ecCache=null;
 // zonder bereik: de laatst gekende lijst uit je account, plus wat enkel op dit toestel staat
 function ecKnown(){const l=store.get("ec.local",[]),c=store.get("ec.cache",null),a=!sbUser?[]:ecCache||(c&&c.u===sbUser.id?c.L:[]);return[...a,...l]}
 async function ecLoad(){if(!sbUser)return ecKnown();try{await sbInit();const {data,error}=await sb.from("emergency_contacts").select("*").order("id");if(error)return ecKnown();ecCache=data;store.set("ec.cache",{u:sbUser.id,L:data});return ecKnown()}catch{return ecKnown()}}
-async function ecSheet(){const sh=document.createElement("div");sh.className="sheet on";document.body.appendChild(sh);const close=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)close()};
-  const draw=async()=>{const L=await ecLoad();sh.innerHTML=`<form class="rsum"><div class="row"><h2 style="margin:0">Noodcontacten</h2><button type="button" class="pill" id="ecc">Sluiten</button></div>
-    <p class="sample" style="margin:0">Voor de SOS-knop en Veilig onderweg. Bij de start van een run kan je hen een link sturen met je route, verwachte terugkeer en laatst bekende plek.${sosCap&&sosCap.email?" Ben je 30 minuten te laat, dan krijgen ze een mail.":" Spreek af dat ze zelf kijken of je terug bent."}</p>
-    ${L.map(c=>`<div class="sti"><i style="background:var(--card)">👤</i><span><b>${esc(c.name)}</b><small>${esc([c.phone,c.email].filter(Boolean).join(" · "))}</small></span><button type="button" class="pill" data-ecd="${c.id}">✕</button></div>`).join("")||`<p class="sample" style="margin:0">Nog geen noodcontacten.</p>`}
+async function ecSheet(){const sh=document.createElement("div");sh.className="sheet on";document.body.appendChild(sh);const close=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)close()};let ed=null; // ed = contact dat je aanpast
+  const del=async id=>{if(sbUser&&!String(id).startsWith("l"))return !(await sb.from("emergency_contacts").delete().eq("id",+id)).error;store.set("ec.local",store.get("ec.local",[]).filter(x=>x.id!==id));return true};
+  const draw=()=>{const L=ecKnown(),auto=sbUser&&sosCap&&(sosCap.email||sosCap.sms),R1=new Set(auto?L.filter(c=>sosReach([c]).length):[]);sh.innerHTML=`<form class="rsum"><div class="row"><h2 style="margin:0">Noodcontacten</h2><button type="button" class="pill" id="ecc">Sluiten</button></div>
+    <p class="sample" style="margin:0"><span>Voor de SOS-knop en Veilig onderweg. Bij de start van een run kan je hen een link sturen met je route, verwachte terugkeer en laatst bekende plek.</span> <span>${sosCap&&sosCap.email?"Wie een e-mailadres heeft, krijgt een mail als je 30 minuten te laat bent.":"Spreek af dat ze zelf kijken of je terug bent."}</span></p>
+    ${L.map(c=>`<div class="sti" data-ece="${c.id}"><i style="background:var(--card)">👤</i><span><b translate="no">${esc(c.name)}</b><small translate="no">${esc([c.phone,c.email].filter(Boolean).join(" · "))}</small>${auto&&!R1.has(c)?`<small class="ecw">Krijgt nog geen automatisch alarm. Tik om aan te vullen.</small>`:""}</span><button type="button" class="pill" data-ecd="${c.id}" aria-label="Verwijder">✕</button></div>`).join("")||`<p class="sample" style="margin:0">Nog geen noodcontacten.</p>`}
     <label>Naam<input class="inp" id="ecn" maxlength="60" placeholder="bv. Lien"></label>
     <label>Gsm, met landcode<input class="inp" id="ecp" type="tel" maxlength="30" placeholder="+32 4.."></label>
-    <label>E-mail (mag leeg blijven)<input class="inp" id="ece" type="email" maxlength="120"></label>
-    <button class="btn p">Voeg toe</button></form>`;
+    <label>${sosCap&&sosCap.email?"E-mail, voor het automatische alarm":"E-mail (mag leeg blijven)"}<input class="inp" id="ece" type="email" maxlength="120"></label>
+    <button class="btn p">${ed?"Bewaar":"Voeg toe"}</button></form>`;
     sh.querySelector("#ecc").onclick=close;
-    sh.querySelectorAll("[data-ecd]").forEach(b=>b.onclick=async()=>{if(sbUser&&!String(b.dataset.ecd).startsWith("l"))await sb.from("emergency_contacts").delete().eq("id",+b.dataset.ecd);else store.set("ec.local",store.get("ec.local",[]).filter(x=>x.id!==b.dataset.ecd));draw()});
+    if(ed){$("ecn").value=ed.name||"";$("ecp").value=ed.phone||"";$("ece").value=ed.email||""}
+    sh.querySelectorAll("[data-ece]").forEach(b=>b.onclick=async e=>{if(e.target.closest("[data-ecd]"))return;ed=L.find(c=>String(c.id)===b.dataset.ece)||null;draw();const f=$("ece");if(f){f.scrollIntoView({block:"center"});f.focus()}});
+    sh.querySelectorAll("[data-ecd]").forEach(b=>b.onclick=async()=>{if(ed&&String(ed.id)===b.dataset.ecd)ed=null;await del(b.dataset.ecd);await ecLoad();draw()});
     sh.querySelector("form").onsubmit=async e=>{e.preventDefault();const c={name:$("ecn").value.trim(),phone:$("ecp").value.trim()||null,email:$("ece").value.trim()||null};if(!c.name||!(c.phone||c.email)){toast("Vul een naam en een gsm of e-mail in");return}
       if(c.phone&&!/^\s*(\+|00)/.test(c.phone)){toast("Begin het nummer met de landcode, bv. +32. Dan werkt het ook in het buitenland.");return}
-      if(sbUser){const {error}=await sb.from("emergency_contacts").insert({...c,user_id:sbUser.id});if(error){store.set("ec.local",[...store.get("ec.local",[]),{...c,id:"l"+Date.now()}]);toast("Bewaard op dit toestel")}}else store.set("ec.local",[...store.get("ec.local",[]),{...c,id:"l"+Date.now()}]);
-      toast("Noodcontact toegevoegd");draw()}};
-  draw()}
+      if(sbUser){const {error}=await sb.from("emergency_contacts").insert({...c,user_id:sbUser.id});if(error&&ed){toast("Aanpassen lukte niet. Probeer opnieuw met internet.");return}if(error){store.set("ec.local",[...store.get("ec.local",[]),{...c,id:"l"+Date.now()}]);toast("Bewaard op dit toestel")}}else store.set("ec.local",[...store.get("ec.local",[]),{...c,id:"l"+Date.now()}]);
+      const o=ed;ed=null;if(o)await del(String(o.id));toast(o?"Noodcontact aangepast":"Noodcontact toegevoegd");await ecLoad();draw()}};
+  // eerst wat we al weten (ook zonder internet), daarna de lijst van de server, zonder iets te wissen dat je al typte
+  draw();const was=JSON.stringify([ecKnown(),sosCap]);await Promise.all([ecLoad(),sosCaps()]);
+  if(sh.isConnected&&!ed&&JSON.stringify([ecKnown(),sosCap])!==was&&![...sh.querySelectorAll("input")].some(x=>x.value||x===document.activeElement))draw()}
 window.ecSheet=ecSheet;
 // ---------- Klantenservice: AI-assistent (Jonah: "volledig AI, volledig geautomatiseerd") ----------
 // Praat met Edge Function "support". Werkt met en zonder account. Knoppen in antwoorden brengen je meteen naar de juiste plek.

@@ -66,4 +66,10 @@ const SIM=()=>{let s=1;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,gs=()=>
   await p.evaluate(()=>{document.getElementById('sosx').click();document.getElementById('rpause').click()});ok(await until(p,()=>__m.on===0),'pauze zet de sensor uit');await close()}
  // 5. test van het alarm verstuurt niets
  {const{p,close}=await open('#kaart');await p.evaluate(LOG);await p.evaluate(()=>{__sos.fallAsk(true);__sos.fall.end=Date.now()-1;__sos.fallTick()});ok(await p.evaluate(()=>!__sos.fall&&!__c.length&&!document.getElementById('sossh')),'"Test het alarm" verwittigt niemand');await close()}
+ // 6. enkel e-mail kan (nog geen sms): wie geen e-mailadres heeft, staat gemarkeerd en is met één tik aan te vullen
+ {const{p,close}=await open('#kaart');await p.evaluate(LOG);await p.evaluate(()=>{__sos.caps({sms:false,email:true});localStorage.setItem('trail.ec.local',JSON.stringify([{id:'l5',name:'C',phone:'+32471000000',email:null}]));ecSheet()});await until(p,()=>document.querySelectorAll('[data-ece]').length>=2);
+  const t=await p.evaluate(()=>[...document.querySelectorAll('[data-ece]')].map(e=>[e.querySelector('b').innerText,!!e.querySelector('.ecw')]));ok(t.every(([n,m])=>m===(n!=='A'))&&t.some(([n])=>n==='A'),'enkel e-mail: contact zonder e-mailadres staat gemarkeerd',t);
+  const has=await p.evaluate(()=>{const e=document.querySelector('[data-ece="l5"]');if(e)e.click();return!!e});ok(has&&await until(p,()=>document.getElementById('ecn').value==='C'&&document.getElementById('ecp').value==='+32471000000'),'tik op een contact: gegevens staan klaar om aan te vullen');
+  await p.evaluate(()=>__sos.user(null));await p.evaluate(()=>{document.getElementById('ece').value='c@example.com';document.querySelector('.sheet.on form').requestSubmit()});
+  ok(await until(p,()=>{const L=JSON.parse(localStorage.getItem('trail.ec.local')||'[]');return L.length===1&&L[0].email==='c@example.com'&&L[0].phone==='+32471000000'}),'bewaren vervangt het contact, geen dubbel',await p.evaluate(()=>localStorage.getItem('trail.ec.local')));await close()}
  await b.close();if(bad){console.log(bad+' fout(en)');process.exit(1)}console.log('SOS en valdetectie ok')})();

@@ -27,8 +27,15 @@ async function mail(to: string, subject: string, text: string) {
   const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + env("RESEND_API_KEY"), "Content-Type": "application/json" }, body: JSON.stringify({ from: `SOS <alarm@${env("MAIL_DOMAIN")}>`, to, subject, text }) }).catch(() => null);
   return !!r?.ok;
 }
+// Eén teken buiten het gsm-alfabet (± of ê) maakt van 153 tekens per sms-deel er 67: dubbele kost en trager. Zulke tekens vervangen.
+const GSM = /[A-Za-z0-9 \n@£$¥èéùìòÇØøÅåÆæßÉ!"#¤%&'()*+,\-.\/:;<=>?¡ÄÖÑÜ§¿äöñüà_]/;
+const gsm = (x: string) => Array.from(x.normalize("NFC").replace(/±/g, "+/-").replace(/[’‘]/g, "'").replace(/[“”«»]/g, '"').replace(/[–—]/g, "-").replace(/\u00a0|\u202f/g, " "), (c) => {
+  if (GSM.test(c)) return c;
+  const b = c.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return b && b !== c && Array.from(b).every((d) => GSM.test(d)) ? b : c;
+}).join("");
 async function sms(to: string, text: string) {
-  const from = env("TWILIO_FROM"), f = new URLSearchParams({ To: to, Body: text, [from.startsWith("MG") ? "MessagingServiceSid" : "From"]: from });
+  const from = env("TWILIO_FROM"), f = new URLSearchParams({ To: to, Body: gsm(text), [from.startsWith("MG") ? "MessagingServiceSid" : "From"]: from });
   const r = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${env("TWILIO_SID")}/Messages.json`, { method: "POST", headers: { Authorization: "Basic " + btoa(env("TWILIO_SID") + ":" + env("TWILIO_TOKEN")), "Content-Type": "application/x-www-form-urlencoded" }, body: f }).catch(() => null);
   return !!r?.ok;
 }
