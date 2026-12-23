@@ -21,7 +21,7 @@ window.I18N={
 "Aangeraden uitrusting":["Équipement conseillé","Recommended gear","Empfohlene Ausrüstung"],"Aantal sterren":["Nombre d'étoiles","Number of stars","Anzahl Sterne"],
 "Account verwijderen":["Supprimer le compte","Delete account","Konto löschen"],"Activiteiten":["Activités","Activities","Aktivitäten"],"Afmelden":["Se déconnecter","Log out","Abmelden"],
 "Afstand":["Distance","Distance","Distanz"],"Afstand in km":["Distance en km","Distance in km","Distanz in km"],
-"Alle filters":["Tous les filtres","All filters","Alle Filter"],"Alle filters wissen":["Effacer tous les filtres","Clear all filters","Alle Filter löschen"],"Alle landen":["Tous les pays","All countries","Alle Länder"],
+"Alle filters":["Tous les filtres","All filters","Alle Filter"],"✕ Toon alle routes":["✕ Tous les parcours","✕ Show all routes","✕ Alle Routen zeigen"],"Alle filters wissen":["Effacer tous les filtres","Clear all filters","Alle Filter löschen"],"Alle landen":["Tous les pays","All countries","Alle Länder"],
 "Alles wat je liep. Plan een":["Tout ce que tu as couru. Planifie un","Everything you ran. Plan a","Alles, was du gelaufen bist. Plane eine"],"Alles wissen":["Tout effacer","Clear all","Alles löschen"],
 "Auto":["Auto","Auto","Auto"],"Automatisch lussen maken":["Créer des boucles automatiquement","Make loops automatically","Automatisch Runden erstellen"],
 "Badges":["Badges","Badges","Abzeichen"],"Beginner":["Débutant","Beginner","Einsteiger"],"Trail":["Trail","Trail","Trail"],"Expert":["Expert","Expert","Experte"],"Extreem":["Extrême","Extreme","Extrem"],

@@ -26,7 +26,7 @@ window.I18N={
 "Aangeraden uitrusting":["Équipement conseillé","Recommended gear","Empfohlene Ausrüstung"],"Aantal sterren":["Nombre d'étoiles","Number of stars","Anzahl Sterne"],
 "Account verwijderen":["Supprimer le compte","Delete account","Konto löschen"],"Activiteiten":["Activités","Activities","Aktivitäten"],"Afmelden":["Se déconnecter","Log out","Abmelden"],
 "Afstand":["Distance","Distance","Distanz"],"Afstand in km":["Distance en km","Distance in km","Distanz in km"],
-"Alle filters":["Tous les filtres","All filters","Alle Filter"],"Alle filters wissen":["Effacer tous les filtres","Clear all filters","Alle Filter löschen"],"Alle landen":["Tous les pays","All countries","Alle Länder"],
+"Alle filters":["Tous les filtres","All filters","Alle Filter"],"✕ Toon alle routes":["✕ Tous les parcours","✕ Show all routes","✕ Alle Routen zeigen"],"Alle filters wissen":["Effacer tous les filtres","Clear all filters","Alle Filter löschen"],"Alle landen":["Tous les pays","All countries","Alle Länder"],
 "Alles wat je liep. Plan een":["Tout ce que tu as couru. Planifie un","Everything you ran. Plan a","Alles, was du gelaufen bist. Plane eine"],"Alles wissen":["Tout effacer","Clear all","Alles löschen"],
 "Auto":["Auto","Auto","Auto"],"Automatisch lussen maken":["Créer des boucles automatiquement","Make loops automatically","Automatisch Runden erstellen"],
 "Badges":["Badges","Badges","Abzeichen"],"Beginner":["Débutant","Beginner","Einsteiger"],"Trail":["Trail","Trail","Trail"],"Expert":["Expert","Expert","Experte"],"Extreem":["Extrême","Extreme","Extrem"],
@@ -2524,6 +2524,8 @@ const hav=(a,b)=>{const t=Math.PI/180,dl=(b[0]-a[0])*t,dn=(b[1]-a[1])*t,h=Math.s
 const NFL=window.LANG==="en"?"en-GB":"nl-BE",nf=(x,d=1)=>x.toLocaleString(NFL,{minimumFractionDigits:d,maximumFractionDigits:d});
 const fdate=s=>{const[y,m,d]=String(s).slice(0,10).split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"short",year:"numeric"})};
 const today=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`};
+// tot v163 zette de niveauvraag bij "Beginner" ongemerkt de filter Beginner aan (Lieve zag daardoor veel minder routes): één keer terugzetten
+if(!store.get("lv.fix",0)){if(store.get("me.lvl",null)===0&&JSON.stringify(store.get("lv",[]))==="[0]")store.set("lv",[]);store.set("lv.fix",1)}
 let favs=store.get("favs",[]),myRev=store.get("reviews",{}),lvSel=store.get("lv",[]),mine=store.get("mine",[]),reports=store.get("reports",[]);
 let R=[];
 // Onzekere cijfers niet als feit tonen (Jonah: "beter niet tonen dan fout"). eu = twee terreinmodellen verschillen duidelijk, unk = deel zonder gekende ondergrond.
@@ -2698,7 +2700,7 @@ function ccard(r,sel){
 }
 
 // ---------- filters ----------
-function renderChips(){$("chips").innerHTML=`<button class="chip" id="chipland">🌍 ${esc($("fc").value||"Land")}</button>`+LV.map((l,i)=>`<button class="chip" aria-pressed="${lvSel.includes(i)}" data-l="${i}">${l}</button>`).join("")+`<button class="chip" data-src="chk" aria-pressed="${srcSel==="chk"}">✓ Gecheckt</button><button class="chip" data-src="sug" aria-pressed="${srcSel==="sug"}">✨ Suggesties</button><button class="chip" id="chiprace" aria-pressed="${racesOn}">🏁 Wedstrijden</button><button class="chip" id="chipall">Alle filters</button>`}
+function renderChips(){const fa=lvSel.length||srcSel||["fd","fe","ft","fc","fl"].some(i=>$(i)&&$(i).value);$("chips").innerHTML=(fa?`<button class="chip" id="chipx" aria-pressed="true">✕ Toon alle routes</button>`:"")+`<button class="chip" id="chipland">🌍 ${esc($("fc").value||"Land")}</button>`+LV.map((l,i)=>`<button class="chip" aria-pressed="${lvSel.includes(i)}" data-l="${i}">${l}</button>`).join("")+`<button class="chip" data-src="chk" aria-pressed="${srcSel==="chk"}">✓ Gecheckt</button><button class="chip" data-src="sug" aria-pressed="${srcSel==="sug"}">✨ Suggesties</button><button class="chip" id="chiprace" aria-pressed="${racesOn}">🏁 Wedstrijden</button><button class="chip" id="chipall">Alle filters</button>`}
 // Landen: snel naar je routes in Slovenië, Portugal… (de kaart opent op Europa of je locatie)
 function landSheet(){const sk=c=>SUGIDX.filter(x=>(x.c||[])[0]===c).reduce((a,x)=>a+(x.kc||0),0),cnt=c=>SUGIDX.length?R.filter(r=>r.c===c&&!r.sug).length+sk(c):R.filter(r=>r.c===c).length;const cs=[...new Set([...R.map(r=>r.c),...SUGIDX.flatMap(x=>x.c||[])])].filter(Boolean).map(c=>[c,cnt(c)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);const sh=document.createElement("div");sh.className="sheet on";
   sh.innerHTML=`<div class="rsum"><div class="row"><h2 style="margin:0">Kies een land</h2><button class="pill" data-x>Sluiten</button></div><div class="lopts">${[["","Alle landen",SUGIDX.length?cs.reduce((a,x)=>a+x[1],0):R.length],...cs.map(([c,n])=>[c,c,n])].map(([v,t,n])=>`<button data-c="${esc(v)}" aria-pressed="${$("fc").value===v}">${esc(t)} <span class="sample" style="margin:0">(${n})</span></button>`).join("")}</div></div>`;
@@ -2771,7 +2773,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="163";
+const APPV="164";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -3227,7 +3229,7 @@ addEventListener("pointerdown",()=>{window.__tapT=Date.now()},true);
 // eerste kennismaking: eerst je niveau (1 tik), dan pas de locatievraag
 function lvlOnb(next){const sh=document.createElement("div");sh.className="sheet on";sh.id="lvob";sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0;text-align:center">Wat voor trailloper ben je?</h2><p class="sample" style="margin:0;text-align:center;font-size:14px">Dan toont Skovra meteen routes en lussen die bij je passen.</p>
   ${[["Beginner","Rustige paden, tot ±15 km"],["Trail","Bospaden en heuvels, 10 tot 30 km"],["Expert","Veel hoogtemeters, technisch"],["Extreem","Bergen, ultra, ruig terrein"]].map(([n,t],i)=>`<button class="btn s lvo" data-i="${i}" style="margin:0;display:grid;text-align:left;padding:12px 16px"><b>${n}</b><small class="sample" style="margin:0">${t}</small></button>`).join("")}</div>`;
-  document.body.appendChild(sh);sh.querySelectorAll(".lvo").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;store.set("me.lvl",i);store.set("plan.hm",["vlak","mix","klim","klim"][i]);if(i===0){lvSel=[0];store.set("lv",lvSel);renderChips();renderList()}sh.remove();paceDirty();paceOnb(next)});sh.onclick=e=>{if(e.target===sh){store.set("me.lvl",-1);sh.remove();next&&next()}}}
+  document.body.appendChild(sh);sh.querySelectorAll(".lvo").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;store.set("me.lvl",i);store.set("plan.hm",["vlak","mix","klim","klim"][i]);store.set("lv.fix",1);sh.remove();paceDirty();paceOnb(next)});sh.onclick=e=>{if(e.target===sh){store.set("me.lvl",-1);sh.remove();next&&next()}}}
 // één keer je tempo vragen (1 tik), zodat elke looptijd meteen van jou is; na je runs stelt Skovra zichzelf bij
 function paceOnb(next){const sh=document.createElement("div");sh.className="sheet on";sh.id="tpob";const done=()=>{sh.remove();next&&next()};
   sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0;text-align:center">Hoe snel loop je een trail?</h2><p class="sample" style="margin:0;text-align:center;font-size:14px">Denk aan 10 km met 250 hoogtemeters. Dan toont Skovra bij elke route jouw looptijd.</p>
@@ -6609,7 +6611,7 @@ document.querySelectorAll("nav.tabs button[data-v]").forEach(b=>b.onclick=()=>{i
 addEventListener("hashchange",route);
 document.addEventListener("click",e=>{if(e.target.closest("#lmore")){listMore();return}const sr=e.target.closest(".sugrow .cc[data-cid]");if(sr){location.hash="route-"+sr.dataset.cid;return}const c=e.target.closest(".rc");if(c){location.hash="route-"+c.dataset.id;return}
   const cc=e.target.closest(".cc[data-cid]");if(cc){const id=cc.dataset.cid;if(selId===id)location.hash="route-"+id;else select(id,true)}});
-$("chips").onclick=e=>{if(e.target.id==="chipall"){openFilters();return}if(e.target.closest("#chiprace")){racesOn=!racesOn;store.set("races.on",racesOn);renderChips();ML.raceUpd&&ML.raceUpd();map&&map._raceUpd&&map._raceUpd();if(racesOn&&map&&map.getZoom()<9)toast("Zoom in om de wedstrijden te zien");return}const sc=e.target.closest("[data-src]");if(sc){srcSel=srcSel===sc.dataset.src?"":sc.dataset.src;store.set("src",srcSel);build();renderChips();renderList();if(map)drawRoutes();return}const c=e.target.closest("[data-l]");if(!c)return;const l=+c.dataset.l;lvSel=lvSel.includes(l)?lvSel.filter(x=>x!==l):[...lvSel,l];store.set("lv",lvSel);renderChips();renderList()};
+$("chips").onclick=e=>{if(e.target.id==="chipall"){openFilters();return}if(e.target.id==="chipx"){const q=$("q").value;$("filtreset").onclick();$("q").value=q;build();renderChips();renderList();if(map)drawRoutes();$("chips").scrollLeft=0;return}if(e.target.closest("#chiprace")){racesOn=!racesOn;store.set("races.on",racesOn);renderChips();ML.raceUpd&&ML.raceUpd();map&&map._raceUpd&&map._raceUpd();if(racesOn&&map&&map.getZoom()<9)toast("Zoom in om de wedstrijden te zien");return}const sc=e.target.closest("[data-src]");if(sc){srcSel=srcSel===sc.dataset.src?"":sc.dataset.src;store.set("src",srcSel);build();renderChips();renderList();if(map)drawRoutes();return}const c=e.target.closest("[data-l]");if(!c)return;const l=+c.dataset.l;lvSel=lvSel.includes(l)?lvSel.filter(x=>x!==l):[...lvSel,l];store.set("lv",lvSel);renderChips();renderList()};
 for(const i of FIDS)$(i).addEventListener("input",renderList);
 // Zoeken: resultaten gegroepeerd (routes, plaatsen, wedstrijden). Een plaats kiezen = kaart erheen.
 let qPlace=null,qT=null,qSeq=0;
