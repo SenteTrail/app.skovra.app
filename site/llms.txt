@@ -4,7 +4,7 @@
 
 - Website: https://skovra.app/ (Dutch), https://skovra.app/fr/ (French), https://skovra.app/en/ (English), https://skovra.app/de/ (German)
 - Web app: https://app.skovra.app/ (free, no download; works in the browser on iPhone, Android and desktop). There is no App Store or Google Play app yet.
-- Official profiles: Instagram https://www.instagram.com/skovra.app/, Facebook https://www.facebook.com/61597492423887, LinkedIn https://www.linkedin.com/company/sentetrail
+- Official profiles: Instagram https://www.instagram.com/skovra.app/, Facebook https://www.facebook.com/61597492423887, LinkedIn https://www.linkedin.com/company/skovra-app
 - Contact: https://skovra.app/en/contact.html
 
 ## What Skovra does
