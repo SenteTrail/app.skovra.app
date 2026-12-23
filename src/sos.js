@@ -51,9 +51,12 @@ setInterval(()=>{if(sosQ&&sosQ.done&&sosQ.blind&&sosPos())sosQ.done=0;if(sosQ&&!
 function sosOk(){siren(false);const q=sosQ;if(q&&!q.off){if(!q.done&&!sosBusy&&!q.err){sosQ=null}else sosQ={...q,off:1,done:0,err:null,at:Date.now()};store.set("sos.q",sosQ);if(sosQ)sosTry()}}
 
 // ---- het SOS-scherm ----
-let sosEl=null,sosEC=[];
+let sosEl=null,sosEC=[],sosNo=0;
+// 112 werkt in heel Europa; in de VS en Canada is het 911. Zonder plek: 112, daar zijn onze routes
+const sosNr=p=>p&&p.lo>-170&&p.lo<-52&&p.la>24.5&&p.la<75&&!(p.la>59&&p.lo>-73)?"911":"112";
 function sosDraw(){const e=sosEl;if(!e||!e.isConnected)return;const p=sosPos(),q=s=>e.querySelector(s);
-  q("#sospl").innerHTML=p?`<b translate="no">${sosLL(p)}</b><small><span>${sosAge(p)}</span>${p.acc?` · <span translate="no">±${Math.round(p.acc)} m</span>`:""}${p.alt!=null?` · <span>${Math.round(p.alt)} m hoog</span>`:""} · <span>tik om te kopiëren</span></small>`:`<b>Je plek zoeken…</b><small>Ga als het kan naar een plek met vrij zicht op de lucht.</small>`;
+  const nr=sosNr(p),a=q("#sosnr");if(a.dataset.n!==nr){a.dataset.n=nr;a.href="tel:"+nr;a.innerHTML=`<b>Bel ${nr}</b><span>${nr==="112"?"Europees noodnummer. Lees je plek hieronder voor.":"Noodnummer. Lees je plek hieronder voor."}</span>`}
+  q("#sospl").innerHTML=p?`<b translate="no">${sosLL(p)}</b><small><span>${sosAge(p)}</span>${p.acc?` · <span translate="no">±${Math.round(p.acc)} m</span>`:""}${p.alt!=null?` · <span>${Math.round(p.alt)} m hoog</span>`:""} · <span>tik om te kopiëren</span></small>`:sosNo?`<b>Locatie uit</b><small>Tik om ze aan te zetten. Zeg anders zelf waar je bent.</small>`:`<b>Je plek zoeken…</b><small>Ga als het kan naar een plek met vrij zicht op de lucht.</small>`;
   const R1=sosReach(sosEC),box=q("#sosau"),Q=sosQ,nm=R1.map(c=>esc(c.name)).join(", ");let h="";
   if(Q&&Q.off)h=`<p class="sosm">${sosBusy?"We laten je contacten weten dat je oké bent…":"Nog niet doorgegeven dat je oké bent. We blijven proberen zolang de app open is."}</p>`;
   else if(Q)h=(Q.done?`<p class="sosm ok"><b>Je noodcontacten zijn verwittigd.</b> <span>${[Q.sms?`${Q.sms} sms verstuurd`:"",Q.email?`${Q.email} e-mail verstuurd`:""].filter(Boolean).join("</span> · <span>")}</span></p>`
@@ -62,23 +65,23 @@ function sosDraw(){const e=sosEl;if(!e||!e.isConnected)return;const p=sosPos(),q
       +`<button type="button" class="btn s" id="sosoff">Ik ben oké</button>`;
   else if(R1.length)h=`<button type="button" class="btn s" id="sosgo">Verwittig nu automatisch</button><small class="sosh"><span translate="no">${nm}</span> <span>krijgt je plek via onze server. Dat werkt enkel met internet.</span></small>`;
   if(box._h!==h){box._h=h;box.innerHTML=h;const g=q("#sosgo"),o=q("#sosoff");if(g)g.onclick=()=>sosStart("knop");if(o)o.onclick=()=>{sosOk();sosDraw()}}}
-async function sosSheet(note){if(sosEl&&sosEl.isConnected){if(!note)return;const o=sosEl;sosEl=null;o.remove()}const sh=sosEl=document.createElement("div");sh.className="sheet on";sh.id="sossh";
+async function sosSheet(note){if(sosEl&&sosEl.isConnected){if(!note&&sosEl.classList.contains("on"))return;const o=sosEl;sosEl=null;o.remove()}const sh=sosEl=document.createElement("div");sh.className="sheet on";sh.id="sossh";
   const r=nav?nav.r:rec&&rec.route?R.find(x=>x.id===rec.route):/^#route-/.test(location.hash)?R.find(x=>x.id===location.hash.slice(7)):null,ex=r?sosFor(r).filter(x=>x[0]!=="112"):[];
   sh.innerHTML=`<div class="rsum"><div class="row"><h2 style="margin:0">SOS</h2><button type="button" class="pill" id="sosx">Sluiten</button></div>
     ${note?`<p class="sosm bad">${note}</p>`:""}
-    <a class="sosc" href="tel:112"><b>Bel 112</b><span>Europees noodnummer. Lees je plek hieronder voor.</span></a>
+    <a class="sosc" id="sosnr"></a>
     ${ex.length?`<div class="sosn">${ex.map(([n,t])=>`<a class="sosb" href="tel:${n}"><b>${n}</b><span>${esc(t)}</span></a>`).join("")}</div>`:""}
     <button type="button" class="sosp" id="sospl"></button>
     <button type="button" class="btn p" id="sossms"></button><small class="sosh">Jij tikt zelf op verzenden. Een sms lukt vaak ook met heel zwak bereik.</small>
     <div id="sosau"></div>
     <div class="sos2"><button type="button" class="btn s" id="sosir" aria-pressed="${sirOn()}"><span>${sirOn()?"Stop het noodsignaal":"Luid noodsignaal"}</span></button><button type="button" class="btn s" id="sossh2">Deel mijn plek</button></div>
     <button type="button" class="pill" id="sosec" style="width:100%">Noodcontacten instellen</button></div>`;
-  document.body.appendChild(sh);const q=s=>sh.querySelector(s),ok=p=>{sosGps={la:p.coords.latitude,lo:p.coords.longitude,alt:p.coords.altitude,acc:p.coords.accuracy,t:p.timestamp||Date.now()};if(safe)safePing([sosGps.la,sosGps.lo]);sosDraw()};
-  let w=null;try{w=navigator.geolocation.watchPosition(ok,()=>{},{enableHighAccuracy:true,maximumAge:0,timeout:30000})}catch{}
+  document.body.appendChild(sh);const q=s=>sh.querySelector(s),ok=p=>{sosNo=0;sosGps={la:p.coords.latitude,lo:p.coords.longitude,alt:p.coords.altitude,acc:p.coords.accuracy,t:p.timestamp||Date.now()};if(safe)safePing([sosGps.la,sosGps.lo]);sosDraw()};
+  let w=null;try{w=navigator.geolocation.watchPosition(ok,e=>{if(e&&e.code===1){sosNo=1;sosDraw()}},{enableHighAccuracy:true,maximumAge:0,timeout:30000})}catch{}
   const iv=setInterval(sosDraw,5000),end=()=>{siren(false);clearInterval(iv);try{if(w!=null)navigator.geolocation.clearWatch(w)}catch{}sh.remove();if(sosEl===sh)sosEl=null};
   // de Android-terugknop en vegen sluiten langs dezelfde weg, zodat het signaal en de gps altijd stoppen
   q("#sosx").onclick=end;sh.onclick=e=>{if(e.target===sh)end()};new MutationObserver((m,o)=>{if(!sh.isConnected){o.disconnect();clearInterval(iv);try{if(w!=null)navigator.geolocation.clearWatch(w)}catch{}if(!fall&&(!sosEl||sosEl===sh))siren(false)}}).observe(document.body,{childList:true});
-  q("#sospl").onclick=async()=>{const p=sosPos();if(!p)return;try{await navigator.clipboard.writeText(sosLL(p));toast("Gekopieerd")}catch{toast(sosLL(p))}};
+  q("#sospl").onclick=async()=>{const p=sosPos();if(!p){if(sosNo)locHelp(1);return}try{await navigator.clipboard.writeText(sosLL(p));toast("Gekopieerd")}catch{toast(sosLL(p))}};
   q("#sossh2").onclick=async()=>{try{if(navigator.share)await navigator.share({text:sosText()});else{await navigator.clipboard.writeText(sosText());toast("Gekopieerd")}}catch{}};
   q("#sosir").onclick=()=>siren(!sirOn());q("#sosec").onclick=()=>{end();ecSheet()};
   const lab=()=>{const ph=sosEC.filter(c=>c.phone),b=q("#sossms");b.innerHTML=ph.length?`<span>Sms mijn plek naar</span> <span translate="no" class="sosw">${ph.map(c=>esc(c.name)).join(", ")}</span>`:"<span>Sms mijn plek</span>";b.onclick=()=>{location.href=smsUrl(ph.map(c=>c.phone),sosText())};q("#sosec").style.display=sosEC.length?"none":""};

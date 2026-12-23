@@ -1248,7 +1248,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="162";
+const APPV="163";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -1822,7 +1822,7 @@ function renderDetail(id){
   $("fv").onclick=()=>{setFav(r.id,!fav);renderDetail(id);renderList();toast(fav?"Uit bewaard gehaald":"Bewaard")};
   $("ran").onclick=()=>markRan(r.id);
   $("offl2").onclick=()=>saveOffline(r,$("offl2"));
-  enrich(r).then(d=>{r._osm=d;gear(r)});weather(r);gear(r);alertsShow(r);setTimeout(()=>{if(location.hash!=="#route-"+r.id)return;if(/Laden…/.test($("warn")?.textContent||""))try{warn(r,{})}catch{}["surf","water","park"].forEach(k=>{const e=$(k);if(e&&/…$/.test(e.textContent.trim()))e.innerHTML=`<span class="sample" style="margin:0">Niet beschikbaar zonder verbinding.</span>`});const c=$("crowd");if(c&&!c.textContent.trim())$("crowdsec").hidden=true},12000);
+  enrich(r).then(d=>{r._osm=d;gear(r)});weather(r);gear(r);alertsShow(r);setTimeout(()=>{if(location.hash!=="#route-"+r.id)return;if(/…$/.test(($("warn")?.textContent||"").trim()))try{warn(r,{})}catch{}["surf","water","park"].forEach(k=>{const e=$(k);if(e&&/…$/.test(e.textContent.trim()))e.innerHTML=`<span class="sample" style="margin:0">Niet beschikbaar zonder verbinding.</span>`});const c=$("crowd");if(c&&!c.textContent.trim())$("crowdsec").hidden=true},12000);
   $("nav").onclick=()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch{};riskGate(r,()=>location.hash="nav-"+r.id)};
   $("shr").onclick=()=>openShare(r);$("watch").onclick=()=>riskGate(r,()=>watchSheet(r));statusShow(r);seasonShow(r,null);
   $("rp").onclick=()=>{$("repr").textContent=r.n;$("sheet").classList.add("on");$("sheet").dataset.id=r.id};
@@ -1924,7 +1924,11 @@ function seasonShow(r,d){const el=$("season");if(!el)return;const S=seasonTips(r
 let ecCache=null;
 // zonder bereik: de laatst gekende lijst uit je account, plus wat enkel op dit toestel staat
 function ecKnown(){const l=store.get("ec.local",[]),c=store.get("ec.cache",null),a=!sbUser?[]:ecCache||(c&&c.u===sbUser.id?c.L:[]);return[...a,...l]}
-async function ecLoad(){if(!sbUser)return ecKnown();try{await sbInit();const {data,error}=await sb.from("emergency_contacts").select("*").order("id");if(error)return ecKnown();ecCache=data;store.set("ec.cache",{u:sbUser.id,L:data});return ecKnown()}catch{return ecKnown()}}
+// contact toegevoegd zonder bereik: later alsnog in je account, want alleen dan kan de server hem verwittigen
+let ecBusy=0;async function ecPush(){if(ecBusy)return;ecBusy=1;const uid=sbUser.id,k=c=>[c.name,c.phone||"",c.email||""].join("|");try{for(const c of store.get("ec.local",[]).filter(c=>c.u===uid)){
+    if(!(ecCache||[]).some(d=>k(d)===k(c))){const{id,u,...o}=c,{data,error}=await sb.from("emergency_contacts").insert({...o,user_id:uid}).select("*").single();if(error)break;ecCache=[...(ecCache||[]),data]}
+    store.set("ec.local",store.get("ec.local",[]).filter(x=>x.id!==c.id));store.set("ec.cache",{u:uid,L:ecCache})}}finally{ecBusy=0}}
+async function ecLoad(){if(!sbUser)return ecKnown();try{await sbInit();const {data,error}=await sb.from("emergency_contacts").select("*").order("id");if(error)return ecKnown();ecCache=data;store.set("ec.cache",{u:sbUser.id,L:data});await ecPush();return ecKnown()}catch{return ecKnown()}}
 async function ecSheet(){const sh=document.createElement("div");sh.className="sheet on";document.body.appendChild(sh);const close=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)close()};let ed=null; // ed = contact dat je aanpast
   const del=async id=>{if(sbUser&&!String(id).startsWith("l"))return !(await sb.from("emergency_contacts").delete().eq("id",+id)).error;store.set("ec.local",store.get("ec.local",[]).filter(x=>x.id!==id));return true};
   const draw=()=>{const L=ecKnown(),auto=sbUser&&sosCap&&(sosCap.email||sosCap.sms),R1=new Set(auto?L.filter(c=>sosReach([c]).length):[]);sh.innerHTML=`<form class="rsum"><div class="row"><h2 style="margin:0">Noodcontacten</h2><button type="button" class="pill" id="ecc">Sluiten</button></div>
@@ -1940,8 +1944,8 @@ async function ecSheet(){const sh=document.createElement("div");sh.className="sh
     sh.querySelectorAll("[data-ecd]").forEach(b=>b.onclick=async()=>{if(ed&&String(ed.id)===b.dataset.ecd)ed=null;await del(b.dataset.ecd);await ecLoad();draw()});
     sh.querySelector("form").onsubmit=async e=>{e.preventDefault();const c={name:$("ecn").value.trim(),phone:$("ecp").value.trim()||null,email:$("ece").value.trim()||null};if(!c.name||!(c.phone||c.email)){toast("Vul een naam en een gsm of e-mail in");return}
       if(c.phone&&!/^\s*(\+|00)/.test(c.phone)){toast("Begin het nummer met de landcode, bv. +32. Dan werkt het ook in het buitenland.");return}
-      if(sbUser){const {error}=await sb.from("emergency_contacts").insert({...c,user_id:sbUser.id});if(error&&ed){toast("Aanpassen lukte niet. Probeer opnieuw met internet.");return}if(error){store.set("ec.local",[...store.get("ec.local",[]),{...c,id:"l"+Date.now()}]);toast("Bewaard op dit toestel")}}else store.set("ec.local",[...store.get("ec.local",[]),{...c,id:"l"+Date.now()}]);
-      const o=ed;ed=null;if(o)await del(String(o.id));toast(o?"Noodcontact aangepast":"Noodcontact toegevoegd");await ecLoad();draw()}};
+      let loc=0;if(sbUser){const {error}=await sb.from("emergency_contacts").insert({...c,user_id:sbUser.id});if(error&&ed){toast("Aanpassen lukte niet. Probeer opnieuw met internet.");return}if(error){store.set("ec.local",[...store.get("ec.local",[]),{...c,id:"l"+Date.now(),u:sbUser.id}]);loc=1}}else store.set("ec.local",[...store.get("ec.local",[]),{...c,id:"l"+Date.now()}]);
+      const o=ed;ed=null;if(o)await del(String(o.id));toast(loc?"Bewaard op dit toestel. Komt in je account zodra er internet is.":o?"Noodcontact aangepast":"Noodcontact toegevoegd");draw();await ecLoad();if(sh.isConnected&&!ed&&![...sh.querySelectorAll("input")].some(x=>x.value||x===document.activeElement))draw()}};
   // eerst wat we al weten (ook zonder internet), daarna de lijst van de server, zonder iets te wissen dat je al typte
   draw();const was=JSON.stringify([ecKnown(),sosCap]);await Promise.all([ecLoad(),sosCaps()]);
   if(sh.isConnected&&!ed&&JSON.stringify([ecKnown(),sosCap])!==was&&![...sh.querySelectorAll("input")].some(x=>x.value||x===document.activeElement))draw()}
@@ -2439,9 +2443,12 @@ addEventListener("pagehide",()=>{if(BG.subs.size){BG.subs.clear();bgStop()}});
 // gestopt: gps meteen uit en het scherm mag weer slapen, ook als het overzicht nog open staat
 function recGpsOff(){if(!rec)return;if(rec.watch!=null){navigator.geolocation.clearWatch(rec.watch);rec.watch=null}if(rec.bgs){rec.bgs();rec.bgs=null}try{rec.wl?.release()}catch{}}
 function recWatch(){if(rec.watch!=null||rec.bgs)return;if(bgOk()){
-    rec.bgs=bgWatch("Sente neemt je run op","Tik om terug te gaan naar je opname.",q=>recPos(q),e=>{if(e.code==="NOT_AUTHORIZED"){$("rstt").textContent="Locatie uit";toast("Sta locatie toe in de instellingen van je telefoon (altijd of tijdens gebruik).")}});return}
+    rec.bgs=bgWatch("Sente neemt je run op","Tik om terug te gaan naar je opname.",q=>recPos(q),e=>{if(e.code==="NOT_AUTHORIZED"){if(rec)rec.deny=1;$("rstt").textContent="Locatie uit";toast("Sta locatie toe in de instellingen van je telefoon (altijd of tijdens gebruik).")}});return}
   if(!navigator.geolocation){toast("Gps is niet beschikbaar op dit toestel");return}
-  rec.watch=navigator.geolocation.watchPosition(q=>recPos(q),e=>{if(e.code===1){$("rstt").textContent="Locatie uit";toast("Sta locatie toe: Instellingen > Privacy > Locatievoorzieningen > Safari-websites")}else if(!rec||rec.state==="idle")$("rstt").textContent="Gps zoeken…"},{enableHighAccuracy:true,maximumAge:0,timeout:20000})}
+  rec.watch=navigator.geolocation.watchPosition(q=>recPos(q),e=>{if(e.code===1){if(rec)rec.deny=1;$("rstt").textContent="Locatie uit";toast("Sta locatie toe: Instellingen > Privacy > Locatievoorzieningen > Safari-websites")}else if(!rec||rec.state==="idle")$("rstt").textContent="Gps zoeken…"},{enableHighAccuracy:true,maximumAge:0,timeout:20000})}
+// toestemming intussen gegeven? de gps van deze opname opnieuw starten
+function recAgain(){if(!rec||!rec.deny)return;if(rec.watch!=null){navigator.geolocation.clearWatch(rec.watch);rec.watch=null}if(rec.bgs){rec.bgs();rec.bgs=null}recWatch()}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)recAgain()});
 window.__recPos=q=>recPos(q);
 if(location.hostname==="localhost")window.__run={runnerSheet,homeCut,homeFix,homeEnds,shareRec,cloud:async(x,q,u)=>{const o=[sb,sbUser,sbLoad];sb=q;sbUser=u;sbLoad=Promise.resolve(q);try{await recCloud(x)}finally{[sb,sbUser,sbLoad]=o}},vidNoGps,get nav(){return nav},get rec(){return rec},recs,ptsEnc,ptsDec,R:()=>R};
 // Eén gps-punt bij een run. Na een pauze (gap) telt de sprong naar het nieuwe punt niet mee als afstand of klim.
@@ -2469,7 +2476,7 @@ function idleAsk(o,since,fast){if(o.asked||document.getElementById("idle"))retur
 // alles na dit moment weglaten (stilstaan of de rit naar huis)
 function trkCut(o,t){while(o.pts.length>2&&o.pts[o.pts.length-1][3]>t){const b=o.pts.pop(),a=o.pts[o.pts.length-1];o.dist=Math.max(0,o.dist-hav(a,b))}
   if(o.moving!=null&&o.lastT){o.moving=Math.max(0,recTime()-(Date.now()-t)/1000);o.lastT=null;o.state="pause"}}
-function recPos(q){const c=q.coords,ll=[c.latitude,c.longitude],t=q.timestamp||Date.now();if(!rec)return;if(c.accuracy<=35)rec.okT=Date.now();if(c.accuracy<=35)rec.fix=[+ll[0].toFixed(6),+ll[1].toFixed(6),c.altitude!=null?Math.round(c.altitude*10)/10:null,t];
+function recPos(q){const c=q.coords,ll=[c.latitude,c.longitude],t=q.timestamp||Date.now();if(!rec)return;rec.deny=0;if(c.accuracy<=35)rec.okT=Date.now();if(c.accuracy<=35)rec.fix=[+ll[0].toFixed(6),+ll[1].toFixed(6),c.altitude!=null?Math.round(c.altitude*10)/10:null,t];
   $("racc").textContent=Math.round(c.accuracy)+" m";$("rgps").className="gpsq "+(c.accuracy<=10?"q3":c.accuracy<=25?"q2":"q1");if(c.altitude!=null)$("ralt").textContent=Math.round(c.altitude);
   const hd=c.heading!=null&&!isNaN(c.heading)&&c.speed>0.5?c.heading:rec.hd;rec.hd=hd;
   const ic=L.divIcon({className:"",iconSize:[34,34],iconAnchor:[17,17],html:`<div class="meh">${hd!=null?`<svg style="transform:rotate(${hd}deg)" viewBox="0 0 34 34"><path d="M17 2l7 13H10z" fill="#4ea3ff" opacity=".9"/></svg>`:""}<i></i></div>`});
@@ -2498,7 +2505,7 @@ function recUI(){if(!rec)return;const st=rec.state,tm=recTime();
   $("ract").innerHTML=st==="idle"?`<div><button class="rb go" id="rgo" aria-label="Start opname">START</button></div>`:st==="run"?`<div><button class="rb pa" id="rpause" aria-label="Pauze">${PA}</button><span class="rlbl">Pauze</span></div>`:`<div><button class="rb res" id="rres" aria-label="Verder">${PL}</button><span class="rlbl">Verder</span></div><div><button class="rb st" id="rstop" aria-label="Stop, lang indrukken">${SQ}</button><span class="rlbl">Hou in om te stoppen</span></div>`;
   document.documentElement.style.setProperty("--rp",$("rbot").offsetHeight+"px");
   const on=(id,f)=>{const b=$(id);if(b)b.onclick=f};
-  on("rgo",()=>{rec.state="run";rec.t0=Date.now();rec.lastT=Date.now();if(rec.fix){rec.pts.push([...rec.fix.slice(0,3),Date.now()]);rec.line.addLatLng([rec.fix[0],rec.fix[1]])}wakeRec();beep();recUI()});
+  on("rgo",()=>{/* locatie geweigerd: geen klok laten lopen zonder spoor, wel tonen hoe je ze aanzet */if(rec.deny&&!rec.fix){locHelp(1);recAgain();return}rec.state="run";rec.t0=Date.now();rec.lastT=Date.now();if(rec.fix){rec.pts.push([...rec.fix.slice(0,3),Date.now()]);rec.line.addLatLng([rec.fix[0],rec.fix[1]])}wakeRec();beep();recUI()});
   on("rpause",()=>{rec.moving=recTime();rec.state="pause";rec.lastT=null;recUI();recSave(true)});
   on("rres",()=>{recWatch();rec.state="run";rec.done=0;rec.gap=rec.pts.length>0;rec.anc=rec.fast=rec.lastFix=null;rec.asked=0;rec.lastT=Date.now();wakeRec();recUI()});
   const stopFn=(()=>{if(rec.state==="run")rec.moving=recTime();rec.state="pause";rec.lastT=null;if(rec.fix&&!rec.gap&&(rec.pts.length<2||rec.fix[3]>rec.pts[rec.pts.length-1][3]&&hav(rec.fix,rec.pts[rec.pts.length-1])<.05))rec.pts.push([...rec.fix.slice(0,3),Math.max(rec.fix[3],rec.pts.length?rec.pts[rec.pts.length-1][3]:0)]);if(rec.pts.length<2){toast("Nog geen gps-signaal. Opname staat op pauze.");recUI();return}rec.done=1;recSave(false);recGpsOff();if(safe&&!sosQ)safeEnd(true);recSheet(rec.id);{const pts=rec.pts.slice();setTimeout(()=>checkAsk(runMatch(pts),"opname"),900)}});
@@ -2586,7 +2593,7 @@ function recSheet(id){const x=recs.get(id);if(!x)return runSheet(id);$("rsheet")
   $("rname").value=x.name;$("rtag").checked=store.get("sente.stravatag",true);
   $("rstrava").textContent=x.strava?"✓ Op Strava":"Upload naar Strava";$("rstrava").disabled=!!x.strava;
   {const lk=!!store.get("strava.linked",null)||!!x.strava;$("rstrava").hidden=!lk;$("rcws").hidden=lk;vosSet(x.strava)}
-  $("rinfo").textContent=sbUser?"Bewaard op dit toestel en in je Sente-account.":"Bewaard op dit toestel. Log in via Profiel om je runs ook in je account te bewaren.";
+  $("rinfo").textContent=sbUser?!x.cloud&&(x.cu||!navigator.onLine)?"Bewaard op dit toestel. Komt in je account zodra er internet is.":"Bewaard op dit toestel en in je Sente-account.":"Bewaard op dit toestel. Log in via Profiel om je runs ook in je account te bewaren.";
   runSheet(id);recPhotosUI(x);if(sbUser&&!x.cloud)recCloud(x);recNewUI(x)}
 // Na elke run: hoeveel pad was nieuw voor jou + meteen een voorbeeld van je deelkaart (elke run wordt zo reclame)
 async function recNewUI(x){const b=$("rnewb");if(!x.pts||x.pts.length<2||x.dist<500){b.hidden=true;return}const D=shareRec(x);b.hidden=!D;if(!D)return;
@@ -2616,7 +2623,12 @@ async function homeFix(){const M=sbData.myRuns||[],loc=recs.all(),D=new Map(loc.
   // runs die niet op dit toestel staan: je eigen volledige spoor erbij halen
   const need=M.filter(y=>y.distance_m&&!y.strava_api&&!y.full&&!D.has(Date.parse(y.started_at||0))).map(y=>String(y.id)).slice(0,60);if(!need.length)return;
   const{data}=await sb.from("run_tracks_full").select("run_id,track").in("run_id",need);(data||[]).forEach(f=>{const y=M.find(y=>String(y.id)===f.run_id);if(y){y.track=f.track;y.full=1}})}
-async function recCloud(x){try{await sbInit();const {data,error}=await sb.from("runs").insert({user_id:sbUser.id,route_id:x.route,title:x.name,distance_m:x.dist,duration_s:runMov(x),elev_gain_m:runUp(x),started_at:new Date(x.t0).toISOString(),track:homeTrk(x.pts),ran_on:new Date(x.t0).toISOString().slice(0,10)}).select("id").single();if(!error){x.cloud=2;recs.put(x);await homeFull(x,data.id)}}catch{}}
+const cloudBusy=new Set();
+async function recCloud(x){if(cloudBusy.has(x.t0))return;cloudBusy.add(x.t0);const uid=sbUser.id;try{await sbInit();const {data,error}=await sb.from("runs").insert({user_id:sbUser.id,route_id:x.route,title:x.name,distance_m:x.dist,duration_s:runMov(x),elev_gain_m:runUp(x),started_at:new Date(x.t0).toISOString(),track:homeTrk(x.pts),ran_on:new Date(x.t0).toISOString().slice(0,10)}).select("id").single();if(!error){x.cloud=2;delete x.cu;recs.put(x);await homeFull(x,data.id)}else throw error}catch{if(!x.cloud&&x.cu!==uid&&recs.get(x.id)){x.cu=uid;recs.put(x)}}finally{cloudBusy.delete(x.t0)}}
+// opgenomen zonder bereik: zodra er weer internet is alsnog in je account (enkel runs van dit account, nooit dubbel)
+async function cloudRetry(){if(!sbUser||!navigator.onLine)return;const M=sbData.myRuns||[],uid=sbUser.id;
+  for(const x of recs.all().filter(x=>x.cu===uid&&!x.cloud&&!x.draft)){const y=M.find(y=>Date.parse(y.started_at||0)===x.t0);if(y){x.cloud=2;delete x.cu;recs.put(x);await homeFull(x,y.id)}else await recCloud(x);if(!x.cloud)break}}
+addEventListener("online",()=>setTimeout(()=>{if(sbUser){sbRefresh();ecLoad()}},2000));
 // ---------- statistieken per run (Jonah 22/12: "mijn stats zien van die loop"; trailgegevens eerst) ----------
 // Bronnen: opname in Sente, een GPX-/FIT-bestand of het archief dat je bij Strava aanvraagt (dus niet de Strava-API), en je account.
 // Regel: enkel tonen wat echt gemeten is. Geen tijden in het spoor = geen tempo, geen hartslag gemeten = geen hartslagblok.
@@ -2985,7 +2997,7 @@ function pathStyle(src){const cls=["match",["get","class"],"path",["case",["==",
     {...base,id:"pc",minzoom:12,filter:["all",["in",["get","class"],cl],trail],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#121513","line-opacity":.35,"line-width":["interpolate",["linear"],["zoom"],12,2,16,5.5]}},
     {...base,id:"pl",minzoom:12,filter:["all",["in",["get","class"],cl],trail,["!=",["get","class"],"track"]],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":col,"line-width":["interpolate",["linear"],["zoom"],12,1,16,3.2],"line-opacity":.95}},
     {...base,id:"pt",minzoom:12,filter:["==",["get","class"],"track"],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":PATHC.bos,"line-width":["interpolate",["linear"],["zoom"],12,1,16,3.2],"line-opacity":.9}}]}}
-function pathSt(t,retry){const el=$("pathst");if(!el)return;el.hidden=!t;el.innerHTML=t?esc(t)+(retry?' <button id="pathre">Opnieuw</button>':""):"";if(retry)$("pathre").onclick=()=>{pmap._paths=0;pathLayer(pmap)}}
+function pathSt(t,retry){const el=$("pathst");if(!el)return;delete el.dataset.z;el.hidden=!t;el.innerHTML=t?esc(t)+(retry?' <button id="pathre">Opnieuw</button>':""):"";if(retry)$("pathre").onclick=()=>{pmap._paths=0;pathLayer(pmap)}}
 let pzT;function pathZoomHint(){if(!pmap)return;clearTimeout(pzT);if(pmap._pathGL&&pmap.getZoom()<13){pathSt("Zoom in voor alle paden");pzT=setTimeout(()=>pathSt(""),3500)}else if(pmap._pathGL)pathSt("")}
 function pathLayer(m){if(m._paths||m._pathGL)return;if(!REMOTE||!navigator.onLine){if(m===pmap)pathSt(navigator.onLine?"":"Offline: padenkaart niet beschikbaar");return}
   m._paths=1;if(m===pmap)pathSt("Paden laden…");
@@ -3091,7 +3103,7 @@ function pendLeg(a,b){return{pts:[[a[0],a[1],null],[b[0],b[1],null]],surf:[],pen
 function planBusy(){return!!(plan&&plan.legs.some(l=>l.pend))}
 function legDeSpur(r){if(!r||!r.pts||r.pts.length<6)return r;const d=deSpur(r.pts);return d.cut?legSurf({...r,pts:d.pts}):r}
 function fillLeg(ph,a,b){const ac=ph.ac=new AbortController();delete ph.ab;
-  const calm=setTimeout(()=>{if(plan&&plan.legs.includes(ph))pathSt("Pad zoeken…")},350),end=()=>{clearTimeout(calm);if($("pathst").textContent==="Pad zoeken…"&&!planBusy())pathSt("")};
+  const calm=setTimeout(()=>{if(plan&&plan.legs.includes(ph)){pathSt("Pad zoeken…");$("pathst").dataset.z=1}},350),end=()=>{clearTimeout(calm);if($("pathst").dataset.z&&!planBusy())pathSt("")};
   legRoute(a,b,ac.signal).then(r=>{r=legDeSpur(r);const p=plan,sw=L=>{const j=L.indexOf(ph);if(j>=0)L[j]=r};sw(p.legs);[p.hist,p.redo].forEach(H=>(H||[]).forEach(h=>sw(h.legs)));
     // eerst de lijn, daarna pas de hoogte en de details van de ondergrond
     if(!r.off)r.wait=1;planDraw();end();if(r.off)return;const red=()=>{if(plan.legs.includes(r))planDraw()};
@@ -3849,7 +3861,7 @@ async function sbAfterLogin(){
 async function sbRefresh(){if(!sb||!sbUser)return;setTimeout(()=>{try{evLoad()}catch{}},1500);
   const [p,f,r]=await Promise.all([sb.from("profiles").select("id,name,created_at,avatar_url,partner").limit(500).then(r=>r.error?sb.from("profiles").select("id,name,created_at,avatar_url").limit(500):r),sb.from("follows").select("follower,followee"),sb.from("runs").select("*").order("ran_on",{ascending:false}).limit(500)]);
   sb.from("strava_tokens").select("athlete_id").maybeSingle().then(x=>{if(!x.error)store.set("strava.linked",x.data?1:null);if(x.data)stravaHook()},()=>{});
-  (r.data||[]).forEach(y=>{if(y.track&&y.track[0]&&y.track[0].length>3)y.track[0]=y.track[0].slice(0,3)});sbData={profiles:p.data||[],follows:f.data||[],runs:r.data||[],myRuns:(r.data||[]).filter(x=>x.user_id===sbUser.id)};try{await blkLoad();sbData=blkFilter(sbData)}catch{}paceDirty();homeFix().catch(()=>{});
+  (r.data||[]).forEach(y=>{if(y.track&&y.track[0]&&y.track[0].length>3)y.track[0]=y.track[0].slice(0,3)});sbData={profiles:p.data||[],follows:f.data||[],runs:r.data||[],myRuns:(r.data||[]).filter(x=>x.user_id===sbUser.id)};try{await blkLoad();sbData=blkFilter(sbData)}catch{}paceDirty();cloudRetry().catch(()=>{});homeFix().catch(()=>{});
   myRunner=sbProf?{ran:sbData.myRuns.map(x=>({r:x.route_id,d:x.ran_on}))}:null;
 }
 // foutmeldingen in gewone taal, geen Engelse servertekst
@@ -4519,7 +4531,7 @@ const VIEWS={kaart:"map",ontdek:"list",bewaard:"fav",lopers:"run"};
     if(s.k==="sheet"){s.pn.style.transition="transform .2s";if(s.dy>90){const pg=s.sh.classList.contains("rpage");s.pn.style.transform="translateY(110%)";if(!pg){s.sh.style.transition="background .2s";s.sh.style.background="transparent"}setTimeout(()=>{if(pg){s.sh.remove();return}closeSheet(s.sh);s.pn.style.transform=s.pn.style.transition=s.sh.style.transition=s.sh.style.background=""},210)}else s.pn.style.transform=""}
     else{const rs=()=>{s.v.style.transition=s.v.style.transform=s.v.style.opacity=""};if(s.dx<=90){s.v.style.transition="transform .2s,opacity .2s";s.v.style.transform="";s.v.style.opacity="";setTimeout(rs,220)}else{let k=0;const f=()=>{if(k++)return;removeEventListener("hashchange",f);rs()};addEventListener("hashchange",f);setTimeout(f,400);if(s.v.id==="v-plan")planBack();else if(history.length>1)history.back();else location.hash="kaart"}}};
   document.addEventListener("touchend",end);document.addEventListener("touchcancel",end)})();
-function closeSheet(sh){const b=[...sh.querySelectorAll("button,.pill")].find(x=>/^\s*(Sluiten|Annuleer|Klaar)\s*$/.test(x.textContent)||x.matches("[data-cl],[data-x],#rccl,#rclose"));
+function closeSheet(sh){const b=[...sh.querySelectorAll("button,.pill")].find(x=>{const t=x.textContent.trim();/* ook in FR, EN en DE: anders bleef er na wegvegen een onzichtbaar blad achter */return t&&["Sluiten","Annuleer","Klaar"].some(w=>t===w||window.tr&&t===tr(w))||x.matches("[data-cl],[data-x],#rccl,#rclose,#sosx")});
   if(b){b.click();if(!sh.isConnected||!sh.classList.contains("on"))return}if(sh.id)sh.classList.remove("on");else sh.remove()}
 function show(v){
   {const S=show.s||(show.s={}),c=((document.querySelector(".view.on")||{}).id||"").slice(2),pg=x=>/^(list|fav|run)$/.test(x);if(c!==v){if(pg(c))S[c]=scrollY;if(pg(v)){const y=S[v]||0;requestAnimationFrame(()=>{if(v==="list"&&window.__listFill)__listFill(y);scrollTo(0,y)})}}}
