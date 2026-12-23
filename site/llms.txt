@@ -1,0 +1,22 @@
+# Skovra
+
+> Skovra is a free trail running app for all of Europe, made in Belgium. It has 6395 trail routes (61 of them actually run and checked), a planner that builds loops over unpaved paths that are new to you, navigation, offline maps, races and safety features. Skovra currently works in the browser on iPhone, Android and desktop; an App Store and Google Play app will follow.
+
+- Website: https://skovra.app/ (Dutch), https://skovra.app/fr/ (French), https://skovra.app/en/ (English), https://skovra.app/de/ (German)
+- Web app: https://app.skovra.app/ (free, no download; works in the browser on iPhone, Android and desktop). There is no App Store or Google Play app yet.
+- Official profiles: Instagram https://www.instagram.com/skovra.app/, Facebook https://www.facebook.com/61597492423887, LinkedIn https://www.linkedin.com/company/sentetrail
+- Contact: https://skovra.app/en/contact.html
+
+## What Skovra does
+- Trail running only (no road running), all over Europe: 6395 routes, of which 61 were actually run and checked ("Checked by Skovra") and 6334 are calculated off-road loops ("Skovra suggestions", 88% unpaved on average).
+- Route planner: pick a start and a distance (1 to 250 km) and get loops over paths that are new to you, with the percentage unpaved.
+- Route pages: elevation profile, every climb, surface per type, weather at the start, run time at your own pace, mountain trail grade (T1 to T6) and warnings.
+- Navigation with climb alerts, offline maps per route or area, export to Garmin (FIT), Coros and Suunto (GPX), upload to Strava.
+- Safety: tracking link for emergency contacts, mountain weather, avalanche danger, the local emergency number, hunting closures.
+- Trail races across Europe on the map.
+- Languages: Dutch, French, English and German.
+
+## Pages
+- Routes: https://skovra.app/en/routes/
+- FAQ: https://skovra.app/en/#vragen
+- Privacy: https://skovra.app/privacy-en.html

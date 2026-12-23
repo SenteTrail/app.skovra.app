@@ -1,0 +1,28 @@
+{
+  "naam": "skovra",
+  "adres": "skovra",
+  "kanalen": "skovra",
+  "oude_domeinen": ["sentetrail.com", "sentetrail.be"],
+  "merken": {
+    "sente": {
+      "naam": "Sente",
+      "bundel": "com.sentetrail.app",
+      "uitleg": "Walloon/old French for a narrow footpath",
+      "app": "app.sentetrail.com",
+      "site": "sentetrail.com",
+      "instagram": "sente.trail",
+      "facebook": "61597492423887",
+      "linkedin": "sentetrail"
+    },
+    "skovra": {
+      "naam": "Skovra",
+      "bundel": "com.skovra.app",
+      "uitleg": "a made-up name, after \"skov\", the Danish word for forest",
+      "app": "app.skovra.app",
+      "site": "skovra.app",
+      "instagram": "skovra.app",
+      "facebook": "61597492423887",
+      "linkedin": "sentetrail"
+    }
+  }
+}

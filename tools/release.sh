@@ -1,0 +1,51 @@
+#!/bin/bash
+# Enige manier om Sente naar main te zetten. Gebruik: tools/release.sh "vNN: wat er verandert"
+# 1) slot: nooit twee releases tegelijk  2) eerst de nieuwste main ophalen en jouw wijzigingen erop zetten
+# 3) bouwen  4) regressiecheck (alle eerdere functies)  5) knoppentest  6) pushen, en weigeren als main intussen bewoog
+set -eo pipefail
+cd "$(dirname "$0")/.."
+MSG="$1";[ -z "$MSG" ] && { echo "geef een release-omschrijving mee";exit 1; }
+if [ -e .release.lock ];then echo "✗ er loopt al een release (.release.lock). Wacht tot die klaar is.";exit 1;fi
+trap 'rm -f .release.lock' EXIT;echo $$ > .release.lock
+git checkout -q -- index.html sw.js 2>/dev/null || true
+git stash push -u -q -m release || true
+git pull -q --rebase=merges origin main
+if git stash list | grep -q "release";then
+  if ! git stash pop -q;then echo "✗ jouw wijzigingen botsen met de nieuwste main. Los dat eerst op (git status).";exit 1;fi
+fi
+BASE=$(git rev-parse HEAD)
+V=$(grep -o 'const APPV="[0-9]*"' src/src.html | grep -o '[0-9]*');S=$(grep -o 'sente-v[0-9]*' src/sw.js | grep -o '[0-9]*')
+LIVE=$(git show HEAD:src/src.html | grep -o 'const APPV="[0-9]*"' | grep -o '[0-9]*')
+[ "$V" -gt "$LIVE" ] || { echo "✗ versie $V is niet hoger dan wat live staat ($LIVE). Verhoog APPV en sw.js.";exit 1; }
+[ "$V" = "$S" ] || { echo "✗ APPV ($V) en sw.js ($S) verschillen";exit 1; }
+python3 src/merk.py   # naam en adressen uit src/merk.json, ook in native/, installeer/, privacy en Edge Functions
+python3 src/build.py --test
+# website mee bijwerken (routes, wedstrijden, aantallen) uit de app-data
+if command -v node >/dev/null && [ -f site/tools/build.js ];then { node site/tools/prep.js >/dev/null && node site/tools/build.js | tail -1; } || { echo "✗ website bouwen faalt"; rm -f .release.lock; exit 1; };fi
+python3 src/merk.py --check || exit 1
+python3 tools/check.py
+if command -v node >/dev/null;then node src/tests/eletest.js | grep -v "^✓" || [ ${PIPESTATUS[0]} -eq 0 ] || { echo "✗ routecijfers kloppen niet meer (hoogtemeters of ondergrond)";exit 1; };fi
+if [ -d /tmp/pp/node_modules ];then
+  [ -e lf ] || ln -s /home/user/sente/lf lf
+  (python3 -m http.server 8777 >/dev/null 2>&1 & echo $! > /tmp/rel_http.pid);sleep 1
+  NODE_PATH=/tmp/pp/node_modules node src/tests/taptest.js http://localhost:8777/test.html | tail -3 || { kill $(cat /tmp/rel_http.pid);echo "✗ knoppentest faalt";exit 1; }
+  { NODE_PATH=/tmp/pp/node_modules node src/tests/layouttest.js http://localhost:8777/test.html | tail -4 || { echo "  lay-outtest nog eens (soms traag bij volle belasting)"; NODE_PATH=/tmp/pp/node_modules node src/tests/layouttest.js http://localhost:8777/test.html | tail -4; }; } || { kill $(cat /tmp/rel_http.pid);echo "✗ lay-outtest faalt (tekst afgeknipt of overlap)";exit 1; }
+  NODE_PATH=/tmp/pp/node_modules node src/tests/maptest.js http://localhost:8777/test.html | tail -3 || { kill $(cat /tmp/rel_http.pid);echo "✗ kaarttest faalt (te veel sporen of bellen over elkaar)";exit 1; }
+  NODE_PATH=/tmp/pp/node_modules node src/tests/pacetest.js http://localhost:8777/test.html | tail -4 || { kill $(cat /tmp/rel_http.pid);echo "✗ tempotest faalt (looptijd op eigen niveau)";exit 1; }
+  { (WW=390 NODE_PATH=/tmp/pp/node_modules node src/tests/runtest.js http://localhost:8777/test.html | tail -4) && (WW=320 LG=de NODE_PATH=/tmp/pp/node_modules node src/tests/runtest.js http://localhost:8777/test.html | tail -4); } || { kill $(cat /tmp/rel_http.pid);echo "✗ looptest faalt (statistieken per loop)";exit 1; }
+  { NODE_PATH=/tmp/pp/node_modules node src/tests/gebruikstest.js http://localhost:8777/test.html > /tmp/gebruik.log 2>&1; st=$?; grep "✗" /tmp/gebruik.log; tail -2 /tmp/gebruik.log; [ $st -eq 0 ] || { echo "  gebruikstest nog eens (soms traag bij volle belasting)"; NODE_PATH=/tmp/pp/node_modules node src/tests/gebruikstest.js http://localhost:8777/test.html > /tmp/gebruik.log 2>&1; st=$?; grep "✗" /tmp/gebruik.log; tail -2 /tmp/gebruik.log; }; [ $st -eq 0 ]; } || { kill $(cat /tmp/rel_http.pid);echo "✗ gebruikstest faalt (navigeren, opnemen, delen of plannen)";exit 1; }
+  { node --experimental-strip-types --no-warnings src/tests/sostest-server.mjs | tail -1 && NODE_PATH=/tmp/pp/node_modules node src/tests/sostest.js http://localhost:8777/test.html | tail -3; } || { kill $(cat /tmp/rel_http.pid);echo "✗ SOS-test faalt (SOS-knop, valdetectie of verwittigen)";exit 1; }
+  NODE_PATH=/tmp/pp/node_modules node src/tests/starttest.js http://localhost:8777/test.html | tail -2 || { kill $(cat /tmp/rel_http.pid);echo "✗ starttest faalt (lus start niet op je locatie)";exit 1; }
+  NODE_PATH=/tmp/pp/node_modules node src/tests/padtest.js http://localhost:8777/test.html | tail -9 || { kill $(cat /tmp/rel_http.pid);echo "✗ padtest faalt (planner: trail eerst, afstand of tekenen te traag)";exit 1; }
+  NODE_PATH=/tmp/pp/node_modules node src/tests/androidtest.js http://localhost:8777/test.html | tail -12 || { kill $(cat /tmp/rel_http.pid);echo "✗ Android-test faalt";exit 1; }
+  NODE_PATH=/tmp/pp/node_modules node src/tests/i18ntest.js http://localhost:8777/test.html | tail -6 || { kill $(cat /tmp/rel_http.pid);echo "✗ vertaaltest faalt (ontbrekende vertalingen)";exit 1; }
+  kill $(cat /tmp/rel_http.pid) 2>/dev/null || true
+else echo "(knoppentest overgeslagen: geen puppeteer op deze machine)";fi
+git add -A src tools .github RELEASE.md .gitignore index.html sw.js sug-ids.json sug-api.json site installeer native manifest.webmanifest
+git commit -qm "$MSG"
+REMOTE_HEAD=$(git ls-remote origin refs/heads/main | cut -f1)
+git fetch -q origin main 2>/dev/null || true
+git merge-base --is-ancestor "$REMOTE_HEAD" HEAD 2>/dev/null || { echo "✗ main is tijdens de release verschoven. Draai tools/release.sh opnieuw.";git reset -q --soft HEAD~1;exit 1; }
+git -c push.negotiate=true push -q origin HEAD:main
+echo "✓ live: $(git log --oneline -1)"
+tools/deploy-domains.sh 2>&1 | grep -v "negotiat\|acknowledg" || echo "✗ eigen domeinen niet bijgewerkt (main is wel live)"

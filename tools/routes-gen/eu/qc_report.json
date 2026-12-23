@@ -1,0 +1,7248 @@
+{
+"ardennen": {
+"checked": 245,
+"removed": [
+{
+"id": "s225f936831",
+"n": "Mousny – Ourthe occidentale 7 km",
+"why": "minder dan 70% onverhard",
+"m": 66
+},
+{
+"id": "s309f1dd522",
+"n": "Willerzie – bossen 9 km (2)",
+"why": "minder dan 70% onverhard",
+"m": 67
+},
+{
+"id": "s89a9d41d03",
+"n": "Küchelscheid – Rur 10 km",
+"why": "minder dan 70% onverhard",
+"m": 64
+},
+{
+"id": "sf64c5f13dc",
+"n": "Beaufays – Vesdre 18 km",
+"why": "minder dan 70% onverhard",
+"m": 67
+},
+{
+"id": "s4c7ac4c75c",
+"n": "Profondeville – Meuse 18 km",
+"why": "minder dan 70% onverhard",
+"m": 65
+},
+{
+"id": "se1749b3dd4",
+"n": "Esneux – Ourthe 19 km (2)",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "s2ac61350fe",
+"n": "Esneux – Ourthe 19 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "sd12bd7d991",
+"n": "Halanzy – Laubé 27 km",
+"why": "minder dan 70% onverhard",
+"m": 68
+},
+{
+"id": "s4a2841d6d6",
+"n": "Polleur – Hoëgne 31 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "sc4574dc14f",
+"n": "Profondeville – Meuse 35 km",
+"why": "minder dan 70% onverhard",
+"m": 65
+},
+{
+"id": "s7448291927",
+"n": "Sosoye – Molignée 37 km",
+"why": "minder dan 70% onverhard",
+"m": 67
+},
+{
+"id": "s7f90b5b98f",
+"n": "Profondeville – Meuse 40 km",
+"why": "minder dan 70% onverhard",
+"m": 66
+},
+{
+"id": "sc4ee2b4601",
+"n": "Sosoye – Molignée 40 km",
+"why": "minder dan 70% onverhard",
+"m": 60
+},
+{
+"id": "s9904277197",
+"n": "Grupont – Boyes 41 km",
+"why": "minder dan 70% onverhard",
+"m": 67
+},
+{
+"id": "s246596c362",
+"n": "Esneux – Amblève 80 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "s333a477621",
+"n": "Sankt Vith – Amblève 96 km",
+"why": "minder dan 70% onverhard",
+"m": 64
+},
+{
+"id": "sd423566267",
+"n": "Sankt Vith – Amblève 108 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "s3c2edc3b2f",
+"n": "Crupet – Bocq 17 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6100
+},
+{
+"id": "s748f02d0e6",
+"n": "La Reid – Eau Rouge 16 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2960
+},
+{
+"id": "s51369d2ef5",
+"n": "Nadrin – Ourthe 20 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 4060
+},
+{
+"id": "s85562b1b6b",
+"n": "Bohan – Semois 22 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9240
+},
+{
+"id": "s9ae0840bca",
+"n": "Tintange – Sûre 23 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3440
+},
+{
+"id": "s15f7b76929",
+"n": "La Roche-en-Ardenne – Ourthe 24 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7060
+},
+{
+"id": "s1641a2e855",
+"n": "Sugny – Semois 32 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7840
+},
+{
+"id": "s5b444daad2",
+"n": "Redu – Lesse 38 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8340
+},
+{
+"id": "s196486ec9e",
+"n": "Hastière-Lavaux – Flavion 44 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 19240
+},
+{
+"id": "s8241389ea2",
+"n": "Francorchamps – Hoëgne 51 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 15020
+},
+{
+"id": "s483bb65fa7",
+"n": "Vresse-sur-Semois – Semois 54 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 23960
+},
+{
+"id": "s7c0bdaceac",
+"n": "Gives – Hoyoux 75 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17300
+},
+{
+"id": "sd94cc2782e",
+"n": "Morville – Houille 101 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 29920
+}
+]
+},
+"jotunheimen": {
+"checked": 17,
+"removed": [
+{
+"id": "s9de33befed",
+"n": "Galdbygde – Visa 50 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 14300
+},
+{
+"id": "s784546898f",
+"n": "Lykkjestølane – Bygdin 52 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 26580
+},
+{
+"id": "sa0df5562fb",
+"n": "Spiterstulen – Visa 78 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 25280
+}
+]
+},
+"aiguestortes": {
+"checked": 34,
+"removed": [
+{
+"id": "s16cd22b1de",
+"n": "Senet de Barravés – Estany de Besiberri 34 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7040
+},
+{
+"id": "s43b93c065b",
+"n": "Espot – Estany Negre de Dalt 40 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 16380
+},
+{
+"id": "s5b8f89efed",
+"n": "Garòs – Arriu de Ruda 41 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17580
+},
+{
+"id": "sc76a467874",
+"n": "Baqueira – Arriu d'Aiguamòg 42 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12780
+},
+{
+"id": "sad55c6bb81",
+"n": "Espot – Arriu d'Aiguamòg 87 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 25220
+},
+{
+"id": "sdf2f5c3527",
+"n": "Barruera – Embalse de Baserca 90 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 38160
+},
+{
+"id": "seeecba5cee",
+"n": "les Bordes de Llessui – Estany Tort 91 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 28380
+},
+{
+"id": "s8f48d1538f",
+"n": "Esterri d'Àneu – Estany Tort 97 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 34200
+},
+{
+"id": "sd2d08d803f",
+"n": "la Bonaigua de Baix – Riu de Sant Nicolau 104 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 41920
+}
+]
+},
+"allgau": {
+"checked": 70,
+"removed": [
+{
+"id": "s5127242ea8",
+"n": "Röfleuten – Vils 9 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "s2d4db151b1",
+"n": "Bad Hindelang – Hirschbach 10 km",
+"why": "minder dan 70% onverhard",
+"m": 65
+},
+{
+"id": "sf8ba036440",
+"n": "Balderschwang – Burstgraben 11 km",
+"why": "minder dan 70% onverhard",
+"m": 64
+},
+{
+"id": "s34291ee3bd",
+"n": "Immenstadt im Allgäu – Großer Alpsee 14 km",
+"why": "minder dan 70% onverhard",
+"m": 64
+},
+{
+"id": "s82a5f800a9",
+"n": "Balderschwang – Weißach 25 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "s5f45c97fac",
+"n": "Rohrmoos – Bolgenach 33 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "s8259959313",
+"n": "Riefensberg – Weißach 42 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8680
+},
+{
+"id": "sdfc5a16e81",
+"n": "Wiedemannsdorf – Niedersonthofener See 71 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 15700
+},
+{
+"id": "s93fbc8a164",
+"n": "Obermaiselstein – Iller 98 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 27840
+},
+{
+"id": "s9724ce38f3",
+"n": "Diepolz – Börlasbach 11 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 1380
+},
+{
+"id": "s24bd53d1e3",
+"n": "Sonthofen – Starzlach 14 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2120
+},
+{
+"id": "sc72a2132b8",
+"n": "Diepolz – Kirchholzbach 16 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2040
+},
+{
+"id": "sbf1fdf81be",
+"n": "Wiedemannsdorf – Großer Alpsee 44 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11280
+},
+{
+"id": "sb74c3d7a97",
+"n": "Obermaiselstein – Weiler Ach 46 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7500
+},
+{
+"id": "secefada687",
+"n": "Oberstdorf – Jochbach 90 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6700
+},
+{
+"id": "s8092948d56",
+"n": "Oberstaufen – Weißach 95 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 20140
+},
+{
+"id": "s15ba713d81",
+"n": "Wilhams – Weiler Ach 104 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 14840
+},
+{
+"id": "s247261bf89",
+"n": "Riefensberg – Obere Argen 106 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 20900
+}
+]
+},
+"alsace-noord": {
+"checked": 58,
+"removed": []
+},
+"annecy-chablais": {
+"checked": 80,
+"removed": [
+{
+"id": "sa5819ae081",
+"n": "Sevrier – Trois Fontaines 19 km",
+"why": "militair terrein",
+"m": 343
+},
+{
+"id": "sfa7ee352ab",
+"n": "Montriond – Drance de Morzine 50 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8100
+},
+{
+"id": "s223f7a4651",
+"n": "Morillon – Giffre 30 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 10180
+},
+{
+"id": "s95908b1801",
+"n": "Sallanches – Arve 45 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 23060
+},
+{
+"id": "sce505eefa9",
+"n": "Cluses – Arve 73 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 30660
+},
+{
+"id": "sc0f161de77",
+"n": "Marnaz – Borne 76 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 31240
+},
+{
+"id": "s3b517f3099",
+"n": "Sallanches – Arve 77 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 22420
+},
+{
+"id": "sc558178e8a",
+"n": "La Cluiseraz – Arve 88 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 29320
+},
+{
+"id": "s5bff193535",
+"n": "Taninges – Giffre 102 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 31460
+},
+{
+"id": "s053cd5aae6",
+"n": "Les Gets – Giffre 105 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 37820
+}
+]
+},
+"aosta-gran-paradiso": {
+"checked": 67,
+"removed": [
+{
+"id": "s96e4dddbf4",
+"n": "Septumian – Torrent Coronas 101 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9900
+},
+{
+"id": "s5614c7fe0b",
+"n": "Raty – Torrent de Gran Comba 26 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2960
+},
+{
+"id": "sf3d21476c7",
+"n": "Échevennoz-Dessus – Torrente Artanavaz 27 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 4020
+},
+{
+"id": "scddd0f2e4f",
+"n": "La Ville – Torrente Chalamy 46 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6960
+},
+{
+"id": "s18cd6adc8e",
+"n": "Septumian – Dora Baltea 51 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5960
+},
+{
+"id": "s37ced09be9",
+"n": "Raty – Lago de la Croix 64 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13020
+},
+{
+"id": "saccbb244d1",
+"n": "Épaillon – Torrente Marmore 74 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3780
+},
+{
+"id": "s4be120f9b0",
+"n": "Le Villair – Torrente di Licony 79 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12660
+},
+{
+"id": "sed7caa7352",
+"n": "Cogne – Torrent d'Urtier 95 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9860
+}
+]
+},
+"apuaanse-alpen": {
+"checked": 31,
+"removed": [
+{
+"id": "s6cd43a2217",
+"n": "Fornovolasco – Torrente Caraglione 25 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3120
+},
+{
+"id": "s511191cb9c",
+"n": "Terrinca – Canale dell'Oreto 34 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8160
+},
+{
+"id": "scb69dc640d",
+"n": "Roggio – Fosso Tassetora 71 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 18660
+},
+{
+"id": "s78804330de",
+"n": "Renella – Fiume Versilia 90 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12800
+},
+{
+"id": "s0616561a5b",
+"n": "Redicesi – Fosso Tassetora 93 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 29840
+},
+{
+"id": "se2fd1e730a",
+"n": "Minazzana – Torrente Pescaglia 99 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 23720
+}
+]
+},
+"aubrac-margeride": {
+"checked": 22,
+"removed": [
+{
+"id": "sd073d50e76",
+"n": "La Fage-Saint-Julien – bergen 9 km",
+"why": "minder dan 70% onverhard",
+"m": 66
+},
+{
+"id": "s722e477cb6",
+"n": "Brion – bergen 25 km",
+"why": "minder dan 70% onverhard",
+"m": 59
+},
+{
+"id": "s5e0642261a",
+"n": "Aubrac – Mousseaux 54 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 28440
+},
+{
+"id": "sec83a0195e",
+"n": "Le Buisson – Biourière 78 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 15160
+},
+{
+"id": "sb41c1a245a",
+"n": "Nasbinals – Nuech 104 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 29800
+}
+]
+},
+"auvergne-vulkanen": {
+"checked": 70,
+"removed": [
+{
+"id": "scf40426d93",
+"n": "Orcines – Chassagnes 14 km",
+"why": "militair terrein",
+"m": 269
+},
+{
+"id": "sfc4fb6959a",
+"n": "Orcines – Valettes 21 km",
+"why": "militair terrein",
+"m": 238
+},
+{
+"id": "s8309f5df8f",
+"n": "Nébouzat – Gigeole 8 km",
+"why": "minder dan 70% onverhard",
+"m": 34
+},
+{
+"id": "s5b6fb54470",
+"n": "Nébouzat – Gigeole 9 km",
+"why": "minder dan 70% onverhard",
+"m": 63
+},
+{
+"id": "s247381ff84",
+"n": "Romagnat – Saint-Genès 14 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "s443c15b336",
+"n": "Saulzet-le-Froid – Monne 26 km",
+"why": "minder dan 70% onverhard",
+"m": 66
+},
+{
+"id": "s91a84bc95c",
+"n": "Mazayes – Sioule 34 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "s41884bfb96",
+"n": "Murol – Lac Chambon 41 km",
+"why": "minder dan 70% onverhard",
+"m": 68
+},
+{
+"id": "s5f5c349bec",
+"n": "Nébouzat – Sioulot 45 km",
+"why": "minder dan 70% onverhard",
+"m": 66
+},
+{
+"id": "s77e3b24bcd",
+"n": "Le Cros Haut – Lac de Guéry 51 km (2)",
+"why": "minder dan 70% onverhard",
+"m": 63
+},
+{
+"id": "s42877d55c9",
+"n": "La Bourboule – Clamousse 106 km",
+"why": "minder dan 70% onverhard",
+"m": 67
+}
+]
+},
+"beaufortain": {
+"checked": 26,
+"removed": []
+},
+"berchtesgaden": {
+"checked": 30,
+"removed": [
+{
+"id": "sd1ff47c8b2",
+"n": "Ramsau bei Berchtesgaden – Ramsauer Ache 42 km",
+"why": "militair terrein",
+"m": 318
+},
+{
+"id": "s8198cc34e4",
+"n": "Unterjettenberg – Ramsauer Ache 56 km",
+"why": "militair terrein",
+"m": 330
+},
+{
+"id": "s9a8473078c",
+"n": "Bischofswiesen – Bischofswiesener Ache 26 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5220
+},
+{
+"id": "s6f60561854",
+"n": "Bischofswiesen – Bischofswiesener Ache 34 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2920
+},
+{
+"id": "s07d5a3db4c",
+"n": "Puch bei Hallein – Königsseeache 88 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12260
+}
+]
+},
+"bergen-voss": {
+"checked": 50,
+"removed": [
+{
+"id": "sf685c8819f",
+"n": "Trengereid – Skulstadelva 23 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2000
+},
+{
+"id": "sdebc92b71f",
+"n": "Bergen – Jordalsvatnet 23 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7180
+},
+{
+"id": "s7b782f5051",
+"n": "Breiviken – Tarlebøvatnet 35 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 10820
+}
+]
+},
+"berner-oberland": {
+"checked": 100,
+"removed": [
+{
+"id": "scece593c87",
+"n": "Niederstocken – Fallbach 37 km",
+"why": "militair terrein",
+"m": 337
+},
+{
+"id": "sd87ae84e2d",
+"n": "Forst – Fallbach 40 km",
+"why": "militair terrein",
+"m": 862
+},
+{
+"id": "s22325debbb",
+"n": "Kandersteg – Kander 76 km",
+"why": "militair terrein",
+"m": 442
+},
+{
+"id": "s13155c1150",
+"n": "Kandersteg – Kander 98 km",
+"why": "militair terrein",
+"m": 427
+},
+{
+"id": "sd0dd19b2f7",
+"n": "Niederstocken – Thunersee 109 km",
+"why": "militair terrein",
+"m": 550
+},
+{
+"id": "s3969e7ef13",
+"n": "Heiligenschwendi – Riderbach 11 km (2)",
+"why": "minder dan 70% onverhard",
+"m": 66
+},
+{
+"id": "s776093f9b0",
+"n": "Wilderswil – Lütschine 12 km",
+"why": "minder dan 70% onverhard",
+"m": 68
+},
+{
+"id": "s5b6658cf84",
+"n": "Wilderswil – Lütschine 13 km",
+"why": "minder dan 70% onverhard",
+"m": 61
+},
+{
+"id": "s1f13505e5b",
+"n": "Beatenberg – Schweligräbli 13 km",
+"why": "minder dan 70% onverhard",
+"m": 68
+},
+{
+"id": "s6392c90c95",
+"n": "Beatenberg – Hohlegrabebach 14 km",
+"why": "minder dan 70% onverhard",
+"m": 65
+},
+{
+"id": "s35d13aa466",
+"n": "Habkern – Traubach 20 km",
+"why": "minder dan 70% onverhard",
+"m": 67
+},
+{
+"id": "s581569d119",
+"n": "Innertkirchen – Aare 28 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "sfb59daa085",
+"n": "Frutigen – Kander 30 km",
+"why": "minder dan 70% onverhard",
+"m": 67
+},
+{
+"id": "secc6213fb3",
+"n": "Reichenbach im Kandertal – Thunersee 32 km",
+"why": "minder dan 70% onverhard",
+"m": 68
+},
+{
+"id": "sd4f7ce607a",
+"n": "Niederstocken – Stauweiher 51 km",
+"why": "minder dan 70% onverhard",
+"m": 65
+},
+{
+"id": "s77eedecafe",
+"n": "Thun – Thunersee 80 km",
+"why": "minder dan 70% onverhard",
+"m": 66
+}
+]
+},
+"brecon-beacons": {
+"checked": 14,
+"removed": [
+{
+"id": "s7d0419c389",
+"n": "Halfway – Nant y Dresglen 15 km",
+"why": "militair terrein",
+"m": 7121
+},
+{
+"id": "s5594e5d5cd",
+"n": "Halfway – Nant Gwennol 27 km",
+"why": "militair terrein",
+"m": 9879
+},
+{
+"id": "sdd2577515e",
+"n": "Pen y Cae – Llyn y Fan Fawr 101 km",
+"why": "militair terrein",
+"m": 5950
+},
+{
+"id": "s47be843ba5",
+"n": "Brecon – Nant Sere 10 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7660
+}
+]
+},
+"bretagne-kust": {
+"checked": 26,
+"removed": [
+{
+"id": "s25532cd098",
+"n": "Kerstrat – Steir 73 km",
+"why": "militair terrein",
+"m": 295
+},
+{
+"id": "sa40d5ef390",
+"n": "Le Pont-Neuf – Stang Alar 8 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "s1ca060839e",
+"n": "Logonna-Daoulas – bossen 14 km",
+"why": "minder dan 70% onverhard",
+"m": 67
+},
+{
+"id": "sfe0cc7c62a",
+"n": "Hôpital-Camfrout – Camfrout 21 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "sdd5ae9afb2",
+"n": "Penfeld – Rives de Penfeld 34 km",
+"why": "minder dan 70% onverhard",
+"m": 68
+},
+{
+"id": "s34321e5b77",
+"n": "Esquibien – bossen 43 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
+},
+"bucegi": {
+"checked": 18,
+"removed": [
+{
+"id": "sf543b5937e",
+"n": "Sinaia – Valea cu Brazi 19 km",
+"why": "militair terrein",
+"m": 218
+},
+{
+"id": "s4c8f6cd00c",
+"n": "Sinaia – Ialomița 38 km",
+"why": "militair terrein",
+"m": 218
+},
+{
+"id": "s3366a508cd",
+"n": "Șimon – Valea Lungă 38 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7320
+},
+{
+"id": "s5b0d051592",
+"n": "Șimon – Valea Gaura 42 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13100
+},
+{
+"id": "s9c95598a23",
+"n": "Sinaia – Valea Brăteiului 72 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 28820
+},
+{
+"id": "sac4fdb2ba2",
+"n": "Sinaia – Valea Brăteiului 95 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 26580
+}
+]
+},
+"cevennen": {
+"checked": 62,
+"removed": [
+{
+"id": "s3251d5ea88",
+"n": "Saint-Sauveur-Camprieu – Croix de Fer 18 km",
+"why": "minder dan 70% onverhard",
+"m": 49
+},
+{
+"id": "s5817197f43",
+"n": "Saint-Hippolyte-du-Fort – Vidourle 14 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 1660
+},
+{
+"id": "seefefe9f0e",
+"n": "Saint-Hippolyte-du-Fort – Vidourle 40 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5040
+},
+{
+"id": "s31af0fde1a",
+"n": "Saint-Hippolyte-du-Fort – Vidourle 41 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12260
+},
+{
+"id": "s106598b984",
+"n": "Saint-Hippolyte-du-Fort – Vidourle 65 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 16980
+},
+{
+"id": "sfcc898d1d0",
+"n": "Lasalle – Salindrenque 71 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 18920
+},
+{
+"id": "sca92db68c9",
+"n": "Fressac – Vidourle 89 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 21060
+},
+{
+"id": "s10f4c3d20c",
+"n": "Thoiras – Vidourle 98 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 30040
+}
+]
+},
+"chamonix-mont-blanc": {
+"checked": 100,
+"removed": [
+{
+"id": "s6f15d806bc",
+"n": "Le Praz – Doron 75 km",
+"why": "militair terrein",
+"m": 4416
+},
+{
+"id": "seaaf0bbd66",
+"n": "Vallorcine – Giffre 103 km",
+"why": "niet op een bestaand pad",
+"m": 10040
+},
+{
+"id": "sb74cb59072",
+"n": "Saint-Oyen – Lac du Grand Saint-Bernard 50 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7400
+},
+{
+"id": "s9d87312a84",
+"n": "Pré-Saint-Didier – Dora Baltea 69 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11200
+},
+{
+"id": "s3a7ab8c369",
+"n": "Cluses – Arve 78 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 24300
+},
+{
+"id": "s4f588cafeb",
+"n": "Magland – Arve 102 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 21380
+},
+{
+"id": "s3c68553d73",
+"n": "Le Crozat – Arve 104 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 25820
+}
+]
+},
+"cinque-terre-ligurie": {
+"checked": 31,
+"removed": [
+{
+"id": "s20a26f6a49",
+"n": "Lerici – Canale dei Sardi 13 km",
+"why": "minder dan 70% onverhard",
+"m": 68
+},
+{
+"id": "s8bf1daa1cd",
+"n": "Maissana – Lagorara 28 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 1960
+},
+{
+"id": "s9befdc1761",
+"n": "Bargone – Lago del Bocco di Bargone (prosciugato) 39 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 1800
+},
+{
+"id": "saf4c56a6eb",
+"n": "Suvero – Canale di Suvero 40 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 21820
+}
+]
+},
+"comomeer-lecco": {
+"checked": 53,
+"removed": [
+{
+"id": "s9bf7558610",
+"n": "Dongo – Lago di Como 23 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "s390dde29a1",
+"n": "Delebio – Torrente Tavani 26 km",
+"why": "minder dan 70% onverhard",
+"m": 68
+},
+{
+"id": "s0416da81c8",
+"n": "Dervio – Lago di Como 31 km",
+"why": "minder dan 70% onverhard",
+"m": 66
+},
+{
+"id": "s466da19a06",
+"n": "Ballabio – Torrente Bione 28 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6480
+},
+{
+"id": "s701f468245",
+"n": "Albogasio – Lago di Lugano 12 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2500
+},
+{
+"id": "s9f2b107b50",
+"n": "Moggio – Torrente Valle di Artavaggio (Vallone) 17 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2020
+},
+{
+"id": "s89957c56de",
+"n": "Albogasio – Torrente Valle Riccola 20 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5380
+},
+{
+"id": "s4092c263a6",
+"n": "Moggio – Torrente Valle di Artavaggio (Vallone) 29 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2600
+},
+{
+"id": "sfbcbd94a20",
+"n": "Taceno – Torrente Varrone 56 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 16140
+},
+{
+"id": "sd69d3b6982",
+"n": "Laglio – Lago di Como 59 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 20120
+},
+{
+"id": "sf70478a564",
+"n": "Delebio – Canale di Daggio 99 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 24380
+},
+{
+"id": "scd6fb0c2c4",
+"n": "Blessagno – Torrente Valle Riccola 99 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 35500
+},
+{
+"id": "s15bed8a4f2",
+"n": "Bene Lario – Lago di Carmena 108 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 35660
+}
+]
+},
+"corsica": {
+"checked": 70,
+"removed": [
+{
+"id": "s364c251711",
+"n": "Zonza – Argazavu 11 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2820
+},
+{
+"id": "s709ab1e8b7",
+"n": "Zonza – Cavo 33 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17180
+},
+{
+"id": "sf9cb53e91e",
+"n": "Prugna – San Petru 41 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9180
+},
+{
+"id": "sf425b31f6b",
+"n": "Solaro – Cipitosa 49 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3900
+}
+]
+},
+"dolomieten": {
+"checked": 117,
+"removed": [
+{
+"id": "s5368107d07",
+"n": "Pecol – Lago di Alleghe 50 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7080
+},
+{
+"id": "s22727b803f",
+"n": "Predazzo – Torrente Avisio 27 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8240
+},
+{
+"id": "sddf9c795b0",
+"n": "Urtijëi – Derjon 28 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2260
+},
+{
+"id": "s8384315ec7",
+"n": "Mazzin – Torrente Avisio 76 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 10820
+},
+{
+"id": "sf136aaa80b",
+"n": "Vigo di Fassa – Derjon 99 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 14800
+},
+{
+"id": "s108751d35c",
+"n": "Schalders – Schalderer Bach 100 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 20020
+}
+]
+},
+"durmitor": {
+"checked": 8,
+"removed": [
+{
+"id": "s72fd29c5e6",
+"n": "Žabljak – Jablan Jezero 23 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5600
+}
+]
+},
+"ecrins-briancon": {
+"checked": 61,
+"removed": [
+{
+"id": "sbb84d082e1",
+"n": "Le Lauzet – Clarée 42 km",
+"why": "militair terrein",
+"m": 9333
+},
+{
+"id": "sf91847ed29",
+"n": "Névache – Vallée Étroite 56 km",
+"why": "militair terrein",
+"m": 13089
+},
+{
+"id": "s3c311510da",
+"n": "Le Lauzet – Guisane 59 km",
+"why": "militair terrein",
+"m": 22926
+},
+{
+"id": "sb6a762c4df",
+"n": "Le Monêtier-les-Bains – Guisane 67 km",
+"why": "militair terrein",
+"m": 22675
+},
+{
+"id": "sa463005694",
+"n": "La Chalanchette – Clarée 68 km",
+"why": "militair terrein",
+"m": 11080
+},
+{
+"id": "s3bb3e71d38",
+"n": "Villar-d'Arêne – Romanche 69 km",
+"why": "militair terrein",
+"m": 10205
+},
+{
+"id": "sba71cfb737",
+"n": "Roubion – Guisane 72 km",
+"why": "militair terrein",
+"m": 13795
+},
+{
+"id": "s80e744fd7f",
+"n": "Le Lauzet – Vallée Étroite 79 km",
+"why": "militair terrein",
+"m": 17200
+},
+{
+"id": "sea2c8a2a00",
+"n": "La Salle-les-Alpes – Guisane 96 km",
+"why": "militair terrein",
+"m": 14189
+},
+{
+"id": "sd42e8b4c22",
+"n": "Roubion – Clarée 28 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5960
+},
+{
+"id": "s1dd580a3c7",
+"n": "Névache – Vallée Étroite 31 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6460
+},
+{
+"id": "se5a6d875e4",
+"n": "Névache – Vallée Étroite 42 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9160
+},
+{
+"id": "s56d7eede81",
+"n": "Vallouise – Onde 52 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12600
+}
+]
+},
+"eifel": {
+"checked": 114,
+"removed": [
+{
+"id": "sf903ecc913",
+"n": "Merzbach – Steinbachtalsperre 45 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6080
+}
+]
+},
+"engadin": {
+"checked": 33,
+"removed": [
+{
+"id": "scb10bf5c26",
+"n": "Samedan – Inn 31 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6760
+},
+{
+"id": "sc205bc7873",
+"n": "Bever – Beverin 39 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8040
+},
+{
+"id": "s67413496d2",
+"n": "Plaun da Lej – Aua da Sett 49 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6080
+}
+]
+},
+"etna": {
+"checked": 11,
+"removed": [
+{
+"id": "s8d5bb6c683",
+"n": "Solicchiata – Vallone delle Quarantore 21 km",
+"why": "militair terrein",
+"m": 597
+},
+{
+"id": "s7e6658eb8c",
+"n": "Zafferana Etnea – bossen 10 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2140
+},
+{
+"id": "sbeddfe11f3",
+"n": "Solicchiata – Fiume Flascio 100 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 15700
+}
+]
+},
+"fontainebleau-bos": {
+"checked": 44,
+"removed": [
+{
+"id": "sbaf2f508b8",
+"n": "Le Coudray-Montceaux – Seine Barrage des Vives Eaux 71 km",
+"why": "militair terrein",
+"m": 1352
+},
+{
+"id": "s9f4c0f0c60",
+"n": "Écuelles – Loing 54 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6700
+},
+{
+"id": "sfd599e7175",
+"n": "Grez-sur-Loing – Loing 54 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 16460
+}
+]
+},
+"frankische-schweiz": {
+"checked": 50,
+"removed": [
+{
+"id": "s462d13693d",
+"n": "Gleisenhof – Saarbach 8 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "s6c2b3e8ca4",
+"n": "Leutenbach – Ehrenbach 10 km",
+"why": "minder dan 70% onverhard",
+"m": 64
+}
+]
+},
+"garda-brenta": {
+"checked": 70,
+"removed": [
+{
+"id": "s7a22e3abb3",
+"n": "Cavedine – bossen 7 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "s887cc84ed9",
+"n": "Dro – Sarca 9 km",
+"why": "minder dan 70% onverhard",
+"m": 68
+},
+{
+"id": "s87e951105b",
+"n": "Navene – Lago di Garda 22 km",
+"why": "minder dan 70% onverhard",
+"m": 64
+},
+{
+"id": "s2037c4e026",
+"n": "Molina di Ledro – Lago di Garda 27 km (2)",
+"why": "geen pad zichtbaar op het terrein",
+"m": 1460
+},
+{
+"id": "s52d766aaca",
+"n": "Pieve di Ledro – Rio Giumella 40 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2720
+},
+{
+"id": "s0c536921a4",
+"n": "Pieve di Ledro – Torrente val Casarino 27 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3360
+},
+{
+"id": "s16fadcad70",
+"n": "Molveno – Lago di Molveno 33 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 15140
+},
+{
+"id": "sa4d88d7dff",
+"n": "San Lorenzo in Banale – Lago di Toblino 43 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 10940
+},
+{
+"id": "s6fc2dcbc51",
+"n": "Tenno – Rio Val dei Vesì 48 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6540
+},
+{
+"id": "saf22d4eba0",
+"n": "Sarche – Sarca 56 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 19220
+},
+{
+"id": "sfd2604aae2",
+"n": "Tiarno di Sopra – Lago di Garda 70 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8480
+},
+{
+"id": "s00f1896ad7",
+"n": "Molina di Ledro – Torrente San Michele 75 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8840
+},
+{
+"id": "s750fb1cda0",
+"n": "San Michele – Fiume Chiese 99 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8940
+},
+{
+"id": "s8794252a46",
+"n": "Ronzo-Chienis – Lago di Garda 106 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 16060
+}
+]
+},
+"gerês-portugal": {
+"checked": 20,
+"removed": [
+{
+"id": "s425e243d4f",
+"n": "Campo do Gerês – Rio Homem 35 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 14622
+},
+{
+"id": "s385e06c564",
+"n": "Gerês – Albufeira de Vilarinho das Furnas 40 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 4316
+},
+{
+"id": "s8c27916577",
+"n": "Salamonde – Lagoa Pequena 52 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 5936
+},
+{
+"id": "s6c393a8fca",
+"n": "Fondevila – Río de Lobios 71 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 9209
+},
+{
+"id": "s02cf98b367",
+"n": "Os Baños – Río Vilameá 73 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 7102
+},
+{
+"id": "sa2634f74bd",
+"n": "Torneiros – Rio Homem 82 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 6657
+}
+]
+},
+"gorges-du-tarn": {
+"checked": 37,
+"removed": [
+{
+"id": "sb56fab6b86",
+"n": "Revens – Dourbie 46 km",
+"why": "militair terrein",
+"m": 2550
+},
+{
+"id": "s73a393a0d6",
+"n": "Lanuéjols – Dourbie 92 km",
+"why": "militair terrein",
+"m": 2566
+},
+{
+"id": "s64c7598251",
+"n": "Rivière-sur-Tarn – Bourg 28 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "sab7ec4c7c3",
+"n": "Saint-Sauveur-Camprieu – Béthuzon 26 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3980
+},
+{
+"id": "sa1db152718",
+"n": "Rivière-sur-Tarn – Tarn 58 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9680
+},
+{
+"id": "scc5b52dae0",
+"n": "Novis – Barbade 75 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 10300
+},
+{
+"id": "s9b2ea14c77",
+"n": "Gatuzières – Jonte 78 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 18440
+}
+]
+},
+"gran-canaria": {
+"checked": 36,
+"removed": [
+{
+"id": "sece669bd92",
+"n": "Agüimes – Barranco de Guayadeque 14 km",
+"why": "minder dan 70% onverhard",
+"m": 59
+},
+{
+"id": "sdfd3fc91cd",
+"n": "Los Palmitos – Barranco de Tirajana 103 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 23820
+}
+]
+},
+"gran-sasso": {
+"checked": 19,
+"removed": [
+{
+"id": "s8345d1e70a",
+"n": "Castel del Monte – bergen 27 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 18640
+}
+]
+},
+"gredos": {
+"checked": 17,
+"removed": [
+{
+"id": "s4802239259",
+"n": "El Arenal – Río Zarzoso 8 km",
+"why": "minder dan 70% onverhard",
+"m": 63
+},
+{
+"id": "s1c54070859",
+"n": "Navacepeda de Tormes – Garganta de Gredos 21 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3240
+},
+{
+"id": "sec1bfcc4e3",
+"n": "Navacepeda de Tormes – Garganta de Navamediana 68 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2660
+},
+{
+"id": "s04a34cb78d",
+"n": "Navarredonda de Gredos – Río Barbellido 80 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3100
+},
+{
+"id": "sa384768efa",
+"n": "Guisando – Garganta de Gredos 95 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6240
+},
+{
+"id": "sc4232b5074",
+"n": "Zapardiel de la Ribera – Garganta del Pinar 99 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5040
+},
+{
+"id": "s24fb858209",
+"n": "Hoyos del Espino – Garganta de Gredos 105 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5560
+},
+{
+"id": "s2c78baf289",
+"n": "El Raso – Garganta de Bohoyo 107 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8660
+}
+]
+},
+"hardangervidda": {
+"checked": 40,
+"removed": [
+{
+"id": "sfbc366c170",
+"n": "Maurset – Bjoreio 40 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 902
+},
+{
+"id": "s4fc73d7de1",
+"n": "Hadlaskard – Nordmannslågen 89 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 862
+},
+{
+"id": "s59b92e0fc5",
+"n": "Maurset – Fljoto 102 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 902
+},
+{
+"id": "s0d282d85c8",
+"n": "Mogen – Krossvatn 28 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 24900
+},
+{
+"id": "s1638b1210e",
+"n": "Vikstul – Ossjøen 90 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 81720
+},
+{
+"id": "s3db5c49e14",
+"n": "Ustaoset – Halnefjorden 104 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 87780
+}
+]
+},
+"harz": {
+"checked": 70,
+"removed": [
+{
+"id": "s1f860d1f69",
+"n": "Benzingerode – bossen 10 km",
+"why": "minder dan 70% onverhard",
+"m": 62
+},
+{
+"id": "s2bf872071d",
+"n": "Neuwerk – Bode 11 km",
+"why": "minder dan 70% onverhard",
+"m": 66
+},
+{
+"id": "s7aebf6c0a5",
+"n": "Stadt Elbingerode (Harz) – Kulk 12 km",
+"why": "minder dan 70% onverhard",
+"m": 67
+},
+{
+"id": "s9ded672d8f",
+"n": "Braunlage – Warme Bode 8 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 860
+},
+{
+"id": "s565218f9b3",
+"n": "Torfhaus – Große Romke 22 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2700
+},
+{
+"id": "s35624a7d9d",
+"n": "Oker – bossen 28 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5900
+},
+{
+"id": "s2a413b29c6",
+"n": "Bergstadt Altenau – Oker 70 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 16440
+},
+{
+"id": "s7895a30cda",
+"n": "Clausthal-Zellerfeld – Oder 72 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 15800
+},
+{
+"id": "s9de328e366",
+"n": "Riefensbeek-Kamschlacken – Ilse 101 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 20420
+},
+{
+"id": "s1477eb0fbb",
+"n": "Clausthal-Zellerfeld – Oker 102 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 16620
+}
+]
+},
+"haut-languedoc": {
+"checked": 48,
+"removed": [
+{
+"id": "sc2675b1664",
+"n": "Le Pradal – Mare 8 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "s910146364c",
+"n": "Combes – Vernet 9 km",
+"why": "minder dan 70% onverhard",
+"m": 66
+},
+{
+"id": "s81ab9d449a",
+"n": "Berlou – Rieuberlou 22 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3200
+},
+{
+"id": "s7700366981",
+"n": "Saint-Pons-de-Thomières – Jaur 25 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9760
+},
+{
+"id": "sa0e7465ff2",
+"n": "Le Soulié – Bureau 35 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6820
+},
+{
+"id": "s1b811c6d59",
+"n": "Le Pradal – Mare 44 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 14720
+},
+{
+"id": "s5dd7ac990f",
+"n": "Courniou – Arn 45 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12080
+},
+{
+"id": "s41a66a4faa",
+"n": "Rosis – Cros 49 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 22740
+},
+{
+"id": "s898e0c2b18",
+"n": "Colombières-sur-Orb – Arénasses 53 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 21320
+},
+{
+"id": "s895c673c9d",
+"n": "Saint-Pons-de-Thomières – Jaur 54 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17700
+}
+]
+},
+"hoge-tatra": {
+"checked": 21,
+"removed": [
+{
+"id": "sf54df4a681",
+"n": "Zakopane – Bystra 21 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "sb802d7db61",
+"n": "Murzasichle – Sucha Woda Gąsienicowa 28 km",
+"why": "minder dan 70% onverhard",
+"m": 65
+},
+{
+"id": "s0cb2db1eac",
+"n": "Zakopane – Olczyski Potok 33 km",
+"why": "minder dan 70% onverhard",
+"m": 66
+},
+{
+"id": "s47a6f3f30e",
+"n": "Ždiar – Ždiarsky potok 16 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5840
+},
+{
+"id": "s8b66cef909",
+"n": "Ždiar – Javorinka 58 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9040
+},
+{
+"id": "s4898341cfe",
+"n": "Ždiar – Kežmarská Biela voda 70 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12700
+},
+{
+"id": "scdc270b626",
+"n": "Małe Ciche – Sucha Woda Gąsienicowa 101 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6460
+}
+]
+},
+"hohe-tauern": {
+"checked": 20,
+"removed": [
+{
+"id": "s263fda1e7a",
+"n": "Bucheben – Fuscher Ache 74 km",
+"why": "niet op een bestaand pad",
+"m": 17220
+}
+]
+},
+"isle-of-skye": {
+"checked": 2,
+"removed": []
+},
+"julische-alpen": {
+"checked": 90,
+"removed": [
+{
+"id": "s865fd1bb8f",
+"n": "Spodnje Gorje – Blejsko jezero 26 km",
+"why": "militair terrein",
+"m": 1066
+},
+{
+"id": "sacf238b07b",
+"n": "Podlonk – bergen 9 km",
+"why": "minder dan 70% onverhard",
+"m": 66
+},
+{
+"id": "sca4c76186f",
+"n": "Žirovnica – Završniško jezero 29 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6960
+},
+{
+"id": "s4fa06743b0",
+"n": "Čadrg – Dobrenjščica 32 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3380
+},
+{
+"id": "s7812b983ac",
+"n": "Rosenbach/Podrožca – Belca 52 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11380
+},
+{
+"id": "sf3f429f7e5",
+"n": "Ukanc – Soča 53 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6860
+},
+{
+"id": "s83aa9f7cc2",
+"n": "Soča – bergen 56 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7720
+},
+{
+"id": "sfa5fc4c808",
+"n": "Kranjska Gora – Lago di Fusine superiore 72 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8200
+},
+{
+"id": "sfcb54ea467",
+"n": "Soča – bergen 75 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5940
+},
+{
+"id": "s1a4bf61beb",
+"n": "Pogöriach – Jerman 80 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11440
+},
+{
+"id": "s0597474019",
+"n": "Dovje – Soča 99 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 14800
+},
+{
+"id": "sa6585b08a9",
+"n": "Trenta – Soča 102 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9880
+},
+{
+"id": "s89dcb37884",
+"n": "Gailitz – Rio Freddo 102 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6620
+},
+{
+"id": "s1683fbda00",
+"n": "Podjelje – Sava Bohinjka 102 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 15500
+},
+{
+"id": "s7db2a23751",
+"n": "Trenta – Soča 105 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 14980
+},
+{
+"id": "s472eb24985",
+"n": "Čadrg – Soča 106 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 21020
+},
+{
+"id": "s8f1a5180fb",
+"n": "Zgornja Radovna – Belca 108 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 15880
+},
+{
+"id": "s78d24a7dc1",
+"n": "Fusine in Valromana – Lago di Fusine inferiore 108 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 10840
+},
+{
+"id": "s0931700e44",
+"n": "Kranjska Gora – Bartolo 108 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12640
+}
+]
+},
+"jura": {
+"checked": 62,
+"removed": [
+{
+"id": "s7129b57610",
+"n": "Morez – Bief de la Chaille 58 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 22080
+},
+{
+"id": "se0c4bad8de",
+"n": "Saint-Cergue – Valserine 104 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 39780
+}
+]
+},
+"kreta-west": {
+"checked": 12,
+"removed": [
+{
+"id": "s80a90d0d0e",
+"n": "Ανώπολη – bergen 46 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8400
+},
+{
+"id": "s22dc895031",
+"n": "Άγιος Ιωάννης – bergen 50 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6140
+},
+{
+"id": "s87a9e10792",
+"n": "Άγιος Ιωάννης – Παπά Λαγκός 50 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9240
+},
+{
+"id": "scec2f1d2ba",
+"n": "Ανώπολη – bergen 72 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 21780
+},
+{
+"id": "s8d454ca2a6",
+"n": "Επανωχώρι – bergen 103 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 35180
+}
+]
+},
+"krkonose": {
+"checked": 36,
+"removed": []
+},
+"la-gomera": {
+"checked": 12,
+"removed": [
+{
+"id": "s7dd6abb68f",
+"n": "Hermigua – Barranco del Cedro 11 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
+},
+"la-palma": {
+"checked": 23,
+"removed": [
+{
+"id": "s33aa723df7",
+"n": "Puntagorda – Barranco del Roque 22 km",
+"why": "minder dan 70% onverhard",
+"m": 66
+},
+{
+"id": "s06eec662a3",
+"n": "San José – Barranco Amargavino 25 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
+},
+"lake-district": {
+"checked": 70,
+"removed": [
+{
+"id": "sc10481d8ba",
+"n": "Broughton in Furness – River Lickle 10 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "s0d4f7201d0",
+"n": "Bassenthwaite – Hause Gill 23 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8100
+},
+{
+"id": "s8bf9202b68",
+"n": "Bassenthwaite – Derwent Water 58 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 20040
+}
+]
+},
+"lofoten": {
+"checked": 11,
+"removed": [
+{
+"id": "s07a2f9b012",
+"n": "Bøstad – Bøstadelva 8 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
+},
+"luxemburg-mullerthal": {
+"checked": 63,
+"removed": [
+{
+"id": "s68527eb2ec",
+"n": "Irrel – Prüm 9 km",
+"why": "minder dan 70% onverhard",
+"m": 65
+},
+{
+"id": "sdc8977a60f",
+"n": "Hautcharage – Chiers 13 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "s2ecf2855aa",
+"n": "Lintgen – Sivebur 21 km",
+"why": "minder dan 70% onverhard",
+"m": 60
+},
+{
+"id": "s7bff5e178e",
+"n": "Neuerburg – Enz 38 km",
+"why": "minder dan 70% onverhard",
+"m": 63
+},
+{
+"id": "sd95daeb766",
+"n": "Remich – Mosel 40 km",
+"why": "minder dan 70% onverhard",
+"m": 56
+},
+{
+"id": "s8eb8b18eba",
+"n": "Scheidgen – Sauer 42 km",
+"why": "minder dan 70% onverhard",
+"m": 67
+},
+{
+"id": "se4867005a9",
+"n": "Remich – Leuk 58 km",
+"why": "minder dan 70% onverhard",
+"m": 68
+}
+]
+},
+"lyngen-tromso": {
+"checked": 8,
+"removed": []
+},
+"madeira": {
+"checked": 27,
+"removed": [
+{
+"id": "sa8e9221116",
+"n": "Serra de Água – Ribeira da Achada 9 km",
+"why": "minder dan 70% onverhard",
+"m": 56
+},
+{
+"id": "sc6bd5e6d99",
+"n": "Campanário – Levada do Norte 19 km",
+"why": "minder dan 70% onverhard",
+"m": 65
+},
+{
+"id": "s618d01a99f",
+"n": "Campanário – Levada do Norte 42 km",
+"why": "minder dan 70% onverhard",
+"m": 68
+},
+{
+"id": "s2cb3ff7194",
+"n": "Porto da Cruz – Levada da Serra do Faial 82 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 30600
+},
+{
+"id": "s77ce885a59",
+"n": "Ginjas – Ribeiro Frio 23 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8840
+},
+{
+"id": "s727ee97816",
+"n": "Ribeira da Janela – Ribeira Funda 25 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 4680
+},
+{
+"id": "s72ad8240ba",
+"n": "Lugar de Baixo – Ribeira de Santiago 27 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13840
+},
+{
+"id": "s284fc4abd4",
+"n": "Arco da Calheta – Ribeira da Tabua 57 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 23420
+},
+{
+"id": "s2508bd7771",
+"n": "Curral das Freiras – Ribeira dos Socorridos 69 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 41680
+}
+]
+},
+"mallorca-tramuntana": {
+"checked": 43,
+"removed": [
+{
+"id": "sdde87ee7af",
+"n": "Lloseta – Torrent de s'Estorell 9 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "s2644d6b783",
+"n": "Campanet – Torrent de Maçana 37 km",
+"why": "minder dan 70% onverhard",
+"m": 66
+},
+{
+"id": "s6545cc8993",
+"n": "Sa Calobra – Torrent de Coanegra 101 km",
+"why": "minder dan 70% onverhard",
+"m": 67
+},
+{
+"id": "s547db891f7",
+"n": "Lluc – Torrent des Picarols 38 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12660
+},
+{
+"id": "s6c97fc3156",
+"n": "Alaró – Torrent de Biniaraix 50 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13760
+},
+{
+"id": "s4c07e22e44",
+"n": "sa Pobla – Torrent d'en Carròs 55 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9760
+},
+{
+"id": "sbae36430e0",
+"n": "Fornalutx – Embassament de Cúber 69 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 21100
+},
+{
+"id": "sa9442727b3",
+"n": "Alaró – Coma de s'Ermita 92 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 23860
+},
+{
+"id": "s85b7634f6a",
+"n": "Búger – Torrent de Sant Miquel 107 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 21300
+},
+{
+"id": "se5af9dfc42",
+"n": "Lluc – Torrent de s'Estorell 107 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 30380
+}
+]
+},
+"massif-des-maures-esterel": {
+"checked": 32,
+"removed": []
+},
+"mercantour-nice": {
+"checked": 70,
+"removed": [
+{
+"id": "s1a9937f48c",
+"n": "Sant'Anna Valdieri – Torrente Gesso della Valletta 10 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 1000
+},
+{
+"id": "s4e6102df8e",
+"n": "Bagni di Vinadio – Torrente Corborant 24 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3780
+},
+{
+"id": "s40f83d8c21",
+"n": "Bagni di Vinadio – Torrente Corborant 26 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 4060
+},
+{
+"id": "s0c6b183d05",
+"n": "Castérino – Vallon de Caramagna 51 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 15500
+},
+{
+"id": "sba48ffd7f6",
+"n": "Mesches – Lac des Mesches 55 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12960
+},
+{
+"id": "s89309fedf6",
+"n": "Bagni di Vinadio – Torrente Corborant 57 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 16400
+},
+{
+"id": "s4755610c24",
+"n": "Mesches – Gordolasque 68 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 21620
+},
+{
+"id": "sec019d9d37",
+"n": "Roquebillière – Gordolasque 95 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 47720
+},
+{
+"id": "s7a6c71c34a",
+"n": "Entracque – Lacs Jumeaux 105 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 26660
+},
+{
+"id": "s2c8dee82be",
+"n": "Saint-Martin-Vésubie – Canal d'arrosage de Sarsa 111 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 51300
+}
+]
+},
+"mont-ventoux-luberon": {
+"checked": 60,
+"removed": []
+},
+"monti-sibillini": {
+"checked": 13,
+"removed": [
+{
+"id": "sf992ad7b29",
+"n": "Castelsantangelo sul Nera – bergen 15 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3800
+},
+{
+"id": "s2f5bb613e8",
+"n": "Foce – Fosso del Miracolo 27 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6900
+},
+{
+"id": "s161c90582b",
+"n": "Foce – Fiume Aso 35 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7260
+},
+{
+"id": "s3ca76a48a4",
+"n": "Ussita – Torrente Fiastrone 57 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13160
+},
+{
+"id": "sb381d20bec",
+"n": "Castelsantangelo sul Nera – Fosso della Riguardata 73 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 14940
+},
+{
+"id": "s543a3fb962",
+"n": "Castelluccio – Tenna 76 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11740
+},
+{
+"id": "s9cb74e3c10",
+"n": "Castelluccio – Fosso Brecciaro 79 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 27160
+},
+{
+"id": "s6b67231f3e",
+"n": "Castelsantangelo sul Nera – Fosso del Balzo 103 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 25360
+}
+]
+},
+"montseny-garrotxa": {
+"checked": 70,
+"removed": [
+{
+"id": "s59c8540769",
+"n": "Lliors – Tordera 55 km",
+"why": "militair terrein",
+"m": 196
+},
+{
+"id": "sa6395257cf",
+"n": "el Brull – Tordera 76 km",
+"why": "militair terrein",
+"m": 196
+},
+{
+"id": "s49da375c98",
+"n": "Lliors – El Congost 98 km",
+"why": "militair terrein",
+"m": 196
+},
+{
+"id": "s91cf22f419",
+"n": "Lliors – Riera de la Bessa 31 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8020
+}
+]
+},
+"montserrat-catalonie2": {
+"checked": 50,
+"removed": [
+{
+"id": "sbc5e8d0769",
+"n": "Monistrol de Calders – Riera de Calders 7 km",
+"why": "minder dan 70% onverhard",
+"m": 57
+},
+{
+"id": "s25c18de507",
+"n": "Monistrol de Calders – Riera de Calders 22 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6700
+},
+{
+"id": "s8a6e4b075f",
+"n": "Masquefa – Riu de Bitlles 99 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 29160
+}
+]
+},
+"morvan-bourgogne": {
+"checked": 46,
+"removed": []
+},
+"olympus": {
+"checked": 15,
+"removed": [
+{
+"id": "s2a3a6022c4",
+"n": "Kontariotissa – Mavrolongos 73 km",
+"why": "militair terrein",
+"m": 1156
+},
+{
+"id": "sa72617a6fd",
+"n": "Karyes – bergen 7 km",
+"why": "minder dan 70% onverhard",
+"m": 31
+},
+{
+"id": "sb57c6dc3a2",
+"n": "Kontariotissa – Xirolakki 19 km",
+"why": "minder dan 70% onverhard",
+"m": 59
+},
+{
+"id": "s876d046dd9",
+"n": "Λιτόχωρο – Ενιπέας 68 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 23820
+}
+]
+},
+"ordesa-aragon": {
+"checked": 36,
+"removed": [
+{
+"id": "s16e98f3dd2",
+"n": "Gavarnie – Gave de Touyères 21 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6500
+},
+{
+"id": "sf93062c875",
+"n": "Gavarnie – Rio La Larri 24 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9200
+},
+{
+"id": "sba28e5e590",
+"n": "Escuaín – Río Bellós 53 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 14880
+},
+{
+"id": "sa70e5d7b85",
+"n": "Gavarnie – Gave d'Ossou 73 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3640
+},
+{
+"id": "sbcd1de773b",
+"n": "Gavarnie – Rio Arazas 93 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8440
+},
+{
+"id": "sd38cca6ff5",
+"n": "Espierba – Rio Arazas 100 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 14480
+},
+{
+"id": "s89345a43e1",
+"n": "Espierba – Gave d'Estaubé 101 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 21840
+},
+{
+"id": "s4159033900",
+"n": "Gavarnie – Rio Ara 107 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 43800
+}
+]
+},
+"oslomarka": {
+"checked": 80,
+"removed": [
+{
+"id": "s35c87f06e2",
+"n": "Slattum – Aurevannsbekken 8 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3314
+},
+{
+"id": "s88b6dd4e53",
+"n": "Slattum – Breisjøen 11 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3402
+},
+{
+"id": "s066132a712",
+"n": "Bærums Verk – Lomma 14 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 943
+},
+{
+"id": "sbc1373e9b8",
+"n": "Rykkinn – Isielva 15 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2899
+},
+{
+"id": "s073cca4094",
+"n": "Sørbråten – Skarselva 16 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 7284
+},
+{
+"id": "s839a3a31f4",
+"n": "Sørbråten – Movannsbekken 16 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1019
+},
+{
+"id": "sa1a14418cb",
+"n": "Sørbråten – Movannsbekken 16 km (2)",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1212
+},
+{
+"id": "sce8bd29f3d",
+"n": "Rykkinn – Tandbergbekken 16 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2287
+},
+{
+"id": "s2d17be1a24",
+"n": "Slattum – Alna 18 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3428
+},
+{
+"id": "sc7704fd7b1",
+"n": "Bærums Verk – Bjønnmyrsbekken 18 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 652
+},
+{
+"id": "s7fc54b1de7",
+"n": "Lommedalen – Lomma 21 km (2)",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 595
+},
+{
+"id": "s31b201a47e",
+"n": "Lommedalen – Lomma 21 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2782
+},
+{
+"id": "s7dfb77bc9a",
+"n": "Solemskogen – Breisjøen 21 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1626
+},
+{
+"id": "s1be3e73dfe",
+"n": "Maridalen – Frysja 23 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1236
+},
+{
+"id": "s992766e5c6",
+"n": "Slattum – Alna 26 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3272
+},
+{
+"id": "sb8d6110f83",
+"n": "Løvstad – Hakadalselva 27 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 314
+},
+{
+"id": "s254e545206",
+"n": "Haslum – Hoslebekken 27 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1535
+},
+{
+"id": "scf01aec5ce",
+"n": "Lommedalen – Isielva 28 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1966
+},
+{
+"id": "scb204a2252",
+"n": "Haslum – Sandvikselva 29 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2280
+},
+{
+"id": "s6ecbfbcd89",
+"n": "Lørenskog – Fossumbekken 29 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1595
+},
+{
+"id": "sad037eee43",
+"n": "Slattum – Movannsbekken 30 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1078
+},
+{
+"id": "se8b0b82480",
+"n": "Oslo – Maridalsvannet 33 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1248
+},
+{
+"id": "s6a38234a70",
+"n": "Bærums Verk – Sandvikselva 33 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3462
+},
+{
+"id": "sf616d54c5f",
+"n": "Lørenskog – Ellingsrudelva 33 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2086
+},
+{
+"id": "se0f5666b6d",
+"n": "Haslum – Øverlandselva 34 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2951
+},
+{
+"id": "s695051cfe0",
+"n": "Østerås – Øverlandselva 37 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1267
+},
+{
+"id": "s294e89a248",
+"n": "Lørenskog – Ellingsrudelva 38 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1517
+},
+{
+"id": "s3aa6b9271f",
+"n": "Sørbråten – Maridalsvannet 40 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 4574
+},
+{
+"id": "s4510afa714",
+"n": "Oslo – Risbekken 41 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2371
+},
+{
+"id": "sd3a2dea1d2",
+"n": "Rykkinn – Isielva 42 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 4652
+},
+{
+"id": "s29fbb4cc7d",
+"n": "Lørenskog – Ellingsrudelva 44 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1532
+},
+{
+"id": "sb6454d6c70",
+"n": "Sandvika – Sandvikselva 44 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 4227
+},
+{
+"id": "s58b51a781f",
+"n": "Lørenskog – Akerselva 45 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2296
+},
+{
+"id": "sdf41a1a2de",
+"n": "Rotnes – Movannsbekken 45 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2677
+},
+{
+"id": "s64c8dfaf47",
+"n": "Slattum – Movannsbekken 49 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 4901
+},
+{
+"id": "s912acb16c9",
+"n": "Maridalen – Frysja 49 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 4270
+},
+{
+"id": "sb37af11a04",
+"n": "Slattum – Maridalsvannet 50 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 5666
+},
+{
+"id": "s92964b9b2f",
+"n": "Lørenskog – Østensjøvannet 52 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2332
+},
+{
+"id": "s0b97e2c9ba",
+"n": "Lørenskog – Ljanselva 52 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1849
+},
+{
+"id": "s6011fe0f94",
+"n": "Oslo – Risbekken 53 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2870
+},
+{
+"id": "se15a7b6bf1",
+"n": "Oslo – Maridalsvannet 58 km (2)",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3848
+},
+{
+"id": "sc47180a6c1",
+"n": "Oslo – Maridalsvannet 58 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 520
+},
+{
+"id": "s83fdfb546c",
+"n": "Oslo – Østensjøvannet 60 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3156
+},
+{
+"id": "s1643c6780c",
+"n": "Rotnes – Maridalsvannet 66 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 4968
+},
+{
+"id": "scbbddd4098",
+"n": "Løvstad – Hakadalselva 66 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 4972
+},
+{
+"id": "s4886effab1",
+"n": "Lørenskog – Østensjøvannet 67 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 6329
+},
+{
+"id": "s883c893482",
+"n": "Maridalen – Skjærsjøelva 74 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 4953
+},
+{
+"id": "s0f03fb68d3",
+"n": "Oslo – Alna 76 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1315
+},
+{
+"id": "s80af827c7f",
+"n": "Oslo – Østensjøvannet 81 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3176
+},
+{
+"id": "sbb62ff0b1b",
+"n": "Haslum – Fåd 94 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1163
+},
+{
+"id": "s96ba683593",
+"n": "Rykkinn – Fåd 98 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1174
+},
+{
+"id": "s9c773ae2ed",
+"n": "Østerås – Østensjøvannet 98 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1735
+},
+{
+"id": "s4875bae093",
+"n": "Lommedalen – Fåd 99 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 351
+},
+{
+"id": "sfd8b1e8052",
+"n": "Åneby – Losbyelva 99 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3677
+},
+{
+"id": "s1ca5842263",
+"n": "Åneby – Losbyelva 100 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2766
+},
+{
+"id": "sf21915badf",
+"n": "Bekkestua – Fåd 101 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3939
+},
+{
+"id": "se859417227",
+"n": "Lørenskog – Movannsbekken 102 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1797
+}
+]
+},
+"pays-basque": {
+"checked": 38,
+"removed": [
+{
+"id": "s1cea887028",
+"n": "Ascain – Untxin 75 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "s6806e3fc72",
+"n": "Pelüsagaïna – Burdinkurutxetako erreka 20 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 10720
+},
+{
+"id": "s5578c4b580",
+"n": "Almandoz – Goldaburuko erreka 21 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6840
+},
+{
+"id": "s3e02c2e0d9",
+"n": "Zinahatzu – Bizkondeko erreka 23 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7200
+},
+{
+"id": "s4ea0d5dc2b",
+"n": "Zinahatzu – Sobarreko erreka 32 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9380
+},
+{
+"id": "sb825099a6f",
+"n": "Elizondo – Baztan 43 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17920
+},
+{
+"id": "s89b9490177",
+"n": "Urdazubi – Baztan 55 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 15960
+},
+{
+"id": "s6b7c26574b",
+"n": "Bozate – Nive des Aldudes 57 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 15840
+},
+{
+"id": "s56a2ac3e58",
+"n": "Aldudes – Urdos 67 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 18520
+},
+{
+"id": "s3c8832fe40",
+"n": "Bozate – Baztan ibaia 70 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 21400
+},
+{
+"id": "s3fb9a4c39c",
+"n": "Bera – Baztan 97 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 33300
+},
+{
+"id": "s65f29f97ca",
+"n": "Saint-Martin-d'Arrossa – Nive 103 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 35100
+}
+]
+},
+"peak-district": {
+"checked": 37,
+"removed": [
+{
+"id": "sa99ede1235",
+"n": "Low Bradfield – Strines Dike 16 km",
+"why": "minder dan 70% onverhard",
+"m": 65
+}
+]
+},
+"pfalzerwald": {
+"checked": 70,
+"removed": [
+{
+"id": "s2754559888",
+"n": "Schopp – Moosalbe 98 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 29300
+}
+]
+},
+"picos-de-europa": {
+"checked": 42,
+"removed": [
+{
+"id": "s75764405a3",
+"n": "Tama – Río Rubejo 13 km",
+"why": "minder dan 70% onverhard",
+"m": 61
+},
+{
+"id": "s10ad448e1c",
+"n": "Maraña – Río de Maraña 9 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 1020
+},
+{
+"id": "s6e55444c5a",
+"n": "San Juan de Beleño – Riego Carboneu 10 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2360
+},
+{
+"id": "sa959c1db84",
+"n": "Gamonéu – Riega de Vega Texu 16 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 4260
+},
+{
+"id": "s4eb428eeec",
+"n": "Caín de Valdeón – Riega las Hojas 16 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6560
+},
+{
+"id": "s61ada1213b",
+"n": "Maraña – Río de Maraña 24 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 1720
+},
+{
+"id": "s584d29eb3c",
+"n": "Bulnes de Abajo – Riega del Tejo 27 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 18660
+},
+{
+"id": "s7491d16cf3",
+"n": "San Juan de Beleño – Río Taranes 28 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3620
+},
+{
+"id": "s57e3a54237",
+"n": "Espinama – Río Salvorón 29 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6140
+},
+{
+"id": "s688b1c7b19",
+"n": "Caín de Valdeón – Río Cares 30 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8940
+},
+{
+"id": "s01ae3978d7",
+"n": "Sotres – Rio Duje 35 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 4380
+},
+{
+"id": "s1294edc05d",
+"n": "Villaverde – Río Frío 47 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3900
+},
+{
+"id": "s584abf9cc5",
+"n": "Espinama – Río Deva 52 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6200
+},
+{
+"id": "s703cdb46b3",
+"n": "Potes – Río Deva 56 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7980
+},
+{
+"id": "s2fc329ed42",
+"n": "Sotres – Río Cares 60 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9960
+},
+{
+"id": "sc553a38811",
+"n": "Cosgaya – Río Cubo 67 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11380
+},
+{
+"id": "s6f203a3ee6",
+"n": "Bulnes de Abajo – Rio Duje 72 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7160
+},
+{
+"id": "s45088a682b",
+"n": "Gamonéu – Río Cares 75 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 21700
+},
+{
+"id": "s0bfb64153d",
+"n": "Potes – Rio Duje 77 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13320
+},
+{
+"id": "s5761bd7abd",
+"n": "Llánaves de la Reina – Río Deva 94 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9760
+}
+]
+},
+"pohorje-kamnik": {
+"checked": 57,
+"removed": [
+{
+"id": "sb47c3f9e32",
+"n": "Dobrna – Dobrnica 13 km",
+"why": "minder dan 70% onverhard",
+"m": 68
+},
+{
+"id": "s08b511c80f",
+"n": "Vitanje – Paka 71 km",
+"why": "minder dan 70% onverhard",
+"m": 53
+},
+{
+"id": "s4ea867bc3d",
+"n": "Slovenj Gradec – Paka 93 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "sff3d00a077",
+"n": "Kope – bergen 9 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 920
+},
+{
+"id": "sd54d442ab1",
+"n": "Kope – Mislinja 54 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 600
+}
+]
+},
+"pyreneeen-andorra": {
+"checked": 120,
+"removed": [
+{
+"id": "s3657200b00",
+"n": "Thuès-Entre-Valls – Carançà 61 km",
+"why": "militair terrein",
+"m": 3888
+},
+{
+"id": "s3dbaa2b8d7",
+"n": "Les Angles – Têt 91 km",
+"why": "militair terrein",
+"m": 429
+},
+{
+"id": "sec3da30c5d",
+"n": "Font-Romeu-Odeillo-Via – Têt 91 km",
+"why": "militair terrein",
+"m": 219
+},
+{
+"id": "sf9f93310da",
+"n": "Ribes de Freser – El Segadell 9 km",
+"why": "minder dan 70% onverhard",
+"m": 67
+},
+{
+"id": "s68604a4185",
+"n": "Sérac d'Ustou – Hoque de Lubac 17 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 4420
+},
+{
+"id": "seea2e09114",
+"n": "el Vilar d'Urtx – Torrent de les Pereres 17 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5660
+},
+{
+"id": "sc7d208d1f0",
+"n": "Les Cabannes – Ariège 32 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 16360
+},
+{
+"id": "s789fe9f025",
+"n": "La Bouillouse – Têt 44 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13320
+},
+{
+"id": "sd5d084f658",
+"n": "la Bonaigua de Baix – Lac de Clòto de Baish 46 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 18320
+},
+{
+"id": "s3cb5d2941e",
+"n": "el Serrat – Riu de Rialb 46 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 20780
+},
+{
+"id": "s740f557d0d",
+"n": "L'Artigue – Escale 50 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 14720
+},
+{
+"id": "s55c3c29ebb",
+"n": "el Serrat – Riu de Rialb 52 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13560
+},
+{
+"id": "s7da26e75bf",
+"n": "Espot – Riu d'Àrreu 52 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 22560
+},
+{
+"id": "sb3db6be1fb",
+"n": "Isil – Estany de l'Illa 56 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 26000
+},
+{
+"id": "sbde894fde9",
+"n": "Arinsal – Riu de Rialb 56 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11240
+},
+{
+"id": "s1f333aef3f",
+"n": "Montgarri – Era Noguèra Palharesa 56 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 14360
+},
+{
+"id": "sdfb2741ad0",
+"n": "el Serrat – Riu Tristaina/Valira del Nord 59 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 30840
+},
+{
+"id": "s0958901db1",
+"n": "Bordes d'Artamont – Noguera de Lladorre 71 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12440
+},
+{
+"id": "s91f6813e67",
+"n": "Espot – Pantà de la Torrassa 72 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 20320
+},
+{
+"id": "s3f617eac1f",
+"n": "Savignac-les-Ormeaux – Oriège 79 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 26600
+},
+{
+"id": "s8d17bf09ef",
+"n": "L'Hospitalet-près-l'Andorre – Oriège 93 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 22700
+},
+{
+"id": "s4ff960ff28",
+"n": "Baiasca – Pantà de la Torrassa 102 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 26840
+},
+{
+"id": "sff458a73e1",
+"n": "Mérens-les-Vals – Aston 103 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 26900
+},
+{
+"id": "sb35b75c630",
+"n": "Montgarri – Riu d'Àrreu 104 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 34840
+},
+{
+"id": "se2f7c2be14",
+"n": "Tor – Riu de Rialb 104 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 14220
+},
+{
+"id": "s3261502181",
+"n": "L'Artigue – Vicdessos 107 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 24220
+},
+{
+"id": "s8b896c3197",
+"n": "Isil – Noguera Pallaresa 110 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 30020
+}
+]
+},
+"pyreneeen-cauterets": {
+"checked": 29,
+"removed": [
+{
+"id": "s91886b14cb",
+"n": "Fabrèges – Lac d'Artouste 21 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6180
+},
+{
+"id": "s2707f99c2e",
+"n": "Chèze – Bataillé 23 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6480
+},
+{
+"id": "s57d56ad310",
+"n": "Estaing – Gave du Marcadau 54 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 18040
+},
+{
+"id": "s64ba1e7780",
+"n": "Luz-Saint-Sauveur – Gave de Lutour 55 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12180
+},
+{
+"id": "s742fcea2ab",
+"n": "Gèdre – Gave de Gavarnie 57 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6560
+},
+{
+"id": "sffb62bb148",
+"n": "Estaing – Lac de Migouélou 58 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11820
+},
+{
+"id": "s40b321adba",
+"n": "Cauterets – Gave de Lutour 66 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7680
+},
+{
+"id": "s5a66492e37",
+"n": "Arbéost – Gave de Soussouéou 105 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 23160
+}
+]
+},
+"pyreneeen-luchon": {
+"checked": 44,
+"removed": [
+{
+"id": "s2f0d90ff8f",
+"n": "Bagnères-de-Luchon – Neste du Louron 98 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 23820
+},
+{
+"id": "s7ec9098719",
+"n": "Caubous – Neste d'Oueil 14 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9640
+},
+{
+"id": "s123d61b489",
+"n": "Bossòst – Arriu Garona 41 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17480
+},
+{
+"id": "s60a239cdec",
+"n": "Canejan – Arriu Garona 45 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17500
+},
+{
+"id": "s8c6d73dfb3",
+"n": "Eth Pradet – Arriu de Varradòs 75 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 32040
+},
+{
+"id": "s26e1c25f22",
+"n": "Garin – Neste d'Oô 77 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11880
+},
+{
+"id": "sa89bd15c89",
+"n": "Bordères-Louron – Ourse de Sost 87 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 18900
+},
+{
+"id": "s5ea1a1262d",
+"n": "Caubous – Pique 90 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 27200
+},
+{
+"id": "sf6fb81b80c",
+"n": "Vilamòs – Arriu Joeu 93 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 26440
+},
+{
+"id": "s560a0c93d3",
+"n": "Saint-Mamet – Arriu Joeu 96 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 32200
+},
+{
+"id": "s0ccd3e7450",
+"n": "Ardengost – Pin 99 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 31980
+}
+]
+},
+"queyras": {
+"checked": 23,
+"removed": []
+},
+"rila-pirin": {
+"checked": 29,
+"removed": [
+{
+"id": "s521642dfe5",
+"n": "Семково – Карааланица 38 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6480
+},
+{
+"id": "sb69cf32a69",
+"n": "метох Пчелино – Рилска река 55 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 23560
+}
+]
+},
+"romsdal": {
+"checked": 11,
+"removed": []
+},
+"ronda-grazalema": {
+"checked": 21,
+"removed": [
+{
+"id": "sc14894e849",
+"n": "Ronda – Arroyo de la Sijuela 23 km",
+"why": "militair terrein",
+"m": 3672
+},
+{
+"id": "sa83d8e1638",
+"n": "Ronda – Río Guadiaro 40 km",
+"why": "militair terrein",
+"m": 1067
+}
+]
+},
+"rondane": {
+"checked": 76,
+"removed": [
+{
+"id": "s774a58e4d8",
+"n": "Straumbu – Atna 7 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 5948
+},
+{
+"id": "s3d52640bab",
+"n": "Straumbu – Atna 56 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 5978
+},
+{
+"id": "s136246751c",
+"n": "Eiriksrud – Illmannåe 57 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 7855
+},
+{
+"id": "s2d34a2a78e",
+"n": "Pungen – Storula 58 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1529
+},
+{
+"id": "s03d3b3256d",
+"n": "Kvamsnysætrin – Storula 75 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1510
+},
+{
+"id": "s3233970ff0",
+"n": "Tollevshaugen – Atna 75 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 4835
+},
+{
+"id": "sa5c10c9419",
+"n": "Verkjessætre – Grimse 75 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 219
+},
+{
+"id": "s8786b9be5a",
+"n": "Verkjessætre – Grimse 78 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 239
+},
+{
+"id": "s68d7c3935c",
+"n": "Straumbu – Storula 91 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 5197
+},
+{
+"id": "s7428525ea4",
+"n": "Elgevasslien – Atna 101 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2665
+},
+{
+"id": "s89ce7b936c",
+"n": "Vollom – Kloppbekken 102 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1509
+},
+{
+"id": "s23b96a2201",
+"n": "Elgevasslien – Bergedalsbekken 109 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1488
+},
+{
+"id": "saf2ab6471d",
+"n": "Bjørnhollia – Storsteinåe 109 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1487
+},
+{
+"id": "s83627f6a7d",
+"n": "Kvamsnysætrin – Buåa 14 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7740
+},
+{
+"id": "s646927030b",
+"n": "Putten seter – Bråkdalsbekken 16 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13320
+},
+{
+"id": "s6830e0e298",
+"n": "Putten seter – Vesleula 27 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 24440
+},
+{
+"id": "sa4b0c46141",
+"n": "Putten seter – Høvringsåe 35 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 28980
+},
+{
+"id": "s0e0696b84c",
+"n": "Pungen – Storula 52 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 36640
+},
+{
+"id": "sbc43d58a9f",
+"n": "Pungen – Storula 70 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 37180
+},
+{
+"id": "s7f7539e142",
+"n": "Kvamsnysætrin – Frya 73 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 42260
+},
+{
+"id": "sb0201e100e",
+"n": "Bjørnhollia – Musvolåe 78 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 51540
+}
+]
+},
+"saksisch-zwitserland": {
+"checked": 47,
+"removed": [
+{
+"id": "sa7d8f6c473",
+"n": "Rathen – Schafbornbächel 11 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "s881811abe0",
+"n": "Lohmen – Wesenitz 23 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "sa15090d673",
+"n": "Krietzschwitz – Polenz 89 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "sa67578d97a",
+"n": "Vysoká Lípa – Koutský potok 17 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 4200
+},
+{
+"id": "sc26d17e799",
+"n": "Stará Oleška – Kirnitzsch 80 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 24640
+},
+{
+"id": "sc8c51c82a3",
+"n": "Arnoltice – Kirnitzsch 83 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 24080
+}
+]
+},
+"salzkammergut": {
+"checked": 49,
+"removed": [
+{
+"id": "s50f5ab90c2",
+"n": "Gschwand – Wolfgangsee 59 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12700
+},
+{
+"id": "s24111d346f",
+"n": "Sankt Gilgen – Wolfgangsee 88 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 15760
+},
+{
+"id": "s36d94ccc9f",
+"n": "Oberburgau – Wolfgangsee 68 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9080
+},
+{
+"id": "s4b50dbcca6",
+"n": "Obertraun – Koppentraun 27 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7880
+},
+{
+"id": "s03090ecb53",
+"n": "Hintertal – Elendgraben 31 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3480
+},
+{
+"id": "sb396e6c6a2",
+"n": "Unterkainisch – Koppentraun 39 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13260
+},
+{
+"id": "s63964da1ea",
+"n": "Gosau – Edelbachgraben 42 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7000
+},
+{
+"id": "s6fc546d944",
+"n": "Mitterweißenbach – Traun 68 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9160
+},
+{
+"id": "sd0b7ca1935",
+"n": "St. Agatha – Hallstätter See 72 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9600
+},
+{
+"id": "s147c17dd2f",
+"n": "Hintertal – Weißenbach 75 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 19960
+},
+{
+"id": "s71fe548721",
+"n": "Bad Ischl – Rettenbach 94 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9040
+},
+{
+"id": "s1761c439df",
+"n": "Äußere Kainisch – Kainischtraun 99 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 22880
+},
+{
+"id": "sbf53a7f1f3",
+"n": "Ebensee am Traunsee – Traun 100 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 26160
+},
+{
+"id": "sb62b150461",
+"n": "Neukirchen bei Altmünster – Traun 106 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 23500
+}
+]
+},
+"sardinie-oost": {
+"checked": 35,
+"removed": [
+{
+"id": "sccb1fd7ce6",
+"n": "Mamujada/Mamoiada – Fiume Cedrino 63 km",
+"why": "minder dan 70% onverhard",
+"m": 68
+},
+{
+"id": "s3629f3e9ab",
+"n": "Mamujada/Mamoiada – Fiume Cedrino 91 km",
+"why": "minder dan 70% onverhard",
+"m": 67
+},
+{
+"id": "s6ff71590fc",
+"n": "Orthullè/Urzulei – Bacu S'Orruargiu 21 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6520
+},
+{
+"id": "sde93e11441",
+"n": "Ulìana/Oliena – Riu su Cadulone 25 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 4660
+},
+{
+"id": "s1e0c94691b",
+"n": "Orthullè/Urzulei – Bacu S'Orruargiu 76 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 10020
+},
+{
+"id": "scabdec4614",
+"n": "Orthullè/Urzulei – Riu Titione 94 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 18700
+},
+{
+"id": "sa130014906",
+"n": "Ulìana/Oliena – Lago del Cedrino 95 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 25160
+},
+{
+"id": "sd5e472a96b",
+"n": "Cala Gonone – Bacu Dulcolce 97 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 24220
+}
+]
+},
+"sauerland": {
+"checked": 70,
+"removed": [
+{
+"id": "s194f13252d",
+"n": "Grönebach – Westernau 7 km",
+"why": "minder dan 70% onverhard",
+"m": 65
+},
+{
+"id": "s7fb6ece6d4",
+"n": "Grönebach – Hille 10 km (2)",
+"why": "minder dan 70% onverhard",
+"m": 35
+},
+{
+"id": "s2276c36184",
+"n": "Grönebach – Hille 10 km",
+"why": "minder dan 70% onverhard",
+"m": 55
+},
+{
+"id": "s8bdf5168c6",
+"n": "Altastenberg – Renau 12 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2580
+},
+{
+"id": "s2b91c3f4c3",
+"n": "Bracht – Lenne 41 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3980
+},
+{
+"id": "s0bdbe605d6",
+"n": "Silbach – Elpe 59 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8420
+},
+{
+"id": "s590e187f41",
+"n": "Huxel – Orke 106 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 10080
+}
+]
+},
+"schotse-hooglanden": {
+"checked": 13,
+"removed": [
+{
+"id": "s160aaf2ca6",
+"n": "Spean Bridge – Allt Leachdach 102 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 45520
+}
+]
+},
+"schwarzwald": {
+"checked": 100,
+"removed": [
+{
+"id": "sedb7944d21",
+"n": "Schmieheim – Dorfbach 8 km",
+"why": "minder dan 70% onverhard",
+"m": 63
+},
+{
+"id": "s78733874ae",
+"n": "Littenweiler – Hinterwalddobel 9 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 500
+},
+{
+"id": "s088c291a29",
+"n": "Sölden – Möhlin 35 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 1400
+},
+{
+"id": "s7cf9f465e3",
+"n": "Sölden – Rainbächli 40 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2520
+},
+{
+"id": "s0ea1d69b33",
+"n": "Merzhausen – Valentinsdobel 44 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2980
+},
+{
+"id": "s137d88e680",
+"n": "Merzhausen – Brugga 79 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6840
+}
+]
+},
+"serra-da-estrela": {
+"checked": 15,
+"removed": [
+{
+"id": "se25211aefb",
+"n": "Loriga – Rio Alvoco 40 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 18840
+},
+{
+"id": "s9ecb0a1597",
+"n": "Teixeira – Albufeira do Covão do Forno 95 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 23900
+}
+]
+},
+"sierra-de-guara": {
+"checked": 18,
+"removed": [
+{
+"id": "s3add6c9036",
+"n": "Aguas – Embalse de Vadiello 80 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 54360
+}
+]
+},
+"sierra-nevada": {
+"checked": 25,
+"removed": [
+{
+"id": "se17430447c",
+"n": "Trevélez – Río Trevélez 46 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 20880
+},
+{
+"id": "s47642a213a",
+"n": "Aldeire – Arroyo del Palancón 33 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8380
+},
+{
+"id": "se84bbd8e64",
+"n": "Trevélez – Río Trevélez 44 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 21740
+},
+{
+"id": "s10973a5723",
+"n": "Pinos Genil – Embalse de Canales 59 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 37500
+},
+{
+"id": "sd6ad514c99",
+"n": "Válor – Río Trevélez 107 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 21240
+}
+]
+},
+"sintra-arrabida": {
+"checked": 18,
+"removed": [
+{
+"id": "sad1b273790",
+"n": "Fetais – Ribeiro da Fonte Nova 23 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 626
+},
+{
+"id": "sbe916fac6a",
+"n": "Vila Nogueira de Azeitão – bossen 25 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 682
+},
+{
+"id": "s2f981563e2",
+"n": "Castelo – Ribeira da Pateira 44 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 275
+},
+{
+"id": "s391483727d",
+"n": "Vila Nogueira de Azeitão – Ribeira da Ferraria 76 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 764
+},
+{
+"id": "s86bfc1cea1",
+"n": "Fernão Ferro – Ribeira da Pateira 103 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 27220
+}
+]
+},
+"snowdonia": {
+"checked": 56,
+"removed": [
+{
+"id": "s3553afa19b",
+"n": "Pentre Gwynfryn – Afon Gain 102 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "s0b9bb01ce8",
+"n": "Trawsfynydd – Afon Gamlan 54 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
+},
+"stubai-innsbruck": {
+"checked": 48,
+"removed": [
+{
+"id": "sc6f2f7598a",
+"n": "Medraz – Ruetz 95 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12800
+},
+{
+"id": "s9148f64e3b",
+"n": "Birgitz – Melach 96 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 25760
+},
+{
+"id": "s59fd458548",
+"n": "Trins – Gschnitzbach 26 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2320
+},
+{
+"id": "sa0d83d2488",
+"n": "Hatting – Enterbach 34 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6740
+},
+{
+"id": "sb526a5928f",
+"n": "Trins – Finetzbach 44 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5320
+},
+{
+"id": "seab7c8988f",
+"n": "Hatting – Melach 75 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 20940
+},
+{
+"id": "s95c3c12a80",
+"n": "Natters – Schlickerbach 91 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13780
+},
+{
+"id": "sd77363f933",
+"n": "Ranggen – Taxer-See-Bach 102 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 21900
+}
+]
+},
+"tenerife": {
+"checked": 70,
+"removed": [
+{
+"id": "s5c7cc7a0c5",
+"n": "Miraverde – Barranco del Medio 30 km",
+"why": "minder dan 70% onverhard",
+"m": 67
+},
+{
+"id": "s515516b8ab",
+"n": "Arafo – Barranco Tenaso o de San Joaquín 107 km",
+"why": "niet op een bestaand pad",
+"m": 11460
+},
+{
+"id": "s51194608fa",
+"n": "Jardina – Barranco de Tahodio 19 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3020
+},
+{
+"id": "s4df3b7e9a5",
+"n": "La Era – Barranco la Asomada 22 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 1520
+},
+{
+"id": "sdbd924b15b",
+"n": "Miraverde – Hoya de las Ortigas 57 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 10580
+},
+{
+"id": "s4a575854e9",
+"n": "Santa Cruz de Tenerife – Valle Brosque 57 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6940
+},
+{
+"id": "s23d0225ec6",
+"n": "Adeje – Barranco Seco 58 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7700
+},
+{
+"id": "sc647a82896",
+"n": "La Era – Barranco del Rey 99 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 16280
+},
+{
+"id": "s0c021acb6c",
+"n": "La Guancha – Lomo del Dornajito 101 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13960
+},
+{
+"id": "sbdf11ea435",
+"n": "Rodrigo – Los Barrancos 108 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12320
+}
+]
+},
+"ticino": {
+"checked": 51,
+"removed": [
+{
+"id": "sd8cd046907",
+"n": "Contone – Valle Luna 34 km",
+"why": "militair terrein",
+"m": 1745
+},
+{
+"id": "s3f4d8c4952",
+"n": "Orselina – Riale Nebbina 10 km",
+"why": "minder dan 70% onverhard",
+"m": 52
+},
+{
+"id": "s3d2ef01b1d",
+"n": "Gordola – Lago Maggiore 24 km",
+"why": "minder dan 70% onverhard",
+"m": 65
+},
+{
+"id": "sc4b2a5c5d4",
+"n": "Giornico – Ticino 25 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
+},
+"tirol-zillertal": {
+"checked": 100,
+"removed": [
+{
+"id": "sbfd4da5d73",
+"n": "Absam – Halltalbach 13 km",
+"why": "militair terrein",
+"m": 491
+},
+{
+"id": "s998999e407",
+"n": "Navis – Peeralmbach 68 km",
+"why": "militair terrein",
+"m": 11425
+},
+{
+"id": "sfe2b79fd87",
+"n": "Hintertux – Zemmbach 68 km",
+"why": "militair terrein",
+"m": 9599
+},
+{
+"id": "s4bb48514e0",
+"n": "Navis – Valser Bach 75 km",
+"why": "militair terrein",
+"m": 4815
+},
+{
+"id": "sbee6f96370",
+"n": "Hintertux – Zamserbach 90 km",
+"why": "militair terrein",
+"m": 5560
+},
+{
+"id": "s0a27d23019",
+"n": "Hintertux – Weitentalbach 91 km",
+"why": "militair terrein",
+"m": 4724
+},
+{
+"id": "sf0c59d8004",
+"n": "Hintertux – Zemmbach 105 km",
+"why": "militair terrein",
+"m": 13977
+},
+{
+"id": "s30d7fca6a0",
+"n": "Gschnitz – Wildlahnerbach 106 km",
+"why": "militair terrein",
+"m": 614
+},
+{
+"id": "s88c6edfcf6",
+"n": "Fritzens – Thaurer Langenbach 40 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "s5d6f399592",
+"n": "Sellrain – Melach 70 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11460
+},
+{
+"id": "s8782eb82fd",
+"n": "Sellrain – Melach 38 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7200
+},
+{
+"id": "sd82f61bd40",
+"n": "Finsing – Ziller 41 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 4320
+},
+{
+"id": "s1b66526968",
+"n": "Schwaz – Stallenbach 44 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5340
+},
+{
+"id": "s1a3016a607",
+"n": "Axams – Marchbach 73 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12360
+},
+{
+"id": "s7748a99980",
+"n": "Völs – Gleirschbach 81 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11700
+}
+]
+},
+"trollheimen": {
+"checked": 10,
+"removed": [
+{
+"id": "s8ae8e69a7a",
+"n": "Stenbueng – Gjørdøla 94 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1179
+}
+]
+},
+"utrechtse-heuvelrug": {
+"checked": 22,
+"removed": [
+{
+"id": "sa189e64415",
+"n": "Driebergen-Rijsenburg – Beverwaardsche Meer 25 km",
+"why": "militair terrein",
+"m": 487
+},
+{
+"id": "sf51987150f",
+"n": "Woudenberg – Heiligenbergerbeek 58 km",
+"why": "militair terrein",
+"m": 3578
+},
+{
+"id": "s9b84beda1d",
+"n": "Scherpenzeel – Valleikanaal 81 km",
+"why": "militair terrein",
+"m": 4453
+},
+{
+"id": "s3f6712de0f",
+"n": "Werkhoven – Oude Kromme Rijn 99 km",
+"why": "minder dan 70% onverhard",
+"m": 68
+}
+]
+},
+"vanoise": {
+"checked": 23,
+"removed": []
+},
+"velebit-paklenica": {
+"checked": 13,
+"removed": [
+{
+"id": "sa7ab10eab9",
+"n": "Tribanj – bossen 20 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5300
+}
+]
+},
+"vercors-chartreuse": {
+"checked": 80,
+"removed": [
+{
+"id": "s63c28425fd",
+"n": "Échirolles – Drac 30 km",
+"why": "militair terrein",
+"m": 719
+},
+{
+"id": "s8668ecf24e",
+"n": "Chamrousse – Romanche 59 km",
+"why": "militair terrein",
+"m": 2067
+},
+{
+"id": "se30a76fd63",
+"n": "Villard-de-Lans – Font Noire 27 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 10660
+},
+{
+"id": "s77d5669f7e",
+"n": "Échirolles – Drac 42 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13220
+},
+{
+"id": "sa859ece62a",
+"n": "Corrençon-en-Vercors – Ruissant 99 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 37980
+},
+{
+"id": "sd9dab13cd5",
+"n": "Échirolles – Drac 45 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 10700
+},
+{
+"id": "s7b7a29df44",
+"n": "Saint-Pierre-de-Chartreuse – Guiers Mort 26 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9120
+},
+{
+"id": "sd87c5ec659",
+"n": "Laffrey – Grand Lac de Laffrey 26 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3960
+},
+{
+"id": "sd13d41e6e9",
+"n": "La Motte-d'Aveillans – Vaulx 27 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6060
+},
+{
+"id": "s0e2c3f92c7",
+"n": "Sassenage – Furon 34 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11520
+},
+{
+"id": "sc7b8f9246e",
+"n": "Tor – Lacs Robert 69 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17320
+},
+{
+"id": "s9873bd78eb",
+"n": "La Ruchère – Malissard 73 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 16380
+},
+{
+"id": "sc54f909a25",
+"n": "Saint-Nazaire-les-Eymes – Vence 77 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12680
+}
+]
+},
+"verdon-provence": {
+"checked": 67,
+"removed": [
+{
+"id": "s5378748f6e",
+"n": "Seillans – Vallon du Neisson 13 km",
+"why": "militair terrein",
+"m": 658
+},
+{
+"id": "sa0416711c3",
+"n": "Moustiers-Sainte-Marie – Auvestre 42 km",
+"why": "militair terrein",
+"m": 104
+},
+{
+"id": "s6219285f5b",
+"n": "Claviers – Vallon de Glouriti 67 km",
+"why": "militair terrein",
+"m": 2682
+},
+{
+"id": "s38d808ac3f",
+"n": "Tourtour – Nartuby 74 km",
+"why": "militair terrein",
+"m": 504
+},
+{
+"id": "s0103e638fd",
+"n": "Seillans – Siagne 79 km",
+"why": "militair terrein",
+"m": 994
+},
+{
+"id": "s7c3327ae44",
+"n": "Bauduen – Lac de Sainte-Croix 100 km",
+"why": "militair terrein",
+"m": 30778
+},
+{
+"id": "s58a8a98d25",
+"n": "Seillans – Vallon du Neisson 13 km (2)",
+"why": "minder dan 70% onverhard",
+"m": 68
+},
+{
+"id": "s384b2bf3ac",
+"n": "Malijai – Ravin de la Combe 20 km",
+"why": "minder dan 70% onverhard",
+"m": 67
+},
+{
+"id": "s39bbe0ab23",
+"n": "Sillans-la-Cascade – Cassole 91 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
+},
+"vogezen": {
+"checked": 120,
+"removed": []
+},
+"wicklow": {
+"checked": 8,
+"removed": []
+},
+"zermatt-wallis2": {
+"checked": 41,
+"removed": [
+{
+"id": "s7bc2d5821c",
+"n": "Gruben – Turtmänna 45 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12560
+},
+{
+"id": "s2922e77490",
+"n": "Kulm – Chrummbach 93 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 24520
+}
+]
+},
+"zuid-limburg-veluwe": {
+"checked": 80,
+"removed": [
+{
+"id": "s40286990f5",
+"n": "Ermelo – bossen 7 km",
+"why": "militair terrein",
+"m": 1243
+},
+{
+"id": "sff0b21d12b",
+"n": "Garderen – bossen 13 km",
+"why": "militair terrein",
+"m": 106
+},
+{
+"id": "sf2eb08ae6b",
+"n": "Arnhem – Klarenbeek 16 km",
+"why": "militair terrein",
+"m": 531
+},
+{
+"id": "s08de12c790",
+"n": "Arnhem – Beek op Warnsborn 17 km",
+"why": "militair terrein",
+"m": 531
+},
+{
+"id": "sc023bb46be",
+"n": "Ermelo – Leuvenumse Beek 18 km",
+"why": "militair terrein",
+"m": 3740
+},
+{
+"id": "sede78c41c1",
+"n": "Ermelo – Sprengenbeek 20 km",
+"why": "militair terrein",
+"m": 2968
+},
+{
+"id": "sa9e0da7ab1",
+"n": "Otterlo – bossen 23 km",
+"why": "militair terrein",
+"m": 1599
+},
+{
+"id": "s57c323fdd6",
+"n": "Ede – Grote Valkse beek 32 km",
+"why": "militair terrein",
+"m": 1228
+},
+{
+"id": "saada57eed6",
+"n": "Ugchelen – Koppelsprengen 81 km",
+"why": "militair terrein",
+"m": 1441
+},
+{
+"id": "s88bbf23883",
+"n": "Hoenderloo – Garderbroekse Beek 81 km",
+"why": "militair terrein",
+"m": 1151
+},
+{
+"id": "sf661807d88",
+"n": "Hoenderloo – Bronbeek 82 km",
+"why": "militair terrein",
+"m": 5193
+},
+{
+"id": "sb27a2d2831",
+"n": "Roggel – Roggelse Beek 92 km",
+"why": "militair terrein",
+"m": 3079
+},
+{
+"id": "s1782fe1986",
+"n": "Lieren – Beek op de Paasberg 101 km",
+"why": "militair terrein",
+"m": 2327
+},
+{
+"id": "s880c7374fd",
+"n": "Apeldoorn – Beekbergse Beek 107 km",
+"why": "militair terrein",
+"m": 2364
+},
+{
+"id": "se1be83fda6",
+"n": "Valkenburg – Hekerbeek 10 km",
+"why": "minder dan 70% onverhard",
+"m": 68
+},
+{
+"id": "s8a9bc7d062",
+"n": "Eygelshoven – Wurm 27 km",
+"why": "minder dan 70% onverhard",
+"m": 67
+},
+{
+"id": "s3484d4feb6",
+"n": "Overloon – Niers 107 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
+},
+"stavanger-preikestolen": {
+"checked": 20,
+"removed": [
+{
+"id": "s9637895b38",
+"n": "Hommersåk – Frøylandsvatnet 30 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
+},
+"abisko-kebnekaise": {
+"checked": 25,
+"removed": [
+{
+"id": "s908e2ca6b4",
+"n": "Kebnekaise Fjällstation – Kittelbäcken 33 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17500
+},
+{
+"id": "s13dd05ce3a",
+"n": "Kebnekaise Fjällstation – Tarfalajokk 69 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 52480
+}
+]
+},
+"hoga-kusten": {
+"checked": 9,
+"removed": []
+},
+"jamtland-are": {
+"checked": 42,
+"removed": [
+{
+"id": "s4ba0d717b4",
+"n": "Åre – Susabäcken 14 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8400
+},
+{
+"id": "s3f9e40de06",
+"n": "Duved – Mångån 17 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12620
+},
+{
+"id": "sa30aa9ebab",
+"n": "Huså – Ullån 28 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 22360
+},
+{
+"id": "se2e10ac77c",
+"n": "Vålådalen – Vålån 51 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 25960
+},
+{
+"id": "sc81ff4216a",
+"n": "Vålådalen – Vålån 59 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 51620
+}
+]
+},
+"senja": {
+"checked": 3,
+"removed": []
+},
+"alpujarras": {
+"checked": 18,
+"removed": [
+{
+"id": "s2da2776f42",
+"n": "Pitres – Barranco del Castañar 13 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "se405cdd98b",
+"n": "Juviles – Río Trevélez 90 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 41380
+}
+]
+},
+"aukstaitija": {
+"checked": 13,
+"removed": []
+},
+"azoren-sao-miguel": {
+"checked": 5,
+"removed": []
+},
+"bornholm": {
+"checked": 15,
+"removed": [
+{
+"id": "s099edc45ff",
+"n": "Boderne – Grødby Å 7 km",
+"why": "militair terrein",
+"m": 3259
+},
+{
+"id": "s0032a620ca",
+"n": "Hasle – Læså 90 km",
+"why": "militair terrein",
+"m": 2676
+},
+{
+"id": "s87b7ed62e3",
+"n": "Rø – Kobbeå 93 km",
+"why": "militair terrein",
+"m": 2679
+},
+{
+"id": "s835bf955a2",
+"n": "Nyker – Øle Å 100 km",
+"why": "militair terrein",
+"m": 4618
+}
+]
+},
+"dzukija": {
+"checked": 39,
+"removed": [
+{
+"id": "se2e64ae24b",
+"n": "Musteika – bossen 11 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2578
+},
+{
+"id": "s28b7d75109",
+"n": "Marcinkonys – Duobupis 13 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1364
+},
+{
+"id": "s0d2f87acdd",
+"n": "Musteika – bossen 20 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1785
+},
+{
+"id": "s8d62fbfa7a",
+"n": "Marcinkonys – Duobupis 20 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 6974
+},
+{
+"id": "s345bb777d9",
+"n": "Marcinkonys – Ež. Kastinis 31 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1374
+},
+{
+"id": "s34c861aebc",
+"n": "Mančiagirė – Ūla 43 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1050
+},
+{
+"id": "s68ed4ba247",
+"n": "Musteika – Skroblus 54 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 7101
+},
+{
+"id": "se7d2c9cd8a",
+"n": "Kapiniškiai – Ūla 73 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 8958
+},
+{
+"id": "sb159a3ecf9",
+"n": "Pauosupė – Ūla 90 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 11575
+},
+{
+"id": "s4f1c89dac8",
+"n": "Šunupis – Merkys 92 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3613
+},
+{
+"id": "s2c9d58a3d2",
+"n": "Mergežeris – Ūla 101 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 9033
+}
+]
+},
+"fulufjallet-salen": {
+"checked": 18,
+"removed": []
+},
+"gauja-sigulda": {
+"checked": 15,
+"removed": []
+},
+"goteborg-bohuslan": {
+"checked": 54,
+"removed": [
+{
+"id": "s271b61eaf3",
+"n": "Göteborg – Axlemossen 10 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 4917
+},
+{
+"id": "s221d91e373",
+"n": "Mölndal – Stora Delsjön 22 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 471
+},
+{
+"id": "s561421e0a6",
+"n": "Mölndal – Fisjön 28 km",
+"why": "militair terrein",
+"m": 3511
+},
+{
+"id": "s68f1f49a80",
+"n": "Mölndal – Fisjön 33 km",
+"why": "militair terrein",
+"m": 3133
+},
+{
+"id": "s61c15364fa",
+"n": "Mölndal – Yxsjön 75 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2039
+},
+{
+"id": "s1f3001afb6",
+"n": "Västra Låssby – Fisjön 80 km",
+"why": "militair terrein",
+"m": 3135
+},
+{
+"id": "seb80d9a15c",
+"n": "Torslanda – Stora Delsjön 90 km",
+"why": "militair terrein",
+"m": 2824
+},
+{
+"id": "sd2bc4ee181",
+"n": "Mysterna – Yxsjön 91 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2022
+},
+{
+"id": "s7d399f636d",
+"n": "Mölnlycke – Axlemossen 98 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3563
+},
+{
+"id": "s43047cabcb",
+"n": "Bönered – Västra Kniperedstjärnen 99 km",
+"why": "militair terrein",
+"m": 3530
+},
+{
+"id": "s4b28f81e2e",
+"n": "Skändla – Surtesjön 99 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3624
+},
+{
+"id": "s8a96ff0588",
+"n": "Nolvik – Osbäcken 25 km",
+"why": "minder dan 70% onverhard",
+"m": 58
+},
+{
+"id": "s7fd32cc549",
+"n": "Alafors – Surtesjön 106 km",
+"why": "minder dan 70% onverhard",
+"m": 68
+}
+]
+},
+"kemeri-jurmala": {
+"checked": 9,
+"removed": []
+},
+"koli": {
+"checked": 10,
+"removed": [
+{
+"id": "s27dec9519d",
+"n": "Savikylä – Pielinen 42 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12300
+}
+]
+},
+"lahemaa": {
+"checked": 27,
+"removed": [
+{
+"id": "s468e17e72e",
+"n": "Pillapalu küla – bossen 8 km",
+"why": "militair terrein",
+"m": 6866
+},
+{
+"id": "saa9d9f942c",
+"n": "Kuusalu alevik – Loo jõgi 16 km",
+"why": "militair terrein",
+"m": 392
+},
+{
+"id": "sba7d267ce1",
+"n": "Liiapeksi küla – Umbjärv 23 km",
+"why": "militair terrein",
+"m": 6701
+},
+{
+"id": "s1cfc8a10bc",
+"n": "Suru küla – Umbjärv 26 km",
+"why": "militair terrein",
+"m": 4125
+},
+{
+"id": "sf45f27a738",
+"n": "Kuusalu alevik – Kursi oja 30 km",
+"why": "militair terrein",
+"m": 11833
+},
+{
+"id": "sc306960cd1",
+"n": "Pillapalu küla – Soodla jõgi 34 km",
+"why": "militair terrein",
+"m": 20540
+},
+{
+"id": "s9b0c4f55e6",
+"n": "Liiapeksi küla – Soodla jõgi 45 km",
+"why": "militair terrein",
+"m": 20542
+},
+{
+"id": "s8486a2a921",
+"n": "Raudoja küla – Umbjärv 58 km",
+"why": "militair terrein",
+"m": 5202
+}
+]
+},
+"lanzarote": {
+"checked": 25,
+"removed": []
+},
+"mols-bjerge": {
+"checked": 17,
+"removed": []
+},
+"noord-seeland": {
+"checked": 35,
+"removed": [
+{
+"id": "sedf8b29cd4",
+"n": "Hørsholm – Ubberød Dam 75 km",
+"why": "militair terrein",
+"m": 2781
+},
+{
+"id": "scda26d5510",
+"n": "Esrum – Usserød Å 90 km",
+"why": "militair terrein",
+"m": 2812
+},
+{
+"id": "s37c7e50123",
+"n": "Hillerød – Esrum Sø 93 km",
+"why": "militair terrein",
+"m": 401
+},
+{
+"id": "s3d1afdef04",
+"n": "Ny Hammersholt – Usserød Å 99 km",
+"why": "militair terrein",
+"m": 2811
+}
+]
+},
+"nuuksio-helsinki": {
+"checked": 59,
+"removed": [
+{
+"id": "s3298561100",
+"n": "Vantaankoski – Linnanoja 23 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 16140
+},
+{
+"id": "s2f1c48be4a",
+"n": "Klaukkala – Lepsämänjoki 27 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11540
+},
+{
+"id": "s8cae25784c",
+"n": "Kerava – Keravanjoki 45 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 25680
+},
+{
+"id": "s3023bda413",
+"n": "Laaksolahti – Myllykylänjoki 51 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 26740
+},
+{
+"id": "s9104e5283f",
+"n": "Vantaankoski – Bodominjärvi 57 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 31520
+},
+{
+"id": "sdbff17ad96",
+"n": "Tuusula – Keravanjoki 76 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 25860
+},
+{
+"id": "s38311ddc88",
+"n": "Tuomarinkylä – Vantaanjoki 79 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 35960
+},
+{
+"id": "s5803b7b0e1",
+"n": "Viirilä – Ristisillanlammet 80 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 41140
+},
+{
+"id": "saf19a72f8d",
+"n": "Järvenpää – Keravanjoki 99 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 47720
+},
+{
+"id": "s6666f827e1",
+"n": "Klaukkala – Multaoja 101 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 41520
+},
+{
+"id": "s89254f1ee0",
+"n": "Klaukkala – Glomsinjoki 104 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 45460
+},
+{
+"id": "sda9f6762b7",
+"n": "Kaarela – Silvolan tekojärvi 108 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 56680
+}
+]
+},
+"otepaa-haanja": {
+"checked": 11,
+"removed": [
+{
+"id": "scec89d0e49",
+"n": "Juba küla – Ura oja 10 km",
+"why": "militair terrein",
+"m": 2616
+},
+{
+"id": "s859af6cfc6",
+"n": "Juba küla – Ura oja 12 km",
+"why": "militair terrein",
+"m": 4502
+}
+]
+},
+"oulanka-ruka": {
+"checked": 17,
+"removed": [
+{
+"id": "s01b9d3dd0b",
+"n": "Virkkula – Yli-Pessari 16 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11040
+}
+]
+},
+"pallas-yllas": {
+"checked": 20,
+"removed": []
+},
+"picos-de-urbion": {
+"checked": 35,
+"removed": [
+{
+"id": "s6462964f4f",
+"n": "Vilviestre del Pinar – Arroyo Henares 67 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 14540
+},
+{
+"id": "s0cc59fe5ca",
+"n": "Santa Inés – Río Portilla 73 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 15580
+}
+]
+},
+"repovesi": {
+"checked": 14,
+"removed": [
+{
+"id": "sf67ddfa2a3",
+"n": "Kääpälä – Naaranjärvi 8 km",
+"why": "militair terrein",
+"m": 7389
+},
+{
+"id": "sea4de7904f",
+"n": "Hevosoja – Annikanoja 9 km",
+"why": "militair terrein",
+"m": 5416
+},
+{
+"id": "sc2873ee436",
+"n": "Hillosensalmi – Ristijärvi 13 km",
+"why": "militair terrein",
+"m": 298
+},
+{
+"id": "sc8e96e0b9a",
+"n": "Hillosensalmi – Tervajärvi 17 km",
+"why": "militair terrein",
+"m": 6396
+},
+{
+"id": "sdb82a7aa0c",
+"n": "Pihlajasaari – Naaranjärvi 31 km",
+"why": "militair terrein",
+"m": 4925
+},
+{
+"id": "s6db349d447",
+"n": "Kääpälä – Torasjoki 41 km",
+"why": "militair terrein",
+"m": 7268
+},
+{
+"id": "sacb6b84fce",
+"n": "Käävänkylä – Tihvetjärvi 57 km",
+"why": "militair terrein",
+"m": 26995
+},
+{
+"id": "sadda8f50b6",
+"n": "Hillosensalmi – Kapiavesi 65 km",
+"why": "militair terrein",
+"m": 32616
+},
+{
+"id": "s16568402c8",
+"n": "Kääpälä – Tihvetjärvi 67 km",
+"why": "militair terrein",
+"m": 33822
+},
+{
+"id": "sbe597bce2e",
+"n": "Siikakoski – Tihvetjärvi 105 km",
+"why": "militair terrein",
+"m": 13670
+}
+]
+},
+"rold-skov": {
+"checked": 10,
+"removed": []
+},
+"sierra-de-cazorla": {
+"checked": 20,
+"removed": [
+{
+"id": "s7e20266c98",
+"n": "Loma de María Ángela – Río Guadalquivir 66 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8280
+}
+]
+},
+"silkeborg": {
+"checked": 33,
+"removed": [
+{
+"id": "sd55efb38d9",
+"n": "Them – Møllebæk 40 km",
+"why": "minder dan 70% onverhard",
+"m": 67
+},
+{
+"id": "s6c8df23907",
+"n": "Sinding – Bølling Sø 103 km",
+"why": "minder dan 70% onverhard",
+"m": 66
+},
+{
+"id": "se2caf58d56",
+"n": "Engesvang – Bølling Sø 11 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6640
+}
+]
+},
+"skane-kullaberg": {
+"checked": 80,
+"removed": [
+{
+"id": "s6d5920df72",
+"n": "Dalby – bossen 17 km",
+"why": "militair terrein",
+"m": 579
+},
+{
+"id": "s35695f8102",
+"n": "Södra Sandby – Rökepipan 34 km",
+"why": "militair terrein",
+"m": 11735
+},
+{
+"id": "s8c831a9a07",
+"n": "Hofterup – Saxtorpssjöarna 40 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2951
+},
+{
+"id": "s2815d0faf5",
+"n": "Hässleholm – bossen 8 km",
+"why": "minder dan 70% onverhard",
+"m": 68
+},
+{
+"id": "s596e3ae8cf",
+"n": "Helsingborg – Görslövsån 50 km",
+"why": "minder dan 70% onverhard",
+"m": 52
+}
+]
+},
+"soomaa": {
+"checked": 1,
+"removed": []
+},
+"stockholm-tyreso": {
+"checked": 42,
+"removed": [
+{
+"id": "sde6abc6380",
+"n": "Norrudden – Transjön 15 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 946
+},
+{
+"id": "s1cf8378b3e",
+"n": "Västerhaninge – Öran 17 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 348
+},
+{
+"id": "sde0dd7492c",
+"n": "Vidja – Öran 19 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 6260
+},
+{
+"id": "see94cc222a",
+"n": "Jordbro – Trehörningen 27 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 5569
+},
+{
+"id": "s88c7563ce9",
+"n": "Vidja – Orlången 43 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 7819
+},
+{
+"id": "sca86ca0d2a",
+"n": "Huddinge – Långsjön 57 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 5753
+},
+{
+"id": "sa68a6bc234",
+"n": "Svartbäcken – Albysjön 59 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1321
+},
+{
+"id": "s9572fc4758",
+"n": "Huddinge – Järlasjön 75 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3494
+},
+{
+"id": "sb47e65ac6b",
+"n": "Drevviksstrand – Drevviken 80 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3141
+},
+{
+"id": "s70c9ff7b49",
+"n": "Västerhaninge – Gömmaren 94 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2393
+},
+{
+"id": "s232405abcf",
+"n": "Saltsjöbaden – Öringesjön 97 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2609
+},
+{
+"id": "sf933c00317",
+"n": "Huddinge – bossen 22 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
+},
+"valle-d-aosta-cervino": {
+"checked": 17,
+"removed": [
+{
+"id": "s74714bd183",
+"n": "Maen – Torrente Marmore 23 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3180
+},
+{
+"id": "sce1c93c0ef",
+"n": "Vaéton – Torrente Petit-Monde 20 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3480
+},
+{
+"id": "s7867521dae",
+"n": "Alpe Perreres – Torrente Marmore 38 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6440
+},
+{
+"id": "s65a7c10ff7",
+"n": "Maen – Torrent de Saint-Barthélemy 69 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9280
+},
+{
+"id": "s7354254017",
+"n": "Lillaz – Torrente Evancon 79 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 10900
+},
+{
+"id": "s5944de9093",
+"n": "Vaéton – Torrente Évançon 83 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8060
+}
+]
+},
+"hengill-reykjavik": {
+"checked": 29,
+"removed": []
+},
+"landmannalaugar": {
+"checked": 5,
+"removed": []
+},
+"saariselka": {
+"checked": 30,
+"removed": [
+{
+"id": "s73feaf1e08",
+"n": "Glass Igloo Cabin 29 – Kakslauttanen 32 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 15700
+},
+{
+"id": "s668fe6492a",
+"n": "Vellinsärpimä – Luttojoki 69 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 30020
+}
+]
+},
+"amalfi-sorrento": {
+"checked": 10,
+"removed": [
+{
+"id": "s8a8716514d",
+"n": "Positano – Rio Canneto 40 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7140
+},
+{
+"id": "se57ab7386c",
+"n": "Positano – Porta 23 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 4520
+},
+{
+"id": "s5e08b9f649",
+"n": "Agerola – Penise 7 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 1740
+},
+{
+"id": "s0a345c9d6d",
+"n": "Agerola – Rio Canneto 16 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3780
+},
+{
+"id": "s31b7efb241",
+"n": "Vico Equense – Rivo D'arco 46 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8580
+},
+{
+"id": "s0778869e5d",
+"n": "Pucara – Reginna Major 103 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 10500
+}
+]
+},
+"dachstein-schladming": {
+"checked": 22,
+"removed": [
+{
+"id": "s71bbf57797",
+"n": "Rohrmoos – Grubbach 19 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3800
+},
+{
+"id": "s0b9ae06d1d",
+"n": "Assach – Gradenbach 55 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 10500
+},
+{
+"id": "s062d6235dc",
+"n": "Weißenbach – Gradenbach 56 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17820
+},
+{
+"id": "secc1e4cb52",
+"n": "Vorberg – Schildlehenbach 64 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 14140
+},
+{
+"id": "s8f5528e643",
+"n": "Assach – Gradenbach 78 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 19220
+},
+{
+"id": "sd7478a96df",
+"n": "Ramsau am Dachstein – Enns 79 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 15560
+},
+{
+"id": "sc215dc7b58",
+"n": "Weißenbach – Hauserbach 80 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 20480
+},
+{
+"id": "sbd306ab4f7",
+"n": "Michaelerberg – Enns 101 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 16820
+}
+]
+},
+"dolomieten-oost": {
+"checked": 41,
+"removed": [
+{
+"id": "s00f6a76fb9",
+"n": "San Nicolò di Comelico – Torrente Molinà 106 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7780
+}
+]
+},
+"gargano": {
+"checked": 13,
+"removed": [
+{
+"id": "sbc79b1eae6",
+"n": "Mattinata – Piscina 22 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7120
+}
+]
+},
+"madonie-sicilie": {
+"checked": 8,
+"removed": []
+},
+"majella": {
+"checked": 19,
+"removed": [
+{
+"id": "s52dc02539c",
+"n": "Pacentro – bossen 10 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "sdd9d70ed5e",
+"n": "Rapino – Foro 41 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17480
+},
+{
+"id": "s0066cf1f97",
+"n": "Roccamorice – Foro 57 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 15340
+},
+{
+"id": "s3139f56316",
+"n": "Caramanico Terme – Orfento 58 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6060
+},
+{
+"id": "s14b5b1b960",
+"n": "Pennapiedimonte – Orfento 74 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 26140
+},
+{
+"id": "s7d7d3a25d2",
+"n": "Sant'Eufemia a Maiella – Orfento 76 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 24400
+},
+{
+"id": "s702367f320",
+"n": "Lama dei Peligni – Orfento 98 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 30460
+},
+{
+"id": "s9db71d71af",
+"n": "Lama dei Peligni – Fosso del Bruno 102 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 39020
+},
+{
+"id": "s07604df98d",
+"n": "Pacentro – Fiume Orta 103 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 21180
+}
+]
+},
+"otztal": {
+"checked": 28,
+"removed": [
+{
+"id": "s08b09d9b54",
+"n": "Sölden – Geiersbach 11 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 1360
+},
+{
+"id": "sede2cd005a",
+"n": "Zwieselstein – Gurgler Ache 31 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7700
+},
+{
+"id": "s7342e7538e",
+"n": "Obergurgl – Gurgler Ache 50 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 22200
+}
+]
+},
+"val-grande-ossola": {
+"checked": 49,
+"removed": [
+{
+"id": "sc8e9e08bbc",
+"n": "Cicogna – Rio Pogallo 17 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 644
+},
+{
+"id": "s8a5c80632a",
+"n": "Cambiasca – Rio Pianezzoli 50 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1419
+},
+{
+"id": "s17fec4ba21",
+"n": "Malesco – Torrente Loana 81 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 487
+},
+{
+"id": "s6da6115301",
+"n": "Cicogna – Rio Val Gabbio 97 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 500
+},
+{
+"id": "s67a579e4e1",
+"n": "Druogno – Rio Pianezzoli 97 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3667
+},
+{
+"id": "s6ced17fd2a",
+"n": "Mergozzo – Rio Pogallo 98 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1957
+},
+{
+"id": "s2c7380914e",
+"n": "Crevoladossola – Bogna 17 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3680
+},
+{
+"id": "s08eaaf3166",
+"n": "Dissimo – Rio degli Orti 20 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 4060
+},
+{
+"id": "s1196faab4b",
+"n": "Cambiasca – Torrente San Giovanni 24 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3500
+},
+{
+"id": "s5937807315",
+"n": "Alpe Cortemezzo – Rio Bagnone 26 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7660
+},
+{
+"id": "sa00438aa3c",
+"n": "Beura – Rio Val Gabbio 38 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 4160
+},
+{
+"id": "sc212edb71c",
+"n": "Varzo – Diveria 42 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 4420
+},
+{
+"id": "s3a2067adf1",
+"n": "Premosello-Chiovenda – Val Fredda 44 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9620
+},
+{
+"id": "s690bbebea9",
+"n": "Orasso – Rio Pianezzoli 55 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3540
+},
+{
+"id": "s553b5bd89b",
+"n": "Malesco – Rio Pogallo 55 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9160
+},
+{
+"id": "s3c45fbad96",
+"n": "Finero – Rio del Basso 62 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 14240
+},
+{
+"id": "se7b2d3da55",
+"n": "Pieve Vergonte – Rio Colma 73 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12540
+},
+{
+"id": "sa1b8057997",
+"n": "Arizzano – Rio Ballona 76 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 15200
+},
+{
+"id": "s88e5df00e0",
+"n": "Aurano – Rio Pogallo 81 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 14700
+},
+{
+"id": "sb8cc893f2f",
+"n": "Trontano – Toce 81 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11660
+},
+{
+"id": "sb62040c385",
+"n": "Crevoladossola – Toce 83 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 19020
+},
+{
+"id": "se3dbf74958",
+"n": "Toceno – Rio Pianezzoli 93 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17140
+},
+{
+"id": "sb96620afec",
+"n": "Cuzzago – Toce 94 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 14220
+},
+{
+"id": "s4e91d74aef",
+"n": "Cossogno – Rio Val Gabbio 101 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17980
+},
+{
+"id": "se6df5ca966",
+"n": "Trontano – Toce 105 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 16040
+},
+{
+"id": "s94f220f492",
+"n": "Beura – Toce 107 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 19440
+},
+{
+"id": "se0a24fcdc7",
+"n": "Alpe Cortemezzo – Rio Pianezzoli 107 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17080
+}
+]
+},
+"wachau-dunkelsteinerwald": {
+"checked": 20,
+"removed": [
+{
+"id": "sadbbd693f2",
+"n": "Schönbühel an der Donau – Rossbach 10 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 260
+}
+]
+},
+"zillertal-tux": {
+"checked": 24,
+"removed": [
+{
+"id": "s30025a4800",
+"n": "Ochsenbrandalm – Grafennsbach 44 km",
+"why": "militair terrein",
+"m": 3514
+},
+{
+"id": "se704cb0d97",
+"n": "Madseit – Tuxbach 52 km",
+"why": "militair terrein",
+"m": 16718
+},
+{
+"id": "se3260c5391",
+"n": "Ochsenbrandalm – Voldertalbach 55 km",
+"why": "militair terrein",
+"m": 12599
+},
+{
+"id": "sa127f4d3d3",
+"n": "Wattenberg – Tuxbach 101 km",
+"why": "militair terrein",
+"m": 4234
+},
+{
+"id": "s4aa245794b",
+"n": "Ramsau im Zillertal – Ziller 108 km",
+"why": "militair terrein",
+"m": 7161
+},
+{
+"id": "s4142183f68",
+"n": "Finkenberg – Zemmbach 53 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9220
+},
+{
+"id": "sc85b9405f8",
+"n": "Zellbergeben – Ziller 58 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13960
+},
+{
+"id": "s62b894a3ce",
+"n": "Lanersbach – Zemmbach 77 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9740
+},
+{
+"id": "s5d563b72b8",
+"n": "Ginzling – Stilluppbach 95 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 19480
+},
+{
+"id": "se877346688",
+"n": "Schwendau – Stilluppbach 106 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 23660
+}
+]
+},
+"brabantse-bossen-kempen": {
+"checked": 58,
+"removed": [
+{
+"id": "sb4dc7bbadc",
+"n": "Oost West en Middelbeers – Kleine Beerze 8 km",
+"why": "militair terrein",
+"m": 798
+},
+{
+"id": "s1876cd9f06",
+"n": "Oirschot – Kleine Beerze 21 km",
+"why": "militair terrein",
+"m": 7553
+},
+{
+"id": "s06de863e53",
+"n": "Best – Bruggenrijt 31 km",
+"why": "militair terrein",
+"m": 9182
+},
+{
+"id": "s2d94a65e04",
+"n": "Wintelre – Kleine Beerze 33 km",
+"why": "militair terrein",
+"m": 6420
+},
+{
+"id": "s2ab1b388f2",
+"n": "Oirschot – Reusel 76 km",
+"why": "militair terrein",
+"m": 2605
+},
+{
+"id": "s8f164f64f8",
+"n": "Goirle – Reusel 78 km",
+"why": "militair terrein",
+"m": 3156
+},
+{
+"id": "sbce7785de0",
+"n": "Best – Reusel 79 km",
+"why": "militair terrein",
+"m": 3387
+},
+{
+"id": "s491d68f5c9",
+"n": "Eindhoven – Kleine Beerze 97 km",
+"why": "militair terrein",
+"m": 7160
+},
+{
+"id": "sb88da5b3f4",
+"n": "Boxtel – Beerze 103 km",
+"why": "militair terrein",
+"m": 3118
+},
+{
+"id": "sea78ed64f6",
+"n": "Nederwetten – Dommel 104 km",
+"why": "militair terrein",
+"m": 2602
+},
+{
+"id": "sdb4e3640f6",
+"n": "Eerde – Dommel 108 km",
+"why": "militair terrein",
+"m": 3116
+},
+{
+"id": "s07af490eed",
+"n": "Liempde – Dommel 76 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
+},
+"drenthe": {
+"checked": 80,
+"removed": [
+{
+"id": "sbf280e258a",
+"n": "Darp – bossen 8 km",
+"why": "militair terrein",
+"m": 3749
+},
+{
+"id": "s776ba9b6a4",
+"n": "Darp – bossen 8 km (2)",
+"why": "militair terrein",
+"m": 1919
+},
+{
+"id": "s7bcdddd9a1",
+"n": "Darp – bossen 10 km",
+"why": "militair terrein",
+"m": 1738
+},
+{
+"id": "s999c72537c",
+"n": "Uffelte – bossen 11 km",
+"why": "militair terrein",
+"m": 1547
+},
+{
+"id": "s8bf3283fb3",
+"n": "Kallenkote – Zekte 44 km",
+"why": "militair terrein",
+"m": 4179
+},
+{
+"id": "sbb1926bfc7",
+"n": "Uffelte – Zekte 46 km",
+"why": "militair terrein",
+"m": 513
+},
+{
+"id": "se1100d8eb7",
+"n": "Hooghalen – Baggelhuizerplas 57 km",
+"why": "militair terrein",
+"m": 4348
+},
+{
+"id": "s4d27e900bb",
+"n": "Rolde – Anloërdiepje 58 km",
+"why": "militair terrein",
+"m": 1921
+},
+{
+"id": "se8dfe2b2c8",
+"n": "Huis ter Heide – Baggelhuizerplas 72 km",
+"why": "militair terrein",
+"m": 1901
+},
+{
+"id": "sfb469a1b15",
+"n": "Hooghalen – Anloërdiepje 78 km",
+"why": "militair terrein",
+"m": 3625
+},
+{
+"id": "s788135b698",
+"n": "Huis ter Heide – Baggelhuizerplas 95 km",
+"why": "militair terrein",
+"m": 3138
+},
+{
+"id": "sa6a703d9d8",
+"n": "Assen – Bosbeek 106 km",
+"why": "militair terrein",
+"m": 3042
+},
+{
+"id": "s53e9505d97",
+"n": "Drouwen – Hunze 55 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 25280
+},
+{
+"id": "s82b3db1ea9",
+"n": "Schipborg – Hunze 56 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 28040
+},
+{
+"id": "s972c5bef3a",
+"n": "Eext – Hunze 78 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 26520
+},
+{
+"id": "s413f549bca",
+"n": "Eext – Zeilplas Langebosch 89 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 35300
+},
+{
+"id": "s6a3de6f350",
+"n": "Rolde – Hunze 99 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 31160
+},
+{
+"id": "s2216b2abac",
+"n": "Loon – Zeilplas Langebosch 102 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 33600
+},
+{
+"id": "sbe362318e0",
+"n": "Borger – Hunze 108 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 25940
+}
+]
+},
+"duinen-noord-holland": {
+"checked": 20,
+"removed": [
+{
+"id": "s9a5d0220c0",
+"n": "Aerdenhout – Noordooster Kanaal 10 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
+},
+"groesbeek-mookerheide": {
+"checked": 11,
+"removed": []
+},
+"hageland": {
+"checked": 31,
+"removed": [
+{
+"id": "saac5239f54",
+"n": "Heikant – Demer 44 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 14240
+}
+]
+},
+"hoge-kempen": {
+"checked": 38,
+"removed": [
+{
+"id": "s2b855ae49b",
+"n": "As – Dorpsbeek 42 km",
+"why": "militair terrein",
+"m": 584
+},
+{
+"id": "s48b3e05682",
+"n": "Genk – Stiemerbeek 44 km",
+"why": "militair terrein",
+"m": 190
+},
+{
+"id": "sc79fe13e9a",
+"n": "Genk – Zusterkloosterbeek 58 km",
+"why": "militair terrein",
+"m": 1176
+},
+{
+"id": "s70d7c10469",
+"n": "Genk – Dorpsbeek 74 km",
+"why": "militair terrein",
+"m": 1156
+},
+{
+"id": "s00991fac53",
+"n": "Meeuwen – Kaatsbeek 78 km",
+"why": "militair terrein",
+"m": 3901
+},
+{
+"id": "sfbe9ddf58b",
+"n": "Genk – Mienbeek 81 km",
+"why": "militair terrein",
+"m": 7426
+},
+{
+"id": "s28a687935f",
+"n": "Leut – Zanderbeek 94 km",
+"why": "militair terrein",
+"m": 2934
+},
+{
+"id": "sae3c073728",
+"n": "Zutendaal – Zuid-Willemsvaart 96 km",
+"why": "militair terrein",
+"m": 5844
+},
+{
+"id": "s1303feb894",
+"n": "Meers – Dorpsbeek 96 km",
+"why": "militair terrein",
+"m": 3303
+},
+{
+"id": "sb6734e699d",
+"n": "Neeroeteren – Dorpsbeek 99 km",
+"why": "militair terrein",
+"m": 945
+},
+{
+"id": "s0e932fc71b",
+"n": "Dilsen – Dorpsbeek 106 km",
+"why": "militair terrein",
+"m": 499
+},
+{
+"id": "s124186423f",
+"n": "Maasmechelen – bossen 14 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
+},
+"hoge-venen-eifel": {
+"checked": 18,
+"removed": [
+{
+"id": "s0079a5351e",
+"n": "Longfaye – Hoëgne 42 km",
+"why": "militair terrein",
+"m": 1020
+},
+{
+"id": "sbf3e778c74",
+"n": "Monschau – Rur 43 km",
+"why": "militair terrein",
+"m": 2918
+},
+{
+"id": "s62cd17aa57",
+"n": "Hestreux – Tiefenbach 99 km",
+"why": "militair terrein",
+"m": 2917
+}
+]
+},
+"kempen-meinweg": {
+"checked": 50,
+"removed": [
+{
+"id": "seca2216c22",
+"n": "Boekend – Kraaielse Beek 23 km",
+"why": "militair terrein",
+"m": 1224
+},
+{
+"id": "s7fd9357326",
+"n": "Venekoten – Hariksee 46 km",
+"why": "militair terrein",
+"m": 117
+},
+{
+"id": "s9b2ff60a72",
+"n": "Wassenberg – Rothenbach 50 km",
+"why": "militair terrein",
+"m": 146
+},
+{
+"id": "s57a5db58b6",
+"n": "Roggel – Kanaal van Deurne 103 km",
+"why": "militair terrein",
+"m": 1560
+}
+]
+},
+"noorderkempen": {
+"checked": 52,
+"removed": [
+{
+"id": "s42fd795c67",
+"n": "Maria-ter-Heide – Antitankgracht 10 km",
+"why": "militair terrein",
+"m": 983
+},
+{
+"id": "sb986ecb8e6",
+"n": "Wuustwezel – Kleine Aa of Weerijsbeek 16 km",
+"why": "militair terrein",
+"m": 3574
+},
+{
+"id": "sce30db62ff",
+"n": "Gooreind – Kleine Aa of Weerijsbeek 25 km",
+"why": "militair terrein",
+"m": 1474
+},
+{
+"id": "sed7969d549",
+"n": "Heide – Roelands Venloopke 27 km",
+"why": "militair terrein",
+"m": 6106
+},
+{
+"id": "sffa3af1305",
+"n": "Kapellen – Middelwatergang 41 km",
+"why": "militair terrein",
+"m": 1895
+},
+{
+"id": "s0a6b9609f1",
+"n": "Brasschaat – Schoor 44 km",
+"why": "militair terrein",
+"m": 7203
+},
+{
+"id": "s9b24aaacca",
+"n": "Wildert – Middelwatergang 50 km",
+"why": "militair terrein",
+"m": 2646
+},
+{
+"id": "se3f5e61702",
+"n": "Heide – Middelwatergang 53 km",
+"why": "militair terrein",
+"m": 1233
+},
+{
+"id": "s2adffdb2c7",
+"n": "Maria-ter-Heide – Middelwatergang 59 km",
+"why": "militair terrein",
+"m": 5184
+},
+{
+"id": "s105395553f",
+"n": "Hapert – Reusel 72 km",
+"why": "militair terrein",
+"m": 4429
+},
+{
+"id": "sa3ec22016d",
+"n": "Reusel – Kleine Beerze 72 km",
+"why": "militair terrein",
+"m": 7111
+},
+{
+"id": "sa557da0a5b",
+"n": "Wuustwezel – Antitankgracht 77 km",
+"why": "militair terrein",
+"m": 11850
+},
+{
+"id": "s5f41e657b9",
+"n": "De Vrij – Kleine Beerze 85 km",
+"why": "militair terrein",
+"m": 4427
+},
+{
+"id": "sc427c7064a",
+"n": "Retie – Kleine Beerze 102 km",
+"why": "militair terrein",
+"m": 5513
+},
+{
+"id": "s45e64d4c1c",
+"n": "Sint-Jozef-Rijkevorsel – Merkske 108 km",
+"why": "militair terrein",
+"m": 1062
+}
+]
+},
+"sallandse-heuvelrug": {
+"checked": 18,
+"removed": [
+{
+"id": "s21ee4ae7e7",
+"n": "Rijssen – Midden Regge 10 km",
+"why": "minder dan 70% onverhard",
+"m": 68
+}
+]
+},
+"utrechtse-heuvelrug-gooi": {
+"checked": 80,
+"removed": [
+{
+"id": "s51c88763ed",
+"n": "Doorn – bossen 14 km",
+"why": "militair terrein",
+"m": 268
+},
+{
+"id": "sfd9bb48bee",
+"n": "Doorn – bossen 14 km (2)",
+"why": "militair terrein",
+"m": 299
+},
+{
+"id": "sfd5145b561",
+"n": "Maarn – bossen 21 km",
+"why": "militair terrein",
+"m": 508
+},
+{
+"id": "sa9cd755752",
+"n": "Soest – bossen 24 km",
+"why": "militair terrein",
+"m": 3786
+},
+{
+"id": "s3b56fa17aa",
+"n": "Doorn – bossen 27 km",
+"why": "militair terrein",
+"m": 993
+},
+{
+"id": "s0a8eded22e",
+"n": "Soesterberg – bossen 33 km",
+"why": "militair terrein",
+"m": 5884
+},
+{
+"id": "sb08acafe51",
+"n": "Werkhoven – Kromme Rijn 33 km",
+"why": "militair terrein",
+"m": 470
+},
+{
+"id": "s330f2aa51d",
+"n": "Bosch en Duin – Pijnenburgergrift 35 km",
+"why": "militair terrein",
+"m": 1041
+},
+{
+"id": "s4accfbb4a3",
+"n": "Den Dolder – bossen 40 km",
+"why": "militair terrein",
+"m": 4758
+},
+{
+"id": "s7a337d718c",
+"n": "Doorn – Henschotermeer 43 km",
+"why": "militair terrein",
+"m": 10254
+},
+{
+"id": "se46925644e",
+"n": "Woudenberg – Heigraaf Maarsbergen 53 km",
+"why": "militair terrein",
+"m": 9783
+},
+{
+"id": "s1cfc416a87",
+"n": "Amersfoort – Modderbeek 99 km",
+"why": "militair terrein",
+"m": 492
+},
+{
+"id": "s57a2235cdd",
+"n": "Maarn – Nieuwe Maarnsche Beek 45 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "s5836f0e981",
+"n": "Steenenkamer – Nuldernauw 91 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
+},
+"veluwe": {
+"checked": 100,
+"removed": [
+{
+"id": "sa1da871e28",
+"n": "Ermelo – Staverdense Beek 16 km",
+"why": "militair terrein",
+"m": 3807
+},
+{
+"id": "s926995dbed",
+"n": "Ermelo – Leuvenumse Beek 17 km",
+"why": "militair terrein",
+"m": 1253
+},
+{
+"id": "s0373880502",
+"n": "Ermelo – Molenbeek 21 km",
+"why": "militair terrein",
+"m": 3178
+},
+{
+"id": "s19135ec77c",
+"n": "Wekerom – Grote Valkse beek 26 km",
+"why": "militair terrein",
+"m": 3895
+},
+{
+"id": "sfad34c1984",
+"n": "Otterlo – Valkse beek 27 km",
+"why": "militair terrein",
+"m": 3060
+},
+{
+"id": "s2a20f81101",
+"n": "Hulshorst – Hierdense Beek 31 km",
+"why": "militair terrein",
+"m": 6432
+},
+{
+"id": "scb653d9f9a",
+"n": "Vierhouten – Molenbeek 34 km",
+"why": "militair terrein",
+"m": 3016
+},
+{
+"id": "seb472dafca",
+"n": "Elspeet – Hierdense Beek 39 km",
+"why": "militair terrein",
+"m": 2863
+},
+{
+"id": "s6491f8e1d0",
+"n": "Ede – Molenbeek 40 km",
+"why": "militair terrein",
+"m": 2579
+},
+{
+"id": "se666eb5117",
+"n": "Wekerom – Grote Valkse beek 45 km",
+"why": "militair terrein",
+"m": 3114
+},
+{
+"id": "s7384d225cc",
+"n": "Ede – Paradijsspreng 57 km",
+"why": "militair terrein",
+"m": 1119
+},
+{
+"id": "s8b59af391d",
+"n": "Ugchelen – Kayersbeek 59 km",
+"why": "militair terrein",
+"m": 11539
+},
+{
+"id": "sc40688c40e",
+"n": "Ede – Slijpbeek 68 km",
+"why": "militair terrein",
+"m": 1952
+},
+{
+"id": "s4db37ed7e0",
+"n": "Voorthuizen – Schaffelaarbeek 78 km",
+"why": "militair terrein",
+"m": 785
+},
+{
+"id": "s233574bf7f",
+"n": "Apeldoorn – Koningsbeek 98 km",
+"why": "militair terrein",
+"m": 1232
+},
+{
+"id": "s6e034ad376",
+"n": "Lunteren – Kleine Barneveldse Beek 99 km",
+"why": "militair terrein",
+"m": 1982
+},
+{
+"id": "se864162392",
+"n": "Deelen – Sloot de Maaten 101 km",
+"why": "militair terrein",
+"m": 11614
+},
+{
+"id": "s2729a0c41a",
+"n": "Hulshorst – Nunbeek 101 km",
+"why": "militair terrein",
+"m": 7370
+},
+{
+"id": "s7628096e58",
+"n": "Harderwijk – Geelmolense Sprengen 105 km",
+"why": "militair terrein",
+"m": 1015
+},
+{
+"id": "s232095b583",
+"n": "Ugchelen – Beek op de Paasberg 107 km",
+"why": "militair terrein",
+"m": 6185
+},
+{
+"id": "s1148f7d8c7",
+"n": "Kootwijk – Hierdense Beek 107 km",
+"why": "militair terrein",
+"m": 2070
+},
+{
+"id": "s4c92f456e0",
+"n": "Lieren – Koningsbeek 109 km",
+"why": "militair terrein",
+"m": 633
+}
+]
+},
+"vlaamse-ardennen": {
+"checked": 5,
+"removed": []
+},
+"zonienwoud": {
+"checked": 12,
+"removed": []
+},
+"zuid-limburg-voeren": {
+"checked": 68,
+"removed": []
+},
+"graubunden-davos": {
+"checked": 20,
+"removed": [
+{
+"id": "sad7032925a",
+"n": "Davos Wiesen – Alteinbach 32 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11240
+},
+{
+"id": "s63793ea522",
+"n": "Sertig Dörfli – Landwasser 79 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 23100
+}
+]
+},
+"rupel-rivierenland": {
+"checked": 1,
+"removed": []
+},
+"ahrtal-westerwald": {
+"checked": 30,
+"removed": []
+},
+"appenzell-alpstein": {
+"checked": 6,
+"removed": []
+},
+"bayerischer-wald": {
+"checked": 50,
+"removed": [
+{
+"id": "sf0045bf986",
+"n": "Srní – Vchynicko-Tetovský plavební kanál 56 km",
+"why": "militair terrein",
+"m": 1316
+},
+{
+"id": "s713f9a1d80",
+"n": "Waldhaus – Großer Regen 97 km",
+"why": "militair terrein",
+"m": 1397
+},
+{
+"id": "s4087fdb199",
+"n": "Kirchdorf im Wald – Schwarzer Regen 106 km",
+"why": "militair terrein",
+"m": 1760
+}
+]
+},
+"jura-zwitserland": {
+"checked": 48,
+"removed": [
+{
+"id": "s86a5352d76",
+"n": "Les Geneveys-sur-Coffrane – bergen 12 km",
+"why": "militair terrein",
+"m": 1918
+},
+{
+"id": "s9a27e9f7a8",
+"n": "Cortaillod – Lac de Neuchâtel 52 km",
+"why": "militair terrein",
+"m": 678
+},
+{
+"id": "s908155ffe8",
+"n": "Les Ponts-de-Martel – Quignets 58 km",
+"why": "militair terrein",
+"m": 1133
+},
+{
+"id": "s8a53238657",
+"n": "Fournet-Blancheroche – Cours du Doubs 73 km",
+"why": "militair terrein",
+"m": 760
+}
+]
+},
+"moezel-hunsruck": {
+"checked": 49,
+"removed": [
+{
+"id": "s52a3673e9b",
+"n": "Stipshausen – Kehrbach 14 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 320
+},
+{
+"id": "sb810176c0a",
+"n": "Gonzerath – Dhron 71 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 10020
+},
+{
+"id": "s5d66334768",
+"n": "Niedersohren – Hahnenbach 104 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 19240
+}
+]
+},
+"rhon": {
+"checked": 32,
+"removed": [
+{
+"id": "s552d0a2a1a",
+"n": "Mosbach – Sinn 99 km",
+"why": "militair terrein",
+"m": 10888
+},
+{
+"id": "s130e3ae605",
+"n": "Schönau an der Brend – Sinn 102 km",
+"why": "militair terrein",
+"m": 12702
+},
+{
+"id": "s87f6e56755",
+"n": "Oberweißenbrunn – Sinn 102 km",
+"why": "militair terrein",
+"m": 27516
+},
+{
+"id": "sb91c4be2a8",
+"n": "Oberweißenbrunn – Sinn 21 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5860
+}
+]
+},
+"teutoburgerwald": {
+"checked": 32,
+"removed": [
+{
+"id": "s491bae4fad",
+"n": "Augustdorf – Ölbach 24 km",
+"why": "militair terrein",
+"m": 756
+},
+{
+"id": "sbd7affc358",
+"n": "Schloß Holte-Stukenbrock – Ölbach 29 km",
+"why": "militair terrein",
+"m": 738
+},
+{
+"id": "sb7b5ef4a6b",
+"n": "Billinghausen – Heidenbach 49 km",
+"why": "militair terrein",
+"m": 758
+},
+{
+"id": "s318b500cb2",
+"n": "Lage – Werre 56 km",
+"why": "militair terrein",
+"m": 1301
+},
+{
+"id": "s0a9efebd42",
+"n": "Bad Lippspringe – Furlbach 59 km",
+"why": "militair terrein",
+"m": 8739
+},
+{
+"id": "s47e8c84457",
+"n": "Detmold – Werre 60 km",
+"why": "militair terrein",
+"m": 1418
+},
+{
+"id": "sb8c7518519",
+"n": "Hövelhof – Steinbeke 79 km",
+"why": "militair terrein",
+"m": 1905
+},
+{
+"id": "s4a86dd8e41",
+"n": "Hövelhof – Lippe 100 km",
+"why": "militair terrein",
+"m": 1464
+},
+{
+"id": "s06530d98e9",
+"n": "Lemgo – Laubker Bach 10 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 4400
+}
+]
+},
+"thuringer-wald": {
+"checked": 50,
+"removed": []
+},
+"vierwaldstattermeer": {
+"checked": 24,
+"removed": [
+{
+"id": "sbc07a614bf",
+"n": "Stans – Steinibach 23 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6880
+},
+{
+"id": "sa353cb2ebe",
+"n": "Stans – Mehlbach 26 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5720
+},
+{
+"id": "sd154aefd7a",
+"n": "Beckenried – Vierwaldstättersee 30 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
+},
+"zugspitze-garmisch": {
+"checked": 17,
+"removed": [
+{
+"id": "s9d1c63a145",
+"n": "Klais – Kranzbach 21 km",
+"why": "militair terrein",
+"m": 1900
+},
+{
+"id": "sdb0b141b18",
+"n": "Grainau – Partnach 101 km",
+"why": "militair terrein",
+"m": 1479
+},
+{
+"id": "s1b3a0a8497",
+"n": "Garmisch-Partenkirchen – Partnach 75 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9400
+},
+{
+"id": "sd4002491c2",
+"n": "Ehrwald – Loisach 88 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8240
+}
+]
+},
+"apuseni": {
+"checked": 20,
+"removed": []
+},
+"babia-gora-gorce": {
+"checked": 47,
+"removed": []
+},
+"bieszczady": {
+"checked": 13,
+"removed": []
+},
+"biokovo-makarska": {
+"checked": 7,
+"removed": []
+},
+"elbsandstein-boheems": {
+"checked": 24,
+"removed": [
+{
+"id": "sa4db189214",
+"n": "Mezná – Kamenice 19 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 4720
+},
+{
+"id": "s5676b97a2b",
+"n": "Vysoká Lípa – Křinice 33 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8220
+},
+{
+"id": "sd04217e8df",
+"n": "Krásná Lípa – Křinice 46 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12180
+},
+{
+"id": "s7b1b2748de",
+"n": "Rybniště – Kirnitzsch 94 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17920
+},
+{
+"id": "sa222214d85",
+"n": "Hřensko – Kirnitzsch 103 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 31820
+}
+]
+},
+"karkonosze-szklarska": {
+"checked": 22,
+"removed": []
+},
+"mala-fatra": {
+"checked": 8,
+"removed": []
+},
+"nizke-tatry": {
+"checked": 25,
+"removed": []
+},
+"piatra-craiului-fagaras": {
+"checked": 22,
+"removed": [
+{
+"id": "sf5a84b2f22",
+"n": "Șirnea – Padina Lăncii 8 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2120
+},
+{
+"id": "s50b9e0aa00",
+"n": "Peștera – Valea Spirla 25 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3740
+},
+{
+"id": "sad8b9c6b5e",
+"n": "Ciocanu – Dâmbovița 87 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 23700
+}
+]
+},
+"retezat": {
+"checked": 8,
+"removed": [
+{
+"id": "s042486c725",
+"n": "Campare Poiana Pelegii – Stânișoara 33 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 390
+},
+{
+"id": "s58c513cf8e",
+"n": "Campare Poiana Pelegii – Peleaga 41 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1123
+},
+{
+"id": "s8d7ede4403",
+"n": "Vârful Păpușa – Peleaga 73 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 479
+}
+]
+},
+"sumava": {
+"checked": 48,
+"removed": [
+{
+"id": "sf198516422",
+"n": "Stožec – Blanice 71 km",
+"why": "militair terrein",
+"m": 2462
+}
+]
+},
+"ucka-istrie": {
+"checked": 28,
+"removed": [
+{
+"id": "s680845a64b",
+"n": "Letaj – Boljunčica 45 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13840
+},
+{
+"id": "s85563f918f",
+"n": "Brest pod Učkom – Potok 57 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 25340
+}
+]
+},
+"algarve-monchique": {
+"checked": 13,
+"removed": []
+},
+"arrabida-alentejo": {
+"checked": 13,
+"removed": []
+},
+"kerry": {
+"checked": 2,
+"removed": []
+},
+"madeira-oost": {
+"checked": 8,
+"removed": [
+{
+"id": "s968aa0453b",
+"n": "Camacha – Linha de Água 56 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 18780
+}
+]
+},
+"meteora-pindus": {
+"checked": 13,
+"removed": []
+},
+"pirin-bansko": {
+"checked": 12,
+"removed": [
+{
+"id": "s1fce3f4d27",
+"n": "Rila Hills – Biala reka 52 km",
+"why": "militair terrein",
+"m": 297
+},
+{
+"id": "s80ad5d4ae5",
+"n": "Bansko – Banderitsa 26 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12740
+},
+{
+"id": "s3d6c52dcc0",
+"n": "Bansko – Banderitsa 10 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
+},
+"plitvice-velebit-noord": {
+"checked": 5,
+"removed": []
+},
+"prokletije": {
+"checked": 32,
+"removed": [
+{
+"id": "s3dff734f98",
+"n": "Dobërdol – Hridsko Jezero 24 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2930
+},
+{
+"id": "s84edc9fd63",
+"n": "Dobërdol – Hridsko Jezero 40 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 19892
+},
+{
+"id": "sb2517d7bd8",
+"n": "Dobërdol – Hridsko Jezero 55 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 7581
+},
+{
+"id": "s7e35647dc1",
+"n": "Zabelj – Komaračka 75 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 8377
+},
+{
+"id": "s66cb9217d2",
+"n": "Dobërdol – Komaračka 90 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 9025
+},
+{
+"id": "sbd712c0ece",
+"n": "Gusinje – Komaračka 96 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 11274
+},
+{
+"id": "s723f87b35e",
+"n": "Dolja – Valušnica 19 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7240
+},
+{
+"id": "s9e4666a945",
+"n": "Gusinje – Grlja 43 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17000
+},
+{
+"id": "sf905a812d5",
+"n": "Buni i Jezerce – Liqenjtë e Jezercës 55 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13500
+},
+{
+"id": "sc5dd0dddf7",
+"n": "Zabelj – Visitorsko Jezero 76 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 30440
+},
+{
+"id": "s067299c843",
+"n": "Nikgjonaj (Theth) – Përroi Runicës 89 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 33900
+}
+]
+},
+"slovaaks-paradijs": {
+"checked": 10,
+"removed": []
+},
+"tatra-zakopane": {
+"checked": 4,
+"removed": []
+},
+"zagori": {
+"checked": 5,
+"removed": []
+},
+"borzsony-pilis": {
+"checked": 48,
+"removed": [
+{
+"id": "se3edab046b",
+"n": "Pilisszentkereszt – Kovácsi-patak 12 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3920
+},
+{
+"id": "sbc5994be04",
+"n": "Pilisszentlászló – Bükkös-patak 33 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12360
+},
+{
+"id": "s2834eb02cb",
+"n": "Kismaros – Kemence-patak 74 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5980
+},
+{
+"id": "scf8a21d606",
+"n": "Szob – Nőtincsi Szent István-tó 101 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13780
+}
+]
+},
+"bukk": {
+"checked": 24,
+"removed": [
+{
+"id": "sc7c3fd2c45",
+"n": "Ómassa – bossen 7 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 353
+},
+{
+"id": "s9cca1fe575",
+"n": "Szilvásvárad – bossen 8 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3150
+},
+{
+"id": "s123aaa2678",
+"n": "Szilvásvárad – Szalajka-patak 12 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 7579
+},
+{
+"id": "s032c616bb6",
+"n": "Répáshuta – Hór-patak 13 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3142
+},
+{
+"id": "sfa303d9ef5",
+"n": "Szilvásvárad – Szalajka-patak 16 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 8561
+},
+{
+"id": "s1f6871df1e",
+"n": "Nagyvisnyó – Baróc-patak 16 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2354
+},
+{
+"id": "sb1dd59fde3",
+"n": "Szilvásvárad – Horotna-patak 19 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 10973
+},
+{
+"id": "s9154f13e59",
+"n": "Szilvásvárad – Vöröskő-patak 26 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 9499
+},
+{
+"id": "sb061f8c9e8",
+"n": "Nagyvisnyó – Szalajka-patak 27 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 8899
+},
+{
+"id": "s17b1087d90",
+"n": "Bélapátfalva – Mész-völgyi-patak 27 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3333
+},
+{
+"id": "sb0328721b7",
+"n": "Répáshuta – Hór-patak 28 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 5683
+},
+{
+"id": "s593e15bda0",
+"n": "Ómassa – Garadna-patak 29 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 10306
+},
+{
+"id": "sd10825d74f",
+"n": "Répáshuta – bossen 32 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 8560
+},
+{
+"id": "sa32b757beb",
+"n": "Szilvásvárad – Vörös-kő-patak 34 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 8326
+},
+{
+"id": "s9187d330d9",
+"n": "Bélapátfalva – Szalajka-patak 39 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 7747
+},
+{
+"id": "sbb73e3b1cd",
+"n": "Újmassa – Tardona-patak 41 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 5169
+},
+{
+"id": "s4ad4f40d57",
+"n": "Répáshuta – Vörös-kő-patak 50 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 7704
+},
+{
+"id": "s46b3f354c6",
+"n": "Bükkszentkereszt – Csondró-patak 51 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 9718
+},
+{
+"id": "saae181a744",
+"n": "Bükkszentkereszt – Szána-patak 86 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 11832
+},
+{
+"id": "s8e003ba70b",
+"n": "Kisgyőr – Vörös-kő-patak 91 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 13109
+}
+]
+},
+"lovcen-orjen": {
+"checked": 2,
+"removed": []
+},
+"mavrovo": {
+"checked": 2,
+"removed": []
+},
+"pelion": {
+"checked": 7,
+"removed": []
+},
+"sutjeska-maglic": {
+"checked": 9,
+"removed": []
+},
+"tara-servie": {
+"checked": 19,
+"removed": []
+}
+}

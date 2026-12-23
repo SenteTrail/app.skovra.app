@@ -1,0 +1,182 @@
+# Elke regel: een tekst die in index.html MOET staan. Alleen toevoegen, nooit weghalen zonder akkoord van Jonah.
+# Zo kan een release nooit stilletjes een eerder gebouwde functie wegnemen.
+class="wm"|woordmerk op opstartscherm (v67/v68)
+"sentetrail.com", "sentetrail.be"|oude app-adressen blijven de volledige app draaien na de naamswissel
+trail.sente.recs|opnames houden hun opslagsleutel, ook na de naamswissel
+id="v-plan"|routeplanner
+id="pm-draw"|zelf tekenen
+id="pm-disc"|automatische lussen
+function deSpur|geen heen-en-terugstukjes (v74)
+function pendLeg|terug/opnieuw robuust (v74)
+id="pundo"|knop terug
+id="predo"|knop opnieuw
+function openShareD|delen naar verhalen (v71)
+data-f="ov"|deelafbeelding over je foto
+id="lgrab"|lagenmenu als sheet (v70)
+id="chippaths"|paden in kleur
+function pathStyle|padenlaag
+function matchQ|zoeken op plaats/regio (v65)
+id="chiprace"|wedstrijden
+STRAVA_IMPORT|Strava-instelling (v73)
+Powered by Strava|Strava-merkregels (v72)
+id="offarea"|offline gebied
+function ml3d|3D-kaart
+id="v-rec"|opnemen
+function startHere|start op eigen locatie (v68)
+user-scalable=no|geen pagina-zoom (v68)
+id="poich"|puntenfilter
+function deSpur|spurs
+const mapReady|opstartscherm tot kaart scherp is (v75)
+Limone Piemonte – Via del Sale|geïmporteerde motorstukken (v75)
+function poiChips|puntenfilter in lagenmenu
+<b>Punten op de kaart</b>|kop puntenfilter
+function toastSpot
+function mapPoiSheet
+class="cempty"
+function parseFit
+function watchImportSheet
+const TROF=
+id="cloops"
+function loopsAt
+"Kullamannen by UTMB"
+class="avc-box"
+const GO={
+data-go="photo"
+data-go="lvl:
+function loopStartSpur
+id="pgen2"
+function locOnb
+function locHelp
+function supportSheet|AI-klantenservice chat (v82)
+function supDelete|account verwijderen (AVG)
+function supExport|gegevens downloaden (AVG)
+id="suphelp"|knop Hulp nodig in profiel
+function sugLoad|Sente-suggesties: offroad-lussen uit OSM (sug.json)
+data-src="sug"|filterchip Suggesties
+data-src="chk"|filterchip Gecheckt door Sente
+function sugSafety|veiligheidsblok bij suggesties
+function sugSet|oprichter checkt of verbergt suggesties
+credits:()=>
+function alertsFor
+function navAlerts
+id="sosn"
+function sugEnsure|Sente-suggesties per regio in Europa, lui geladen (sug/index.json)
+function trackIds
+function lvlOnb
+function ml3dGuard
+function wayInfo
+function srfShow
+function planSurfSheet
+id="sugbox"
+function runMatch
+function checkAsk
+function placeAll
+function raceDodge
+const DOMAIN_LIVE=
+Overal in Europa.
+function mlClusters0
+.topbar .chips>*{pointer-events:auto}
+function trkColors
+function placeAll(items){const mw
+const LOWMEM=
+maxTileCacheSize:LOWMEM
+id="wsave"
+const glue=x=>
+const DOMAIN_LIVE=true
+overpass.kumi.systems
+return/^grade[2-5]$/.test(tt)?"single":"verhard"|voetpaden en fietspaden zonder ondergrond tellen als verhard (nu in wayCls, bewaakt door eletest.js)
+const LANGN=
+window.trWalk|app vertaald (NL/FR/EN/DE)
+function runNew(|ieuw pad na elke loop
+async function shBg(|reliëfkaart op deelkaart
+function premSheet(|Premium-scherm (proef, pioniers, prijzen)
+function codeRedeem(|club- en influencercodes
+const labTag=|routelabels club/maker
+const NATIVE=|app-versie (Capacitor) achtergrond-gps en inloggen via systeembrowser
+async function oauthGo(|inloggen in de app via systeembrowser
+function navTurns(|afslagen in navigatie
+function say(|gesproken aanwijzingen
+const rcol=r=>TRC[|eigen kleur per route op de kaart
+function chkBox(|routes checken op routepagina
+function recResumeCheck(|onderbroken opname verder zetten
+function qRoutes(|zoeken: beste routematch eerst, dan dichtbij (review v112)
+function listMore(|Ontdek-lijst in stukken van 40, rest bij scrollen (snel op trage telefoons)
+show.s||(show.s={})|scrollpositie per scherm onthouden, tab opnieuw tikken = naar boven
+startHere(gpsPos||p)|kaart start op je locatie, ook als de gps sneller is dan de kaart
+#v-plan.pemp|planner zonder stippelrand (klassebotsing .emp)
+class="plx"|plannerbalk: "Lus 1 van 3" open, samenvatting op 2 regels dicht
+window.I18A=|routenamen als geheel vertaald (vallée de l'Ourthe, Ourthe hills)
+window.DLC=|datums en getallen in de taal van de gebruiker
+const tmin=|looptijd op eigen tempo (alle tijden via tmin)
+function paceSheet(|Jouw tempo: automatisch uit loopjes of zelf instellen
+function paceOnb(|tempovraag bij eerste kennismaking
+function paceAdd(|loopjes uit GPX/FIT tellen mee voor tempo
+function paceNudge(|af en toe één vraag voor het loopprofiel op de routepagina
+function paceStart(|loopprofiel: trailtijd, baantijd, weekvolume, VO2max
+function dLoad(|planner toont duidelijk dat hij zoekt
+async function healthSync(|loopjes uit Apple Health en Health Connect voor je tempo (store-app)
+function eleCalc(|één hoogteberekening overal (planner, routepagina, GPX, horloge)
+async function demSet(|planner gebruikt het open terreinmodel voor hoogte
+function wayCls(|ondergrond juist ingedeeld (unpaved telt als onverhard)
+raceLoad=()=>|officiële wedstrijdparcoursen (GPX van de organisator) laden
+function raceInfo|wedstrijdparcours: naam wedstrijd, editie, bron, privéterrein-waarschuwing
+function raceCourses|wedstrijdfiche toont de parcoursen van die wedstrijd
+srct race|label "🏁 Officieel parcours · wedstrijd" op kaartjes en routepagina
+async function healthSync(|loopjes uit Apple Health en Health Connect voor je tempo (store-app)
+window.__t80={loopFix|lus vanaf je locatie start en eindigt op je locatie (starttest)
+clShut=m=>|seizoenssluitingen (cl): route buiten het seizoen verborgen, in het seizoen waarschuwing
+function evSheet(|meldingen: activiteitenlijst voor de oprichter, volgers voor iedereen
+function ideaSheet(|knop Idee of suggestie (tabel ideas)
+function runStats(|statistieken per loop: klimmen, afdalingen, tempo per helling, hellingtempo, per km, hartslag
+async function runSheet(|elke loop opent zijn statistieken (opname, bestand, account, enkel route)
+async function runSurf(|tempo per ondergrond en bergpadgraad onder je eigen spoor
+function actAdd(|loopjes toevoegen uit GPX, FIT of het Strava-archief (zip), enkel op dit toestel
+[data-cr],.rcard[data-rec]|elk loopje in elke lijst is aantikbaar (opent runSheet)
+const DEMGAP=[[51.9,5.3,53.6,7.05]|hoogtemeters uit precieze landelijke metingen (demSet), met terugval op AWS Terrain Tiles; zelfde methode als recalc_ele.py
+function modSheet(|lopers en publieke routes melden of blokkeren (eis App Store 1.2)
+function appleGo(|inloggen met Apple in de iPhone-app (eis App Store 4.8)
+[data-go=premium],[data-go=code]{display:none|geen prijzen of codes in de store-app (eis App Store 3.1.1)
+function riskGate(
+function alpBadge(
+function mineFix(
+data-offo
+function navStep(|navigatie volgt je km op de route (nooit "Je bent er!" aan de start van een lus)
+function navRec(|loop wordt vanzelf mee opgenomen tijdens het navigeren
+const NAVK="nav.cur"|navigatie gaat verder waar je was als de app sloot
+function idleAsk(|vraag "Loop je nog?" als je vergeet te stoppen
+function ptsEnc(|loopjes compact bewaard, nooit stilletjes gewist
+async function routeWait(|gedeelde links en bewaarde routes uit andere streken openen
+function loopEdit(|gekozen lus aanpassen in Tekenen
+async function planReady(|planner bewaart nooit een half berekende route
+function homeCut(|thuiszone: 500 m rond start en einde blijft privé (account, deelkaart, publieke route)
+async function vidNoGps(|plaats wordt uit video's gewist voor ze online gaan
+const hsAt=|reliëf onder het water, geen grijze blokken in zee
+function pageOut(|profiel van een loper opent en sluit vloeiend, pagina erachter blijft zichtbaar
+function padCore(){|planner rekent op het toestel zelf op de paden uit de kaart (snel, zonder routeserver)
+async function padLoops(|lussen: trail eerst, dan afstand, dan nieuw
+function legSweep(|oude routeaanvragen worden meteen afgebroken
+function loopFit(|lus vult het vrije stuk kaart, ook bij in- en uitklappen
+function nameDodge(|plaatsnamen staan naast de lijn, niet eronder
+async function vecPack(|offline kaart = echte vectorkaart (OpenFreeMap), geen rastertegels van OpenStreetMap
+function vecBlue(|water zichtbaar blauw op de donkere kaart
+const errNl=|foutmeldingen bij inloggen in gewone taal
+const oauthCheck=|alleen loginknoppen die echt werken
+const recKeep=|opname bewaard bij sluiten of herladen
+function planStartUI(|planner toont altijd waar je start, aantikbaar, in Auto en Tekenen
+function startSheet(|start kiezen: mijn locatie, op de kaart of plaats zoeken
+async function labSheet(|tik op een routelabel opent de pagina van club, maker of partner
+const pvOn=()=>PV&&sbProf&&sbProf.founder|voorbeeld voor een partner: alleen de oprichter ziet het
+if(data)codeAfterLogin()|code pas inwisselen als het profiel bestaat (Google-login)
+function vecNav(|duidelijke paden op de donkere kaart (routepagina, navigeren, opnemen), ook offline
+function bgWatch(|één gedeelde achtergrond-gps voor opnemen en navigeren in de store-app
+function recIdleOff(|opnamescherm verlaten zonder te starten zet de gps uit
+function refPos(|zonder locatie: routes en planner in het land van het toestel, niets heet onterecht dichtbij
+BGG.addWatcher(|store-app: gewone locatie via de telefoon zelf, één toestemmingsvraag
+function recGpsOff(|opname gestopt: gps meteen uit, ook met het overzicht open
+function mapPlace(|plaatsnaam van je eigen lus uit de kaart als de zoekdienst niet antwoordt
+function sosSheet(|SOS-knop bij opnemen, navigeren en op de routepagina: 112, plek, sms, noodsignaal
+class="sosf" data-sos|SOS-knop op het opnamescherm
+class="btn sosk" data-sos|SOS-knop tijdens navigeren
+const sosReach=|automatisch verwittigen enkel tonen als de server het echt kan
+function fallDet(|valdetectie: klap, andere houding en daarna stil
+function ecKnown(|noodcontacten ook zonder bereik
