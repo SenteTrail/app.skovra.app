@@ -22,7 +22,7 @@ function smsUrl(ph,msg){const n=ph.map(x=>x.replace(/[^\d+]/g,"")).filter(Boolea
 
 // ---- hoorbaar noodsignaal: het alpiene signaal, zes keer per minuut en dan een minuut pauze ----
 let sirT=null,sirN=0;
-function sirTone(ms=1600){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime,e=t+ms/1000;o.type="square";
+function sirTone(ms=1600){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=="running")actx.resume();const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime,e=t+ms/1000;o.type="square";
   for(let x=t,k=0;x<e;x+=.2,k++)o.frequency.setValueAtTime(k%2?2300:3100,x);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.9,t+.03);g.gain.setValueAtTime(.9,e-.05);g.gain.exponentialRampToValueAtTime(.0001,e);o.connect(g).connect(actx.destination);o.start(t);o.stop(e)}catch{}try{navigator.vibrate?.([400,150,400])}catch{}}
 const sirOn=()=>sirT!==null;
 function sirStep(){if(!sirOn()||Date.now()-sirT<9800)return;sirT=Date.now();if(sirN++%12<6){sirTone();fallBell("Noodsignaal","Open de app om het signaal te stoppen.")}}

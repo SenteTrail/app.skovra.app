@@ -586,6 +586,7 @@ Object.assign(window.I18N,{
 "Je opname loopt door. Tik op de rode knop om terug te gaan.":["Ton enregistrement continue. Touche le bouton rouge pour y revenir.","Your recording keeps going. Tap the red button to go back.","Deine Aufzeichnung läuft weiter. Tippe auf den roten Knopf, um zurückzukehren."],
 "Je opname staat op pauze. Tik op de rode knop om terug te gaan.":["Ton enregistrement est en pause. Touche le bouton rouge pour y revenir.","Your recording is paused. Tap the red button to go back.","Deine Aufzeichnung ist pausiert. Tippe auf den roten Knopf, um zurückzukehren."],
 "Stop eerst je opname, dan kan je navigeren.":["Arrête d'abord ton enregistrement, ensuite tu peux naviguer.","Stop your recording first, then you can navigate.","Beende zuerst deine Aufzeichnung, dann kannst du navigieren."],
+"Je navigeert nog. Tik op Stop om te stoppen.":["La navigation est en cours. Touche Stop pour arrêter.","You are still navigating. Tap Stop to finish.","Die Navigation läuft noch. Tippe auf Stop, um zu beenden."],
 "＋ regio":["＋ région","＋ region","＋ Region"],
 "Je route komt al terug bij je start":["Ton parcours revient déjà au départ","Your route already returns to your start","Deine Route führt schon zum Start zurück"],
 "Tik op de kaart om je lus daarlangs te leiden":["Touche la carte pour y faire passer ta boucle","Tap the map to route your loop through that point","Tippe auf die Karte, um deine Runde dort entlangzuführen"],
