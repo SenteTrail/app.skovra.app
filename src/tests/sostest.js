@@ -72,4 +72,7 @@ const SIM=()=>{let s=1;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,gs=()=>
   const has=await p.evaluate(()=>{const e=document.querySelector('[data-ece="l5"]');if(e)e.click();return!!e});ok(has&&await until(p,()=>document.getElementById('ecn').value==='C'&&document.getElementById('ecp').value==='+32471000000'),'tik op een contact: gegevens staan klaar om aan te vullen');
   await p.evaluate(()=>__sos.user(null));await p.evaluate(()=>{document.getElementById('ece').value='c@example.com';document.querySelector('.sheet.on form').requestSubmit()});
   ok(await until(p,()=>{const L=JSON.parse(localStorage.getItem('trail.ec.local')||'[]');return L.length===1&&L[0].email==='c@example.com'&&L[0].phone==='+32471000000'}),'bewaren vervangt het contact, geen dubbel',await p.evaluate(()=>localStorage.getItem('trail.ec.local')));await close()}
+ // 7. de server kan pas sinds kort mailen: een oud "kan niets" houdt de knop niet tegen
+ {const{p,close}=await open('?remote#opnemen');await p.evaluate(LOG);await p.evaluate(()=>{__sos.caps({sms:false,email:false,t:Date.now()-6e4});__sos.call(async b=>({st:200,ok:true,email:true,sms:false}));document.querySelector('#v-rec .sosf').click()});
+  ok(await until(p,()=>!!document.getElementById('sosgo')),'net aangezette e-mail: de knop verschijnt meteen');await close()}
  await b.close();if(bad){console.log(bad+' fout(en)');process.exit(1)}console.log('SOS en valdetectie ok')})();

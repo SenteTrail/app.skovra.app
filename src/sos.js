@@ -35,7 +35,7 @@ function siren(on){if(on===sirOn())return;if(on){sirN=0;sirT=0;sirStep()}else{si
 let sosCap=store.get("sos.caps",null),sosQ=store.get("sos.q",null),sosBusy=0;if(sosQ&&Date.now()-sosQ.at>72e5){sosQ=null;store.set("sos.q",null)}
 async function sosCall(body,auth){await sbInit();let tok=SB_KEY;if(auth){const {data}=await sb.auth.getSession();tok=data.session&&data.session.access_token;if(!tok)throw Error("login")}
   const c=new AbortController(),t=setTimeout(()=>c.abort(),2e4);try{const r=await fetch(SB_URL+"/functions/v1/safety",{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+tok},body:JSON.stringify(body)});return{st:r.status,...await r.json().catch(()=>({}))}}finally{clearTimeout(t)}}
-async function sosCaps(){if(!SB_ON||!navigator.onLine||!sbUser)return;if(sosCap&&Date.now()-sosCap.t<36e5)return;try{const j=await sosCall({action:"caps"});if(j.ok||j.st===400){sosCap={email:!!(j.ok&&j.email),sms:!!(j.ok&&j.sms),t:Date.now()};store.set("sos.caps",sosCap)}}catch{}}
+async function sosCaps(){if(!SB_ON||!navigator.onLine||!sbUser)return;if(sosCap&&Date.now()-sosCap.t<(sosCap.email||sosCap.sms?36e5:3e4))return; /* "kan niets" niet onthouden: anders ontbreekt de knop tot een uur nadat het wel kan */try{const j=await sosCall({action:"caps"});if(j.ok||j.st===400){sosCap={email:!!(j.ok&&j.email),sms:!!(j.ok&&j.sms),t:Date.now()};store.set("sos.caps",sosCap)}}catch{}}
 setTimeout(()=>{sosCaps();if(sbUser)ecLoad()},9000);
 // welke contacten bereikt de server echt? Sms enkel met landcode, mail enkel met een adres
 const sosReach=L=>!sbUser||!sosCap?[]:L.filter(c=>!String(c.id).startsWith("l")&&(sosCap.sms&&/^\s*(\+|00)/.test(c.phone||"")||sosCap.email&&c.email)).slice(0,5);

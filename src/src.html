@@ -1248,7 +1248,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="161";
+const APPV="162";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -2053,7 +2053,7 @@ function safeCheck(){if(!safe)return;const late=Date.now()>safe.eb;const b=$("rs
 async function followView(tok){const el=document.createElement("div");el.className="sheet on";el.style.alignItems="stretch";el.innerHTML=`<div class="rsum" style="max-width:640px;margin:auto;border-radius:22px"><h2 style="margin:0">Sente · Veilig onderweg</h2><p class="sample" id="fvt">Laden…</p><div id="fvm" style="height:300px;border-radius:14px;overflow:hidden"></div><a class="btn s" href="./" style="text-align:center;text-decoration:none">Open Sente</a></div>`;document.body.appendChild(el);
   try{const res=await fetch(SB_URL+"/functions/v1/safety",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},body:JSON.stringify({action:"view",token:tok})}),j=await res.json();
     if(!j.ok){$("fvt").textContent=j.error||"Niet gevonden";return}const t=j.trip,hm=x=>new Date(x).toLocaleTimeString(window.DLC||"nl-BE",{hour:"2-digit",minute:"2-digit"});
-    $("fvt").innerHTML=`<b>${esc(t.runner_name||"Je contact")}</b> loopt ${esc(t.route_name||"een trailrun")}.<br>Vertrokken ${hm(t.started_at)} · verwacht terug ${hm(t.expected_back)}.<br>${t.sos&&!t.sos.ended?`<b style="color:#e5484d">SOS om ${hm(t.sos.at)}.</b> <span>${t.sos.kind==="val"?"De telefoon merkte een val en kreeg geen reactie.":"Er is hulp gevraagd."}</span> <span>Bel eerst zelf. Geen antwoord? Bel 112.</span>`:t.status==="veilig"?`<b style="color:#3fb950">✓ Veilig terug gemeld.</b>`:t.late||t.status==="alarm"?`<b style="color:#e5484d">Nog niet terug gemeld en later dan verwacht.</b> Probeer te bellen. Geen antwoord en ongerust? Bel 112.`:"Onderweg."}${t.last_seen?`<br><small>Laatst bekende plek om ${hm(t.last_seen)}.</small>`:""}`;
+    $("fvt").innerHTML=`<b>${esc(t.runner_name||"Je contact")}</b> loopt ${esc(t.route_name||"een trailrun")}.<br>${t.sos&&Math.abs(new Date(t.expected_back)-new Date(t.started_at))<6e4?"":`Vertrokken ${hm(t.started_at)} · verwacht terug ${hm(t.expected_back)}.<br>`}${t.sos&&!t.sos.ended?`<b style="color:#e5484d">SOS om ${hm(t.sos.at)}.</b> <span>${t.sos.kind==="val"?"De telefoon merkte een val en kreeg geen reactie.":"Er is hulp gevraagd."}</span> <span>Bel eerst zelf. Geen antwoord? Bel 112.</span>`:t.status==="veilig"?`<b style="color:#3fb950">✓ Veilig terug gemeld.</b>`:t.late||t.status==="alarm"?`<b style="color:#e5484d">Nog niet terug gemeld en later dan verwacht.</b> Probeer te bellen. Geen antwoord en ongerust? Bel 112.`:"Onderweg."}${t.last_seen?`<br><small>Laatst bekende plek om ${hm(t.last_seen)}.</small>`:""}`;
     const m=L.map("fvm",{zoomControl:true,attributionControl:false});topo(m);const r=t.route_id&&R.find(x=>x.id===t.route_id);let b=null;
     if(r){const ln=L.polyline(r.trk.map(p=>[p[0],p[1]]),{color:"#E8743B",weight:4}).addTo(m);b=ln.getBounds()}
     if(t.last_lat){L.circleMarker([t.last_lat,t.last_lon],{radius:9,color:"#fff",weight:3,fillColor:"#4ea3ff",fillOpacity:1}).addTo(m);if(!b)m.setView([t.last_lat,t.last_lon],14);else b.extend([t.last_lat,t.last_lon])}
@@ -2158,13 +2158,14 @@ function srfShow(r,D,trail){const el=location.hash==="#route-"+r.id?$("surf"):nu
   if(trail==null&&D.w&&D.w.s){const s=D.w.s,k=Object.keys(s).filter(x=>x!=="onb").reduce((a,x)=>a+s[x],0);if(k>.05)trail=((s.single||0)+(s.pad||0)+(s.bosweg||0)+(s.grindweg||0))/k}
   const hasSac=D.sac&&Object.keys(D.sac.s).some(k=>+k>=2);
   el.innerHTML=`<div class="row" style="margin-bottom:6px">${trail==null||unkOf(r)?`<b style="font:700 20px 'Space Grotesk',sans-serif;color:var(--mute)">${unkOf(r)?"Ondergrond deels onbekend":"Ondergrond nog onbekend"}</b>`:`<b style="font:800 30px 'Space Grotesk',sans-serif;color:var(--acc)">${Math.round(trail*100)}% onverhard</b>`}</div>${unkOf(r)&&!r.sugid?`<p class="sample" style="margin:0 0 6px">Ondergrond voor ${Math.round(unkOf(r)*100)}% van de route niet bekend</p>`:""}
-   ${srfBar("Soort weg",WT,D.w,"w")}${D.u?srfBar("Ondergrond",ST,D.u,"u"):`<p class="sample" style="margin:8px 0 0;font-size:12px">Ondergrond per stuk laden…</p>`}
+   ${srfBar("Soort weg",WT,D.w,"w")}${D.u?srfBar("Ondergrond",ST,D.u,"u"):`<p class="sample" data-l="laden" style="margin:8px 0 0;font-size:12px">Ondergrond per stuk laden…</p>`}
    ${hasSac?srfBar("Moeilijkheid bergpaden",[1,2,3,4,5,6].map(k=>[String(k),SACN[k],SACC[k]]),D.sac,"sac"):""}
    <p class="sample" style="margin:8px 0 0;font-size:12px">Tik op een soort om ze op de kaart en het profiel te zien.</p>`;
   el.querySelectorAll("[data-hl]").forEach(b=>b.onclick=()=>srfHighlight(r,D,b.dataset.hl))}
 async function overpass(q){
   for(const u of["https://overpass-api.de/api/interpreter","https://overpass.private.coffee/api/interpreter"]){
-    try{const res=await fetch(u,{method:"POST",body:"data="+encodeURIComponent(q)});if(res.ok){const j=await res.json();if(!/runtime error|timed out|out of memory/i.test(j.remark||""))return j;console.warn("overpass",u,j.remark);continue}console.warn("overpass",u,res.status)}catch(e){console.warn("overpass",u,e)}}
+    const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),30e3);// zonder grens bleef "laden" staan als een server niet antwoordt
+    try{const res=await fetch(u,{method:"POST",body:"data="+encodeURIComponent(q),signal:ac.signal});if(res.ok){/* bij drukte antwoordt de server soms met XML: dat is ook "niet gelukt" */let j;try{j=JSON.parse(await res.text())}catch{console.warn("overpass",u,"geen JSON");continue}if(!/runtime error|timed out|out of memory/i.test(j.remark||""))return j;console.warn("overpass",u,j.remark);continue}console.warn("overpass",u,res.status)}catch(e){console.warn("overpass",u,e)}finally{clearTimeout(tm)}}
   throw new Error("overpass");
 }
 // Zelf berekend aandeel onverhard (planner, suggesties): overal hetzelfde getal, ook zonder verbinding
@@ -2174,10 +2175,11 @@ function osmKm(r,d){if(!d||!r.km||r.km.length!==r.trk.length)return d;const km=r
   const poi=(d.poi||[]).map(q=>{let b=1e9,bi=0;r.trk.forEach((p,i)=>{const e=hav(p,[q.lat,q.lon])+Math.abs(km[i]-(q.km||0)*T/raw)*.02;if(e<b){b=e;bi=i}});return{...q,km:at(bi)}}).sort((a,b)=>a.km-b.km);
   const w=(d.w||[]).map(x=>x.i!=null?{...x,a:at(x.i),b:at(x.j)}:x);let ss=d.s;
   if(d.seg&&d.seg.length){ss={};d.seg.forEach(([a,b,c])=>ss[c]=(ss[c]||0)+at(b)-at(a))}return{...d,s:ss,poi,w}}
-async function enrich(r){
+const srfNope=()=>document.querySelectorAll("#surf .sample").forEach(e=>{if(/laden/.test(e.dataset.l||""))e.textContent="Details per ondergrond zijn nu niet bereikbaar."});
+async function enrich(r,again){
   const show=d=>{if(location.hash!=="#route-"+r.id)return;
     const tot=Object.values(d.s).reduce((a,b)=>a+b,0)||1,known=tot-(d.s.onb||0),trail=unpOf(r)!=null?unpOf(r):known>.05?((d.s.single||0)+(d.s.bos||0)+(d.s.grind||0))/known:null;
-    {const D0=srfFromOld(d);srfShow(r,D0,trail);srfLoad(r).then(D=>srfShow(r,D,trail)).catch(()=>{const e=$("surf")?.querySelector(".sample");if(e&&/laden/.test(e.textContent))e.textContent="Details per ondergrond zijn nu niet bereikbaar."})}
+    {const D0=srfFromOld(d);srfShow(r,D0,trail);srfLoad(r).then(D=>srfShow(r,D,trail)).catch(()=>{if(location.hash==="#route-"+r.id)srfNope()})}
     const pk=d.park;$("park").className="";
     $("park").innerHTML=pk?`<a style="color:var(--acc)" href="javascript:void 0" id="pkgo">${esc(pk.name||"Parking")}, <span>${pk.dist<1000?pk.dist+" m":nf(pk.dist/1000)+" km"} van start</span></a><br><a class="sample" style="font-size:12px" href="${/Android/i.test(navigator.userAgent)?`geo:${pk.lat},${pk.lon}?q=${pk.lat},${pk.lon}`:`https://maps.apple.com/?daddr=${pk.lat},${pk.lon}`}" target="_blank" rel="noopener">Rijroute in je Kaarten-app</a>`:"Geen parking op de kaart binnen 800 m";
     if($("pkgo"))$("pkgo").onclick=()=>__fly(pk.lat,pk.lon);
@@ -2197,7 +2199,7 @@ async function enrich(r){
       overpass(`[out:json][timeout:60];way["highway"](around:30,${line});out tags geom;`),
       overpass(`[out:json][timeout:30];(nwr["amenity"="parking"](around:800,${sl},${sn}););out center tags;(nwr["amenity"~"^(drinking_water|water_point|fountain|cafe|restaurant|pub|bar|fast_food|ice_cream)$"](around:300,${line});node["natural"="spring"](around:200,${line});nwr["shop"~"^(bakery|supermarket|convenience|greengrocer|deli)$"](around:300,${line});node["drinking_water"="yes"](around:200,${line}););out center tags;`)]);
     const seen=new Set();j={elements:[...(a.elements||[]),...(b2.elements||[])].filter(e=>{const k=e.type+e.id;if(seen.has(k))return false;seen.add(k);return true})}}
-  catch{if(location.hash==="#route-"+r.id){if(!r.surf)$("surf").innerHTML=`${unpOf(r)!=null&&!unkOf(r)?`<b style="font:800 30px 'Space Grotesk',sans-serif;color:var(--acc)">${Math.round(unpOf(r)*100)}% onverhard</b>`:""}<p class="sample" style="margin:0">De ondergrond is nu niet beschikbaar. Probeer later opnieuw.</p>`;$("park").textContent="Niet geladen";$("water").innerHTML=`<p class="sample" style="margin:0">Waterpunten zijn nu niet beschikbaar. Neem genoeg water mee.</p>`}return}
+  catch{/* nog één keer proberen zolang je op de pagina bent */if(!again&&navigator.onLine)setTimeout(()=>{if(location.hash==="#route-"+r.id)enrich(r,1).then(d=>{if(d){r._osm=d;gear(r)}}).catch(()=>{})},25e3);if(location.hash==="#route-"+r.id){if(r.surf)srfNope();else $("surf").innerHTML=`${unpOf(r)!=null&&!unkOf(r)?`<b style="font:800 30px 'Space Grotesk',sans-serif;color:var(--acc)">${Math.round(unpOf(r)*100)}% onverhard</b>`:""}<p class="sample" style="margin:0">De ondergrond is nu niet beschikbaar. Probeer later opnieuw.</p>`;$("park").textContent="Niet geladen";$("water").innerHTML=`<p class="sample" style="margin:0">Waterpunten zijn nu niet beschikbaar. Neem genoeg water mee.</p>`}return}
   const ways=[],parks=[];
   const pois=[];
   for(const e of j.elements||[]){const t=e.tags||{},k=poiKind(t);if(k){const c=e.center||(e.lat?{lat:e.lat,lon:e.lon}:null);if(c)pois.push({k,lat:c.lat,lon:c.lon,name:t.name||"",t:t.amenity||t.shop||t.natural||"",pot:t.drinking_water,oh:t.opening_hours||""});continue}
@@ -3006,7 +3008,7 @@ function pathSnap(ll){try{const g=pmap._pathGL&&pmap._pathGL.getMaplibreMap();if
   for(const f of fs){const gs=f.geometry.type==="MultiLineString"?f.geometry.coordinates:[f.geometry.coordinates];for(const line of gs)for(let i=1;i<line.length;i++){const a=g.project(line[i-1]),b=g.project(line[i]),dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((pt.x-a.x)*dx+(pt.y-a.y)*dy)/((dx*dx+dy*dy)||1))),x=a.x+t*dx,y=a.y+t*dy,d=(x-pt.x)**2+(y-pt.y)**2-(rank(f)?60:0)*-1;
       if(d<best){best=d;const q=g.unproject([x,y]);bp=[q.lat,q.lng]}}}return bp||ll}catch{return ll}}
 function planOpen(){
-  if(!pmap){pmap=L.map("pmap",{zoomControl:false,attributionControl:false,zoomSnap:.25});pmap._noPoi=1;setTimeout(()=>{if(REMOTE&&navigator.onLine){padTpl().catch(()=>{});brProfile()}},300);pmap.on("moveend",()=>{padWarm();nameDodge()});pmap.on("dragstart",()=>{pmap._mine=1});pmap.getContainer().addEventListener("touchstart",e=>{if(e.touches.length>1)pmap._mine=1},{passive:true});topo(pmap);pathLayer(pmap);setTimeout(()=>meTrack(pmap),0);gpsQuiet=Date.now();gpsStart();
+  if(!pmap){pmap=L.map("pmap",{zoomControl:false,attributionControl:false,zoomSnap:.25});pmap._noPoi=1;setTimeout(()=>{if(REMOTE&&navigator.onLine){padTpl().catch(()=>{});brProfile()}},300);pmap.on("moveend",()=>{padWarm();nameDodge()});pmap.on("dragstart",()=>{pmap._mine=1});pmap.getContainer().addEventListener("touchstart",e=>{if(e.touches.length>1)pmap._mine=1},{passive:true});/* een haperende kaartlaag mag de planner zelf niet tegenhouden */try{topo(pmap);pathLayer(pmap)}catch(e){console.warn("plankaart",e)}setTimeout(()=>meTrack(pmap),0);gpsQuiet=Date.now();gpsStart();
     const far=!gpsPos&&!mapZoomed(),c=refPos();pmap.setView([c[0],c[1]],far?7:Math.max(mapZoomed()?map.getZoom():12,12));
     pmap.on("click",e=>{/* ver uitgezoomd zou één tik kilometers verkeerd zijn: eerst dichterbij */if(pmap.getZoom()<11){pmap.setView(e.latlng,Math.min(13,pmap.getZoom()+3));toast(pmap.getZoom()<11?"Tik nog eens om dichterbij te komen.":"Tik nu op de plek waar je start.");return}if(plan.mode==="disc"){discStart([e.latlng.lat,e.latlng.lng]);return}if(plan.pick&&plan.wp.length){planStartTo(pathSnap([e.latlng.lat,e.latlng.lng]));return}planAdd(pathSnap([e.latlng.lat,e.latlng.lng]))})}
   setTimeout(()=>pmap.invalidateSize(),60);
@@ -3143,7 +3145,7 @@ function revLeg(l){const n=l.pts.length,P=l.pts.slice().reverse().map((q,i)=>{co
 function planReverse(){const p=plan;if(p.wp.length<2){toast("Plan eerst een route");return}planSnap();p.wp.reverse();p.legs=p.legs.slice().reverse().map(revLeg);planMarkers();planDraw();toast("Route omgekeerd")}
 // tik op de lijn = tussenpunt op die plek (daarna verslepen om om te leiden)
 function planLineTap(ll){const p=plan;if(p.mode==="disc")return;if(p.pick){planStartTo(ll);return}let best=1e9,bk=-1;p.legs.forEach((l,k)=>l.pts.forEach(q=>{const d=hav(q,ll);if(d<best){best=d;bk=k}}));if(bk>=0)planInsert(bk,ll)}
-function planTrack(){const out=[];plan.legs.forEach((l,k)=>l.pts.forEach((q,i)=>{if(k&&!i)return;out.push(q)}));return out}
+function planTrack(){const out=[];if(!plan)return out;plan.legs.forEach((l,k)=>l.pts.forEach((q,i)=>{if(k&&!i)return;out.push(q)}));return out}
 function planSurfSheet(){const L2=(plan?.legs||[]).flatMap(l=>l.surf2||[]);if(!L2.length){toast("Teken eerst een route langs de paden");return}
   const ag=k=>{const s={};L2.forEach(x=>{s[x[k]]=(s[x[k]]||0)+x[3]});return{s,seg:[]}},sac=ag(2),hasSac=Object.keys(sac.s).some(k=>+k>=2);
   const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum"><div class="row"><h2 style="margin:0">Ondergrond van je route</h2><button class="pill">Sluiten</button></div>${srfBar("Soort weg",WT,ag(0),"w")}${srfBar("Ondergrond",ST,ag(1),"u")}${hasSac?srfBar("Moeilijkheid bergpaden",[1,2,3,4,5,6].map(k=>[String(k),SACN[k],SACC[k]]),sac,"sac"):""}</div>`;
@@ -3191,7 +3193,7 @@ async function planReady(b){if(!planBusy())return true;const o=b&&b.innerHTML;if
   if(planBusy()){toast("De route is nog niet klaar. Probeer zo opnieuw.");return false}return location.hash==="#plannen"}
 // meters zonder pad (rechte lijnen, aansluiting op je startpunt): eerlijk vermelden op de routepagina
 const planNoPath=()=>{let m=0;plan.legs.forEach(l=>{if(l.off)for(let i=1;i<l.pts.length;i++)m+=hav(l.pts[i-1],l.pts[i])*1000});(plan.mode==="disc"?plan.gaps||[]:[]).forEach(g=>{m+=hav(g[0],g[1])*1000});return Math.round(m)};
-function planSave(){const t=planTrack();if(t.length<2||plan.d<.2){toast("Plan eerst een route van minstens 200 m");return null}
+function planSave(){const t=planTrack();if(t.length<2||plan.d<.2){if(!plan)try{planOpen()}catch(e){console.warn("planner",e)}toast("Plan eerst een route van minstens 200 m");return null}
   const st=t[0],tw=TOWNS.map(([n,lo,la])=>[n,hav(st,[la,lo])]).sort((a,b)=>a[1]-b[1])[0],near=tw&&tw[1]<25?tw[0]:"";
   const nm=`${plan.mode==="disc"?"Nieuwe lus":"Mijn route"}${near?" bij "+near:""} ${nf(plan.d,1)} km`;
   const sf={};plan.legs.forEach(l=>(l.surf||[]).forEach(([c,km])=>sf[c]=+((sf[c]||0)+km).toFixed(3)));
