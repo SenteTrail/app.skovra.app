@@ -318,7 +318,7 @@ nav.tabs button[aria-current=page] svg{filter:drop-shadow(0 0 8px rgba(232,116,5
 #rstrava[hidden],.cws[hidden],.vos[hidden]{display:none!important}
 .vos{display:inline-block;font-weight:700;color:#FC5200;text-decoration:underline;font-size:13px;margin:-2px 0 10px 12px}
 .cws{background:none!important;border:0;padding:0;margin:4px auto 6px;cursor:pointer;display:block}.cws img{height:48px;width:auto;display:block}
-.set>.cws{justify-content:flex-start;padding:10px 14px;background:var(--card)!important}
+.set>.cws{margin:0;justify-content:flex-start;padding:10px 14px;background:var(--card)!important}
 .pwrd{display:block;height:13px;width:auto;margin:2px 0 6px}
 .rcard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);color:inherit;border-radius:16px;padding:10px;margin-bottom:8px}
 .rcard svg{flex:none;width:64px;height:64px;background:#121513;border-radius:12px}
@@ -424,7 +424,7 @@ body.qopen #fab,body.qopen #plnbig,body.qopen #car{display:none!important}
 #lvob .lvo{justify-content:stretch;justify-items:start;text-align:left;width:100%}
 .meh i{background:#E8743B;border-color:#F4EFE6;box-shadow:0 0 0 6px rgba(232,116,59,.25)}.meh svg path{fill:#E8743B}
 #v-plan .pmode button[aria-pressed=true]{color:#1b0f08!important}#ract .rb.go{color:#1b0f08}.rd.rd{color:#1b0f08}.seg2.seg2 button[aria-pressed=true]{color:#1b0f08}
-.rtop .gpsq{display:flex;align-items:flex-end;gap:2px;background:rgba(18,21,19,.92);border:1px solid var(--line);border-radius:999px;padding:9px 10px;height:40px}
+.rtop .gpsq{display:flex;flex:none;white-space:nowrap;align-items:flex-end;gap:2px;background:rgba(18,21,19,.92);border:1px solid var(--line);border-radius:999px;padding:9px 10px;height:40px}
 .gpsq i{width:4px;background:#33433b;border-radius:2px}.gpsq i:nth-child(1){height:8px}.gpsq i:nth-child(2){height:13px}.gpsq i:nth-child(3){height:18px}
 .gpsq.q1 i:nth-child(1),.gpsq.q2 i:nth-child(-n+2),.gpsq.q3 i{background:#3fb950}.gpsq small{font-size:11px;color:var(--mute);margin-left:4px;align-self:center}
 .rctr{position:absolute;right:12px;bottom:calc(var(--rp,330px) + 12px);z-index:600}
@@ -468,7 +468,7 @@ body.qopen #fab,body.qopen #plnbig,body.qopen #car{display:none!important}
 .recfab{position:absolute;right:12px;bottom:calc(130px + var(--sb));z-index:500;background:#e5484d;color:#fff;border:0;border-radius:999px;padding:12px 16px;font-weight:700;display:flex;gap:8px;align-items:center;box-shadow:0 8px 24px #000a}
 .recfab i{width:12px;height:12px;border-radius:50%;background:#fff}
 .nact{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}.nact [hidden]{display:none}#nvoice[aria-pressed=false]{opacity:.6}.nban svg{transition:transform .3s}
-.nact .btn{min-height:46px;font-size:14px}.nrc small::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#e5484d;margin-right:5px}
+.nact .btn{min-height:46px;font-size:14px;white-space:nowrap;padding-left:6px;padding-right:6px}.nrc small::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#e5484d;margin-right:5px}
 .nact .btn.on{background:var(--good);color:#04140b;border-color:var(--good)}
 .nrec{position:absolute;right:12px;bottom:calc(250px + var(--sb));z-index:600;height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--cream);color:#121513;font-weight:700;box-shadow:0 6px 20px #000a}
 .demo{position:absolute;top:calc(98px + var(--st));left:50%;transform:translateX(-50%);z-index:600;background:#000a;color:var(--mute);font-size:12px;padding:4px 10px;border-radius:999px;white-space:nowrap}
@@ -1161,6 +1161,7 @@ function shapeSvg(r,w,h,o={}){
 }
 const revs=r=>myRev[r.id]||[];
 // afstand staat al bij de cijfers: niet nog eens (soms anders afgerond) in de titel
+const ownN=r=>{const n=dispN(r);return r.mine&&window.tr?tr(n):n};// naam van een opname: in de taal van de loper bewaren ("Loop near …")
 const dispN=r=>String(r.n||"").replace(/\s*[·,–-]?\s*\d+(?:[.,]\d+)?\s?km(?: \(\d+\))?$/i,"")||r.n;
 const lvl=r=>`<span class="lvl l${r.l+1}"><i></i>${LV[r.l]} · ${r.loop?"Lus":"A naar B"}${r.mine?" · door jou":""}</span>`;
 function card(r){
@@ -1213,10 +1214,12 @@ const TZP={"Europe/Brussels":[50.4,4.8],"Europe/Amsterdam":[52.1,5.6],"Europe/Lu
 let tzP;const tzPt=()=>{if(tzP===undefined)try{tzP=TZP[Intl.DateTimeFormat().resolvedOptions().timeZone]||null}catch{tzP=null}return tzP};
 const mapZoomed=()=>!!(map&&map.getZoom&&map.getZoom()>=8);
 function refPos(){if(gpsPos)return gpsPos;if(mapZoomed()){const c=map.getCenter();return[c.lat,c.lng]}return tzPt()||(map?[map.getCenter().lat,map.getCenter().lng]:[48.5,9])}
+// "dichtbij" enkel als het dat ook is (wie buiten Europa kijkt, zag Belgische routes als "dichtbij")
+const nearRef=(me,ll)=>!!(gpsPos||mapZoomed())&&hav(me,ll)<200;
 function renderList(){const rb=$("racebox"),qv=$("q").value.trim();if(rb){const h=qv?"":racesHtml();if(rb.dataset.h!==h){rb.innerHTML=h;rb.dataset.h=h}}
   const L=filtered().filter(r=>!r.mine);
   {const sb=$("sugbox"),me=refPos(),S=srcSel==="chk"||qv?[]:L.filter(r=>r.sug&&!r.race).sort((a,b)=>rankR(b,me)-rankR(a,me)).slice(0,10);
-   if(sb)sb.innerHTML=S.length?`<h2 class="hd" style="margin:14px 0 4px">${gpsPos||mapZoomed()?"✦ Suggesties dichtbij":"✦ Suggesties van Sente"}</h2><p class="sample" style="margin:0 0 8px;font-size:13px">Lussen die Sente berekende over onverharde paden. Nog niet gecheckt door lopers.</p><div class="sugrow">${S.map(r=>ccard(r,false)).join("")}</div>`:""}
+   if(sb)sb.innerHTML=S.length?`<h2 class="hd" style="margin:14px 0 4px">${nearRef(me,S[0].trk[0])?"✦ Suggesties dichtbij":"✦ Suggesties van Sente"}</h2><p class="sample" style="margin:0 0 8px;font-size:13px">Lussen die Sente berekende over onverharde paden. Nog niet gecheckt door lopers.</p><div class="sugrow">${S.map(r=>ccard(r,false)).join("")}</div>`:""}
   {const tot=R.filter(r=>!r.mine).length+SUGIDX.filter(x=>!SUGL[x.id]).reduce((a,x)=>a+(x.kc||0),0),flt=["fd","fe","ft","fc","fl"].some(i=>$(i).value)||$("q").value.trim()||lvSel.length;
    $("cnt").textContent=flt?`${L.length} ${L.length===1?"route":"routes"}`:`${tot.toLocaleString(window.DLC||"nl-BE")} routes in heel Europa`}
   $("list").innerHTML=L.length?listHead(L):qv?`<div class="empty"><b style="display:block;color:var(--ink);margin-bottom:6px">Geen routes gevonden voor <span translate="no">${esc(qv)}</span></b><span>Probeer een plaats, regio of land.</span><br><button type="button" class="pill" id="qwis" style="margin-top:14px">Wis zoekopdracht</button></div>`:`<div class="empty">Geen routes met deze filters. ${lvSel.includes(0)?"Weinig beginnersroutes met deze filters. ":""}Probeer een filter los te laten.</div>`;
@@ -1245,7 +1248,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="160";
+const APPV="161";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -2005,6 +2008,7 @@ async function supExport(){if(!sbUser){toast("Log eerst in om je gegevens te dow
     if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Mijn Sente-gegevens"}).catch(()=>{})}
     else{const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}toast("Je gegevens staan klaar")}
   catch{toast("Downloaden lukte niet. Probeer opnieuw.")}}
+function wisLokaal(){const weg=/^trail\.(sente\.recs|sente\.strava|rec\.|favs$|mine$|plan\.draft|nav\.cur|sb\.|prof\.|ec\.|safe\.|reviews$|reports$|pace|health\.|hr\.|ev\.|sup\.|blk$|chk\.|lv$|comm$|strava\.|sos\.q|swh\.|promo\.|trial\.)/;recs._a=[];recs._x=null;Object.keys(localStorage).forEach(k=>{if(weg.test(k)&&!/^trail\.(ev\.off)$/.test(k))localStorage.removeItem(k)})}
 function supDelete(){if(!sbUser){toast("Log eerst in om je account te verwijderen");location.hash="lopers";return}
   const sh=document.createElement("div");sh.className="sheet on";document.body.appendChild(sh);const close=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)close()};
   sh.innerHTML=`<div class="rsum"><div class="row"><h2 style="margin:0">Account verwijderen</h2><button class="pill" id="sdx">Annuleer</button></div>
@@ -2015,8 +2019,8 @@ function supDelete(){if(!sbUser){toast("Log eerst in om je account te verwijdere
   sh.querySelector("#sdx").onclick=close;sh.querySelector("#sdexp").onclick=()=>supExport();
   sh.querySelector("#sdgo").onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent="Bezig met wissen…";
     try{const j=await supCall({action:"delete_account",confirm:"VERWIJDER"});if(!j.ok)throw 0;try{await sb.auth.signOut()}catch{}
-      ["sup.conv","strava.linked","strava.photo"].forEach(k=>store.set(k,null));store.set("pace",{});store.set("pace.runs",[]);store.set("pace.flat",[]);store.set("health.on",0);store.set("pace.ask",{});["hr.ok","hr.max"].forEach(k=>store.set(k,0));ADB.wipe().catch(()=>{});close();document.querySelectorAll(".sheet.sup").forEach(s=>s.remove());
-      toast("Je account en al je gegevens zijn gewist. Bedankt dat je Sente probeerde.");setTimeout(()=>location.reload(),2500)}
+      ["sup.conv","strava.linked","strava.photo"].forEach(k=>store.set(k,null));/* ook wat op het toestel staat: opnames, eigen routes, bewaarde lijst, profiel, noodcontacten. Kaarten en instellingen blijven */wisLokaal();store.set("pace",{});store.set("pace.runs",[]);store.set("pace.flat",[]);store.set("health.on",0);store.set("pace.ask",{});["hr.ok","hr.max"].forEach(k=>store.set(k,0));ADB.wipe().catch(()=>{});close();document.querySelectorAll(".sheet.sup").forEach(s=>s.remove());
+      toast("Je account en al je gegevens zijn gewist. Bedankt dat je Sente probeerde.");setTimeout(()=>{wisLokaal();location.reload()},4000)}
     catch{b.disabled=false;b.textContent="Ja, verwijder alles definitief";toast("Wissen lukte niet. Probeer opnieuw.")}}}
 // Eén keer per opstart: is er een antwoord van het Sente-team?
 setTimeout(async()=>{if(!SB_ON||!navigator.onLine||(!SUP.conv&&!sbUser))return;try{const j=await supCall({action:"unread"});if(j.unread){store.set("sup.unread",1);toast("Je hebt een antwoord van Sente. Kijk bij Profiel > Hulp en contact.")}}catch{}},6000);
@@ -2433,9 +2437,9 @@ addEventListener("pagehide",()=>{if(BG.subs.size){BG.subs.clear();bgStop()}});
 // gestopt: gps meteen uit en het scherm mag weer slapen, ook als het overzicht nog open staat
 function recGpsOff(){if(!rec)return;if(rec.watch!=null){navigator.geolocation.clearWatch(rec.watch);rec.watch=null}if(rec.bgs){rec.bgs();rec.bgs=null}try{rec.wl?.release()}catch{}}
 function recWatch(){if(rec.watch!=null||rec.bgs)return;if(bgOk()){
-    rec.bgs=bgWatch("Sente neemt je run op","Tik om terug te gaan naar je opname.",q=>recPos(q),e=>{if(e.code==="NOT_AUTHORIZED"){$("rstt").textContent="Geef Sente toegang tot je locatie";toast("Sta locatie toe in de instellingen van je telefoon (altijd of tijdens gebruik).")}});return}
+    rec.bgs=bgWatch("Sente neemt je run op","Tik om terug te gaan naar je opname.",q=>recPos(q),e=>{if(e.code==="NOT_AUTHORIZED"){$("rstt").textContent="Locatie uit";toast("Sta locatie toe in de instellingen van je telefoon (altijd of tijdens gebruik).")}});return}
   if(!navigator.geolocation){toast("Gps is niet beschikbaar op dit toestel");return}
-  rec.watch=navigator.geolocation.watchPosition(q=>recPos(q),e=>{if(e.code===1){$("rstt").textContent="Geef Sente toegang tot je locatie";toast("Sta locatie toe: Instellingen > Privacy > Locatievoorzieningen > Safari-websites")}else if(!rec||rec.state==="idle")$("rstt").textContent="Gps zoeken…"},{enableHighAccuracy:true,maximumAge:0,timeout:20000})}
+  rec.watch=navigator.geolocation.watchPosition(q=>recPos(q),e=>{if(e.code===1){$("rstt").textContent="Locatie uit";toast("Sta locatie toe: Instellingen > Privacy > Locatievoorzieningen > Safari-websites")}else if(!rec||rec.state==="idle")$("rstt").textContent="Gps zoeken…"},{enableHighAccuracy:true,maximumAge:0,timeout:20000})}
 window.__recPos=q=>recPos(q);
 if(location.hostname==="localhost")window.__run={runnerSheet,homeCut,homeFix,homeEnds,shareRec,cloud:async(x,q,u)=>{const o=[sb,sbUser,sbLoad];sb=q;sbUser=u;sbLoad=Promise.resolve(q);try{await recCloud(x)}finally{[sb,sbUser,sbLoad]=o}},vidNoGps,get nav(){return nav},get rec(){return rec},recs,ptsEnc,ptsDec,R:()=>R};
 // Eén gps-punt bij een run. Na een pauze (gap) telt de sprong naar het nieuwe punt niet mee als afstand of klim.
@@ -2507,7 +2511,7 @@ function recWeak(){return rec.state==="run"&&Date.now()-Math.max(rec.okT||0,rec.
 function recUI2(){if(rec.state==="run"){const z=recWeak();$("rstt").textContent=z?"Zwak gps-signaal":"Opname loopt";$("rdot").classList.toggle("p",z);if(z&&Date.now()-(rec.okT||0)>25e3){$("rgps").className="gpsq";$("racc").textContent="–"}}
   $("rdist").textContent=nf(rec.dist,2);$("rup").textContent=Math.round(rec.up);$("rtime").textContent=fmtT(recTime());const tm=recTime();$("rpace").textContent=rec.dist>.05?fmtT(tm/rec.dist):"–"}
 function recSave(draft){if(!rec)return;const r=rec.route&&R.find(x=>x.id===rec.route);
-  recs.put({id:rec.id,route:rec.route||null,name:rec.name||(r?r.n:"Trailrun"),t0:rec.t0||Date.now(),dist:Math.round(rec.dist*1000),dur:Math.round(recTime()),up:Math.round(rec.up),pts:rec.pts,draft:!!draft,upd:Date.now(),strava:null})}
+  recs.put({id:rec.id,route:rec.route||null,name:rec.name||(r?ownN(r):"Trailrun"),t0:rec.t0||Date.now(),dist:Math.round(rec.dist*1000),dur:Math.round(recTime()),up:Math.round(rec.up),pts:rec.pts,draft:!!draft,upd:Date.now(),strava:null})}
 // iPhone sluit Safari soms tijdens een lange loop: een onderbroken opname kan je na het heropenen gewoon verder zetten
 function recResumeCheck(){if(rec&&rec.state!=="idle"||nav)return;const d=recs.all().filter(x=>x.draft&&x.pts&&x.pts.length>1&&x.dist>50&&Date.now()-(x.upd||x.t0)<6*3600e3).sort((a,b)=>(b.upd||0)-(a.upd||0))[0];if(!d||store.get("rec.skip",null)===d.id)return;
   const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0">Je opname werd onderbroken</h2>
@@ -3480,7 +3484,7 @@ let raceLayer=null;
 let raceBig=null;function raceLayerOn(m){if(raceLayer)return;const mk=r=>L.marker([r.la,r.lo],{zIndexOffset:-500,icon:L.divIcon({className:"",html:raceHtml(r),iconSize:[0,0],iconAnchor:[0,0]})}).on("click",()=>raceSheet(RACES.indexOf(r)));raceBig=L.layerGroup(upRaces().filter(r=>r.ws).map(mk));raceLayer=L.layerGroup(upRaces().map(r=>L.marker([r.la,r.lo],{zIndexOffset:-500,icon:L.divIcon({className:"",html:raceHtml(r),iconSize:[0,0],iconAnchor:[0,0]})}).on("click",()=>raceSheet(RACES.indexOf(r)))));
   const upd=()=>{const z=m.getZoom();if(racesOn&&z>=9){m.removeLayer(raceBig);if(!m.hasLayer(raceLayer))raceLayer.addTo(m)}else{m.removeLayer(raceLayer);if(racesOn&&z>=7){if(!m.hasLayer(raceBig))raceBig.addTo(m)}else m.removeLayer(raceBig)}};m.on("zoomend",upd);m._raceUpd=upd;upd()}
 function racesHtml(){const me=refPos(),R0=upRaces().map(r=>[r,hav(me,[r.la,r.lo])]).sort((a,b)=>a[1]-b[1]).slice(0,12).map(x=>x[0]).sort((a,b)=>String(a.d).localeCompare(String(b.d)));if(!R0.length)return"";
-  return`<div class="row" style="margin:6px 0 8px"><h2 class="hd" style="margin:0">🏁 Wedstrijden</h2>${gpsPos||mapZoomed()?`<span class="sample" style="margin:0">dichtbij</span>`:""}</div>
+  return`<div class="row" style="margin:6px 0 8px"><h2 class="hd" style="margin:0">🏁 Wedstrijden</h2>${R0.every(r=>nearRef(me,[r.la,r.lo]))?`<span class="sample" style="margin:0">dichtbij</span>`:""}</div>
   <div class="races">${R0.map(r=>`<a class="race" href="javascript:void 0" onclick="raceSheet(${RACES.indexOf(r)})"><span class="rd"><b>${new Date(r.d).getDate()}</b>${new Date(r.d).toLocaleDateString(window.DLC||"nl-BE",{month:"short"})}</span><span style="min-width:0"><b>${esc(r.n)}</b><small>${esc(r.w)} · <span>${esc(r.k)}</span></small>${r.utmb?`<small class="ut">UTMB Index</small>`:""}</span></a>`).join("")}</div>
   <p class="sample" style="font-size:12px;margin:6px 0 18px">Info en inschrijven bij de organisator. <a href="javascript:void 0" data-go="raceadd" style="color:var(--acc)">Wedstrijd toevoegen</a></p>`}
 
@@ -3701,7 +3705,7 @@ function onPos(pt,c,t=Date.now()){
     let at=null;if(sv){const v=navProj(n.ll,n.km,pt,sv.k-.3,sv.k+5);if(v.d<tol)at=v}
     if(!at&&s.d<tol)at=s;else if(!at&&g.d<tol&&n.r.loop)at=g;
     if(at){n.mode="run";n.k=at.k;n.k0=sv?sv.k0:at.k;n.trav=sv?sv.trav:0;n.i=at.i;n.kt=t;n.t0=sv?sv.t0:t;n.kmSaid=Math.floor(n.k);n.toStart.remove();if(bgOk()&&!n.bgs&&!n.demo)navGps(n,true);beep();
-      if(!n.demo){say(sv?"We gaan verder waar je was.":"Navigatie gestart. Volg het oranje spoor.");if(!rec&&!n.rc)n.rc={id:"r"+t,name:dispN(n.r),t0:t,pts:[],dist:0,up:0};if(n.rc)toast("Je run wordt vanzelf mee opgenomen.")}$("ntime").parentElement.classList.toggle("nrc",!!n.rc);n.resume=null}
+      if(!n.demo){say(sv?"We gaan verder waar je was.":"Navigatie gestart. Volg het oranje spoor.");if(!rec&&!n.rc)n.rc={id:"r"+t,name:ownN(n.r),t0:t,pts:[],dist:0,up:0};if(n.rc)toast("Je run wordt vanzelf mee opgenomen.")}$("ntime").parentElement.classList.toggle("nrc",!!n.rc);n.resume=null}
     else{n.mode="approach";const dStart=hav(pt,n.ll[0]);
       // weg naar de start over echte paden (routeserver); rechte lijn alleen zolang dat niet lukt. Ver weg heeft een looproute geen zin
       if(dStart<30&&!n.tsBusy&&(!n.tsFrom||hav(n.tsFrom,pt)>.15)){n.tsBusy=1;n.tsFrom=pt;padRoute(pt,n.ll[0]).catch(()=>null).then(x=>x||brLoop([pt,n.ll[0]])).then(x=>{n.tsBusy=0;if(nav===n&&n.mode!=="run"&&x&&x.pts&&x.pts.length>1){n.tsPath=x.pts.map(q=>[q[0],q[1]]);onPos(n.pt||pt)}}).catch(()=>{n.tsBusy=0})}
@@ -3923,7 +3927,7 @@ function profRender(el){
   const linkS=store.get("strava.linked",null);
   el.innerHTML=`<div class="pf"><svg class="bg" viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 150 C80 110 120 170 200 120 S320 60 400 100" fill="none" stroke="#E8743B" stroke-width="2"/><path d="M0 175 C90 140 150 190 230 150 S340 100 400 130" fill="none" stroke="#F4EFE6" stroke-width="1" opacity=".5"/></svg>
     <div class="pfb"><button class="ibtn" data-go="events" aria-label="Meldingen" style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><i class="evdot" id="evdot" ${evNew()?"":"hidden"}></i></button><button class="ibtn" id="pedit" aria-label="Bewerk profiel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button class="ibtn" id="pset" aria-label="Instellingen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
-    <div class="hdr"><button class="avtap" data-go="photo" aria-label="Wijzig je profielfoto">${avHtml(pr,nm,"avl",1)}<i class="avcam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></button><div><h2 data-go="edit:pen">${esc(nm)}</h2><div class="meta" data-go="edit:per">${pr.region?esc(pr.region)+" · ":"＋ regio · "}Bij Sente sinds ${new Date(pr.created_at||Date.now()).getFullYear()}</div></div></div>
+    <div class="hdr"><button class="avtap" data-go="photo" aria-label="Wijzig je profielfoto">${avHtml(pr,nm,"avl",1)}<i class="avcam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></button><div><h2 data-go="edit:pen">${esc(nm)}</h2><div class="meta" data-go="edit:per">${pr.region?`<span translate="no">${esc(pr.region)}</span>`:"<span>＋ regio</span>"} · <span>Bij Sente sinds ${new Date(pr.created_at||Date.now()).getFullYear()}</span></div></div></div>
     ${pr.bio?`<p class="bio" data-go="edit:peb">${esc(pr.bio)}</p>`:`<p class="bio" data-go="edit:peb" style="opacity:.55">＋ Vertel iets over jezelf</p>`}
     <div class="fol"><span data-go="fols:in"><b>${nFol}</b> ${nFol===1?"volger":"volgers"}</span><span data-go="fols:out"><b>${nIng}</b> ${LANG==="fr"&&nIng===1?"abonnement":"volgend"}</span><span data-go="acts"><b>${T.n}</b> ${T.n===1?"run":"runs"}</span></div>
     <div class="chips2"><span data-go="premium" class="prc">✦ ${premLabel()}</span>${pvOn()?partnerChip(1):pr.partner?partnerChip():""}${pr.utmb_url||pr.utmb_index?`<span data-go="edit:peu" style="cursor:pointer">🏁 ${pr.utmb_index?"Index "+pr.utmb_index:"Wedstrijdprofiel"}</span>`:`<span id="putmb" data-go="edit:peu" style="cursor:pointer">＋ UTMB-profiel</span>`}${linkS?`<span data-go="settings">✓ Strava</span>`:""}${nMade?`<span data-go="watch">⭐ ${nMade} ${nMade>1?"routes":"route"} gemaakt</span>`:""}</div></div>
@@ -4040,7 +4044,7 @@ function runnerSheet(id){if(!sbUser||!sbData)return;const x=(sbData.profiles||[]
   const BAD=[["👟","Eerste run",T.n>=1],["🔟","10 km in één run",runs.some(a=>a.km>=10)],["⛰️","1000 hm in één run",runs.some(a=>a.up>=1000)],["🏔️","Ultra (42+ km)",runs.some(a=>a.km>=42.2)],["🏅","100 km totaal",T.km>=100]];
   const sh=document.createElement("div");sh.className="sheet on rpage";sh.id="rnsheet";document.body.appendChild(sh);
   const draw=()=>{const n1=nF();const y0=sh.firstElementChild?.scrollTop||0;sh.innerHTML=`<div class="rpgin"><div class="rptop"><button class="ibtn" data-x aria-label="Terug">‹</button><span>Profiel</span><button class="ibtn" data-go="mod:${id}" aria-label="Melden of blokkeren">⋯</button></div>
-   <div class="pf"><div class="hdr">${avHtml(x,nm,"avl")}<div><h2>${esc(nm)}</h2><div class="meta">${x.region?esc(x.region)+" · ":""}${x.created_at?"Bij Sente sinds "+new Date(x.created_at).getFullYear():"Loper bij Sente"}</div></div></div>
+   <div class="pf"><div class="hdr">${avHtml(x,nm,"avl")}<div><h2>${esc(nm)}</h2><div class="meta">${x.region?`<span translate="no">${esc(x.region)}</span> · `:""}<span>${x.created_at?"Bij Sente sinds "+new Date(x.created_at).getFullYear():"Loper bij Sente"}</span></div></div></div>
     ${x.bio?`<p class="bio">${esc(x.bio)}</p>`:""}
     ${x.partner?`<div class="chips2">${partnerChip()}</div>`:""}
     <div class="fol"><span data-fl="in"><b>${n1}</b> ${n1===1?"volger":"volgers"}</span><span data-fl="out"><b>${nI}</b> ${LANG==="fr"&&nI===1?"abonnement":"volgend"}</span><span data-ra><b>${T.n}</b> ${T.n===1?"run":"runs"}</span></div>
@@ -4556,7 +4560,7 @@ function toastSpot(t){const H=innerHeight,W=innerWidth,w=Math.min(t.offsetWidth|
   t.style.top="";if(b==null&&document.querySelector(".sheet.on,.locsheet.on,#lsheet:not([hidden])")){t.style.visibility="";t.style.bottom="auto";t.style.top="calc(14px + var(--st))";return}
   // planner op een klein scherm: smaller, links van de knoppenbalk en net boven het paneel
   {const nb=b==null&&$("v-plan").classList.contains("on")&&document.querySelector("#v-plan .nbot");if(nb){t.classList.add("smal");b=H-nb.getBoundingClientRect().top+8}}
-  if(b==null){const n=document.querySelector("nav.tabs");const r=n&&n.offsetParent&&!document.body.classList.contains("lyopen")?n.getBoundingClientRect():null;b=r&&r.height?H-r.top+12:24}
+  if(b==null){const n=document.querySelector("nav.tabs");const r=n&&getComputedStyle(n).display!=="none"&&!document.body.classList.contains("lyopen")?n.getBoundingClientRect():null;b=r&&r.height?H-r.top+12:24;/* vaste knop boven de tabs (routepagina) */const k=document.querySelector(".view.on .sticky"),kr=k&&k.getBoundingClientRect();if(kr&&kr.height&&!(w<kr.left||kr.width<w*.5))b=Math.max(b,H-kr.top+4)}
   t.style.visibility="";t.style.bottom=b+"px"}
 let tt;function toast(m){const t=$("toast");if(!m)return;const same=t.classList.contains("on")&&t.textContent===m;t.textContent=m;if(!same){t.classList.remove("on");toastSpot(t);void t.offsetWidth}t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),Math.min(7000,2400+m.length*45))}
 // melding blokkeert nooit een knop (pointer-events:none); een tik ergens of een schermwissel haalt ze weg
