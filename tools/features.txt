@@ -189,3 +189,6 @@ function pager(|opnemen en navigeren: extra schermen (kilometers, hoogte, wat ko
 function kmSplits(|tijd per kilometer tijdens het lopen
 function perSheet(|week, 30 dagen en jaar met balken en runs
 const favBtn=|hart op elk routekaartje
+function goTab(|knoppen onderaan (opnemen) antwoorden op de aanraking zelf, ook als de iPhone de klik inslikt
+function recBtn(|opname loopt door als je teruggaat, rode knop onderaan brengt je terug
+rmap._vast|opnemen: kaart blijft waar je ze sleept of zoomt tot je op het pijltje tikt
