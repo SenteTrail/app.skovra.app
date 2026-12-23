@@ -26,7 +26,7 @@ window.I18N={
 "Aangeraden uitrusting":["Équipement conseillé","Recommended gear","Empfohlene Ausrüstung"],"Aantal sterren":["Nombre d'étoiles","Number of stars","Anzahl Sterne"],
 "Account verwijderen":["Supprimer le compte","Delete account","Konto löschen"],"Activiteiten":["Activités","Activities","Aktivitäten"],"Afmelden":["Se déconnecter","Log out","Abmelden"],
 "Afstand":["Distance","Distance","Distanz"],"Afstand in km":["Distance en km","Distance in km","Distanz in km"],
-"Alle filters":["Tous les filtres","All filters","Alle Filter"],"✕ Toon alle routes":["✕ Tous les parcours","✕ Show all routes","✕ Alle Routen zeigen"],"Alle filters wissen":["Effacer tous les filtres","Clear all filters","Alle Filter löschen"],"Alle landen":["Tous les pays","All countries","Alle Länder"],
+"Alle filters":["Tous les filtres","All filters","Alle Filter"],"Offline bewaren werkt alleen als Skovra op je beginscherm staat.":["L'enregistrement hors ligne ne fonctionne que si Skovra est sur ton écran d'accueil.","Saving offline only works when Skovra is on your home screen.","Offline speichern geht nur, wenn Skovra auf deinem Startbildschirm liegt."],"Offline bewaren lukt nu niet. Sluit de app, open ze opnieuw en probeer het nog eens.":["L'enregistrement hors ligne ne marche pas pour l'instant. Ferme l'app, rouvre-la et réessaie.","Saving offline is not working right now. Close the app, open it again and retry.","Offline speichern klappt gerade nicht. Schließe die App, öffne sie neu und versuche es noch einmal."],"✕ Toon alle routes":["✕ Tous les parcours","✕ Show all routes","✕ Alle Routen zeigen"],"Alle filters wissen":["Effacer tous les filtres","Clear all filters","Alle Filter löschen"],"Alle landen":["Tous les pays","All countries","Alle Länder"],
 "Alles wat je liep. Plan een":["Tout ce que tu as couru. Planifie un","Everything you ran. Plan a","Alles, was du gelaufen bist. Plane eine"],"Alles wissen":["Tout effacer","Clear all","Alles löschen"],
 "Auto":["Auto","Auto","Auto"],"Automatisch lussen maken":["Créer des boucles automatiquement","Make loops automatically","Automatisch Runden erstellen"],
 "Badges":["Badges","Badges","Abzeichen"],"Beginner":["Débutant","Beginner","Einsteiger"],"Trail":["Trail","Trail","Trail"],"Expert":["Expert","Expert","Experte"],"Extreem":["Extrême","Extreme","Extrem"],
@@ -2773,7 +2773,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="165";
+const APPV="166";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -2874,7 +2874,7 @@ function initMapL(){
   map.on("zoomend moveend",upd);
   map.on("click",()=>{$("lsheet").hidden=true;selId=null;clFocus=null;carKey="";clusterize();styleLines();renderCarousel()});
   drawRoutes();
-  const home=()=>{if(naastRoute())return;const fl=filtered();if(fl.length)fitTo(fl)};
+  const home=()=>{if(naastRoute()||startMoved)return;/* je locatie won al: niet terug naar heel Europa */const fl=filtered();if(fl.length)fitTo(fl)};
   home();let moved=false;map.getContainer().addEventListener("pointerdown",()=>moved=true,{once:true});
   // iOS geeft de kaart soms pas na het laden zijn echte grootte: dan opnieuw passend zetten
   [300,900].forEach(t=>setTimeout(()=>{map.invalidateSize();if(!moved&&!selId)home()},t));
@@ -3196,7 +3196,7 @@ async function mlInit(){
     map.on("click",()=>{$("lsheet").hidden=true;selId=null;clFocus=null;carKey="";mlClusters();mlStyleLines();renderCarousel()});
     m.on("pitchend",()=>{const p=m.getPitch()>5;if(p!==ML.d3&&!p&&ML.d3)ml3d(false)});
     mlRaces();mlDraw();if(gpsPos)gpsDraw();
-    const home=()=>{if(naastRoute())return;const fl=filtered();if(fl.length)fitTo(fl)};
+    const home=()=>{if(naastRoute()||startMoved)return;/* je locatie won al: niet terug naar heel Europa */const fl=filtered();if(fl.length)fitTo(fl)};
     if(!selId)home();let moved=false;m.getContainer().addEventListener("pointerdown",()=>moved=true,{once:true});
     [300,900].forEach(t=>setTimeout(()=>{m.resize();if(!moved&&!selId)home()},t));
     if(selId){mlStyleLines();const r=R.find(x=>x.id===selId);if(r)map.fitBounds(L.latLngBounds(r.trk.map(p=>[p[0],p[1]])),{padding:[60,60],paddingBottomRight:[0,150],paddingTopLeft:[0,130],maxZoom:13})}
@@ -3223,7 +3223,7 @@ function meAll(){if(!gpsPos)return;meMaps.forEach(m=>{if(!m._container||!m._load
   try{const sm=typeof pmap!=="undefined"&&m===pmap&&(disc&&disc.startMk||plan&&plan.mk[0]);m._me.setOpacity(sm&&hav(ll,[sm.getLatLng().lat,sm.getLatLng().lng])<.03?0:1)}catch{}})}
 // Locatie al toegestaan? Dan meteen tonen, zonder te vragen.
 let startMoved=false,startT0=Date.now();
-function startHere(p){if(!map&&!startMoved&&Date.now()-startT0<20000){setTimeout(()=>startHere(gpsPos||p),400);return}if(startMoved||Date.now()-startT0>20000||selId||/^#(route|r-|volg)/.test(location.hash)||!map)return;startMoved=true;map.setView([p[0],p[1]],Math.max(10,Math.min(map.getZoom(),11)))}
+function startHere(p){if(!map&&!startMoved&&Date.now()-startT0<20000){setTimeout(()=>startHere(gpsPos||p),400);return}if(startMoved||Date.now()-startT0>20000||selId||/^#(route|r-|volg)/.test(location.hash)||!map)return;startMoved=true;const go=()=>map.setView([p[0],p[1]],Math.max(10,Math.min(map.getZoom(),11)),{animate:false});/* lichte kaart: tijdens een lopende zoom negeert Leaflet setView stilzwijgend, dus even wachten */if(map._animatingZoom)setTimeout(go,400);else go()}
 // Locatie bij het openen (Jonah): meteen vragen met korte uitleg, nooit opnieuw zeuren als het al mag
 addEventListener("pointerdown",()=>{window.__tapT=Date.now()},true);
 // eerste kennismaking: eerst je niveau (1 tik), dan pas de locatievraag
@@ -3614,7 +3614,7 @@ async function vecSave(P,step){if(P.us.length>2900)throw new Error("te groot");c
   if(bad)throw new Error("niet volledig");await Promise.all(["ml/maplibre-gl.css","ml/maplibre-gl.js","ml/leaflet-maplibre-gl.js"].map(u=>fetch(u)));store.set("offline.vec",1);return bytes}
 const dset=(b,ic,t)=>{if(!b)return;if(b.classList.contains("dact"))b.innerHTML=`${ic}<span>${t}</span>`;else b.textContent=(ic?ic+" ":"")+t};
 async function saveOffline(r,btn){
-  const b=btn||$("offl");if(!("caches" in window)||!navigator.serviceWorker?.controller){toast("Offline bewaren werkt in de app op je beginscherm. Installeer Skovra via "+APPURL.replace(/^https:\/\//,"")+"installeer");return}
+  const b=btn||$("offl");if(!("caches" in window)||!navigator.serviceWorker?.controller){toast(window.Capacitor?.isNativePlatform?.()?"Offline bewaren lukt nu niet. Sluit de app, open ze opnieuw en probeer het nog eens.":"Offline bewaren werkt alleen als Skovra op je beginscherm staat.");return}
   dset(b,"⏳","Bezig…");b.disabled=true;
   try{for(const p of ["b-lo","b-10","d-10","d-11"])await fetch("p/"+p+".json");
     // trail-lagen (water, paden, punten) langs de route
@@ -3626,7 +3626,7 @@ async function saveOffline(r,btn){
     try{const osm=localStorage.getItem("osm3."+r.id);if(!osm)await enrich(r)}catch{}
     dset(b,"✓","Offline");b.disabled=false;notify("Offline kaart klaar","Kaart, paden en route staan op je telefoon.");toast(`Kaart, paden en route staan offline${bytes?` (±${Math.max(1,Math.round(bytes/1048576))} MB)`:""}. Ook navigatie werkt zonder bereik.`);renderOffList()}catch{dset(b,"⬇","Opnieuw");b.disabled=false;toast("Bewaren lukte niet volledig, probeer opnieuw met wifi")}
 }
-async function saveArea(){if(!map)return;if(!("caches" in window)||!navigator.serviceWorker?.controller||!REMOTE){toast("Offline bewaren werkt in de app op je beginscherm ("+APPURL.replace(/^https:\/\/|\/$/g,"")+")");return}
+async function saveArea(){if(!map)return;if(!("caches" in window)||!navigator.serviceWorker?.controller||!REMOTE){toast(window.Capacitor?.isNativePlatform?.()?"Offline bewaren lukt nu niet. Sluit de app, open ze opnieuw en probeer het nog eens.":"Offline bewaren werkt alleen als Skovra op je beginscherm staat.");return}
   const b=map.getBounds(),btn=$("offarea");let P;btn.disabled=true;try{P=await vecPack(b)}catch{btn.disabled=false;toast("Bewaren lukte niet volledig, probeer opnieuw met wifi");return}
   if(P.us.length>1500){btn.disabled=false;toast("Dit gebied is te groot. Zoom wat verder in en probeer opnieuw.");return}
   let bytes=0;try{bytes=await vecSave(P,n=>{btn.textContent=`⬇️ Bezig… ${n}%`})}catch{btn.disabled=false;btn.textContent="⬇️ Offline";toast("Bewaren lukte niet volledig, probeer opnieuw met wifi");return}
@@ -3988,7 +3988,7 @@ if(location.hostname==="localhost")window.__run={runnerSheet,homeCut,homeFix,hom
 // Eén gps-punt bij een run. Na een pauze (gap) telt de sprong naar het nieuwe punt niet mee als afstand of klim.
 function trkAdd(o,c,t){const p=[+c.latitude.toFixed(6),+c.longitude.toFixed(6),c.altitude!=null?Math.round(c.altitude*10)/10:null,t],last=o.pts[o.pts.length-1];
   /* hoe slechter de gps, hoe verder je echt weg moet zijn: anders telt het trillen van je stip in bos of bij stilstaan mee als gelopen meters */
-  if(last&&!o.gap){const d=hav(last,p);if(d<Math.max(.004,Math.min(.024,(c.accuracy||0)*.0008)))return null;if(d/((t-last[3])/3.6e6||1e-9)>30)return null;o.dist+=d;
+  if(last&&!o.gap){const d=hav(last,p);if(d<Math.max(.004,Math.min(.024,(c.accuracy||0)*.0008)))return null;/* Math.abs: bij een punt met een oudere tijd werd de snelheid negatief en glipte een sprong van kilometers door de controle */if(d/(Math.abs(t-last[3])/3.6e6||1e-9)>30)return null;o.dist+=d;
     if(p[2]!=null){o.altRef=o.altRef??p[2];if(p[2]-o.altRef>3){o.up+=p[2]-o.altRef;o.altRef=p[2]}else if(o.altRef-p[2]>3)o.altRef=p[2]}}
   else if(p[2]!=null)o.altRef=p[2];
   if(o.gap&&last)(o.gi=o.gi||[]).push(o.pts.length); /* pauze: telt niet mee in de tussentijden */
@@ -4123,7 +4123,8 @@ async function addVideo(x,f,n){const {th,dur}=await vidThumb(f);if(dur>61){toast
   if(up.error){toast(errNl(up.error));return}
   x.photos.push({u:sb.storage.from("photos").getPublicUrl(path).data.publicUrl,th,v:1,dur:Math.round(dur),...pos})}
 
-function recSheet(id){const x=recs.get(id);if(!x)return runSheet(id);$("rsheet").classList.add("on");$("rsheet").dataset.id=id;
+addEventListener("touchstart",()=>{window.__tch=1},{capture:true,passive:true});["touchend","touchcancel"].forEach(k=>addEventListener(k,e=>{if(!e.touches||!e.touches.length)window.__tch=0},{capture:true,passive:true}));
+function recSheet(id){const x=recs.get(id);if(!x)return runSheet(id);$("rsheet").classList.add("on");/* net na het inhouden van Stop ligt je vinger nog op het scherm: het loslaten mag niets in het overzicht aantikken */if(window.__tch){const rs=$("rsheet"),un=()=>setTimeout(()=>{rs.style.pointerEvents=""},350);rs.style.pointerEvents="none";addEventListener("touchend",un,{once:true,capture:true});setTimeout(()=>{if(!window.__tch)rs.style.pointerEvents=""},4000)}$("rsheet").dataset.id=id;
   $("rname").value=x.name;$("rtag").checked=store.get("sente.stravatag",true);
   $("rstrava").textContent=x.strava?"✓ Op Strava":"Upload naar Strava";$("rstrava").disabled=!!x.strava;
   {const lk=!!store.get("strava.linked",null)||!!x.strava;$("rstrava").hidden=!lk;$("rcws").hidden=lk;vosSet(x.strava)}
@@ -6605,19 +6606,21 @@ let instEv=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();in
   $("ibgo").onclick=async()=>{if(instEv){instEv.prompt();const r=await instEv.userChoice;instEv=null;if(r.outcome==="accepted")$("ibar").hidden=true;return}location.href="installeer/"}})();
 addEventListener("appinstalled",()=>{$("ibar").hidden=true});
 /* Meldingen: één component (toastSpot) die altijd een vrije plek boven de onderste bediening zoekt, nooit over knoppen */
-function toastFree(el){return !!el&&!!el.closest(".leaflet-container,.maplibregl-map")&&!el.closest("button,a,input,label,.leaflet-control,.maplibregl-ctrl,.chip,.pill,.rcard,.rc")}
+function toastFree(el){return !!el&&!!el.closest(".leaflet-container,.maplibregl-map")&&!el.closest("#v-detail,.sheet,button,a,input,label,.leaflet-control,.maplibregl-ctrl,.chip,.pill,.rcard,.rc")}/* niet op het kaartje van een routepagina of paneel: dat schuift weg en dan hangt de melding midden over de tekst */
 function toastBack(){const a=toastSpot.pn;if(!a)return;toastSpot.pn=null;a[0].style.removeProperty("max-height");a[0].style.marginTop="";if(a[1])a[0].scrollTop-=a[1]}
 function toastSpot(t){toastBack();const H=innerHeight,W=innerWidth,w=Math.min(t.offsetWidth||300,W-20)+16,xs=[];for(let x=(W-w)/2;x<=(W+w)/2;x+=24)xs.push(x);xs.push((W+w)/2);t.classList.remove("smal");t.style.visibility="hidden";let b=null;
-  const hh=(t.offsetHeight||44)+8;for(let y=H-40;y>H*.3;y-=6){if([0,hh/2,hh].every(d=>xs.every(x=>toastFree(document.elementFromPoint(x,y-d))))){b=H-y+4;break}}
+  const hh=(t.offsetHeight||44)+8;for(let y=H-40;y>H*.15;y-=6){/* tot bovenaan zoeken: op een kleine iPhone is er in het opnamescherm alleen boven de SOS-knop plaats, anders viel de melding over START */if([0,hh/2,hh].every(d=>xs.every(x=>toastFree(document.elementFromPoint(x,y-d))))){b=H-y+4;break}}
   t.style.top="";if(b==null&&document.querySelector(".sheet.on,.locsheet.on,#lsheet:not([hidden])")){t.style.visibility="";t.style.bottom="auto";t.style.top="calc(6px + var(--st))";
     /* blad reikt tot onder de melding: zolang ze er staat wat lager laten beginnen, zodat titel en Sluiten vrij blijven */
     const s=[...document.querySelectorAll(".sheet.on")].pop(),pn=s&&s.firstElementChild,q=pn&&pn.getBoundingClientRect(),need=Math.ceil(t.offsetTop+t.offsetHeight+8);
     if(q&&q.top<need){const y=pn.scrollTop;if(s.classList.contains("rpage"))pn.style.marginTop=need+"px";pn.style.setProperty("max-height",H-need+"px","important");if(y>0)pn.scrollTop=y+need-q.top;toastSpot.pn=[pn,y>0?need-q.top:0]}return}
   // planner op een klein scherm: smaller, links van de knoppenbalk en net boven het paneel
   {const nb=b==null&&$("v-plan").classList.contains("on")&&document.querySelector("#v-plan .nbot");if(nb){t.classList.add("smal");b=H-nb.getBoundingClientRect().top+8}}
-  if(b==null){const n=document.querySelector("nav.tabs");const r=n&&getComputedStyle(n).display!=="none"&&!document.body.classList.contains("lyopen")?n.getBoundingClientRect():null;b=r&&r.height?H-r.top+12:24;/* vaste knop boven de tabs (routepagina) */const k=document.querySelector(".view.on .sticky"),kr=k&&k.getBoundingClientRect();if(kr&&kr.height&&!(w<kr.left||kr.width<w*.5))b=Math.max(b,H-kr.top+4)}
+  /* opnemen en navigeren: kaart soms nog niet klaar, dan boven het paneel en boven de SOS-knop, nooit over START */
+  if(b==null){const v=document.querySelector("#v-rec.on,#v-nav.on");let e=v&&document.elementFromPoint(W/2,H-60);while(e&&e.parentElement&&e.parentElement!==v)e=e.parentElement;if(e&&e.parentElement===v){const r=e.getBoundingClientRect();if(r.top>H*.25&&r.top<H-80)b=H-r.top+64}}
+  if(b==null){const n=document.querySelector("nav.tabs");const r=n&&getComputedStyle(n).display!=="none"&&!document.body.classList.contains("lyopen")?n.getBoundingClientRect():null;b=r&&r.height?H-r.top+12:24;/* vaste knop boven de tabs (routepagina) */const k=document.querySelector(".view.on .sticky"),kr=k&&k.getBoundingClientRect();if(kr&&kr.height&&!(w<kr.left||kr.width<w*.5)){/* tijdens het openen van de pagina staat de knop nog niet onderaan: dan rekenen met zijn hoogte, anders komt de melding midden over de pagina */const top=kr.top>H*.55?kr.top:H-b+12-kr.height-8;b=Math.max(b,H-top+4)}}
   t.style.visibility="";t.style.bottom=b+"px"}
-let tt;function toast(m){const t=$("toast");if(!m)return;const same=t.classList.contains("on")&&t.textContent===m;t.textContent=m;if(!same){t.classList.remove("on");toastSpot(t);void t.offsetWidth}t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),Math.min(7000,2400+m.length*45))}
+let tt;function toast(m){const t=$("toast");if(!m)return;const same=t.classList.contains("on")&&t.textContent===m;t.textContent=m;if(!same){t.classList.remove("on");toastSpot(t);void t.offsetWidth}t.classList.add("on");/* scherm nog aan het openen toen de melding kwam: plek opnieuw bepalen als alles staat */{const re=()=>{if(t.classList.contains("on")&&t.textContent===m)toastSpot(t)};[450,1500].forEach(d=>setTimeout(re,d));const sp=$("splash");if(sp&&!sp.classList.contains("gone")){const mo=new MutationObserver(()=>{if(sp.classList.contains("gone")){mo.disconnect();setTimeout(re,60)}});mo.observe(sp,{attributes:true,attributeFilter:["class"]})}}clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),Math.min(7000,2400+m.length*45))}
 // melding blokkeert nooit een knop (pointer-events:none); een tik ergens of een schermwissel haalt ze weg
 (()=>{const t=$("toast"),off=()=>{clearTimeout(tt);t.classList.remove("on")};let shown=0;new MutationObserver(()=>{if(t.classList.contains("on"))shown=Date.now();else toastBack()}).observe(t,{attributes:true,attributeFilter:["class"]});
   document.addEventListener("pointerdown",e=>{if(!t.classList.contains("on")||Date.now()-shown<700)return;const r=t.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)off()},true);
