@@ -33,7 +33,9 @@ async function swGo(o,d,els,dx=0){if(SW.busy||!o.has(d))return;SW.busy=1;const W
   catch(e){console.warn("veeg",e);out.forEach(a=>a.cancel())}SW.busy=0}
 // naar een ander scherm: klaar zodra de app het toont (onze luisteraar komt na die van route())
 const swHash=(h,rep)=>new Promise(ok=>{let n=0;const f=()=>{if(n++)return;removeEventListener("hashchange",f);ok()};setTimeout(()=>{addEventListener("hashchange",f);rep?location.replace("#"+h):location.hash=h},0);setTimeout(f,400)});
-const swHint=(k,t)=>{if(store.get("swh."+k,0)||!("ontouchstart" in window))return;store.set("swh."+k,1);setTimeout(()=>toast(t),900)};
+// eenmalige tip. Met el: geen melding over de tekst, de teller "1 / 10" zelf schuift even heen en weer
+const swHint=(k,t,el)=>{if(store.get("swh."+k,0)||!("ontouchstart" in window))return;store.set("swh."+k,1);setTimeout(()=>{const e=el&&el();if(!e){toast(t);return}
+  try{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;e.animate([{transform:"none"},{transform:"translateX(-9px)"},{transform:"translateX(9px)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:900,easing:"ease-in-out"})}catch{}},900)};
 
 // --- hoofdschermen: Kaart · Ontdek · Bewaard · Profiel (Jij, Lopers) ---
 {const T=["kaart","ontdek","bewaard","lopers"],V=["list","fav","run"];
@@ -52,7 +54,7 @@ function rcPager(r){const i=RCX?RCX.ids.indexOf(r.id):-1;if(i<0||RCX.ids.length<
   return`<span class="rcp"><button data-go="rcgo:-1" aria-label="Vorige route" ${i?"":"disabled"}>‹</button><b translate="no">${i+1}<i> / ${n}</i></b><button data-go="rcgo:1" aria-label="Volgende route" ${i<n-1?"":"disabled"}>›</button></span>`}
 const RCO={els:()=>[...document.querySelectorAll("#v-detail>.dhero,#v-detail>.dhead")],has:d=>{const i=rcAt();return i>=0&&!!RCX.ids[i+d]},go:d=>swHash("route-"+RCX.ids[rcAt()+d],1)};
 swOn($("v-detail"),RCO);
-addEventListener("hashchange",()=>{const h=location.hash;if(/^#route-/.test(h)){if(rcAt()>=0&&RCX.ids.length>1){if(RCX.w==="car")selId=h.slice(7);swHint("route","Veeg naar links of rechts voor een andere route")}else RCX=null}
+addEventListener("hashchange",()=>{const h=location.hash;if(/^#route-/.test(h)){if(rcAt()>=0&&RCX.ids.length>1){if(RCX.w==="car")selId=h.slice(7);swHint("route","Veeg naar links of rechts voor een andere route",()=>document.querySelector("#v-detail .rcp"))}else RCX=null}
   else if(h==="#kaart"&&RCX&&RCX.w==="car"&&selId){const id=selId;RCX=null;setTimeout(()=>{if(map&&location.hash==="#kaart"&&R.some(r=>r.id===id))select(id,false)},60)}});
 // kaartje op de kaart omhoog vegen = de route openen
 swOn($("car"),{ok:e=>!!e.target.closest(".cc[data-cid]"),y:(d,t)=>{const c=t.closest(".cc[data-cid]");if(d<0&&c){RCX={w:"car",ids:[...$("car").querySelectorAll("[data-cid]")].map(x=>x.dataset.cid)};location.hash="route-"+c.dataset.cid}}});
