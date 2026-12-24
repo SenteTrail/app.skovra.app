@@ -1424,6 +1424,8 @@ Object.assign(window.I18N,{ // Volg Skovra: kanalen in de instellingen
 "Verder navigeren": ["Reprendre la navigation", "Continue navigating", "Weiter navigieren"],
 "Route laden…": ["Chargement du parcours…", "Loading route…", "Route wird geladen…"],
 "Je bewaarde routes laden…": ["Chargement de tes parcours enregistrés…", "Loading your saved routes…", "Deine gespeicherten Routen werden geladen…"],
+"Dit wedstrijdparcours staat niet in de iPhone-app": ["Ce parcours de course n'est pas dans l'app iPhone", "This race course isn't in the iPhone app", "Diese Wettkampfstrecke ist nicht in der iPhone-App"],
+"We tonen het pas als de organisator toestemming geeft.": ["Nous l'affichons seulement quand l'organisateur donne son accord.", "We only show it once the organiser gives permission.", "Wir zeigen sie erst, wenn der Veranstalter zustimmt."],
 "Deze route vinden we niet": ["Parcours introuvable", "We can't find this route", "Diese Route finden wir nicht"],
 "Deze route staat niet offline": ["Ce parcours n'est pas disponible hors ligne", "This route isn't available offline", "Diese Route ist offline nicht verfügbar"],
 "Ze werd weggehaald, of ze staat alleen op het toestel van wie ze deelde.": ["Il a été retiré, ou il se trouve seulement sur l'appareil de la personne qui l'a partagé.", "It was removed, or it only exists on the device of the person who shared it.", "Sie wurde entfernt oder liegt nur auf dem Gerät der Person, die sie geteilt hat."],
@@ -2581,7 +2583,8 @@ function riskGate(r,go){const g=alpG(r),X=alpX(r),jt=jachtToday(r);if(g<6&&!r.sh
   document.body.appendChild(sh);sh.onclick=e=>{if(e.target===sh||e.target.closest("[data-x]")){sh.remove();return}if(e.target.closest("[data-ok]")){sh.remove();go()}}}
 const clShut=m=>(m.cl||[]).some(c=>{const mo=new Date().getMonth()+1,[a,b]=c.open;return a<=b?(mo<a||mo>b):(mo<a&&mo>b)});
 const clMon=n=>new Date(2026,n-1,15).toLocaleDateString(window.DLC||"nl-BE",{month:"long"});
-function sugRoutes(){const hv=new Set(SUG.map(m=>m.id)),OX=store.get("offline",[]).filter(id=>!hv.has(id)).map(id=>store.get("offline.m."+id,null)).filter(m=>m&&m.id&&!m.gone);return SUG.concat(OX).filter(m=>SUGST[m.id]!=="verborgen").map(m=>{try{if(!m.trk&&m.p){m.trk=sugDec(m.p)}const r=mk(m,false);r.shut=clShut(m)?1:0;r.alp=m.alp||null;if(m.race){r.sug=0;r.race=m.race;r.l=m.lvl??r.l;r.meta=m;return r}r.sug=SUGST[m.id]==="gecheckt"?0:1;r.sugid=1;if(r.sug&&(CHK[m.id]?.n||0)>=2){r.sug=0;r.lop=1}r.l=m.lvl??r.l;{const g=+(m.alp&&m.alp.g)||0;if(g>=5||(m.alp&&m.alp.vf>0)||m.glac>0)r.l=3;else if(g===4&&r.l<2)r.l=2}r.meta=m;return r}catch{return null}}).filter(Boolean)}
+const RACEJA=[],raceDicht=()=>window.Capacitor?.getPlatform?.()==="ios",raceMag=m=>!m.race||!raceDicht()||RACEJA.includes(m.race.org)||RACEJA.includes(m.race.ev);
+function sugRoutes(){const hv=new Set(SUG.map(m=>m.id)),OX=store.get("offline",[]).filter(id=>!hv.has(id)).map(id=>store.get("offline.m."+id,null)).filter(m=>m&&m.id&&!m.gone);return SUG.concat(OX).filter(m=>SUGST[m.id]!=="verborgen"&&raceMag(m)).map(m=>{try{if(!m.trk&&m.p){m.trk=sugDec(m.p)}const r=mk(m,false);r.shut=clShut(m)?1:0;r.alp=m.alp||null;if(m.race){r.sug=0;r.race=m.race;r.l=m.lvl??r.l;r.meta=m;return r}r.sug=SUGST[m.id]==="gecheckt"?0:1;r.sugid=1;if(r.sug&&(CHK[m.id]?.n||0)>=2){r.sug=0;r.lop=1}r.l=m.lvl??r.l;{const g=+(m.alp&&m.alp.g)||0;if(g>=5||(m.alp&&m.alp.vf>0)||m.glac>0)r.l=3;else if(g===4&&r.l<2)r.l=2}r.meta=m;return r}catch{return null}}).filter(Boolean)}
 async function sugStatus(){if(!SB_ON)return;try{await sbInit();const {data,error}=await sb.from("sug_status").select("id,status");if(error||!data)return;const o={};data.forEach(x=>o[x.id]=x.status);
   if(JSON.stringify(o)===JSON.stringify(SUGST))return;SUGST=o;store.set("sugst",o);build();renderList();if(map)drawRoutes()}catch{}}
 async function sugSet(id,st){try{await sbInit();const {error}=await sb.from("sug_status").upsert({id,status:st,checked_by:sbUser&&sbUser.id,updated_at:new Date().toISOString()});if(error)throw error;SUGST[id]=st;store.set("sugst",SUGST);build();renderList();if(map)drawRoutes();toast(st==="gecheckt"?"Gecheckt door Skovra":st==="verborgen"?"Route verborgen":"Terug naar suggestie");if(st==="verborgen")location.hash="";else renderDetail(id)}catch{toast("Lukte niet, probeer opnieuw")}}
@@ -2634,16 +2637,19 @@ setTimeout(favNeed,2500);
 // Route openen die er nog niet is: laden, en pas als ze echt niet bestaat dat ook zeggen (vroeger viel je stilletjes terug op de kaart)
 async function routeWait(id,go,kind){const h=location.hash,here=()=>location.hash===h,box=t=>{show("detail");$("v-detail").innerHTML=`<div class="wrap" style="padding:calc(90px + var(--st)) 18px 40px;text-align:center;display:grid;gap:12px;justify-items:center">${t}</div>`};
   box(`<span class="dsp" aria-hidden="true"></span><b>Route laden…</b>`);
-  const t0=Date.now(),has=()=>R.some(r=>r.id===id);try{if(/^we/.test(id))await raceLoad();else if(/^u/.test(id))await commLoad();else await routesNeed([id])}catch{}
+  const t0=Date.now(),has=()=>R.some(r=>r.id===id);try{if(/^w[0-9a-f]{6,}/.test(id))await raceLoad();else if(/^u/.test(id))await commLoad();else await routesNeed([id])}catch{}
   while(!has()&&here()&&Date.now()-t0<6000&&/^(u|c)/.test(id))await new Promise(r=>setTimeout(r,300));
   if(!here())return;if(has()){if(kind==="nav")show("nav");go();return}
-  box(`<h2 style="margin:0">${navigator.onLine?"Deze route vinden we niet":"Deze route staat niet offline"}</h2><p class="sample" style="margin:0">${navigator.onLine?"Ze werd weggehaald, of ze staat alleen op het toestel van wie ze deelde.":"Open ze één keer met verbinding, of bewaar ze offline voor je vertrekt."}</p><button class="btn p" id="rwo" style="margin:0">Ontdek andere routes</button><button class="btn s" id="rwk" style="margin:0">Naar de kaart</button>`);
+  const rd=/^w[0-9a-f]{6,}/.test(id)&&raceDicht();
+  box(`<h2 style="margin:0">${rd?"Dit wedstrijdparcours staat niet in de iPhone-app":navigator.onLine?"Deze route vinden we niet":"Deze route staat niet offline"}</h2><p class="sample" style="margin:0">${rd?"We tonen het pas als de organisator toestemming geeft.":navigator.onLine?"Ze werd weggehaald, of ze staat alleen op het toestel van wie ze deelde.":"Open ze één keer met verbinding, of bewaar ze offline voor je vertrekt."}</p><button class="btn p" id="rwo" style="margin:0">Ontdek andere routes</button><button class="btn s" id="rwk" style="margin:0">Naar de kaart</button>`);
   $("rwo").onclick=()=>{location.hash="ontdek"};$("rwk").onclick=()=>{location.hash="kaart"}}
 function sugNear(la,lo,km){return SUGIDX.filter(x=>{const[w,s,e,n]=x.b,cla=Math.max(s,Math.min(n,la)),clo=Math.max(w,Math.min(e,lo));return hav([la,lo],[cla,clo])<=km})}
 function sugEnsure(la,lo,km=150){sugNear(la,lo,km).forEach(x=>sugAdd(x.id,"sug/"+x.id+".json"))}
 function sugEnsureText(q){const t=normS(q);if(t.length<3)return;SUGIDX.forEach(x=>{if(normS(x.n+" "+(x.k||"")+" "+(x.c||[]).join(" ")).split(" ").some(w=>w.startsWith(t)||t.split(" ").includes(w)))sugAdd(x.id,"sug/"+x.id+".json")})}
 // wedstrijdparcoursen (±900 KB) pas laden als je ze nodig hebt: anders te veel geheugen op toestellen met 2 GB (androidtest)
-let RACEP=null;const raceLoad=()=>RACEP||(RACEP=sugAdd("wedstrijden","wedstrijden.json"));
+// iPhone-app (Jonah 24/12): een parcours van een organisator pas tonen als die toestemming gaf. Zet dan zijn naam (race.org of race.ev
+// uit wedstrijden.json) in RACEJA. De kalender (naam, datum, link) blijft overal; web en Android blijven zoals ze zijn.
+let RACEP=null;const raceLoad=()=>RACEP||(RACEP=raceDicht()&&!RACEJA.length?Promise.resolve():sugAdd("wedstrijden","wedstrijden.json"));
 async function sugLoad(){await sugAdd("ardennen","sug.json");setTimeout(sugStatus,600);setTimeout(chkLoad,1200);
   const ix=await sugFetch("sug/index.json");if(Array.isArray(ix)){SUGIDX=ix;try{map&&clusterize()}catch{}try{renderCountries();renderList()}catch{}}
   const ml=store.get("map.last",null);if(ml&&ml[2]>=8)sugEnsure(ml[0],ml[1]);else if(!gpsPos){/* nog geen locatie: de drie dichtste streken in het land van het toestel */const z=tzPt(),D=x=>{const[w,s,e,n]=x.b;return hav(z,[Math.max(s,Math.min(n,z[0])),Math.max(w,Math.min(e,z[1]))])};if(z)SUGIDX.filter(x=>x.kc&&x.b).sort((a,b)=>D(a)-D(b)).slice(0,3).forEach(x=>sugAdd(x.id,"sug/"+x.id+".json"))}
@@ -2785,7 +2791,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="171";
+const APPV="172";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)

@@ -1419,6 +1419,8 @@ Object.assign(window.I18N,{ // Volg Sente: kanalen in de instellingen
 "Verder navigeren": ["Reprendre la navigation", "Continue navigating", "Weiter navigieren"],
 "Route laden…": ["Chargement du parcours…", "Loading route…", "Route wird geladen…"],
 "Je bewaarde routes laden…": ["Chargement de tes parcours enregistrés…", "Loading your saved routes…", "Deine gespeicherten Routen werden geladen…"],
+"Dit wedstrijdparcours staat niet in de iPhone-app": ["Ce parcours de course n'est pas dans l'app iPhone", "This race course isn't in the iPhone app", "Diese Wettkampfstrecke ist nicht in der iPhone-App"],
+"We tonen het pas als de organisator toestemming geeft.": ["Nous l'affichons seulement quand l'organisateur donne son accord.", "We only show it once the organiser gives permission.", "Wir zeigen sie erst, wenn der Veranstalter zustimmt."],
 "Deze route vinden we niet": ["Parcours introuvable", "We can't find this route", "Diese Route finden wir nicht"],
 "Deze route staat niet offline": ["Ce parcours n'est pas disponible hors ligne", "This route isn't available offline", "Diese Route ist offline nicht verfügbar"],
 "Ze werd weggehaald, of ze staat alleen op het toestel van wie ze deelde.": ["Il a été retiré, ou il se trouve seulement sur l'appareil de la personne qui l'a partagé.", "It was removed, or it only exists on the device of the person who shared it.", "Sie wurde entfernt oder liegt nur auf dem Gerät der Person, die sie geteilt hat."],
