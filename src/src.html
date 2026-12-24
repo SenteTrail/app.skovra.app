@@ -871,7 +871,7 @@ button.climb{width:100%;color:inherit;font:inherit;font-size:15px;text-align:sta
 const STRAVA_RET=(()=>{const u=new URL(location.href),st=u.searchParams.get("state")||"";if(!(st.startsWith("s-")||st==="sente-strava"))return null;
   // Strava kent maar één terugkeeradres. Wie op een oud adres koppelt, gaat meteen terug naar daar: daar zit zijn login
   const van=u.searchParams.get("van")||"";if(/^app\.sentetrail\.(com|be)$/.test(van)&&van!==location.hostname){u.searchParams.delete("van");location.replace("https://"+van+"/"+u.search);return null}
-  const r={code:u.searchParams.get("code"),state:st,scope:u.searchParams.get("scope")||"",error:u.searchParams.get("error")};history.replaceState(null,"",location.pathname+"#lopers");return r})();
+  const r={code:u.searchParams.get("code"),state:st,scope:u.searchParams.get("scope")||"",error:u.searchParams.get("error"),app:u.searchParams.get("app")==="1"};history.replaceState(null,"",location.pathname+"#lopers");return r})();
 /*ROUTES*/
 {
 const LV=["Beginner","Trail","Expert","Extreem"];
@@ -1261,7 +1261,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="173";
+const APPV="174";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -1741,7 +1741,7 @@ function paceOnb(next){const sh=document.createElement("div");sh.className="shee
   sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0;text-align:center">Hoe snel loop je een trail?</h2><p class="sample" style="margin:0;text-align:center;font-size:14px">Denk aan 10 km met 250 hoogtemeters. Dan toont Sente bij elke route jouw looptijd.</p>
   ${[["Ongeveer 1 uur",60],["Ongeveer 1 uur 15",75],["Ongeveer 1 uur 30",90],["Ongeveer 1 uur 50",110]].map(([t,m])=>`<button class="btn s" data-m="${m}" style="margin:0">${t}</button>`).join("")}<button class="pill" data-m="0" style="width:100%">Weet ik niet</button></div>`;
   document.body.appendChild(sh);sh.onclick=e=>{const b=e.target.closest("[data-m]");if(b&&+b.dataset.m)paceSet({p:pInv(+b.dataset.m,...PREF)});if(b||e.target===sh){paceAsked(3);done()}}}
-function locOnb(){if($("locob")||$("lvob")||$("tpob"))return;/* alleen op rustige schermen: niet over de planner, een opname of een route heen */if(!/^#?(kaart|ontdek|bewaard|lopers)?$/.test(location.hash)){if(!locOnb.w){locOnb.w=1;addEventListener("hashchange",()=>{locOnb.w=0;setTimeout(locOnb,600)},{once:true})}return}if(store.get("gps.asked",false))return;if(store.get("me.lvl",null)==null){lvlOnb(locOnb);return}const sh=document.createElement("div");sh.className="sheet on";sh.id="locob";sh.innerHTML=`<div class="rsum" style="text-align:center;display:grid;gap:10px;justify-items:center">
+function locOnb(){if(STRAVA_RET&&STRAVA_RET.app)return;if($("locob")||$("lvob")||$("tpob"))return;/* alleen op rustige schermen: niet over de planner, een opname of een route heen */if(!/^#?(kaart|ontdek|bewaard|lopers)?$/.test(location.hash)){if(!locOnb.w){locOnb.w=1;addEventListener("hashchange",()=>{locOnb.w=0;setTimeout(locOnb,600)},{once:true})}return}if(store.get("gps.asked",false))return;if(store.get("me.lvl",null)==null){lvlOnb(locOnb);return}const sh=document.createElement("div");sh.className="sheet on";sh.id="locob";sh.innerHTML=`<div class="rsum" style="text-align:center;display:grid;gap:10px;justify-items:center">
     <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#1F3A2E"/><circle cx="24" cy="24" r="8" fill="#E8743B"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="#F4EFE6" stroke-width="2.5"/></svg>
     <h2 style="margin:0">Sente op jouw plek</h2><p class="sample" style="margin:0;font-size:14px">Sente gebruikt je locatie om de kaart meteen bij jou te openen, lussen vanaf je deur te maken en je onderweg te tonen waar je bent. Je locatie wordt niet gedeeld.</p>
     <button class="btn p" id="locok" style="width:100%">${IOSAPP?"Ga verder":"Locatie toestaan"}</button>${IOSAPP?"":`<button class="pill" id="locno" style="width:100%">Later</button>`}</div>`;
@@ -2907,9 +2907,10 @@ function gpxOf(x){const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&
   return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Sente" xmlns="http://www.topografix.com/GPX/1/1"><metadata><name>${e(x.name)}</name><time>${new Date(x.t0).toISOString()}</time></metadata><trk><name>${e(x.name)}</name><type>running</type><trkseg>\n`+
     x.pts.map(p=>`<trkpt lat="${p[0]}" lon="${p[1]}">${p[2]!=null?`<ele>${p[2]}</ele>`:""}<time>${new Date(p[3]).toISOString()}</time></trkpt>`).join("\n")+`\n</trkseg></trk></gpx>`}
 function recDesc(x){if(!$("rtag").checked)return"";const r=x.route&&R.find(y=>y.id===x.route);return`Gelopen met Sente${r?" · "+r.n:""} · ${APPURL.replace(/^https:\/\/|\/$/g,"")}`}
+function stravaAcc(){/* het blad van je run lag anders over het formulier */$("rsheet").classList.remove("on");needAcc("Maak een account of log in, dan kan je je run op Strava zetten. Je run blijft bewaard.")}
 async function stravaUpload(id){const x=recs.get(id);if(!x)return;
   if(!STRAVA_CLIENT_ID){toast("De Strava-koppeling wordt nu ingesteld. Download intussen de GPX en importeer die in Strava.");return}
-  if(!sbUser){toast("Log eerst in via Profiel om met Strava te koppelen");location.hash="lopers";return}
+  if(!sbUser){stravaAcc();return}
   await sbInit();const {data:link}=await sb.from("strava_tokens").select("athlete_id").maybeSingle();
   if(!link){await stravaGo({pending:{id,desc:recDesc(x)}});return}
   $("rstrava").textContent="Uploaden…";$("rstrava").disabled=true;
@@ -2921,28 +2922,37 @@ if(location.hostname==="localhost")window.__pace={pace,tmin,pInv,pRaw,movSec,pac
 if(location.hostname==="localhost")window.__trk0=()=>(R.find(x=>x.trk.length>200)||R[0]).trk;
 if(location.hostname==="localhost")window.__stravaTest=(o={})=>{if("user" in o){sbUser=o.user;sbProf=o.prof;sbData=o.data}if("linked" in o)store.set("strava.linked",o.linked);if(o.rec){recs.put(o.rec);recSheet(o.rec.id)}if(o.prof2){profTab="act";profRender($("runv"))}return R.length};
 function vosSet(id){const a=$("rvos");if(!a)return;const ok=id&&id!==true;a.hidden=!ok;if(ok)a.href="https://www.strava.com/activities/"+id}
-async function stravaGo(opt={}){if(!STRAVA_CLIENT_ID)return;if(!sbUser){toast("Log eerst in om met Strava te koppelen");location.hash="lopers";return}
+async function stravaGo(opt={}){if(!STRAVA_CLIENT_ID)return;if(!sbUser){stravaAcc();return}
   await sbInit();toast("Strava openen…");const {data,error}=await sb.functions.invoke("strava",{body:{action:"start",avatar:!!opt.avatar}});
   if(error||!data?.state){toast("Strava koppelen lukte niet: "+(data?.error||await errMsg(error)));return}
   store.set("sente.stravaTry",Date.now());if(opt.pending)store.set("sente.stravaPending",opt.pending);if(opt.avatar)store.set("sente.stravaAvatar",1);
-  const ru=PROD&&location.origin+"/"!==NEWAPP?NEWAPP+"?van="+location.hostname:location.origin+location.pathname;location.href=`https://www.strava.com/oauth/authorize?client_id=${STRAVA_CLIENT_ID}&redirect_uri=${encodeURIComponent(ru)}&response_type=code&approval_prompt=auto&scope=read,activity:write&state=s-${data.state}`}
+  const ru=PROD&&location.origin+"/"!==NEWAPP?NEWAPP+"?van="+location.hostname:location.origin+location.pathname;const inapp=!!(NATIVE&&CP.Browser),url=`https://www.strava.com/oauth/authorize?client_id=${STRAVA_CLIENT_ID}&redirect_uri=${encodeURIComponent(inapp?location.origin+location.pathname+"?app=1":ru)}&response_type=code&approval_prompt=auto&scope=read,activity:write&state=s-${data.state}`;
+  // store-app: de iPhone laat in het eigen venster enkel ons adres toe (Strava gaf daar een foutscherm). Dus in het browservenster, zoals bij inloggen
+  if(inapp)try{await CP.Browser.open({url,presentationStyle:"popover"});return}catch{}location.href=url}
 async function errMsg(e){try{const j=await e?.context?.json?.();if(j?.error)return j.error}catch{}return e?.message||"onbekende fout"}
 async function stravaCallback(){const R0=STRAVA_RET;if(!R0)return;const code=R0.code,stt=R0.state;
   try{await sbInit();sb.functions.invoke("strava",{body:{action:"trace",has_code:!!code,scope:R0.scope,error:R0.error||null,state_ok:stt.length>20}}).catch(()=>{})}catch{}
-  if(R0.error||!code||!R0.scope.includes("activity:write")){toast("Strava-koppeling geannuleerd. Vink 'activiteiten uploaden' aan om te koppelen.");return}
+  if(R0.error||!code||!R0.scope.includes("activity:write")){if(R0.app){stravaDone({app:1,err:"Vink bij Strava aan dat Sente activiteiten mag uploaden, dan lukt het."});return}toast("Strava-koppeling geannuleerd. Vink 'activiteiten uploaden' aan om te koppelen.");return}
   try{await sbInit();const {data:s}=await sb.auth.getSession();sbUser=s.session?.user||null;
     toast("Strava koppelen…");const {data,error}=await sb.functions.invoke("strava",{body:{action:"exchange",code,scope:R0.scope,state:stt.startsWith("s-")?stt.slice(2):undefined}});
+    if(R0.app){stravaDone(error||data?.error?{app:1,err:data?.error||await errMsg(error)}:{...data,app:1});return}
     if(error||data?.error){toast("Koppelen met Strava lukte niet: "+(data?.error||await errMsg(error)));return}
     store.set("strava.linked",1);if(data.photo)store.set("strava.photo",data.photo);
     if(!sbUser){stravaDone(data);return}
     toast("Gekoppeld met Strava");if(store.get("sente.stravaAvatar",0)){store.set("sente.stravaAvatar",0);if(data.photo){await setAvatar(data.photo);toast("Strava-foto overgenomen")}else toast("Je hebt nog geen foto op Strava")}
     stravaResume()}catch(e){toast("Koppelen met Strava lukte niet: "+(e?.message||e))}}
-function stravaDone(d){const o=document.createElement("div");o.className="sheet on";o.innerHTML=`<div class="rsum" style="text-align:center"><div style="font-size:44px">✅</div><h2 style="margin:6px 0">Strava is gekoppeld${d.athlete?", "+esc(d.athlete):""}</h2><p class="sample">Dit venster opende in Safari. Ga terug naar de Sente-app op je beginscherm, daar staat alles klaar.</p><button class="btn p" id="sdok" style="width:100%">Oké</button></div>`;document.body.appendChild(o);o.querySelector("#sdok").onclick=()=>o.remove()}
+function stravaDone(d){const o=document.createElement("div");o.className="sheet on";o.innerHTML=`<div class="rsum" style="text-align:center"><div style="font-size:44px">${d.err?"⚠️":"✅"}</div><h2 style="margin:6px 0">${d.err?"Strava is niet gekoppeld":`Strava is gekoppeld${d.athlete?", "+esc(d.athlete):""}`}</h2><p class="sample">${d.err?/limit|exceeded|\b403\b/i.test(d.err)?STRVOL:esc(d.err):d.app?"Ga terug naar Sente, daar staat alles klaar.":"Dit venster opende in Safari. Ga terug naar de Sente-app op je beginscherm, daar staat alles klaar."}</p>${d.app?`<a class="btn p" style="width:100%;box-sizing:border-box;display:block;text-decoration:none" href="${AUTH_CB}?strava=1">Terug naar Sente</a>`:`<button class="btn p" id="sdok" style="width:100%">Oké</button>`}</div>`;document.body.appendChild(o);const k=o.querySelector("#sdok");if(k)k.onclick=()=>o.remove()}
+// Strava-venster dicht in de store-app zonder koppeling: zeggen wat er kan zijn en dat de run veilig is (Strava laat eerst maar een klein aantal lopers toe)
+const STRVOL='Zag je bij Strava een foutmelding met "Limit of connected athletes exceeded"? Dan zijn alle testplaatsen bij Strava bezet. Aan jouw kant is er niets mis.';
+function stravaNiet(){if($("stniet"))return;const p=store.get("sente.stravaPending",null),av=store.get("sente.stravaAvatar",0);store.set("sente.stravaPending",null);store.set("sente.stravaAvatar",0);store.set("sente.stravaTry",0);
+  const o=document.createElement("div");o.className="sheet on";o.id="stniet";o.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0">Strava is niet gekoppeld</h2><p class="sample" style="margin:0;font-size:14px">${STRVOL}</p><p class="sample" style="margin:0;font-size:14px">Je runs blijven gewoon in Sente staan. Wil je er toch een op Strava? Bewaar bij je run het GPX-bestand en upload het op strava.com.</p><button class="btn p" data-r style="width:100%">Opnieuw proberen</button><button class="pill" data-x style="width:100%">Sluiten</button></div>`;
+  document.body.appendChild(o);o.onclick=e=>{if(e.target.closest("[data-r]")){o.remove();stravaGo({pending:p||undefined,avatar:!!av})}else if(e.target===o||e.target.closest("[data-x]"))o.remove()}}
 async function stravaResume(){const p=store.get("sente.stravaPending",null);store.set("sente.stravaAvatar",0);if(!p)return;store.set("sente.stravaPending",null);if(recs.get(p.id)){location.hash="lopers";setTimeout(()=>{recSheet(p.id);stravaUpload(p.id)},600)}}
 // terug in de beginschermapp na koppelen in Safari: kijk of de koppeling gelukt is
-document.addEventListener("visibilitychange",async()=>{if(document.hidden||!sbUser||!sb)return;const p=store.get("sente.stravaPending",null),av=store.get("sente.stravaAvatar",0),tr=Date.now()-store.get("sente.stravaTry",0)<15*6e4;if(!p&&!av&&!tr)return;
-  const {data}=await sb.from("strava_tokens").select("athlete_id").maybeSingle();if(!data)return;store.set("strava.linked",1);store.set("sente.stravaTry",0);toast("Gekoppeld met Strava");if(location.hash==="#lopers")renderRunners();
-  if(av){const {data:pp}=await sb.from("profiles").select("*").eq("id",sbUser.id).maybeSingle();if(pp)sbProf=pp;await sbRefresh();renderRunners()}stravaResume()});
+document.addEventListener("visibilitychange",()=>stravaCheck());
+async function stravaCheck(dicht){if(document.hidden||!sbUser||!sb)return;const p=store.get("sente.stravaPending",null),av=store.get("sente.stravaAvatar",0),tr=Date.now()-store.get("sente.stravaTry",0)<15*6e4;if(!p&&!av&&!tr)return;
+  const {data}=await sb.from("strava_tokens").select("athlete_id").maybeSingle();if(!data){if(dicht)stravaNiet();return}store.set("strava.linked",1);store.set("sente.stravaTry",0);toast("Gekoppeld met Strava");if(location.hash==="#lopers")renderRunners();
+  if(av){const {data:pp}=await sb.from("profiles").select("*").eq("id",sbUser.id).maybeSingle();if(pp)sbProf=pp;await sbRefresh();renderRunners()}stravaResume()}
 let recTap=0;$("trec").onclick=()=>{recTap=Date.now();goTab("opnemen")};
 safe=store.get("safe.cur",null);if(safe&&Date.now()-safe.eb>12*36e5){safe=null;store.set("safe.cur",null)}
 $("rsafe").onclick=()=>{if(!safe){safeStart();return}const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum"><h2 style="margin:0">Veilig onderweg staat aan</h2><p class="sample" style="margin:0">Verwacht terug om ${new Date(safe.eb).toTimeString().slice(0,5)}.</p><button class="btn p" id="sfok">✓ Ik ben veilig terug</button><button class="btn s" id="sfsh">Link opnieuw delen</button><button class="btn s" data-go="fall">🚨 Valdetectie</button><button class="pill" id="sfx">Sluiten</button></div>`;document.body.appendChild(sh);
@@ -3903,9 +3913,10 @@ if(NATIVE&&CP.BackgroundGeolocation)try{const web=navigator.geolocation,BGG=CP.B
   addEventListener("pagehide",()=>[...W.keys()].forEach(G.clearWatch));Object.defineProperty(navigator,"geolocation",{value:G,configurable:true})}catch{}
 if(NATIVE){document.documentElement.classList.add("native");
   // inloggen met Google/Facebook/Apple gebeurt in de systeembrowser (Google weigert ingebouwde webviews) en komt terug via com.sentetrail.app://auth
-  CP.App?.addListener("appUrlOpen",async e=>{const u=String(e.url||"");if(!u.startsWith(AUTH_CB))return;try{await CP.Browser?.close()}catch{}
+  CP.App?.addListener("appUrlOpen",async e=>{const u=String(e.url||"");if(!u.startsWith(AUTH_CB))return;try{await CP.Browser?.close()}catch{}if(/[?&]strava=1/.test(u)){stravaCheck(1);return}
     const h=new URLSearchParams(u.split("#")[1]||u.split("?")[1]||""),at=h.get("access_token"),rt=h.get("refresh_token");
     if(at&&rt){try{await sbInit();const {error}=await sb.auth.setSession({access_token:at,refresh_token:rt});if(error)throw error;location.hash="lopers"}catch{toast("Inloggen lukte niet. Probeer opnieuw.")}}else if(h.get("error_description"))toast(h.get("error_description"))});
+  const brDicht=()=>{if(Date.now()-store.get("sente.stravaTry",0)<15*6e4)setTimeout(()=>stravaCheck(1),400)};CP.Browser?.addListener?.("browserFinished",brDicht);if(location.hostname==="localhost")window.__brDicht=brDicht;
   // Android-terugknop: eerst het bovenste scherm sluiten, dan terug, en op de kaart de app naar achter
   CP.App?.addListener("backButton",()=>{const s=[...document.querySelectorAll(".sheet.on")].pop();if(s){s.dispatchEvent(new MouseEvent("click",{bubbles:true}));if(s.classList.contains("on")&&s.isConnected)closeSheet(s);return}
     /* onderweg nooit per ongeluk stoppen */if(nav&&nav.mode==="run"&&!nav.finished){toast("Je navigeert nog. Tik op Stop om te stoppen.");return}if(rec&&rec.state!=="idle"&&/^#opnemen/.test(location.hash)){$("rback").click();return}if(location.hash&&location.hash!=="#")history.back();else CP.App.minimizeApp?.()})}
@@ -3937,7 +3948,7 @@ async function sbAfterLogin(){
   $("favsub").textContent="Routes die je wil lopen. Bewaard in je account, dus ook op je andere toestellen.";
   await sbRefresh();
   // gelopen routes van dit toestel meenemen
-  if(location.hash==="#lopers"||location.hash==="")renderRunners();
+  if(location.hash==="#lopers"||location.hash===""){/* net ingelogd: bovenaan je profiel beginnen, niet halverwege waar de knop stond */const f=document.getElementById("sbf");renderRunners();if(f&&location.hash==="#lopers")scrollTo(0,0)}
 }
 async function sbRefresh(){if(!sb||!sbUser)return;setTimeout(()=>{try{evLoad()}catch{}},1500);
   const [p,f,r]=await Promise.all([sb.from("profiles").select("id,name,created_at,avatar_url,partner").limit(500).then(r=>r.error?sb.from("profiles").select("id,name,created_at,avatar_url").limit(500):r),sb.from("follows").select("follower,followee"),sb.from("runs").select("*").order("ran_on",{ascending:false}).limit(500)]);

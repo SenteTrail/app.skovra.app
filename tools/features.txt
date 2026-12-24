@@ -198,3 +198,4 @@ function planGaps(){|planner: punt naast het pad met eerlijke stippellijn, start
 pmap.on("dblclick"|planner: dubbel tikken is inzoomen, geen punt
 function dFew(|planner: eerlijke melding als er geen pad is, zonder wachten op de server
 function ptoolsLbl(){|woorden naast de tekenknoppen in de taal van de app
+function stravaNiet(){|Strava in de store-app: eigen browservenster en uitleg als koppelen niet lukt (ook volle plaatsen)
