@@ -20,6 +20,7 @@ Jonah wil nooit meer dat een update iets weghaalt dat eerder gebouwd is.
 - Opslagsleutels, caches, databasenamen en `data-sente-*` heten voorgoed zo. Hernoem ze nooit: dan verliezen lopers hun gegevens. Een regel met `merk:vast` blijft altijd staan.
 - Oude app-adressen blijven de volledige app draaien en krijgen elke release mee (`tools/deploy-domains.sh`).
 - Na een wissel van naam of adres: `node src/tests/naamtest.js` (gegevens, login, offline kaart en oude links blijven werken).
+- Na een wijziging aan offline bewaren, de lijst met routes of `sw.js`: `node src/tests/offlinetest.js` (bewaren, geen of heel zwak bereik, navigeren, wissen).
 
 ## Website
 - `tools/release.sh` bouwt bij elke release ook `site/` opnieuw uit de app-data (routes, wedstrijden, aantallen): `node site/tools/prep.js && node site/tools/build.js`.

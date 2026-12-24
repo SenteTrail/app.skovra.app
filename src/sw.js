@@ -1,5 +1,5 @@
-const V="sente-v180";
-const SHELL=["./","index.html","manifest.webmanifest","icon-192.png","sb.js","osm.json","sug-ids.json","apple-touch-icon.png","https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js","https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"];
+const V="sente-v181";
+const SHELL=["./","index.html","manifest.webmanifest","icon-192.png","sb.js","osm.json","sug-ids.json","apple-touch-icon.png","https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js","https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css","https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=="sente-tiles"&&k!=="sente-base"&&k!=="sente-vt"&&k!=="sente-ml1").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 // zwak bereik in het bos: niet blijven wachten als we al iets hebben
@@ -22,7 +22,7 @@ self.addEventListener("fetch",e=>{
       return late(fetch(e.request).then(r=>{if(r.ok){c.put(e.request,r.clone());if(++vtN%250===0)vtTrim(c)}return r}),sv,2500)}));return}
   const tiles=(u.pathname.includes("/p/")||u.pathname.includes("/l/"))&&u.pathname.endsWith(".json");
   const stat=tiles||/cdnjs\.cloudflare\.com|fonts\.(googleapis|gstatic)\.com/.test(u.host)||/\.(png|webmanifest)$|osm\.json$|sb\.js$|\/ml\/.+\.(js|css)$/.test(u.pathname);
-  if(stat){e.respondWith(caches.open(tiles?"sente-tiles":V).then(async c=>{const hit=await c.match(e.request);if(hit)return hit;const res=await fetch(e.request);if(res.ok||res.type==="opaque")c.put(e.request,res.clone());return res}));return}
+  if(stat){e.respondWith(caches.open(tiles?"sente-tiles":V).then(async c=>{const hit=await c.match(e.request);if(hit)return hit;const res=await(/fonts\.googleapis/.test(u.host)?Promise.race([fetch(e.request),new Promise(r=>setTimeout(r,3000,Response.error()))]):fetch(e.request));/* letters mogen het openen bij zwak bereik nooit ophouden */if(res.ok||res.type==="opaque")c.put(e.request,res.clone());return res}));return}
   if(e.request.mode==="navigate"||u.pathname.endsWith("/")||u.pathname.endsWith(".html")){
     e.respondWith(caches.match(e.request).then(h=>h||caches.match("index.html")).then(hit=>late(fetch(e.request,{cache:"no-store"}).then(res=>{const cp=res.clone();if(res.ok)caches.open(V).then(c=>c.put(e.request,cp));return res}),hit,1500)));} // zwak bereik: na 1,5 s de bewaarde app tonen (was 4 s zwart scherm bij elke start); de nieuwe versie komt via de update-check
 });

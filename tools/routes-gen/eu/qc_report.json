@@ -1,186 +1,114 @@
 {
 "ardennen": {
-"checked": 245,
+"checked": 302,
 "removed": [
 {
-"id": "s225f936831",
-"n": "Mousny – Ourthe occidentale 7 km",
-"why": "minder dan 70% onverhard",
-"m": 66
+"id": "s660f7850d9",
+"n": "Theux – Hoëgne 47 km",
+"why": "militair terrein",
+"m": 424
 },
 {
-"id": "s309f1dd522",
-"n": "Willerzie – bossen 9 km (2)",
-"why": "minder dan 70% onverhard",
-"m": 67
+"id": "s1d811868c3",
+"n": "Jalhay – Bayehon 81 km",
+"why": "militair terrein",
+"m": 1033
 },
 {
-"id": "s89a9d41d03",
-"n": "Küchelscheid – Rur 10 km",
-"why": "minder dan 70% onverhard",
-"m": 64
+"id": "sa2a0141c29",
+"n": "Eupen – Hoëgne 107 km",
+"why": "militair terrein",
+"m": 492
 },
 {
-"id": "sf64c5f13dc",
-"n": "Beaufays – Vesdre 18 km",
-"why": "minder dan 70% onverhard",
-"m": 67
-},
-{
-"id": "s4c7ac4c75c",
-"n": "Profondeville – Meuse 18 km",
-"why": "minder dan 70% onverhard",
-"m": 65
-},
-{
-"id": "se1749b3dd4",
-"n": "Esneux – Ourthe 19 km (2)",
-"why": "minder dan 70% onverhard",
-"m": 69
-},
-{
-"id": "s2ac61350fe",
-"n": "Esneux – Ourthe 19 km",
-"why": "minder dan 70% onverhard",
-"m": 69
-},
-{
-"id": "sd12bd7d991",
-"n": "Halanzy – Laubé 27 km",
-"why": "minder dan 70% onverhard",
-"m": 68
-},
-{
-"id": "s4a2841d6d6",
-"n": "Polleur – Hoëgne 31 km",
-"why": "minder dan 70% onverhard",
-"m": 69
-},
-{
-"id": "sc4574dc14f",
-"n": "Profondeville – Meuse 35 km",
-"why": "minder dan 70% onverhard",
-"m": 65
-},
-{
-"id": "s7448291927",
-"n": "Sosoye – Molignée 37 km",
-"why": "minder dan 70% onverhard",
-"m": 67
-},
-{
-"id": "s7f90b5b98f",
-"n": "Profondeville – Meuse 40 km",
-"why": "minder dan 70% onverhard",
-"m": 66
-},
-{
-"id": "sc4ee2b4601",
-"n": "Sosoye – Molignée 40 km",
-"why": "minder dan 70% onverhard",
-"m": 60
-},
-{
-"id": "s9904277197",
-"n": "Grupont – Boyes 41 km",
-"why": "minder dan 70% onverhard",
-"m": 67
-},
-{
-"id": "s246596c362",
-"n": "Esneux – Amblève 80 km",
-"why": "minder dan 70% onverhard",
-"m": 69
-},
-{
-"id": "s333a477621",
-"n": "Sankt Vith – Amblève 96 km",
-"why": "minder dan 70% onverhard",
-"m": 64
-},
-{
-"id": "sd423566267",
-"n": "Sankt Vith – Amblève 108 km",
-"why": "minder dan 70% onverhard",
-"m": 69
-},
-{
-"id": "s3c2edc3b2f",
-"n": "Crupet – Bocq 17 km",
+"id": "s88f85e6610",
+"n": "Bohan – Semois 16 km (2)",
 "why": "geen pad zichtbaar op het terrein",
-"m": 6100
+"m": 5580
 },
 {
-"id": "s748f02d0e6",
-"n": "La Reid – Eau Rouge 16 km",
+"id": "sd32f3956e7",
+"n": "Bohan – Semois 16 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 2960
+"m": 6180
 },
 {
-"id": "s51369d2ef5",
-"n": "Nadrin – Ourthe 20 km",
+"id": "sea767a120d",
+"n": "Bollendorf – Weilerbach 23 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 4060
+"m": 5280
 },
 {
-"id": "s85562b1b6b",
-"n": "Bohan – Semois 22 km",
+"id": "s8d55d2f925",
+"n": "Hargnies – Risdoux 26 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 9240
+"m": 6500
 },
 {
-"id": "s9ae0840bca",
-"n": "Tintange – Sûre 23 km",
+"id": "s9a0efdb2dd",
+"n": "Bouillon – Semois 26 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 3440
+"m": 5360
 },
 {
-"id": "s15f7b76929",
-"n": "La Roche-en-Ardenne – Ourthe 24 km",
+"id": "s766c740e7e",
+"n": "Profondeville – Tailfer 35 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 7060
+"m": 12780
 },
 {
-"id": "s1641a2e855",
-"n": "Sugny – Semois 32 km",
+"id": "sfa2fc94f95",
+"n": "Bouillon – Semois 50 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 7840
+"m": 7140
 },
 {
-"id": "s5b444daad2",
-"n": "Redu – Lesse 38 km",
+"id": "s89db7a423f",
+"n": "Bohan – Semoy 54 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 8340
+"m": 26380
 },
 {
-"id": "s196486ec9e",
-"n": "Hastière-Lavaux – Flavion 44 km",
+"id": "s07e96ce41a",
+"n": "Theux – Hoëgne 55 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 19240
+"m": 15000
 },
 {
-"id": "s8241389ea2",
-"n": "Francorchamps – Hoëgne 51 km",
+"id": "sc04ef77d1e",
+"n": "Aywaille – Amblève 57 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 15020
+"m": 18500
 },
 {
-"id": "s483bb65fa7",
-"n": "Vresse-sur-Semois – Semois 54 km",
+"id": "s850ff31bcf",
+"n": "Aywaille – Ourthe 74 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 23960
+"m": 29340
 },
 {
-"id": "s7c0bdaceac",
-"n": "Gives – Hoyoux 75 km",
+"id": "s59d62ecf30",
+"n": "Bouillon – Semois 99 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 17300
+"m": 22420
 },
 {
-"id": "sd94cc2782e",
-"n": "Morville – Houille 101 km",
+"id": "s9b420f34ec",
+"n": "Trois-Ponts – Hoëgne 100 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 29920
+"m": 29580
+},
+{
+"id": "s3c1a583ed0",
+"n": "Profondeville – Molignée 50 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2051
+},
+{
+"id": "se0e4a9afa3",
+"n": "Profondeville – Meuse 51 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2086
 }
 ]
 },
@@ -4289,31 +4217,55 @@
 ]
 },
 "utrechtse-heuvelrug": {
-"checked": 22,
+"checked": 35,
 "removed": [
 {
-"id": "sa189e64415",
-"n": "Driebergen-Rijsenburg – Beverwaardsche Meer 25 km",
+"id": "s3fabe98abd",
+"n": "Doorn – bossen 14 km",
 "why": "militair terrein",
-"m": 487
+"m": 299
 },
 {
-"id": "sf51987150f",
-"n": "Woudenberg – Heiligenbergerbeek 58 km",
+"id": "se36d45e182",
+"n": "Langbroek – Cothergrift 22 km",
 "why": "militair terrein",
-"m": 3578
+"m": 681
 },
 {
-"id": "s9b84beda1d",
-"n": "Scherpenzeel – Valleikanaal 81 km",
+"id": "safa9f4dbb7",
+"n": "Doorn – Nieuwe Maarnsche Beek 22 km",
 "why": "militair terrein",
-"m": 4453
+"m": 267
 },
 {
-"id": "s3f6712de0f",
-"n": "Werkhoven – Oude Kromme Rijn 99 km",
-"why": "minder dan 70% onverhard",
-"m": 68
+"id": "sf14a9b9b49",
+"n": "Maarn – bossen 22 km",
+"why": "militair terrein",
+"m": 492
+},
+{
+"id": "s0366ea4bf8",
+"n": "Werkhoven – Kromme Rijn 33 km",
+"why": "militair terrein",
+"m": 531
+},
+{
+"id": "s649c74d6f5",
+"n": "Woudenberg – Nieuwe Maarnsche Beek 56 km",
+"why": "militair terrein",
+"m": 3623
+},
+{
+"id": "s7ddf39b6e0",
+"n": "Langbroek – Heiligenbergerbeek 73 km",
+"why": "militair terrein",
+"m": 9916
+},
+{
+"id": "scdc04d757c",
+"n": "Wijk bij Duurstede – Modderbeek 106 km",
+"why": "militair terrein",
+"m": 3571
 }
 ]
 },
@@ -4500,109 +4452,85 @@
 ]
 },
 "zuid-limburg-veluwe": {
-"checked": 80,
+"checked": 126,
 "removed": [
 {
-"id": "s40286990f5",
-"n": "Ermelo – bossen 7 km",
+"id": "s242e1ff5fd",
+"n": "Oosterbeek – Sint Jansbeek 20 km",
 "why": "militair terrein",
-"m": 1243
+"m": 549
 },
 {
-"id": "sff0b21d12b",
-"n": "Garderen – bossen 13 km",
+"id": "se92c290668",
+"n": "Ede – Molenbeek 28 km",
 "why": "militair terrein",
-"m": 106
+"m": 1493
 },
 {
-"id": "sf2eb08ae6b",
-"n": "Arnhem – Klarenbeek 16 km",
+"id": "s362eaa882f",
+"n": "Wolfheze – Slijpbeek 34 km",
 "why": "militair terrein",
-"m": 531
+"m": 510
 },
 {
-"id": "s08de12c790",
-"n": "Arnhem – Beek op Warnsborn 17 km",
+"id": "s340fd1352d",
+"n": "Ede – bossen 35 km",
 "why": "militair terrein",
-"m": 531
+"m": 2434
 },
 {
-"id": "sc023bb46be",
-"n": "Ermelo – Leuvenumse Beek 18 km",
+"id": "sbd829c46bc",
+"n": "Ede – Oliemolenbeek 43 km",
 "why": "militair terrein",
-"m": 3740
+"m": 5182
 },
 {
-"id": "sede78c41c1",
-"n": "Ermelo – Sprengenbeek 20 km",
+"id": "s7dcdd57ee4",
+"n": "Dilsen – Bosbeek 51 km",
 "why": "militair terrein",
-"m": 2968
+"m": 192
 },
 {
-"id": "sa9e0da7ab1",
-"n": "Otterlo – bossen 23 km",
+"id": "s53fe1c3331",
+"n": "Lieren – Koningsbeek 71 km",
 "why": "militair terrein",
-"m": 1599
+"m": 8014
 },
 {
-"id": "s57c323fdd6",
-"n": "Ede – Grote Valkse beek 32 km",
+"id": "s44d62e13e6",
+"n": "Lieren – Vrijenberger Spreng 80 km",
 "why": "militair terrein",
-"m": 1228
+"m": 3266
 },
 {
-"id": "saada57eed6",
-"n": "Ugchelen – Koppelsprengen 81 km",
+"id": "s2a574d862e",
+"n": "Swalmen – Swalm 103 km",
 "why": "militair terrein",
-"m": 1441
+"m": 1594
 },
 {
-"id": "s88bbf23883",
-"n": "Hoenderloo – Garderbroekse Beek 81 km",
+"id": "s210d756fc2",
+"n": "Velp – Rozendaalse Beek 108 km",
 "why": "militair terrein",
-"m": 1151
+"m": 4562
 },
 {
-"id": "sf661807d88",
-"n": "Hoenderloo – Bronbeek 82 km",
-"why": "militair terrein",
-"m": 5193
+"id": "s089364e8a0",
+"n": "Valkenburg – Geul 56 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 20860
 },
 {
-"id": "sb27a2d2831",
-"n": "Roggel – Roggelse Beek 92 km",
-"why": "militair terrein",
-"m": 3079
+"id": "sf99cc5361d",
+"n": "Meerssen – Geul 102 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 33300
 },
 {
-"id": "s1782fe1986",
-"n": "Lieren – Beek op de Paasberg 101 km",
-"why": "militair terrein",
-"m": 2327
-},
-{
-"id": "s880c7374fd",
-"n": "Apeldoorn – Beekbergse Beek 107 km",
-"why": "militair terrein",
-"m": 2364
-},
-{
-"id": "se1be83fda6",
-"n": "Valkenburg – Hekerbeek 10 km",
-"why": "minder dan 70% onverhard",
-"m": 68
-},
-{
-"id": "s8a9bc7d062",
-"n": "Eygelshoven – Wurm 27 km",
-"why": "minder dan 70% onverhard",
-"m": 67
-},
-{
-"id": "s3484d4feb6",
-"n": "Overloon – Niers 107 km",
-"why": "minder dan 70% onverhard",
-"m": 69
+"id": "sff8d860827",
+"n": "Valkenburg – Geul 33 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2188
 }
 ]
 },
@@ -5855,19 +5783,19 @@
 ]
 },
 "brabantse-bossen-kempen": {
-"checked": 58,
+"checked": 56,
 "removed": [
 {
-"id": "sb4dc7bbadc",
-"n": "Oost West en Middelbeers – Kleine Beerze 8 km",
+"id": "sfc02dbbecb",
+"n": "Oost West en Middelbeers – Kleine Beerze 14 km",
 "why": "militair terrein",
-"m": 798
+"m": 4937
 },
 {
-"id": "s1876cd9f06",
-"n": "Oirschot – Kleine Beerze 21 km",
+"id": "see83929923",
+"n": "Wintelre – Kleine Beerze 27 km",
 "why": "militair terrein",
-"m": 7553
+"m": 5997
 },
 {
 "id": "s06de863e53",
@@ -5876,16 +5804,22 @@
 "m": 9182
 },
 {
-"id": "s2d94a65e04",
-"n": "Wintelre – Kleine Beerze 33 km",
+"id": "sc036f19700",
+"n": "Oirschot – Beerze 42 km",
 "why": "militair terrein",
-"m": 6420
+"m": 7230
 },
 {
-"id": "s2ab1b388f2",
-"n": "Oirschot – Reusel 76 km",
+"id": "s0eb58c0c20",
+"n": "Oirschot – Reusel 71 km",
 "why": "militair terrein",
-"m": 2605
+"m": 2592
+},
+{
+"id": "sf4425c0f01",
+"n": "Best – Beerze 71 km",
+"why": "militair terrein",
+"m": 4855
 },
 {
 "id": "s8f164f64f8",
@@ -5894,16 +5828,16 @@
 "m": 3156
 },
 {
-"id": "sbce7785de0",
-"n": "Best – Reusel 79 km",
-"why": "militair terrein",
-"m": 3387
-},
-{
 "id": "s491d68f5c9",
 "n": "Eindhoven – Kleine Beerze 97 km",
 "why": "militair terrein",
 "m": 7160
+},
+{
+"id": "s2dcd6f07fe",
+"n": "Nuenen – Dommel 99 km",
+"why": "militair terrein",
+"m": 8391
 },
 {
 "id": "sb88da5b3f4",
@@ -5924,15 +5858,21 @@
 "m": 3116
 },
 {
-"id": "s07af490eed",
-"n": "Liempde – Dommel 76 km",
-"why": "minder dan 70% onverhard",
-"m": 69
+"id": "s2403aba696",
+"n": "Goirle – Reusel 41 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2152
+},
+{
+"id": "s42a420452a",
+"n": "Best – Dommel 98 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4002
 }
 ]
 },
 "drenthe": {
-"checked": 80,
+"checked": 85,
 "removed": [
 {
 "id": "sbf280e258a",
@@ -5959,16 +5899,16 @@
 "m": 1547
 },
 {
-"id": "s8bf3283fb3",
-"n": "Kallenkote – Zekte 44 km",
+"id": "s4eb3c37dac",
+"n": "Darp – bossen 17 km",
 "why": "militair terrein",
-"m": 4179
+"m": 2389
 },
 {
-"id": "sbb1926bfc7",
-"n": "Uffelte – Zekte 46 km",
+"id": "sf897735ea6",
+"n": "Uffelte – Zekte 30 km",
 "why": "militair terrein",
-"m": 513
+"m": 4192
 },
 {
 "id": "se1100d8eb7",
@@ -5983,22 +5923,10 @@
 "m": 1921
 },
 {
-"id": "se8dfe2b2c8",
-"n": "Huis ter Heide – Baggelhuizerplas 72 km",
+"id": "s072515012d",
+"n": "Tynaarlo – Zeegserloopje 74 km",
 "why": "militair terrein",
-"m": 1901
-},
-{
-"id": "sfb469a1b15",
-"n": "Hooghalen – Anloërdiepje 78 km",
-"why": "militair terrein",
-"m": 3625
-},
-{
-"id": "s788135b698",
-"n": "Huis ter Heide – Baggelhuizerplas 95 km",
-"why": "militair terrein",
-"m": 3138
+"m": 2478
 },
 {
 "id": "sa6a703d9d8",
@@ -6007,51 +5935,69 @@
 "m": 3042
 },
 {
-"id": "s53e9505d97",
-"n": "Drouwen – Hunze 55 km",
+"id": "s20f606a1a2",
+"n": "Hooghalen – Hunze 108 km",
+"why": "militair terrein",
+"m": 3538
+},
+{
+"id": "se34753317e",
+"n": "Eext – Hunze 33 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 25280
+"m": 13640
+},
+{
+"id": "s379f78ca64",
+"n": "Eext – Hunze 34 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17100
 },
 {
 "id": "s82b3db1ea9",
 "n": "Schipborg – Hunze 56 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 28040
+"m": 28140
 },
 {
-"id": "s972c5bef3a",
-"n": "Eext – Hunze 78 km",
+"id": "sea7d6e16d5",
+"n": "Rolde – Hunze 60 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 26520
+"m": 25360
 },
 {
-"id": "s413f549bca",
-"n": "Eext – Zeilplas Langebosch 89 km",
+"id": "se707f90b8f",
+"n": "Ekehaar – Hunze 79 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 35300
-},
-{
-"id": "s6a3de6f350",
-"n": "Rolde – Hunze 99 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 31160
-},
-{
-"id": "s2216b2abac",
-"n": "Loon – Zeilplas Langebosch 102 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 33600
+"m": 33720
 },
 {
 "id": "sbe362318e0",
 "n": "Borger – Hunze 108 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 25940
+"m": 26000
+},
+{
+"id": "s344054c211",
+"n": "Haulerwijk – Layer 23 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2069
+},
+{
+"id": "s72e07bb3d0",
+"n": "Gasselte – Achterse Diep 32 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2144
+},
+{
+"id": "s504b5404ed",
+"n": "Smilde – Ruimsloot 41 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2011
 }
 ]
 },
 "duinen-noord-holland": {
-"checked": 20,
+"checked": 17,
 "removed": [
 {
 "id": "s9a5d0220c0",
@@ -6062,23 +6008,35 @@
 ]
 },
 "groesbeek-mookerheide": {
-"checked": 11,
+"checked": 10,
 "removed": []
 },
 "hageland": {
-"checked": 31,
+"checked": 29,
 "removed": [
 {
 "id": "saac5239f54",
 "n": "Heikant – Demer 44 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 14240
+"m": 14280
 }
 ]
 },
 "hoge-kempen": {
-"checked": 38,
+"checked": 35,
 "removed": [
+{
+"id": "s7d01d238dc",
+"n": "Meeuwen – Abeek 11 km",
+"why": "militair terrein",
+"m": 2885
+},
+{
+"id": "s40866b342e",
+"n": "Meeuwen – Abeek 34 km",
+"why": "militair terrein",
+"m": 7666
+},
 {
 "id": "s2b855ae49b",
 "n": "As – Dorpsbeek 42 km",
@@ -6092,28 +6050,10 @@
 "m": 190
 },
 {
-"id": "sc79fe13e9a",
-"n": "Genk – Zusterkloosterbeek 58 km",
-"why": "militair terrein",
-"m": 1176
-},
-{
 "id": "s70d7c10469",
 "n": "Genk – Dorpsbeek 74 km",
 "why": "militair terrein",
 "m": 1156
-},
-{
-"id": "s00991fac53",
-"n": "Meeuwen – Kaatsbeek 78 km",
-"why": "militair terrein",
-"m": 3901
-},
-{
-"id": "sfbe9ddf58b",
-"n": "Genk – Mienbeek 81 km",
-"why": "militair terrein",
-"m": 7426
 },
 {
 "id": "s28a687935f",
@@ -6128,12 +6068,6 @@
 "m": 5844
 },
 {
-"id": "s1303feb894",
-"n": "Meers – Dorpsbeek 96 km",
-"why": "militair terrein",
-"m": 3303
-},
-{
 "id": "sb6734e699d",
 "n": "Neeroeteren – Dorpsbeek 99 km",
 "why": "militair terrein",
@@ -6146,6 +6080,12 @@
 "m": 499
 },
 {
+"id": "s06f865315e",
+"n": "Geulle aan de Maas – Zusterkloosterbeek 108 km",
+"why": "militair terrein",
+"m": 4502
+},
+{
 "id": "s124186423f",
 "n": "Maasmechelen – bossen 14 km",
 "why": "minder dan 70% onverhard",
@@ -6154,8 +6094,14 @@
 ]
 },
 "hoge-venen-eifel": {
-"checked": 18,
+"checked": 20,
 "removed": [
+{
+"id": "se146564e03",
+"n": "Longfaye – Rau de Bayehon 23 km",
+"why": "militair terrein",
+"m": 480
+},
 {
 "id": "s0079a5351e",
 "n": "Longfaye – Hoëgne 42 km",
@@ -6177,7 +6123,7 @@
 ]
 },
 "kempen-meinweg": {
-"checked": 50,
+"checked": 53,
 "removed": [
 {
 "id": "seca2216c22",
@@ -6198,6 +6144,12 @@
 "m": 146
 },
 {
+"id": "sa3e7b61088",
+"n": "Hegelsom – Groote Molenbeek 89 km",
+"why": "militair terrein",
+"m": 1579
+},
+{
 "id": "s57a5db58b6",
 "n": "Roggel – Kanaal van Deurne 103 km",
 "why": "militair terrein",
@@ -6206,7 +6158,7 @@
 ]
 },
 "noorderkempen": {
-"checked": 52,
+"checked": 49,
 "removed": [
 {
 "id": "s42fd795c67",
@@ -6215,64 +6167,34 @@
 "m": 983
 },
 {
-"id": "sb986ecb8e6",
-"n": "Wuustwezel – Kleine Aa of Weerijsbeek 16 km",
+"id": "s9b9e3330e8",
+"n": "Gooreind – bossen 17 km",
 "why": "militair terrein",
-"m": 3574
+"m": 5848
 },
 {
-"id": "sce30db62ff",
-"n": "Gooreind – Kleine Aa of Weerijsbeek 25 km",
+"id": "s02d3615f32",
+"n": "Maria-ter-Heide – Antitankgracht 46 km",
 "why": "militair terrein",
-"m": 1474
+"m": 6818
 },
 {
-"id": "sed7969d549",
-"n": "Heide – Roelands Venloopke 27 km",
+"id": "s4203869c93",
+"n": "Kapellen – Middelwatergang 53 km",
 "why": "militair terrein",
-"m": 6106
+"m": 2671
 },
 {
-"id": "sffa3af1305",
-"n": "Kapellen – Middelwatergang 41 km",
+"id": "see6a16b487",
+"n": "Heide – Roosendaalse Vaart 65 km",
 "why": "militair terrein",
-"m": 1895
-},
-{
-"id": "s0a6b9609f1",
-"n": "Brasschaat – Schoor 44 km",
-"why": "militair terrein",
-"m": 7203
-},
-{
-"id": "s9b24aaacca",
-"n": "Wildert – Middelwatergang 50 km",
-"why": "militair terrein",
-"m": 2646
-},
-{
-"id": "se3f5e61702",
-"n": "Heide – Middelwatergang 53 km",
-"why": "militair terrein",
-"m": 1233
-},
-{
-"id": "s2adffdb2c7",
-"n": "Maria-ter-Heide – Middelwatergang 59 km",
-"why": "militair terrein",
-"m": 5184
+"m": 3715
 },
 {
 "id": "s105395553f",
 "n": "Hapert – Reusel 72 km",
 "why": "militair terrein",
 "m": 4429
-},
-{
-"id": "sa3ec22016d",
-"n": "Reusel – Kleine Beerze 72 km",
-"why": "militair terrein",
-"m": 7111
 },
 {
 "id": "sa557da0a5b",
@@ -6291,12 +6213,6 @@
 "n": "Retie – Kleine Beerze 102 km",
 "why": "militair terrein",
 "m": 5513
-},
-{
-"id": "s45e64d4c1c",
-"n": "Sint-Jozef-Rijkevorsel – Merkske 108 km",
-"why": "militair terrein",
-"m": 1062
 }
 ]
 },
@@ -6312,7 +6228,7 @@
 ]
 },
 "utrechtse-heuvelrug-gooi": {
-"checked": 80,
+"checked": 79,
 "removed": [
 {
 "id": "s51c88763ed",
@@ -6339,10 +6255,10 @@
 "m": 3786
 },
 {
-"id": "s3b56fa17aa",
-"n": "Doorn – bossen 27 km",
+"id": "s68e02ff21c",
+"n": "Doorn – Kromme Rijn 28 km",
 "why": "militair terrein",
-"m": 993
+"m": 299
 },
 {
 "id": "s0a8eded22e",
@@ -6375,33 +6291,27 @@
 "m": 10254
 },
 {
-"id": "se46925644e",
-"n": "Woudenberg – Heigraaf Maarsbergen 53 km",
-"why": "militair terrein",
-"m": 9783
+"id": "sac484150e1",
+"n": "Bilthoven – bossen 21 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2048
 },
 {
-"id": "s1cfc416a87",
-"n": "Amersfoort – Modderbeek 99 km",
-"why": "militair terrein",
-"m": 492
+"id": "s10c66fc649",
+"n": "Blaricum – Goyergracht 26 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2064
 },
 {
-"id": "s57a2235cdd",
-"n": "Maarn – Nieuwe Maarnsche Beek 45 km",
-"why": "minder dan 70% onverhard",
-"m": 69
-},
-{
-"id": "s5836f0e981",
-"n": "Steenenkamer – Nuldernauw 91 km",
-"why": "minder dan 70% onverhard",
-"m": 69
+"id": "s9c27fee007",
+"n": "Soest – Pijnenburgergrift 27 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2016
 }
 ]
 },
 "veluwe": {
-"checked": 100,
+"checked": 103,
 "removed": [
 {
 "id": "sa1da871e28",
@@ -6422,10 +6332,10 @@
 "m": 3178
 },
 {
-"id": "s19135ec77c",
-"n": "Wekerom – Grote Valkse beek 26 km",
+"id": "sd8c8955ecf",
+"n": "Hulshorst – Hierdense Beek 22 km",
 "why": "militair terrein",
-"m": 3895
+"m": 1632
 },
 {
 "id": "sfad34c1984",
@@ -6440,6 +6350,18 @@
 "m": 6432
 },
 {
+"id": "se7445feb53",
+"n": "Putten – Zijbeek van het Speuld 32 km",
+"why": "militair terrein",
+"m": 2680
+},
+{
+"id": "s7ccfd3ceab",
+"n": "Wekerom – Grote Valkse beek 33 km",
+"why": "militair terrein",
+"m": 1627
+},
+{
 "id": "scb653d9f9a",
 "n": "Vierhouten – Molenbeek 34 km",
 "why": "militair terrein",
@@ -6452,16 +6374,16 @@
 "m": 2863
 },
 {
-"id": "s6491f8e1d0",
-"n": "Ede – Molenbeek 40 km",
+"id": "s42ab7a2557",
+"n": "Wekerom – Grote Valkse beek 44 km",
 "why": "militair terrein",
-"m": 2579
+"m": 3104
 },
 {
-"id": "se666eb5117",
-"n": "Wekerom – Grote Valkse beek 45 km",
+"id": "s57f50400c0",
+"n": "Kootwijk – Leuvenumse Beek 55 km",
 "why": "militair terrein",
-"m": 3114
+"m": 2591
 },
 {
 "id": "s7384d225cc",
@@ -6470,22 +6392,28 @@
 "m": 1119
 },
 {
-"id": "s8b59af391d",
-"n": "Ugchelen – Kayersbeek 59 km",
+"id": "se93c9e2ddb",
+"n": "Putten – Leuvenumse Beek 75 km",
 "why": "militair terrein",
-"m": 11539
+"m": 1503
 },
 {
-"id": "sc40688c40e",
-"n": "Ede – Slijpbeek 68 km",
+"id": "s11d6a30a6f",
+"n": "Hoog Soeren – Sloot Kanaaldijk Zuid 94 km",
+"why": "militair terrein",
+"m": 2788
+},
+{
+"id": "s9886a949ed",
+"n": "Ede – Oliemolenbeek 94 km",
 "why": "militair terrein",
 "m": 1952
 },
 {
-"id": "s4db37ed7e0",
-"n": "Voorthuizen – Schaffelaarbeek 78 km",
+"id": "saba4f50e14",
+"n": "Ede – Slijpbeek 96 km",
 "why": "militair terrein",
-"m": 785
+"m": 10571
 },
 {
 "id": "s233574bf7f",
@@ -6494,34 +6422,22 @@
 "m": 1232
 },
 {
-"id": "s6e034ad376",
-"n": "Lunteren – Kleine Barneveldse Beek 99 km",
+"id": "sbd36d9c0f2",
+"n": "Ugchelen – Schoolbeek 101 km",
 "why": "militair terrein",
-"m": 1982
+"m": 7522
 },
 {
-"id": "se864162392",
-"n": "Deelen – Sloot de Maaten 101 km",
+"id": "s64fd7b49f2",
+"n": "Deelen – Paradijsspreng 101 km",
 "why": "militair terrein",
-"m": 11614
+"m": 12052
 },
 {
-"id": "s2729a0c41a",
-"n": "Hulshorst – Nunbeek 101 km",
+"id": "s298e7db3b2",
+"n": "Ede – Heelsumse Beek 103 km",
 "why": "militair terrein",
-"m": 7370
-},
-{
-"id": "s7628096e58",
-"n": "Harderwijk – Geelmolense Sprengen 105 km",
-"why": "militair terrein",
-"m": 1015
-},
-{
-"id": "s232095b583",
-"n": "Ugchelen – Beek op de Paasberg 107 km",
-"why": "militair terrein",
-"m": 6185
+"m": 1121
 },
 {
 "id": "s1148f7d8c7",
@@ -6530,10 +6446,10 @@
 "m": 2070
 },
 {
-"id": "s4c92f456e0",
-"n": "Lieren – Koningsbeek 109 km",
+"id": "scc76e47b8c",
+"n": "Hoog Soeren – Sloot Kanaaldijk Zuid 108 km",
 "why": "militair terrein",
-"m": 633
+"m": 5013
 }
 ]
 },
@@ -6542,12 +6458,73 @@
 "removed": []
 },
 "zonienwoud": {
-"checked": 12,
+"checked": 9,
 "removed": []
 },
 "zuid-limburg-voeren": {
-"checked": 68,
-"removed": []
+"checked": 81,
+"removed": [
+{
+"id": "seb3d185959",
+"n": "Vijlen – Strabeek 78 km",
+"why": "militair terrein",
+"m": 1209
+},
+{
+"id": "s90731b4b56",
+"n": "Plombières – Rodbuschkesbach 11 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5020
+},
+{
+"id": "seb42bee2b2",
+"n": "Epen – Afslagtak Gulp 12 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 7520
+},
+{
+"id": "secb2f9018c",
+"n": "Plombières – Zieversbeek 12 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5980
+},
+{
+"id": "s2ed91c993b",
+"n": "Plombières – Rodbuschkesbach 13 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6700
+},
+{
+"id": "s3ba8dc4439",
+"n": "Plombières – Zieversbeek 16 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8940
+},
+{
+"id": "se11eac9d08",
+"n": "Simpelveld – Dorbach 41 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13320
+},
+{
+"id": "s4dc37c5ad0",
+"n": "Meerssen – Geul 44 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2459
+},
+{
+"id": "s8d4919074d",
+"n": "Sint-Martens-Voeren – Veurs 7 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+},
+{
+"id": "sb095841fa2",
+"n": "Kunrade – Selzerbeek 53 km",
+"why": "minder dan 70% onverhard",
+"m": 69
+}
+]
 },
 "graubunden-davos": {
 "checked": 20,
@@ -7570,5 +7547,58 @@
 "m": 36960
 }
 ]
+},
+"brabantse-wal": {
+"checked": 10,
+"removed": [
+{
+"id": "s6caca6bf4c",
+"n": "Huijbergen – bossen 8 km",
+"why": "militair terrein",
+"m": 807
+},
+{
+"id": "s88ca2c2f70",
+"n": "Huijbergen – bossen 10 km",
+"why": "militair terrein",
+"m": 2540
+},
+{
+"id": "sdb5462b5ad",
+"n": "Huijbergen – bossen 13 km",
+"why": "militair terrein",
+"m": 3095
+},
+{
+"id": "sea9cfde448",
+"n": "Hoogerheide – bossen 17 km",
+"why": "militair terrein",
+"m": 2966
+},
+{
+"id": "scdac16b5b5",
+"n": "Hoogerheide – bossen 22 km",
+"why": "militair terrein",
+"m": 5071
+},
+{
+"id": "s7d7b7f550f",
+"n": "Woensdrecht – Roelands Venloopke 55 km",
+"why": "militair terrein",
+"m": 2587
+}
+]
+},
+"heuvelland-kemmel": {
+"checked": 1,
+"removed": []
+},
+"meerdaal-brabant-wallon": {
+"checked": 32,
+"removed": []
+},
+"vechtdal-lemelerberg": {
+"checked": 14,
+"removed": []
 }
 }

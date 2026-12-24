@@ -79,7 +79,14 @@ def stats(edges):
   L=EL[edges];tot=L.sum();cnt=collections.Counter(edges)
   reuse=sum(EL[e]*(c-1) for e,c in cnt.items())/tot
   return dict(L=tot,off=(L*OFF[edges]).sum()/tot,single=(L*SING[edges]).sum()/tot,forest=(L*FOR[edges]).sum()/tot,water=(L*WAT[edges]).sum()/tot,remote=(L*REM[edges]).sum()/tot,
-    busy=(L*(BUSY[edges]>=2)).sum(),tert=(L*(BUSY[edges]==1)).sum(),reuse=reuse)
+    busy=(L*(BUSY[edges]>=2)).sum(),tert=(L*(BUSY[edges]==1)).sum(),reuse=reuse,pav=pavrun(edges))
+def pavrun(edges):
+  # langste aaneengesloten verhard stuk (m): een lokale trailloper wil geen kilometers asfalt na elkaar
+  best=cur=0.0
+  for e in list(edges)+list(edges[:50]):
+    if OFF[e]<.5:cur+=EL[e];best=max(best,cur)
+    else:cur=0.0
+  return best
 def gen(s,D,tries=10,seed=0):
   rnd=random.Random(seed*7919+s);out=[]
   for t in range(tries):
@@ -92,6 +99,6 @@ def gen(s,D,tries=10,seed=0):
       sc*=D/st["L"]
     if e is None or abs(st["L"]-D)/D>0.12:continue
     Dk=D/1000
-    if st["off"]<0.7 or st["reuse"]>0.04 or st["busy"]>100+2.5*Dk or st["tert"]>max(800,25*Dk):continue
+    if st["off"]<0.7 or st["reuse"]>0.04 or st["busy"]>100+2.5*Dk or st["tert"]>max(800,25*Dk) or st["pav"]>max(2000,40*Dk):continue
     out.append((e,st))
   return out

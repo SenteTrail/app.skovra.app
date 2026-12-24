@@ -1,4 +1,8 @@
 # Volgende gebieden voor Sente-suggesties: naam "w,s,e,n" startpunten routes "Weergavenaam" zoekwoorden
+heuvelland-kemmel 2.62,50.70,2.98,50.87 20 40 "Heuvelland – Kemmelberg" kemmel heuvelland belgie
+meerdaal-brabant-wallon 4.40,50.60,4.80,50.86 30 60 "Meerdaalwoud en Waals-Brabant" meerdaal heverlee belgie
+brabantse-wal 4.18,51.36,4.48,51.53 15 30 "Brabantse Wal" bergen op zoom nederland
+vechtdal-lemelerberg 6.28,52.42,6.66,52.60 15 30 "Vechtdal en Lemelerberg" ommen nederland
 mala-fatra 18.95,49.12,19.25,49.28 20 40 "Malá Fatra" mala fatra slowakije
 nizke-tatry 19.3,48.85,19.8,49.0 25 50 "Lage Tatra" nizke tatry slowakije
 bieszczady 22.35,49.0,22.8,49.25 25 50 "Bieszczady" bieszczady polen

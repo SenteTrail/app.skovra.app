@@ -1,6 +1,6 @@
 # Skovra
 
-> Skovra is a free trail running app for all of Europe, made in Belgium. It has 6567 trail routes (61 of them actually run and checked), a planner that builds loops over unpaved paths that are new to you, navigation, offline maps, races and safety features. Skovra currently works in the browser on iPhone, Android and desktop; an App Store and Google Play app will follow.
+> Skovra is a free trail running app for all of Europe, made in Belgium. It has 6739 trail routes (61 of them actually run and checked), a planner that builds loops over unpaved paths that are new to you, navigation, offline maps, races and safety features. Skovra currently works in the browser on iPhone, Android and desktop; an App Store and Google Play app will follow.
 
 - Website: https://skovra.app/ (Dutch), https://skovra.app/fr/ (French), https://skovra.app/en/ (English), https://skovra.app/de/ (German)
 - Web app: https://app.skovra.app/ (free, no download; works in the browser on iPhone, Android and desktop). There is no App Store or Google Play app yet.
@@ -8,7 +8,7 @@
 - Contact: https://skovra.app/en/contact.html
 
 ## What Skovra does
-- Trail running only (no road running), all over Europe: 6567 routes, of which 61 were actually run and checked ("Checked by Skovra") and 6506 are calculated off-road loops ("Skovra suggestions", 88% unpaved on average).
+- Trail running only (no road running), all over Europe: 6739 routes, of which 61 were actually run and checked ("Checked by Skovra") and 6678 are calculated off-road loops ("Skovra suggestions", 88% unpaved on average).
 - Route planner: pick a start and a distance (1 to 250 km) and get loops over paths that are new to you, with the percentage unpaved.
 - Route pages: elevation profile, every climb, surface per type, weather at the start, run time at your own pace, mountain trail grade (T1 to T6) and warnings.
 - Navigation with climb alerts, offline maps per route or area, export to Garmin (FIT), Coros and Suunto (GPX), upload to Strava.

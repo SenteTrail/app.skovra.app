@@ -214,3 +214,5 @@ $("sfask")|schakelaar Volgers eerst goedkeuren bij Privacy
 await 0;/* eerst los|postvak uit blijft werken nadat het een keer leeg was (veilig terug, meldingen)
 function safeAsk()|Veilig onderweg: vragen of je terug bent, nooit zelf "veilig" melden
 function trkKeep(P|GPX en publieke routes houden hun bochten (vroeger 120 punten)
+!SUGNET["sug-ids.json"]|offline bewaarde route verdwijnt niet als je een overlappende streek bekijkt
+async function offRuim(|offline route of gebied wissen maakt echt plaats
