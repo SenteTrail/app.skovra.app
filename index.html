@@ -2867,7 +2867,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="185";
+const APPV="186";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -3576,14 +3576,16 @@ function seasonShow(r,d){const el=$("season");if(!el)return;const S=seasonTips(r
 // ---------- veilig onderweg: noodcontacten ----------
 let ecCache=null;
 // zonder bereik: de laatst gekende lijst uit je account, plus wat enkel op dit toestel staat
-function ecKnown(){const l=store.get("ec.local",[]).filter(c=>!c.u||!sbUser||c.u===sbUser.id),c=store.get("ec.cache",null),a=!sbUser?[]:ecCache||(c&&c.u===sbUser.id?c.L:[]);return[...a,...l]}
-// contact toegevoegd zonder bereik: later alsnog in je account, want alleen dan kan de server hem verwittigen
-let ecBusy=0;async function ecPush(){if(ecBusy)return;ecBusy=1;const uid=sbUser.id,k=c=>[c.name,c.phone||"",c.email||""].join("|");try{for(const c of store.get("ec.local",[]).filter(c=>c.u===uid)){
+function ecKnown(){const u=recOwn(),l=store.get("ec.local",[]).filter(c=>!c.u||!u||c.u===u),c=store.get("ec.cache",null),a=!u?[]:ecCache||(c&&c.u===u?c.L:[]);return[...a,...l]}
+// contact toegevoegd zonder bereik, of nog voor je een account had: later alsnog in je account, want alleen dan kan de server hem verwittigen
+let ecBusy=0;async function ecPush(){if(ecBusy)return;ecBusy=1;const uid=sbUser.id,k=c=>[c.name,c.phone||"",c.email||""].join("|");try{for(const c of store.get("ec.local",[]).filter(c=>!c.u||c.u===uid)){
     if(!(ecCache||[]).some(d=>k(d)===k(c))){const{id,u,...o}=c,{data,error}=await sb.from("emergency_contacts").insert({...o,user_id:uid}).select("*").single();if(error)break;ecCache=[...(ecCache||[]),data]}
     store.set("ec.local",store.get("ec.local",[]).filter(x=>x.id!==c.id));store.set("ec.cache",{u:uid,L:ecCache})}}finally{ecBusy=0}}
-async function ecLoad(){if(!sbUser)return ecKnown();try{await sbInit();const {data,error}=await sb.from("emergency_contacts").select("*").order("id");if(error)return ecKnown();ecCache=data;store.set("ec.cache",{u:sbUser.id,L:data});await ecPush();return ecKnown()}catch{return ecKnown()}}
+async function ecLoad(){if(!sbUser||sbProv)return ecKnown();const uid=sbUser.id;try{await sbInit();const {data,error}=await sb.from("emergency_contacts").select("*").order("id");if(error||sbUser?.id!==uid)return ecKnown();
+  /* leeg antwoord terwijl we er kennen: enkel geloven als je login nog geldt, anders verdwijnen je contacten */if(!data.length&&ecKnown().some(c=>!String(c.id).startsWith("l"))&&!(await sb.auth.getSession()).data.session)return ecKnown();
+  ecCache=data;store.set("ec.cache",{u:sbUser.id,L:data});await ecPush();return ecKnown()}catch{return ecKnown()}}
 async function ecSheet(){const sh=document.createElement("div");sh.className="sheet on";document.body.appendChild(sh);const close=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)close()};let ed=null; // ed = contact dat je aanpast
-  const del=async id=>{if(sbUser&&!String(id).startsWith("l"))return !(await sb.from("emergency_contacts").delete().eq("id",+id)).error;store.set("ec.local",store.get("ec.local",[]).filter(x=>x.id!==id));return true};
+  const del=async id=>{if(!String(id).startsWith("l"))return!!sbUser&&!sbProv&&!(await sb.from("emergency_contacts").delete().eq("id",+id)).error;store.set("ec.local",store.get("ec.local",[]).filter(x=>x.id!==id));return true};
   const draw=()=>{const L=ecKnown(),auto=sbUser&&sosCap&&(sosCap.email||sosCap.sms),R1=new Set(auto?L.filter(c=>sosReach([c]).length):[]);sh.innerHTML=`<form class="rsum"><div class="row"><h2 style="margin:0">Noodcontacten</h2><button type="button" class="pill" id="ecc">Sluiten</button></div>
     <p class="sample" style="margin:0"><span>Voor de SOS-knop en Veilig onderweg. Bij de start van een run kan je hen een link sturen met je route, verwachte terugkeer en laatst bekende plek.</span> <span>${sosCap&&sosCap.email?"Wie een e-mailadres heeft, krijgt een mail als je 30 minuten te laat bent.":"Spreek af dat ze zelf kijken of je terug bent."}</span></p>
     ${L.map(c=>`<div class="sti" data-ece="${c.id}"><i style="background:var(--card)">👤</i><span><b translate="no">${esc(c.name)}</b><small translate="no">${esc([c.phone,c.email].filter(Boolean).join(" · "))}</small>${auto&&!R1.has(c)?`<small class="ecw">Krijgt nog geen automatisch alarm. Tik om aan te vullen.</small>`:""}</span><button type="button" class="pill" data-ecd="${c.id}" aria-label="Verwijder">✕</button></div>`).join("")||`<p class="sample" style="margin:0">Nog geen noodcontacten.</p>`}
@@ -3597,7 +3599,7 @@ async function ecSheet(){const sh=document.createElement("div");sh.className="sh
     sh.querySelectorAll("[data-ecd]").forEach(b=>b.onclick=async()=>{if(ed&&String(ed.id)===b.dataset.ecd)ed=null;b.disabled=true;if(!await del(b.dataset.ecd)){b.disabled=false;/* anders denk je dat die geen link of alarm meer krijgt */toast("Wissen lukte niet. Probeer opnieuw.");return}await ecLoad();draw()});
     sh.querySelector("form").onsubmit=async e=>{e.preventDefault();const c={name:$("ecn").value.trim(),phone:$("ecp").value.trim()||null,email:$("ece").value.trim()||null};if(!c.name||!(c.phone||c.email)){toast("Vul een naam en een gsm of e-mail in");return}
       if(c.phone&&!/^\s*(\+|00)/.test(c.phone)){toast("Begin het nummer met de landcode, bv. +32. Dan werkt het ook in het buitenland.");return}
-      let loc=0;const opS=ed&&sbUser&&!String(ed.id).startsWith("l");if(sbUser){const T=sb.from("emergency_contacts"),{error}=await(opS?T.update(c).eq("id",+ed.id):T.insert({...c,user_id:sbUser.id}));if(error&&ed){toast("Aanpassen lukte niet. Probeer opnieuw met internet.");return}if(error){store.set("ec.local",[...store.get("ec.local",[]),{...c,id:"l"+Date.now(),u:sbUser.id}]);loc=1}}else store.set("ec.local",[...store.get("ec.local",[]),{...c,id:"l"+Date.now()}]);
+      let loc=0;const opS=ed&&!String(ed.id).startsWith("l");if(opS&&(!sbUser||sbProv)){toast("Aanpassen lukte niet. Probeer opnieuw met internet.");return}if(sbUser&&!sbProv){const T=sb.from("emergency_contacts"),{error}=await(opS?T.update(c).eq("id",+ed.id):T.insert({...c,user_id:sbUser.id}));if(error&&ed){toast("Aanpassen lukte niet. Probeer opnieuw met internet.");return}if(error){store.set("ec.local",[...store.get("ec.local",[]),{...c,id:"l"+Date.now(),u:sbUser.id}]);loc=1}}else{const u=recOwn();loc=u?1:0;store.set("ec.local",[...store.get("ec.local",[]),{...c,id:"l"+Date.now(),...(u?{u}:{})}])}
       const o=ed;ed=null;if(o&&!opS)await del(String(o.id));toast(loc?"Bewaard op dit toestel. Komt in je account zodra er internet is.":o?"Noodcontact aangepast":"Noodcontact toegevoegd");draw();await ecLoad();if(sh.isConnected&&!ed&&![...sh.querySelectorAll("input")].some(x=>x.value||x===document.activeElement))draw()}};
   // eerst wat we al weten (ook zonder internet), daarna de lijst van de server, zonder iets te wissen dat je al typte
   draw();const was=JSON.stringify([ecKnown(),sosCap]);await Promise.all([ecLoad(),sosCaps()]);
@@ -3724,13 +3726,13 @@ async function safeLater(){if(!safe)return;const s=safe;s.eb=Math.max(s.eb,Date.
 let safeVr=0,safeNt=0;
 function safeNag(){if(!safe||Date.now()<safe.eb)return;if(document.hidden){if(safeNt!==safe.eb){safeNt=safe.eb;notify("Ben je veilig terug?","Je bent later dan afgesproken. Meld je veilig, of kies een uur later.")}return}
   if(safeVr===safe.eb||performance.now()<7e3||document.querySelector(".sheet.on"))return;safeVr=safe.eb;if(runLive())beep();safeAsk()}
-async function safePing(ll){if(!safe||!sbUser||Date.now()-safe.last<120000)return;const s=safe;s.last=Date.now();try{const{error}=await sb.from("safety_trips").update({last_lat:ll[0],last_lon:ll[1],last_seen:new Date().toISOString()}).eq("token",s.tok);if(error)throw 0}catch{/* geen bereik: over 20 s opnieuw, zo komt je plek door in een korte zone met bereik */s.last=Date.now()-1e5}}
+async function safePing(ll){if(!safe||!sbUser||sbProv||Date.now()-safe.last<120000)return;const s=safe;s.last=Date.now();try{const{error}=await sb.from("safety_trips").update({last_lat:ll[0],last_lon:ll[1],last_seen:new Date().toISOString()}).eq("token",s.tok);if(error)throw 0}catch{/* geen bereik: over 20 s opnieuw, zo komt je plek door in een korte zone met bereik */s.last=Date.now()-1e5}}
 // Postvak uit: wat je zonder bereik doorstuurt (veilig terug, meldingen, checks, bewaarde routes) blijft staan tot de server het echt heeft.
 // Een regel = {id, u: account, t: tabel, o: insert|update|upsert|delete, d: gegevens, m: voorwaarden}. Zelfde id = de nieuwste wint.
 const UIT={busy:null,get:()=>store.get("uit",[]),set:L=>store.set("uit",L),
   add(rows){const u=recOwn();if(!u)return false;const ids=new Set(rows.map(x=>x.id));UIT.set([...UIT.get().filter(x=>!ids.has(x.id)),...rows.map(x=>({...x,u,n:0,at:Date.now()}))].slice(-200));return true},
   has:ids=>UIT.get().some(x=>ids.includes(x.id)),
-  send(){return UIT.busy=UIT.busy||(async()=>{await 0;/* eerst los: bij een leeg postvak was hij anders klaar vóór "busy" gezet werd, en vertrok er daarna nooit meer iets */try{if(!UIT.get().length)return;await sbInit();if(!sbUser||!(await sb.auth.getSession()).data.session)return;/* login nog niet ververst: dan raakt een wijziging niets aan, zonder fout */const uid=sbUser.id;
+  send(){return UIT.busy=UIT.busy||(async()=>{await 0;/* eerst los: bij een leeg postvak was hij anders klaar vóór "busy" gezet werd, en vertrok er daarna nooit meer iets */try{if(!UIT.get().length)return;await sbInit();if(!sbUser||sbProv&&!navigator.onLine||!(await sb.auth.getSession()).data.session)return;/* login nog niet ververst: dan raakt een wijziging niets aan, zonder fout */const uid=sbUser.id;
       for(const x of UIT.get().filter(x=>x.u===uid)){let q=sb.from(x.t),e;q=x.o==="insert"?q.insert(x.d):x.o==="upsert"?q.upsert(x.d):x.o==="update"?q.update(x.d):q.delete();for(const k in x.m||{})q=q.eq(k,x.m[k]);if(x.o==="update")q=q.select(Object.keys(x.m)[0]);
         try{const a=await q;e=a.error||(x.o==="update"&&!(a.data||[]).length?{code:"leeg"}:null)}catch(f){e=f}
         const net=e&&(!e.code||/^PGRST30|^5/.test(e.code)),weg=!e||e.code==="23505"||!net&&x.n>=4;/* al binnen, of de server weigert het blijvend */
@@ -4166,7 +4168,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)return;recA
   if(rec.stil&&rmap){rec.stil=0;rec.line.setLatLngs(rec.pts.map(p=>[p[0],p[1]]));if(rec.pos){if(rec.me)rec.me.setLatLng(rec.pos);if(rec.follow!==false&&rec.state==="run")rmap.setView(rec.pos,rmap.getZoom(),{animate:false})}}
   const o=rec,t=Date.now();setTimeout(()=>{if(rec!==o||document.hidden||o.done||(o.posT||0)>=t||o.deny||o.watch==null&&!o.bgs)return;if(o.watch!=null){navigator.geolocation.clearWatch(o.watch);o.watch=null}if(o.bgs){o.bgs();o.bgs=null}recWatch()},8000)});
 window.__recPos=q=>recPos(q);
-if(location.hostname==="localhost")window.__beep=()=>beep(),window.__run={open:id=>recSheet(id),fav:(i,o)=>setFav(i,o),runnerSheet,homeCut,homeFix,homeEnds,shareRec,cloud:async(x,q,u)=>{const o=[sb,sbUser,sbLoad];sb=q;sbUser=u;sbLoad=Promise.resolve(q);try{await recCloud(x)}finally{[sb,sbUser,sbLoad]=o}},vidNoGps,get nav(){return nav},get rec(){return rec},recs,ptsEnc,ptsDec,R:()=>R};
+if(location.hostname==="localhost")window.__beep=()=>beep(),window.__run={open:id=>recSheet(id),fav:(i,o)=>setFav(i,o),runnerSheet,homeCut,homeFix,homeEnds,shareRec,cloud:async(x,q,u)=>{const o=[sb,sbUser,sbLoad];sb=q;sbUser=u;sbLoad=Promise.resolve(q);try{await recCloud(x)}finally{[sb,sbUser,sbLoad]=o}},vidNoGps,get nav(){return nav},get rec(){return rec},my:()=>myActs(),recs,ptsEnc,ptsDec,R:()=>R};
 // Eén gps-punt bij een run. Na een pauze (gap) telt de sprong naar het nieuwe punt niet mee als afstand of klim.
 function trkAdd(o,c,t){/* de klok van het toestel ging terug: het vorige punt ligt in de toekomst. Dan schuiven de nieuwe punten mee op, zodat je spoor in de juiste volgorde blijft */{const n=Date.now(),l=o.pts[o.pts.length-1];if(Math.abs(t-n)<6e4){if(l&&l[3]-n-(o.off||0)>6e4)o.off=l[3]+1000-t;if(o.off)t+=o.off}}
   const p=[+c.latitude.toFixed(6),+c.longitude.toFixed(6),c.altitude!=null?Math.round(c.altitude*10)/10:null,t],last=o.pts[o.pts.length-1];
@@ -4353,8 +4355,11 @@ async function homeFix(){const M=sbData.myRuns||[],loc=recs.all(),D=new Map(loc.
       if((x.photos||[]).some(p=>p.u))await photoCloud(x);x.cloud=2;recs.put(x)}
     if(!await homeFull(x,y.id))break}
   // runs die niet op dit toestel staan: je eigen volledige spoor erbij halen
-  const need=M.filter(y=>y.distance_m&&!y.strava_api&&!y.full&&!D.has(Date.parse(y.started_at||0))).map(y=>String(y.id)).slice(0,60);if(!need.length)return;
-  const{data}=await sb.from("run_tracks_full").select("run_id,track").in("run_id",need);(data||[]).forEach(f=>{const y=M.find(y=>String(y.id)===f.run_id);if(y){y.track=f.track;y.full=1}})}
+  // één keer per sessie, per 60, tot ze er allemaal zijn: ook wie van telefoon wisselt ziet zijn oudste runs volledig
+  const zet=(y,t)=>{if(t){y.track=t;y.full=1}},need=M.filter(y=>y.distance_m&&!y.strava_api&&!y.full&&!D.has(Date.parse(y.started_at||0))).filter(y=>{const h=homeVol.has(String(y.id));if(h)zet(y,homeVol.get(String(y.id)));return!h}).map(y=>String(y.id));
+  for(let i=0;i<need.length;i+=60){const L=need.slice(i,i+60),{data,error}=await sb.from("run_tracks_full").select("run_id,track").in("run_id",L);if(error||!data)return;
+    L.forEach(id=>homeVol.set(id,(data.find(f=>f.run_id===id)||{}).track||null));M.forEach(y=>zet(y,!y.full&&homeVol.get(String(y.id))))}}
+const homeVol=new Map();
 const cloudBusy=new Set();
 // foto's die je tijdens de run toevoegde: toen stond de run nog niet in je account, dus nu pas erbij zetten
 const fotoMee=x=>(x.photos||[]).some(p=>p.u)?photoCloud(x):0;
@@ -4622,7 +4627,7 @@ async function errMsg(e){try{const j=await e?.context?.json?.();if(j?.error)retu
 async function stravaCallback(){const R0=STRAVA_RET;if(!R0)return;if(R0.app)stravaDone({app:1,wacht:1});const code=R0.code,stt=R0.state;
   try{await sbInit();sb.functions.invoke("strava",{body:{action:"trace",has_code:!!code,scope:R0.scope,error:R0.error||null,state_ok:stt.length>20}}).catch(()=>{})}catch{}
   if(R0.error||!code||!R0.scope.includes("activity:write")){if(R0.app){stravaDone({app:1,err:"Vink bij Strava aan dat Skovra activiteiten mag uploaden, dan lukt het."});return}toast("Strava-koppeling geannuleerd. Vink 'activiteiten uploaden' aan om te koppelen.");return}
-  try{await sbInit();const {data:s}=await sb.auth.getSession();sbUser=s.session?.user||null;
+  try{await sbInit();const {data:s}=await sb.auth.getSession();sbUser=s.session?.user||sbUser;
     toast("Strava koppelen…");const {data,error}=await sb.functions.invoke("strava",{body:{action:"exchange",code,scope:R0.scope,state:stt.startsWith("s-")?stt.slice(2):undefined}});
     if(R0.app){stravaDone(error||data?.error?{app:1,err:data?.error||await errMsg(error)}:{...data,app:1});return}
     if(error||data?.error){toast("Koppelen met Strava lukte niet: "+(data?.error||await errMsg(error)));return}
@@ -5762,19 +5767,25 @@ const SB_ON=REMOTE&&SB_KEY.startsWith("sb_publishable_")||(REMOTE&&SB_KEY.starts
 // welke logins werken, zegt Supabase zelf: zo staat er nooit een knop die niets doet
 const OAUTH_ON=["google"];let oaP=null;const oauthCheck=()=>oaP||(oaP=fetch(SB_URL+"/auth/v1/settings",{headers:{apikey:SB_KEY}}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{let n=0;for(const k of["facebook","apple"])if(j.external&&j.external[k]&&!OAUTH_ON.includes(k)){OAUTH_ON.push(k);n++}return n}).catch(()=>{oaP=null;return 0}));
 let sbRecovery=/type=recovery/.test(location.hash),sb=null,sbUser=null,sbProf=null,sbLoad=null,sbData={profiles:[],follows:[],runs:[],myRuns:[]};
+// De login op dit toestel is na een uur verlopen en wordt dan ververst. Zonder bereik lukt dat niet en zegt de bibliotheek "niemand ingelogd".
+// Dan blijf je hier wie je was (sbProv = 1): je noodcontacten, runs en profiel staan er gewoon. Van de server lezen of ernaar schrijven wacht tot de login ververst is.
+let sbProv=0;const sbKey=()=>Object.keys(localStorage).find(k=>/^sb-.+-auth-token$/.test(k));
+const sbOud=verlopen=>{try{const s=JSON.parse(localStorage.getItem(sbKey())),u=s&&s.user;return u&&u.id===store.get("sb.last",null)&&(!verlopen||s.expires_at*1000<Date.now()+9e4)?u:null}catch{return null}};
+function sbZet(ses){const u=ses?.user||sbOud(),was=sbUser?.id||null,terug=sbProv&&!!ses;sbProv=u&&!ses?1:0;sbUser=u;if((u?.id||null)!==was)ecCache=null;
+  if((u?.id||null)!==was||terug)sbAfterLogin();if(terug){ecLoad();UIT.send()}}
 function sbInit(){if(sbLoad)return sbLoad;sbLoad=new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="sb.js";sc.onload=()=>{
     sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit"}});
-    sb.auth.onAuthStateChange((ev,ses)=>{const u=ses?.user||null;const changed=(u?.id||null)!==(sbUser?.id||null);sbUser=u;if(changed)sbAfterLogin()});ok(sb)};sc.onerror=no;document.head.appendChild(sc)});return sbLoad}
+    if(sbOud(1))sbZet(null);sb.auth.onAuthStateChange((ev,ses)=>sbZet(ses));ok(sb)};sc.onerror=no;document.head.appendChild(sc)});return sbLoad}
 // Afmelden op dit toestel. "local" wist eerst de login op de telefoon: zonder bereik bleef die anders staan en was je na heropenen weer aangemeld.
-const sbUit=()=>sb.auth.signOut({scope:"local"}).catch(()=>{});
-async function sbAfterLogin(){
+const sbUit=()=>(sbProv?Promise.resolve():sb.auth.signOut({scope:"local"}).catch(()=>{})).then(()=>{/* met een verlopen login wist de bibliotheek niets */const k=sbKey();if(k)localStorage.removeItem(k);sbProv=0;ecCache=null});
+async function sbAfterLogin(){clearTimeout(sbAfterLogin.t);
   if(!sbUser){sbProf=null;if(location.hash==="#lopers")renderRunners();return}
   const uid=sbUser.id;store.set("sb.last",uid);
   // traag of hangend net: wie al ingelogd was ziet meteen zijn laatst gekende profiel, niet het formulier "Nieuw account"
   if(!sbProf){const c=store.get("sb.prof."+uid,null);if(c){sbProf=c;if(location.hash==="#lopers")renderRunners()}}
   let {data,error:pErr}=await maxWait(sb.from("profiles").select("*").eq("id",uid).maybeSingle(),8000).catch(()=>({data:null,error:{message:"timeout"}}));if(sbUser?.id!==uid)return;
   // geen verbinding: het laatst gekende profiel tonen, niet doen alsof het account nog niet af is
-  if(pErr&&!data){sbProf=store.get("sb.prof."+uid,null);if(!sbProf)sbProf={id:uid,name:sbUser.user_metadata?.name||"Trailrunner",tmp:1};if(location.hash==="#lopers"||location.hash==="")renderRunners();clearTimeout(sbAfterLogin.t);sbAfterLogin.t=setTimeout(()=>{if(sbUser&&sbUser.id===uid)sbAfterLogin()},navigator.onLine?15000:60000);return}
+  if(sbProv||pErr&&!data){sbProf=store.get("sb.prof."+uid,null);if(!sbProf)sbProf={id:uid,name:sbUser.user_metadata?.name||"Trailrunner",tmp:1};if(location.hash==="#lopers"||location.hash==="")renderRunners();clearTimeout(sbAfterLogin.t);sbAfterLogin.t=setTimeout(()=>{if(sbUser&&sbUser.id===uid)sbAfterLogin()},navigator.onLine?15000:60000);return}
   const pend=store.get("sb.pending",null);
   /* wie via Google, Facebook of Apple binnenkomt, bevestigt eerst zelf naam en leeftijd (16+) */const nm0=pend?.name||((sbUser.app_metadata?.provider||"email")==="email"?sbUser.user_metadata?.name:null);if(!data&&nm0){const r=await sb.from("profiles").upsert({id:sbUser.id,name:nm0,is_16_plus:true}).select().single();if(r.error)console.error("sente profiel",r.error);data=r.data;store.set("sb.pending",null)}
   sbProf=data||null;if(data)store.set("sb.prof."+uid,data);
@@ -5789,7 +5800,7 @@ async function sbAfterLogin(){
   // gelopen routes van dit toestel meenemen
   if(location.hash==="#lopers"||location.hash===""){/* net ingelogd: bovenaan je profiel beginnen, niet halverwege waar de knop stond */const f=document.getElementById("sbf");renderRunners();if(f&&location.hash==="#lopers")scrollTo(0,0)}
 }
-async function sbRefresh(){if(!sb||!sbUser)return;setTimeout(()=>{try{evLoad()}catch{}},1500);
+async function sbRefresh(){if(!sb||!sbUser||sbProv)return;setTimeout(()=>{try{evLoad()}catch{}},1500);
   const me0=sbUser.id,[p,f,r,o,vq]=await Promise.all([sb.from("profiles").select("id,name,created_at,avatar_url,partner").limit(500).then(r=>r.error?sb.from("profiles").select("id,name,created_at,avatar_url").limit(500):r),sb.from("follows").select("follower,followee"),sb.from("runs").select("*").order("ran_on",{ascending:false}).limit(500),/* je eigen runs apart: bij veel andere lopers vielen ze anders uit de lijst */sb.from("runs").select("*").eq("user_id",me0).order("ran_on",{ascending:false}).limit(1000),sb.from("follow_requests").select("follower,followee").then(x=>x,()=>({}))]);if(sbUser?.id!==me0)return;if(sbData.uid!==me0)sbData={profiles:[],follows:[],runs:[],myRuns:[]};/* ander account: nooit de runs van het vorige tonen */const okRuns=!o.error&&!!o.data,own=okRuns?o.data:sbData.myRuns||[],mix=[...own,...(r.data||(r.error?sbData.runs:[])||[]).filter(x=>x.user_id!==me0)].sort((a,b)=>String(b.ran_on||"").localeCompare(String(a.ran_on||"")));
   sb.from("strava_tokens").select("athlete_id").maybeSingle().then(x=>{if(!x.error){store.set("strava.linked",x.data?1:null);store.set("strava.nee",x.data?0:sbUser?.id||0);stravaRij()}if(x.data)stravaHook()},()=>{});
   mix.forEach(y=>{if(y.track&&y.track[0]&&y.track[0].length>3)y.track[0]=y.track[0].slice(0,3)});/* even geen verbinding: laten staan wat we al hadden */sbData={profiles:p.data||sbData.profiles||[],follows:f.data||sbData.follows||[],runs:mix,myRuns:own,okRuns,uid:me0,at:Date.now(),req:Array.isArray(vq&&vq.data)?vq.data:vq&&vq.error&&vq.error.code?[]:sbData.req||[]};try{await blkLoad();sbData=blkFilter(sbData)}catch{}paceDirty();cloudRetry().catch(()=>{});homeFix().catch(()=>{});
@@ -6156,7 +6167,7 @@ async function renderRunners(){
   el.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>toggleFollow(b.dataset.f));
   el.querySelectorAll(".rc2").forEach(b=>b.onclick=()=>location.hash="route-"+b.dataset.id);
 }
-if(SB_ON)sbInit().then(()=>sb.auth.getSession()).then(({data})=>{sbUser=data.session?.user||null;if(sbUser)sbAfterLogin()}).catch(()=>{});
+if(SB_ON)sbInit().then(()=>sb.auth.getSession()).then(({data})=>sbZet(data.session)).catch(()=>{});
 (async()=>{if(SB_ON)return;
   try{db=await window.claude?.use?.("db");usr=await window.claude?.use?.("user")}catch{db=null}
   if(!db||!usr){db=null;if(location.hash==="#lopers")renderRunners();return}
@@ -6436,10 +6447,10 @@ const SOSMAX=12*36e5;/* wie zonder bereik ligt, kan uren later pas gevonden word
 let sosCap=store.get("sos.caps",null),sosQ=store.get("sos.q",null),sosBusy=0;if(sosQ&&Date.now()-sosQ.at>(sosQ.done?72e5:SOSMAX)){sosQ=null;store.set("sos.q",null)}
 async function sosCall(body,auth){await sbInit();let tok=SB_KEY;if(auth){const {data}=await sb.auth.getSession();tok=data.session&&data.session.access_token;if(!tok)throw Error("login")}
   const c=new AbortController(),t=setTimeout(()=>c.abort(),2e4);try{const r=await fetch(SB_URL+"/functions/v1/safety",{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+tok},body:JSON.stringify(body)});return{st:r.status,...await r.json().catch(()=>({}))}}finally{clearTimeout(t)}}
-async function sosCaps(){if(!SB_ON||!navigator.onLine||!sbUser)return;if(sosCap&&Date.now()-sosCap.t<(sosCap.email||sosCap.sms?36e5:3e4))return; /* "kan niets" niet onthouden: anders ontbreekt de knop tot een uur nadat het wel kan */try{const j=await sosCall({action:"caps"});if(j.ok||j.st===400){sosCap={email:!!(j.ok&&j.email),sms:!!(j.ok&&j.sms),t:Date.now()};store.set("sos.caps",sosCap)}}catch{}}
+async function sosCaps(){if(!SB_ON||!navigator.onLine||!sbUser||sbProv)return;if(sosCap&&Date.now()-sosCap.t<(sosCap.email||sosCap.sms?36e5:3e4))return; /* "kan niets" niet onthouden: anders ontbreekt de knop tot een uur nadat het wel kan */try{const j=await sosCall({action:"caps"});if(j.ok||j.st===400){sosCap={email:!!(j.ok&&j.email),sms:!!(j.ok&&j.sms),t:Date.now()};store.set("sos.caps",sosCap)}}catch{}}
 setTimeout(()=>{sosCaps();if(sbUser)ecLoad()},9000);
 // welke contacten bereikt de server echt? Sms enkel met landcode, mail enkel met een adres
-const sosReach=L=>!sbUser||!sosCap?[]:L.filter(c=>!String(c.id).startsWith("l")&&(sosCap.sms&&/^\s*(\+|00)/.test(c.phone||"")||sosCap.email&&c.email)).slice(0,5);
+const sosReach=L=>!recOwn()||!sosCap?[]:L.filter(c=>!String(c.id).startsWith("l")&&(sosCap.sms&&/^\s*(\+|00)/.test(c.phone||"")||sosCap.email&&c.email)).slice(0,5);
 function sosStart(kind){if(sosQ&&!sosQ.off)return;const p=sosPos();sosQ={id:crypto.randomUUID?crypto.randomUUID():rndTok().slice(0,32).replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,"$1-$2-$3-$4-$5"),kind,at:Date.now(),p,done:0};store.set("sos.q",sosQ);sosTry()}
 async function sosTry(){const q=sosQ;if(!q||q.done||sosBusy)return;if(Date.now()-q.at>SOSMAX){sosQ=null;store.set("sos.q",null);return}
   sosBusy=1;q.try=Date.now();sosDraw();try{const p=sosPos()||q.p,j=await sosCall(q.off?{action:"sos_ok",id:q.id,lang:window.LANG||"nl"}:{action:"sos",id:q.id,kind:q.kind,at:q.at,lat:p&&p.la,lon:p&&p.lo,acc:p&&p.acc,seen:p&&p.t,lang:window.LANG||"nl",trip:safe&&safe.tok},true);
@@ -6563,7 +6574,7 @@ async function fallSheet(){const sh=document.createElement("div");sh.className="
       if(on&&!fallNat()&&typeof DeviceMotionEvent.requestPermission==="function"){let p="denied";try{p=await DeviceMotionEvent.requestPermission()}catch{}if(p!=="granted"){e.target.checked=false;toast("Zonder toegang tot beweging werkt valdetectie niet. Sluit de app, open ze opnieuw en kies Sta toe.");return}}
       FD.on=on;store.set("fall.on",on);fallSync();toast(on?"Valdetectie staat aan":"Valdetectie staat uit")}};
   draw(ecKnown());await sosCaps();const L=await ecLoad();if(sh.isConnected)draw(L)}
-if(location.hostname==="localhost")window.__sos={fallDet,FALL,FD,sosText,smsUrl,sosStart,sosOk,sosReach,fallAsk,fallTick,fallSync,get fall(){return fall},get q(){return sosQ},caps:c=>{sosCap={t:Date.now(),...c}},ready:()=>sbInit().then(()=>1),user:u=>{sbUser=u},pos:p=>{sosGps=p},ec:L=>{ecCache=L},call:f=>{sosCall=f},siren:sirOn};
+if(location.hostname==="localhost")window.__sos={fallDet,FALL,FD,sosText,smsUrl,sosStart,sosOk,sosReach,fallAsk,fallTick,fallSync,get fall(){return fall},get q(){return sosQ},caps:c=>{sosCap={t:Date.now(),...c}},ready:()=>sbInit().then(()=>1),user:u=>{sbUser=u;sbProv=0},prov:()=>sbProv,pos:p=>{sosGps=p},ec:L=>{ecCache=L},call:f=>{sosCall=f},siren:sirOn};
 document.querySelectorAll("[data-sos]").forEach(b=>b.onclick=()=>sosSheet());
 
 // ---------- partners: pagina achter een routelabel, label "Partner" en het voorbeeld voor de oprichter ----------
@@ -6903,7 +6914,7 @@ function route(){try{route0()}catch(e){console.error("route",e);const h=location
 function route0(){
   const h=location.hash.slice(1);
   if(/error_description=/.test(h)){store.set("sb.mode","in");accWhy=/otp_expired/.test(h)?"Deze link is verlopen of al gebruikt. Vraag een nieuwe via Wachtwoord vergeten, of log in.":"Inloggen lukte niet. Probeer opnieuw."}
-  if(/access_token=|error_description=/.test(h)){try{sessionStorage.setItem("sb.fromlink","1")}catch{}const go=()=>{history.replaceState(null,"",location.pathname+"#lopers");route()};SB_ON?sbInit().then(()=>sb.auth.getSession()).then(({data})=>{sbUser=data.session?.user||sbUser;if(sbUser)sbAfterLogin()}).catch(()=>{}).finally(()=>setTimeout(go,100)):setTimeout(go,1500);return}
+  if(/access_token=|error_description=/.test(h)){try{sessionStorage.setItem("sb.fromlink","1")}catch{}const go=()=>{history.replaceState(null,"",location.pathname+"#lopers");route()};SB_ON?sbInit().then(()=>sb.auth.getSession()).then(({data})=>{sbZet(data.session)}).catch(()=>{}).finally(()=>setTimeout(go,100)):setTimeout(go,1500);return}
   if(!h.startsWith("nav-"))stopNav();
   if(!/^opnemen(-|$)/.test(h)){recIdleOff();/* gestopt en bewaard, maar het overzicht werd niet met Sluiten verlaten: die opname mag een volgende navigatie niet beletten om op te nemen */if(rec&&rec.done){recGpsOff();rec=null;if(rmap){const m=rmap;rmap=null;safeRemove(m)}recBtn()}}
   if(h==="plannen"){show("plan");planOpen();if(plan.mode==="disc"&&!disc.start)setTimeout(()=>{if(plan.mode==="disc"&&!disc.start){gpsQuiet=Date.now();discMe()}},300);return}
