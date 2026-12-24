@@ -7244,5 +7244,331 @@
 "tara-servie": {
 "checked": 19,
 "removed": []
+},
+"brecon-black-mountains": {
+"checked": 12,
+"removed": []
+},
+"cairngorms": {
+"checked": 10,
+"removed": []
+},
+"corfu": {
+"checked": 3,
+"removed": []
+},
+"dartmoor": {
+"checked": 33,
+"removed": [
+{
+"id": "s8586bb9a34",
+"n": "Postbridge – South Teign River 21 km",
+"why": "militair terrein",
+"m": 4258
+},
+{
+"id": "s63090d9951",
+"n": "Postbridge – East Dart River 23 km",
+"why": "militair terrein",
+"m": 3509
+},
+{
+"id": "s996e002a96",
+"n": "Widecombe-in-the-Moor – River Bovey 53 km",
+"why": "militair terrein",
+"m": 2555
+},
+{
+"id": "s08566c33cc",
+"n": "Dartmeet – River Erme 58 km",
+"why": "militair terrein",
+"m": 8814
+},
+{
+"id": "se2cff380ef",
+"n": "Buckland in the Moor – Dart 70 km",
+"why": "militair terrein",
+"m": 3999
+},
+{
+"id": "sb3a46fa5bf",
+"n": "Moretonhampstead – River Teign 76 km",
+"why": "militair terrein",
+"m": 21840
+},
+{
+"id": "sed50e995fb",
+"n": "Postbridge – River Teign 78 km",
+"why": "militair terrein",
+"m": 4537
+},
+{
+"id": "s1c8c5ee604",
+"n": "Princetown – River Erme 80 km",
+"why": "militair terrein",
+"m": 2087
+},
+{
+"id": "s63362a546e",
+"n": "Dousland – River Taw 103 km",
+"why": "militair terrein",
+"m": 13090
+},
+{
+"id": "s67f3631467",
+"n": "Dousland – Newleycombe Lake 10 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8700
+},
+{
+"id": "sf833093c4c",
+"n": "Widecombe-in-the-Moor – Grims Lake 13 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6920
+},
+{
+"id": "sba0fbd9371",
+"n": "Chagford – Fernworthy Reservoir 16 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 10700
+},
+{
+"id": "s87bffbbad4",
+"n": "Princetown – East Dart River 34 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 18040
+},
+{
+"id": "s229dfa09c7",
+"n": "Combe – Mires Pool 39 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 23540
+},
+{
+"id": "sf907c21265",
+"n": "Widecombe-in-the-Moor – West Webburn River 42 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 26540
+},
+{
+"id": "sbaf4304e7c",
+"n": "Ashburton – River Avon 43 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 16840
+},
+{
+"id": "sd6cdd6fea4",
+"n": "Postbridge – Dart 50 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 20500
+},
+{
+"id": "s5245f3aacc",
+"n": "Chagford – River Teign 53 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 23380
+}
+]
+},
+"galtees-knockmealdown": {
+"checked": 3,
+"removed": []
+},
+"julische-alpen-soca": {
+"checked": 46,
+"removed": [
+{
+"id": "s7e2c43e961",
+"n": "Kal-Koritnica – Soča 32 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5620
+},
+{
+"id": "s87a8502a5d",
+"n": "Ukanc – Dvojno jezero 39 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5420
+},
+{
+"id": "s5d2355b623",
+"n": "Ukanc – Dobrenjščica 42 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5200
+},
+{
+"id": "sf0685108cf",
+"n": "Čadrg – Bohinjsko jezero 54 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9560
+},
+{
+"id": "sdcc733cb25",
+"n": "Soča – bergen 60 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6700
+},
+{
+"id": "s90e77f409e",
+"n": "Ukanc – Soča 73 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6800
+},
+{
+"id": "sbf41094171",
+"n": "Kal-Koritnica – Soča 74 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8280
+},
+{
+"id": "se3801252d3",
+"n": "Čadrg – Bohinjsko jezero 76 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 19060
+},
+{
+"id": "sdd58fecbd5",
+"n": "Soča – bergen 88 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11680
+},
+{
+"id": "sfe0ba1ff7e",
+"n": "Drenchia – Soča 95 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 23460
+},
+{
+"id": "s84146a165f",
+"n": "Na Skali – Soča 102 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12900
+},
+{
+"id": "scded365bad",
+"n": "Kobarid – Soča 105 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 21760
+},
+{
+"id": "s8a3d00c83e",
+"n": "Kal-Koritnica – Soča 107 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9800
+}
+]
+},
+"kreta-oost": {
+"checked": 22,
+"removed": []
+},
+"mourne": {
+"checked": 6,
+"removed": []
+},
+"schwabische-alb": {
+"checked": 50,
+"removed": [
+{
+"id": "s64eb6988a1",
+"n": "Metzingen – Erms 24 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5280
+},
+{
+"id": "s28d0910966",
+"n": "Hülben – Lindach 67 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8360
+},
+{
+"id": "s95aae2b2d6",
+"n": "Grabenstetten – Tiefenbach 73 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 9340
+},
+{
+"id": "s9fa3566dfb",
+"n": "Metzingen – Erms 73 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11400
+},
+{
+"id": "secc44d6554",
+"n": "Gutenberg – Erms 81 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11700
+},
+{
+"id": "s220eeabbae",
+"n": "Bebenhausen – Echaz 105 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 16880
+}
+]
+},
+"yorkshire-dales": {
+"checked": 34,
+"removed": [
+{
+"id": "sdda4f3ccdd",
+"n": "Horton in Ribblesdale – Hull Pot Beck 20 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 12960
+},
+{
+"id": "sa4eac77936",
+"n": "Cotterdale – Hearne Beck 28 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 14340
+},
+{
+"id": "s219d894bfc",
+"n": "Askrigg – River Ure 42 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17820
+},
+{
+"id": "sb258b1d9da",
+"n": "Buckden – River Skirfare 47 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 20240
+},
+{
+"id": "seef0a4a2c5",
+"n": "Buckden – River Cover 68 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 16220
+},
+{
+"id": "s74d6691b76",
+"n": "Arkleside – River Ure 70 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 13960
+},
+{
+"id": "sdb45057b67",
+"n": "Buckden – Wharfe 74 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 23440
+},
+{
+"id": "sfb95679795",
+"n": "Carperby – River Ure 98 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 27320
+},
+{
+"id": "s51cb2c9c7d",
+"n": "Aysgarth – River Ure 99 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 34760
+},
+{
+"id": "sd98bc853f1",
+"n": "Hawes – Malham Tarn 106 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 36960
+}
+]
 }
 }
