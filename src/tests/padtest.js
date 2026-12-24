@@ -1,13 +1,13 @@
 // Planner op echte paden (OpenStreetMap via OpenFreeMap, rond het centrum van Willebroek; gegevens in data/paden.json.gz).
 // Bewaakt: lussen gaan eerst over trail, zitten dicht bij de gevraagde afstand, lopen niet heen en terug, en elk punt ligt op een
 // pad dat in de kaart staat. En in de app: een punt bijzetten is meteen klaar, ook als de routeserver traag is.
-// Gebruik: node src/tests/padtest.js [http://localhost:8777/test.html]   (zonder adres enkel het rekenwerk)
+// Gebruik: node src/tests/padtest.js [http://localhost:8777/test.html]   (zonder adres enkel het rekenwerk) APP=1 = enkel het deel in de app
 const fs=require('fs'),path=require('path'),Z=require('zlib');const T=JSON.parse(Z.gunzipSync(fs.readFileSync(path.join(__dirname,'data/paden.json.gz'))));
 const buf=k=>new Uint8Array(Buffer.from(T[k],'base64'));let bad=0;const ok=(c,m,x)=>{console.log((c?'✓ ':'✗ ')+m+(x!=null?' · '+x:''));if(!c)bad++};
 const P=require('../pad.js')(),ST=[51.060,4.360],hv=(a,b)=>Math.hypot((a[0]-b[0])*110.57,(a[1]-b[1])*111.32*Math.cos(a[0]*Math.PI/180));
 const uit=process.argv[2];
-(async()=>{
-  for(const [D,min] of[[15,.62],[21,.58]]){let K=[];const n=Math.round(D*1.9);while(K.length<n){const w=P.grow(K,ST,D,Math.min(12,n-K.length));w.forEach(k=>{if(T[k])P.addTile(...k.split('_').map(Number),buf(k))});K.push(...w)}
+(async()=>{Object.keys(T).forEach(k=>P.addTile(...k.split('_').map(Number),buf(k)));
+  if(!process.env.APP)for(const [D,min] of[[15,.62],[21,.58]]){let K=[];const n=Math.round(D*1.9);while(K.length<n){const w=P.grow(K,ST,D,Math.min(12,n-K.length));K.push(...w)}
     const us=[],af=[],te=[];let los=0,ver=0;for(let s=1;s<=5;s++){const r=await P.loops(K,ST,D,{seed:s,ms:9000}),b=r.L[0];us.push(b.u);af.push(Math.abs(b.d-D)/D);te.push(b.rt);ver+=r.L.length>=3?0:1;
       // elk stuk van de lus moet op een weg uit de kaart liggen
       const g=P.net(K);for(let i=1;i<b.pts.length;i++){const m=[(b.pts[i][0]+b.pts[i-1][0])/2,(b.pts[i][1]+b.pts[i-1][1])/2];if(!P.snap(g,m,3))los++}
@@ -39,9 +39,23 @@ const uit=process.argv[2];
       document.getElementById('ploop').click();await w(60);const dicht=__plan().wp.length-n;__plan().mk[0].fire('click',{originalEvent:{stopPropagation(){},preventDefault(){}}});await w(300);document.querySelector('.wpm [data-a="del"]').click();await klaar();const wis={rond:rond(),los:los()},st=__plan().wp[0].slice();
       document.getElementById('pm-disc').click();const t=performance.now();await w(100);while(!document.querySelector('.dopt b')&&performance.now()-t<20000)await w(20);const q=__plan().wp[0]||[0,0];return{na,dicht,wis,zelfde:Math.hypot(q[0]-st[0],q[1]-st[1])<1e-4}});
     ok(om.na.n===1&&om.na.rond&&!om.na.los&&om.dicht===1,'tik naast een gesloten lus leidt de lus daarlangs, zonder uitloper aan het einde',JSON.stringify(om.na));ok(om.wis.rond&&!om.wis.los,'startpunt van een lus wissen: de lus blijft rond');ok(om.zelfde,'van Tekenen naar Auto blijft je start dezelfde');
+    // een punt naast het pad: de route loopt over het pad, je start blijft exact staan, een tussenpunt schuift naar het pad
+    const gk=P.net(Object.keys(T));let ver=null;for(let a=-.012;!ver&&a<.012;a+=.0007)for(let b=-.02;b<.02;b+=.001){const q=[51.060+a,4.360+b],z=P.snap(gk,q,400);if(z&&z.m>135&&z.m<330){ver=q;break}}
+    const nb=ver&&await pg.evaluate(async X=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),klaar=async()=>{await w(60);const t=performance.now();while(__plan().legs.some(l=>l.pend)&&performance.now()-t<9000)await w(20)},hv=(a,b)=>Math.hypot((a[0]-b[0])*110.57,(a[1]-b[1])*111.32*Math.cos(a[0]*Math.PI/180))*1000,M=()=>JSON.parse(localStorage['trail.mine']||'[]'),tik=q=>__pmap().fire('click',{latlng:L.latLng(...q)}),ver=[X[0]+.008,X[1]+.006];
+      document.getElementById('pm-draw').click();await w(400);document.getElementById('pclear').click();await w(400);__pmap().setView(X,12.5,{animate:false});await w(100);tik(X);await w(400);tik(ver);await klaar();const l=__plan().legs[0],uit={loc:!!l.loc,off:!!l.off,start:hv(__plan().wp[0],X),wp:hv(__plan().wp[1],l.pts[l.pts.length-1])};
+      // dubbel tikken is inzoomen: er komt geen punt bij
+      await w(700);const n0=__plan().wp.length,D=[X[0]-.01,X[1]];tik(D);await w(120);tik(D);__pmap().fire('dblclick',{latlng:L.latLng(...D),containerPoint:__pmap().latLngToContainerPoint(D),originalEvent:{shiftKey:false}});await klaar();uit.dubbel=__plan().wp.length-n0;
+      // eerst naar je horloge, dan Bewaar: één route, en die begint waar jij je start zette
+      const m0=M().length;document.getElementById('pwatch').click();await w(500);document.querySelectorAll('.sheet.on').forEach(x=>x.remove());document.getElementById('psave').click();await w(700);const m=M();uit.bij=m.length-m0;uit.trk=hv(m[m.length-1].trk[0],X);
+      // heen en terug, keerpunt weg: enkel je start blijft over
+      location.hash='plannen';await w(700);document.getElementById('pclear').click();await w(400);tik([51.060,4.360]);await w(400);tik([51.0618,4.3632]);await klaar();document.getElementById('ploop').click();await klaar();__plan().mk[1].fire('click',{originalEvent:{stopPropagation(){},preventDefault(){}}});await w(300);document.querySelector('.wpm [data-a="del"]').click();await klaar();uit.rest=__plan().wp.length+'/'+__plan().legs.length;
+      // lus bewaren en terugkomen: ze staat er nog
+      document.getElementById('pm-disc').click();let t=performance.now();await w(100);while(!document.querySelector('.dopt b')&&performance.now()-t<20000)await w(20);await w(300);document.getElementById('psave').click();await w(700);location.hash='plannen';await w(700);uit.terug=__plan().legs.length;return uit},ver);
+    ok(nb&&nb.loc&&!nb.off&&nb.wp<3,'punt naast het pad: de route volgt het dichtste pad en je punt schuift erheen',JSON.stringify(nb));ok(nb&&nb.start<1&&nb.trk<1,'je start blijft exact waar je hem zette, ook in de bewaarde route');ok(nb&&nb.dubbel===0,'dubbel tikken (inzoomen) zet geen punt bij');
+    ok(nb&&nb.bij===1,'Horloge en daarna Bewaar: één route, niet twee');ok(nb&&nb.rest==='1/0','keerpunt van heen en terug wissen: geen route van 0 km');ok(nb&&nb.terug===1,'na bewaren staat je lus er nog als je terugkomt');
     // zonder bereik: lussen op de bewaarde kaart, en eerlijk zeggen als die er niet is
     const off=await pg.evaluate(async T=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),c=await caches.open('sente-base');for(const[k,b]of Object.entries(T))await c.put('https://tiles.openfreemap.org/planet/_/14/'+k.replace('_','/')+'.pbf',new Response(Uint8Array.from(atob(b),x=>x.charCodeAt(0))));Object.defineProperty(navigator,'onLine',{get:()=>false,configurable:true});
-      const zoek=async(la,lo)=>{__pmap().fire('click',{latlng:L.latLng(la,lo)});const t=performance.now();await w(50);while(!document.querySelector('.dopt b,.dload:not(.busy)')&&performance.now()-t<20000)await w(20);return document.getElementById('dopts').innerText};
+      const zoek=async(la,lo)=>{__pmap().fire('click',{latlng:L.latLng(la,lo)});const t=performance.now();await w(350);while(!document.querySelector('.dopt b,.dload:not(.busy)')&&performance.now()-t<20000)await w(20);return document.getElementById('dopts').innerText};
       const weg=await zoek(45.5,15.2),leeg=__plan().legs.length,wel=await zoek(51.060,4.360);await caches.delete('sente-base');return{wel:/onverhard/.test(wel),noot:document.getElementById('pnote').textContent,weg,leeg}},T);
     ok(off.wel&&/offline/.test(off.noot),'zonder bereik: lussen op de kaart die op het toestel staat');ok(/offline/.test(off.weg)&&!off.leeg,'zonder bereik en zonder kaart: dat staat er, en de vorige lus is weg',off.weg.slice(0,40).replace(/\n/g,' '));
     // navigeren: van de route af toont de weg terug over echte paden, en die eindigt op de route

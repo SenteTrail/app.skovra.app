@@ -86,7 +86,7 @@ function padCore(){
   function out(g,seg){const pts=[],sc=[];for(const[i,P]of seg){P.forEach((q,k)=>{if(k||!pts.length)pts.push([+la(q[1]).toFixed(6),+lo(q[0]).toFixed(6)])});const t=g.E[i].t,z=sc[sc.length-1];if(z&&z[1]===t)z[0]=pts.length-1;else sc.push([pts.length-1,t])}
     return{pts,sc:sc.filter((s,i)=>s[0]>(i?sc[i-1][0]:0)).map(([k,t])=>[k,TAGS[t]])}}
   // Tekenen: trail zolang de omweg klein blijft (zelfde regel als bij de routeserver: hooguit 30% langer dan de kortste weg)
-  function between(keys,a,b){const g=net(keys),A=snap(g,a,120),B=snap(g,b,120);if(!A||!B||g.comp[g.E[A.k].a]!==g.comp[g.E[B.k].a])return null;
+  function between(keys,a,b,mx=120){const g=net(keys),A=snap(g,a,mx),B=snap(g,b,mx);if(!A||!B||g.comp[g.E[A.k].a]!==g.comp[g.E[B.k].a])return null;
     const sh=path(g,A,B,COST.map(c=>c>=20?2:1));if(!sh)return null;const min=cut(g,sh.seg).l;
     for(const f of[1,.6,.3]){const r=path(g,A,B,COST.map(c=>c**f));if(r&&cut(g,r.seg).l<=min*1.3+30)return{...out(g,r.seg),len:cut(g,r.seg).l}}
     return{...out(g,sh.seg),len:min}}
@@ -99,7 +99,7 @@ function padCore(){
       for(const s of r.seg){const d=plen(g,s[1]),c=COST[g.E[s[0]].t];l+=d;if(UNP[g.E[s[0]].t])u+=d;if(c>=12)big+=d;if(used.has(s[0])||used.c.has(g.E[s[0]].z))dup+=d;E1.push(s[0]);seg.push(s)}E1.forEach(k=>{used.set(k,1);const e=g.E[k];if(Math.hypot(e.x-V[0].q[0],e.y-V[0].q[1])*g.M>250)for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)used.c.add(g.zk(e.x+a*g.Z*.7,e.y+b*g.Z*.7))})}
     return{seg,V,l:l/1000,u:l?u/l:0,rt:l?dup/l:0,big:l?big/l:0,used}}
   // o.tick: tussendoor even plaats maken voor andere vragen (tekenen gaat altijd voor)
-  async function loops(keys,st,D,o={}){const g=net(keys);rs=o.seed||Math.floor(Math.random()*1e9)+1;const s=snap(g,st,600);if(!s)return{L:[],km:0};g.main=g.comp[g.E[s.k].a];g.den=null;
+  async function loops(keys,st,D,o={}){const g=net(keys);rs=o.seed||Math.floor(Math.random()*1e9)+1;const s=snap(g,st,600);if(!s)return{L:[],km:0,no:1};g.main=g.comp[g.E[s.k].a];g.den=null;
     const den=dens(g),X=s.q[0],Y=s.q[1],hub=[];den.m.forEach((c,k)=>{const x=(Math.floor(k/1e6)+.5)*den.S,y=(k%1e6+.5)*den.S,r=Math.hypot(x-X,y-Y)*g.M/1000;if(r>.3&&r<D*.38)hub.push({c,x,y,r})});
     const km=hub.reduce((a,h)=>a+h.c.l,0)/1000;if(hub.length<3)return{L:[],km};
     let T=0;const cum=hub.map(h=>T+=Math.min(1200,h.c.s)**1.5),draw=()=>{const r=rnd()*T;let a=0,b=cum.length-1;while(a<b){const m=(a+b)>>1;cum[m]<r?a=m+1:b=m}return hub[a]};

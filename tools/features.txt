@@ -194,3 +194,6 @@ function recBtn(|opname loopt door als je teruggaat, rode knop onderaan brengt j
 rmap._vast|opnemen: kaart blijft waar je ze sleept of zoomt tot je op het pijltje tikt
 const runLive=|nooit herladen tijdens opname of navigatie (grafisch geheugen kwijt)
 o.rej={p,n:|verkeerde startplek: na acht kloppende punten gaat de run verder
+function planGaps(){|planner: punt naast het pad met eerlijke stippellijn, start blijft exact
+pmap.on("dblclick"|planner: dubbel tikken is inzoomen, geen punt
+function dFew(|planner: eerlijke melding als er geen pad is, zonder wachten op de server
