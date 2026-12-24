@@ -612,6 +612,7 @@ Object.assign(window.I18N,{
 "Bedankt! Je melding is verstuurd.":["Merci ! Ton message est envoyé.", "Thanks! Your report has been sent.", "Danke! Deine Meldung ist gesendet."],
 "Je stuurde vandaag al veel berichten. Morgen kan het weer.":["Tu as déjà envoyé beaucoup de messages aujourd'hui. Réessaie demain.", "You already sent many messages today. Try again tomorrow.", "Du hast heute schon viele Nachrichten gesendet. Morgen geht es wieder."],
 "Zet je runs op Strava":["Mets tes runs sur Strava","Put your runs on Strava","Bring deine Läufe zu Strava"],"Koppelen kan altijd nog via Instellingen":["Tu peux toujours te connecter via Réglages","You can still connect in Settings","Verbinden geht jederzeit in den Einstellungen"],
+"Nodig een loopvriend uit":["Invite un ami coureur","Invite a running friend","Lade einen Lauffreund ein"],"Start en einde (500 m) blijven privé.":["Le départ et l'arrivée (500 m) restent privés.","Start and finish (500 m) stay private.","Start und Ziel (500 m) bleiben privat."],"Van deze run is niet meer gedeeld":["Rien de plus n'est partagé pour cette sortie","Nothing more is shared for this run","Zu diesem Lauf ist nicht mehr geteilt"],
 "＋ regio":["＋ région","＋ region","＋ Region"],
 "Je route komt al terug bij je start":["Ton parcours revient déjà au départ","Your route already returns to your start","Deine Route führt schon zum Start zurück"],
 "Tik op de kaart om je lus daarlangs te leiden":["Touche la carte pour y faire passer ta boucle","Tap the map to route your loop through that point","Tippe auf die Karte, um deine Runde dort entlangzuführen"],
@@ -2168,7 +2169,7 @@ body.lyopen #car,body.lyopen #plnbig,body.lyopen #fab,body.lyopen .ibar{display:
 /* niveautekst leesbaar op de crème kaartjes */
 .cc .lvl.l1{color:#1b7f47}.cc .lvl.l2{color:#1f64b5}.cc .lvl.l3{color:#b9501c}.cc .lvl.l4{color:#b8284d}
 /* profiel van een andere loper: volledige pagina zoals je eigen profiel */
-.sheet.rpage{display:none;background:none;padding:0;overflow:hidden;z-index:1300}.sheet.rpage.on{display:block;animation:rpin .24s cubic-bezier(.2,.8,.2,1)}
+#rsheet.vr{z-index:1310}.sheet.rpage{display:none;background:none;padding:0;overflow:hidden;z-index:1300}.sheet.rpage.on{display:block;animation:rpin .24s cubic-bezier(.2,.8,.2,1)}
 .sheet.rpage>.rpgin{position:relative;height:100%;max-height:none!important;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;background:var(--bg);padding:0 max(16px,calc(50% - 264px)) calc(var(--sb) + 24px)}.rpgin::-webkit-scrollbar{display:none}
 .sheet.on{animation:shin .18s ease-out}@keyframes shin{from{opacity:0}}@keyframes rpin{from{transform:translateY(28px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.sheet.on,.sheet.rpage.on{animation:none}}
@@ -2812,7 +2813,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="177";
+const APPV="178";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -4351,7 +4352,7 @@ function rsHtml(e,S){const tl=S.timed,mv=S.mv,p=mv?mv/S.D:0,up=S.up!=null?S.up:e
   ${X.length?`<div class="rs3">${X.join("")}</div>`:""}<div id="rswx"></div>
   ${pr?`<button type="button" class="rspr" data-go="pace"><span>Geschat op jouw tempo</span><b>${fmtT(pr)}</b><span>Verschil</span><b>${Math.abs(mv-pr)<1?"0:00":fmtT(Math.abs(mv-pr))+(mv<pr?" sneller":" trager")}</b></button>`:""}
   ${S.hasZ||ch.length?`<div class="sec" id="rsch" style="margin:14px 0 0">${ch.length?`<div class="rsk">${S.hasZ?`<button type="button" class="chip" data-ck="" aria-pressed="false">Hoogte</button>`:""}${ch.map((k,i)=>`<button type="button" class="chip" data-ck="${k}" aria-pressed="${!i}">${RSM[k][0]}</button>`).join("")}</div>`:""}<div class="prof rsp"><div class="ptip" id="rstip"></div><div id="rsc">${rsChart(S,ch[0]||"")}</div></div></div>`:""}
-  ${tl?"":`<div class="rsno"><b>${e.k==="rt"?"Van deze run kent Skovra enkel de route":"In dit spoor zitten geen tijden"}</b><p>Voeg het bestand van je horloge of van Strava toe. Dan zie je hier je tempo, je klimsnelheid en je hartslag.</p><button type="button" class="btn p" data-go="actadd" style="margin:0">Bestand toevoegen</button></div>`}
+  ${tl||e.k==="vr"?"":`<div class="rsno"><b>${e.k==="rt"?"Van deze run kent Skovra enkel de route":"In dit spoor zitten geen tijden"}</b><p>Voeg het bestand van je horloge of van Strava toe. Dan zie je hier je tempo, je klimsnelheid en je hartslag.</p><button type="button" class="btn p" data-go="actadd" style="margin:0">Bestand toevoegen</button></div>`}
   ${S.legs.length&&(e.k!=="rt"||tl)?`<details class="dsec" open><summary><h2>Klimmen en afdalingen</h2></summary><div class="rsl">${up1.length?rsMore("rsm1",up1.map((x,i)=>leg(x,i,"Klim")),4,"Toon alle klimmen",up1.map(x=>x.h)):""}${dn1.length?`<h3>Afdalingen</h3>`+rsMore("rsm2",dn1.map((x,i)=>leg(x,i,"Afdaling")),3,"Toon alle afdalingen",dn1.map(x=>-x.h)):""}</div></details>`:""}
   ${tl&&S.grd&&S.grd.length>1?`<details class="dsec" open><summary><h2>Tempo per helling</h2></summary><div class="rsl">${S.grd.map(q=>rsRow(GRN[q.k][0],`<span>${GRN[q.k][1]}</span> · <span>${nf(q.km,1)} km</span> · ${fmtT(q.t)}`,pc(q.t/q.km),"min/km",q.r,GRN[q.k][2],q.km/S.D)).join("")}</div></details>`:""}
   ${tl||e.k==="rec"?`<details class="dsec" open id="rssfd"><summary><h2>Ondergrond</h2></summary><div id="rssf"><p class="sample" style="margin:0">Paden onder je spoor zoeken…</p></div></details>`:""}
@@ -4368,7 +4369,11 @@ async function rsWx(e,S,ok){if(!S.timed||!navigator.onLine)return;const d=new Da
   try{const j=await fetch(`https://${old?"archive-api":"api"}.open-meteo.com/v1/${old?"archive":"forecast"}?latitude=${S.G.la[0].toFixed(1)}&longitude=${S.G.lo[0].toFixed(1)}${S.hasZ?"&elevation="+Math.round(S.G.z[0]):""}&hourly=temperature_2m,apparent_temperature,precipitation,wind_speed_10m&start_date=${iso}&end_date=${iso}&timezone=GMT`).then(x=>{if(!x.ok)throw 0;return x.json()}),h=d.getUTCHours(),H=j.hourly,el=$("rswx");
     if(!ok()||!el||H.temperature_2m[h]==null)return;const r=H.precipitation[h];el.innerHTML=`<p class="rsw" data-go="toast:Weer in de streek op het uur dat je startte, volgens het weermodel"><span>Weer bij je start:</span> <b>${Math.round(H.temperature_2m[h])}°</b> <span>· voelt als ${Math.round(H.apparent_temperature[h])}°</span> <span>· wind ${Math.round(H.wind_speed_10m[h])} km/u</span>${r>=.1?` <span>· ${nf(r,1)} mm regen</span>`:""}</p>`}catch{}}
 // zoekt een run op: opname op dit toestel, bestand, run uit je account, of enkel een gelopen route
-async function runEntry(id){const x=recs.get(id);let a=ACTS.find(y=>y.id===id),A=null;
+// kaartje van een run van een andere loper: opent die run, of de route als er verder niets bij staat
+const vrAttr=(r,rt)=>r.distance_m||r.track?`data-go="vrun:${r.id}"`:rt?`data-rt="${rt.id}"`:`data-go="toast:Van deze run is niet meer gedeeld"`;
+async function runEntry(id){if(/^v/.test(id)){const y=(sbData.runs||[]).find(y=>"v"+y.id===id);if(!y)return null;const rt=R.find(q=>q.id===y.route_id);
+    return{id,k:"vr",name:noDate(y.title)||(rt?rt.n:"Trailrun"),t0:Date.parse(y.started_at||y.ran_on),route:y.route_id,pts:(y.track||[]).map(p=>[p[0],p[1],p[2]??null,0]),dist:y.distance_m||0,dur:y.duration_s||0,up:y.elev_gain_m||0,who:((sbData.profiles||[]).find(p=>p.id===y.user_id)||{}).name||"Loper"}}
+  const x=recs.get(id);let a=ACTS.find(y=>y.id===id),A=null;
   if(x&&!a)a=ACTS.find(y=>actSame(y,x.t0,x.dist/1000));
   if(!x&&!a){A=(()=>{try{return myActs().find(y=>y.id===id)}catch{return null}})();if(!A)return null;if(A.act)a=ACTS.find(y=>y.id===A.act)}
   const e={id,k:x?"rec":a&&!A?"act":String(id)[0]==="r"?"rt":"run",name:x?x.name:a&&!A?a.n:A.n,t0:x?x.t0:a?a.t0:A.t,route:x?x.route:A&&A.route,x,a,strava:A&&A.strava,sapi:A&&A.sapi};
@@ -4384,13 +4389,13 @@ const runUp=x=>x.fix?x.up:runC(x,"u",()=>{const P=x.pts||[];return P.length>5&&P
 let rsSeq=0;
 async function runSheet(id){const my=++rsSeq,ok=()=>my===rsSeq&&$("rsheet").classList.contains("on"),e=await runEntry(id);if(!e||my!==rsSeq){if(!e)toast("Deze run is niet meer te vinden");return}
   const sh=$("rsheet"),el=$("rstats");sh.dataset.id=id;sh.classList.add("on");$("rform").scrollTop=0;runPager();const rec1=e.k==="rec",full=rec1||e.k==="act";
-  $("rttl").textContent=actName({n:e.name,km:(e.dist||0)/1000,local:rec1,route:e.route});$("rttl")[$("rttl").textContent===e.name?"setAttribute":"removeAttribute"]("translate","no");$("rname").value=e.name;requestAnimationFrame(rnFit);$("rwhen").textContent=new Date(e.t0).toLocaleDateString(window.DLC||"nl-BE",e.k==="rt"?{weekday:"long",day:"numeric",month:"long",year:"numeric"}:{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
-  document.querySelectorAll("#rsheet [data-ro]").forEach(b=>b.hidden=!b.dataset.ro.split(" ").includes(e.k));$("rdel").hidden=e.k==="rt"||e.k==="run"&&(!/^c/.test(id)||!!((sbData.myRuns||[]).find(y=>"c"+y.id===id)||{}).bron);$("rroutego").hidden=!(e.route&&R.some(y=>y.id===e.route));$("rroutego").dataset.rt=e.route||"";
+  $("rttl").textContent=actName({n:e.name,km:(e.dist||0)/1000,local:rec1,route:e.route});$("rttl")[$("rttl").textContent===e.name?"setAttribute":"removeAttribute"]("translate","no");$("rname").value=e.name;requestAnimationFrame(rnFit);sh.classList.toggle("vr",e.k==="vr");$("rwhen").textContent=(e.who?e.who+" · ":"")+new Date(e.t0).toLocaleDateString(window.DLC||"nl-BE",e.k==="rt"||e.k==="vr"?{weekday:"long",day:"numeric",month:"long",year:"numeric"}:{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  document.querySelectorAll("#rsheet [data-ro]").forEach(b=>b.hidden=!b.dataset.ro.split(" ").includes(e.k));$("rdel").hidden=e.k==="rt"||e.k==="vr"||e.k==="run"&&(!/^c/.test(id)||!!((sbData.myRuns||[]).find(y=>"c"+y.id===id)||{}).bron);$("rroutego").hidden=!(e.route&&R.some(y=>y.id===e.route));$("rroutego").dataset.rt=e.route||"";
   if(!(e.dist>=500)){$("rnewb").hidden=true;$("rpub").hidden=true}
   // geen gps-spoor: dan valt er niets te delen, te uploaden of te downloaden
   if((e.k==="rec"||e.k==="act")&&!hasTrk(e)){document.querySelectorAll('#racts [data-rq=rshare],#racts [data-rq=strava],#racts [data-rq=rgpx],#rgpx,#rpub').forEach(b=>b.hidden=true);[$("rtag"),$("rstrava")].forEach(x=>x.closest("[data-ro]").hidden=true)}
   $("racts").hidden=$("racts").querySelectorAll("[data-ro]:not([hidden])").length<2; // één losse knop "Bewerk" is overbodig: het naamveld staat eronder
-  $("rdel").textContent="Wis deze run";if(!full)$("rinfo").textContent=e.sapi?"Deze run kwam van Strava en is enkel voor jou zichtbaar.":"Bewaard in je Skovra-account.";else if(!rec1)$("rinfo").textContent="Deze run staat enkel op dit toestel.";
+  $("rdel").textContent="Wis deze run";if(!full)$("rinfo").textContent=e.sapi?"Deze run kwam van Strava en is enkel voor jou zichtbaar.":"Bewaard in je Skovra-account.";else if(!rec1)$("rinfo").textContent="Deze run staat enkel op dit toestel.";if(e.k==="vr")$("rinfo").innerHTML=`<span translate="no">${esc(e.who)}</span> · <span>Start en einde (500 m) blijven privé.</span>`;
   RSX=full?{id,name:e.name,t0:e.t0,dist:e.dist,dur:e.dur,up:e.up,pts:e.pts,route:e.route,fix:1}:null;if(e.k==="act")recNewUI(RSX);
   vosSet(rec1?e.x.strava:e.strava);
   RS=null;rsMark("");if(rsMap){const m=rsMap;rsMap=null;rsMk=null;safeRemove(m)}
@@ -5646,7 +5651,7 @@ async function sbAfterLogin(){
 async function sbRefresh(){if(!sb||!sbUser)return;setTimeout(()=>{try{evLoad()}catch{}},1500);
   const me0=sbUser.id,[p,f,r,o]=await Promise.all([sb.from("profiles").select("id,name,created_at,avatar_url,partner").limit(500).then(r=>r.error?sb.from("profiles").select("id,name,created_at,avatar_url").limit(500):r),sb.from("follows").select("follower,followee"),sb.from("runs").select("*").order("ran_on",{ascending:false}).limit(500),/* je eigen runs apart: bij veel andere lopers vielen ze anders uit de lijst */sb.from("runs").select("*").eq("user_id",me0).order("ran_on",{ascending:false}).limit(1000)]);if(sbUser?.id!==me0)return;if(sbData.uid!==me0)sbData={profiles:[],follows:[],runs:[],myRuns:[]};/* ander account: nooit de runs van het vorige tonen */const okRuns=!o.error&&!!o.data,own=okRuns?o.data:sbData.myRuns||[],mix=[...own,...(r.data||(r.error?sbData.runs:[])||[]).filter(x=>x.user_id!==me0)].sort((a,b)=>String(b.ran_on||"").localeCompare(String(a.ran_on||"")));
   sb.from("strava_tokens").select("athlete_id").maybeSingle().then(x=>{if(!x.error){store.set("strava.linked",x.data?1:null);store.set("strava.nee",x.data?0:sbUser?.id||0);stravaRij()}if(x.data)stravaHook()},()=>{});
-  mix.forEach(y=>{if(y.track&&y.track[0]&&y.track[0].length>3)y.track[0]=y.track[0].slice(0,3)});/* even geen verbinding: laten staan wat we al hadden */sbData={profiles:p.data||sbData.profiles||[],follows:f.data||sbData.follows||[],runs:mix,myRuns:own,okRuns,uid:me0};try{await blkLoad();sbData=blkFilter(sbData)}catch{}paceDirty();cloudRetry().catch(()=>{});homeFix().catch(()=>{});
+  mix.forEach(y=>{if(y.track&&y.track[0]&&y.track[0].length>3)y.track[0]=y.track[0].slice(0,3)});/* even geen verbinding: laten staan wat we al hadden */sbData={profiles:p.data||sbData.profiles||[],follows:f.data||sbData.follows||[],runs:mix,myRuns:own,okRuns,uid:me0,at:Date.now()};try{await blkLoad();sbData=blkFilter(sbData)}catch{}paceDirty();cloudRetry().catch(()=>{});homeFix().catch(()=>{});
   myRunner=sbProf?{ran:sbData.myRuns.map(x=>({r:x.route_id,d:x.ran_on}))}:null;
 }
 // foutmeldingen in gewone taal, geen Engelse servertekst
@@ -5791,9 +5796,9 @@ function profRender(el){
     const cnt=id=>sbData.follows.filter(x=>x.followee===id).length;
     const feed=sbData.runs.filter(x=>fol.includes(x.user_id)).slice(0,30),others=sbData.profiles.filter(x=>x.id!==me2);
     tab.innerHTML=`<h2 class="hd" style="margin-top:20px">Recent gelopen door wie je volgt</h2>
-      ${feed.length?feed.map(x=>{const rt=R.find(r=>r.id===x.route_id),n=P[x.user_id]?.name||"Loper";return`<button class="rcard" ${rt?`data-rt="${rt.id}"`:""}>${trkSvg(x.track||rt?.trk)}<span style="flex:1"><b>${esc(n)}</b><small>${esc(noDate(x.title)||rt?.n||"Trailrun")} · ${fdate(x.ran_on)}${x.distance_m?" · "+nf(x.distance_m/1000,1)+" km":""}</small></span></button>`}).join(""):`<div class="emp"><i>👋</i><b>${fol.length?`Je volgt ${fol.length} ${fol.length===1?"loper":"lopers"}`:"Nog niemand gevolgd"}</b><p class="sample">${fol.length?"Zodra ze een run delen, zie je die hier.":"Volg lopers hieronder en zie waar ze trailen."}</p>${fol.length?`<button class="pill" data-go="fols:out">Wie volg je? ›</button>`:""}</div>`}
+      ${feed.length?feed.map(x=>{const rt=R.find(r=>r.id===x.route_id),n=P[x.user_id]?.name||"Loper";return`<button class="rcard" ${vrAttr(x,rt)}>${trkSvg(x.track||rt?.trk)}<span style="flex:1"><b>${esc(n)}</b><small>${esc(noDate(x.title)||rt?.n||"Trailrun")} · ${fdate(x.ran_on)}${x.distance_m?" · "+nf(x.distance_m/1000,1)+" km":""}</small></span></button>`}).join(""):`<div class="emp"><i>👋</i><b>${fol.length?`Je volgt ${fol.length} ${fol.length===1?"loper":"lopers"}`:"Nog niemand gevolgd"}</b><p class="sample">${fol.length?"Zodra ze een run delen, zie je die hier.":"Volg lopers hieronder en zie waar ze trailen."}</p>${fol.length?`<button class="pill" data-go="fols:out">Wie volg je? ›</button>`:""}</div>`}
       <h2 class="hd">Lopers op Skovra</h2>
-      ${others.length?others.map(x=>`<div class="rn"><span data-go="runner:${x.id}" style="display:contents">${avHtml(x,x.name||"L","av")}<span class="tx"><b>${esc(x.name||"Loper")}</b><small>${cnt(x.id)} ${cnt(x.id)===1?"volger":"volgers"}</small></span></span><button class="fb${fol.includes(x.id)?" ghost":""}" data-f="${x.id}">${fol.includes(x.id)?"Volgend":"Volg"}</button></div>`).join(""):`<div class="emp"><i>🤝</i><b>Nog geen andere lopers</b><p class="sample">Nodig je loopvrienden uit.</p><button class="btn p" id="pinv">Deel Skovra</button></div>`}`;
+      ${others.length?others.map(x=>`<div class="rn"><span data-go="runner:${x.id}" style="display:contents">${avHtml(x,x.name||"L","av")}<span class="tx"><b>${esc(x.name||"Loper")}</b><small>${cnt(x.id)} ${cnt(x.id)===1?"volger":"volgers"}</small></span></span><button class="fb${fol.includes(x.id)?" ghost":""}" data-f="${x.id}">${fol.includes(x.id)?"Volgend":"Volg"}</button></div>`).join("")+`<button class="btn s" id="pinv" style="width:100%;margin-top:12px">Nodig een loopvriend uit</button>`:`<div class="emp"><i>🤝</i><b>Nog geen andere lopers</b><p class="sample">Nodig je loopvrienden uit.</p><button class="btn p" id="pinv">Deel Skovra</button></div>`}`;
     tab.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{$("asheet")?.classList.remove("on");location.hash="route-"+b.dataset.rt});
     tab.querySelectorAll("[data-f]").forEach(b=>b.onclick=async()=>{const id=b.dataset.f,on=fol.includes(id);b.disabled=true;
       const r=on?await sb.from("follows").delete().eq("follower",me2).eq("followee",id):await sb.from("follows").insert({follower:me2,followee:id});
@@ -5818,6 +5823,10 @@ async function evLoad(){if(!sb||!sbUser)return;try{const {data,error}=await sb.f
   if(last&&fresh.length){const e=fresh[0],k=EVK[e.kind]||["🔔","Melding"];const t=fresh.length>1?`${fresh.length} nieuwe meldingen`:k[1],b=fresh.length>1?fresh.slice(0,3).map(x=>(EVK[x.kind]||["",""])[1]).join(", "):(e.summary||"");
     if(document.hidden)notify(t,b);else toast(`${k[0]} ${t}${fresh.length===1&&e.summary?": "+e.summary.slice(0,60):""}`)}
   const d=$("evdot");if(d)d.hidden=!evNew()}catch{}}
+// de app blijft dagen open staan: bij het terugkeren of het openen van Lopers de runs van wie je volgt opnieuw ophalen, hoogstens om de 3 minuten
+async function vers(){if(!sbUser||!sbData.uid||document.hidden||!navigator.onLine||rec&&rec.state!=="idle"||nav||Date.now()-(sbData.at||0)<18e4)return;sbData.at=Date.now();try{await sbRefresh()}catch{return}
+  if(location.hash==="#lopers"&&!document.querySelector(".sheet.on")){const y=scrollY;await renderRunners();scrollTo(0,y)}}
+document.addEventListener("visibilitychange",()=>setTimeout(vers,1200));document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-pt=feed]"))setTimeout(vers,0)});
 setInterval(()=>{if(sbUser)evLoad()},120e3);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&sbUser)evLoad()});
 function evSheet(){if(!sbUser){toast("Log in om meldingen te zien");return}const sh=document.createElement("div");sh.className="sheet on";sh.id="evsheet";document.body.appendChild(sh);const founder=!!(sbProf&&sbProf.founder);
   const P=Object.fromEntries((sbData.profiles||[]).map(x=>[x.id,x]));
@@ -5847,7 +5856,7 @@ function ideaSheet(pb){const sh=document.createElement("div");sh.className="shee
 // volledige pagina naar rechts wegschuiven; de pagina eronder staat er al
 function pageOut(sh){const p=sh.firstElementChild;if(!p||sh.dataset.out)return;sh.dataset.out=1;p.style.transition="transform .2s ease-in";p.style.transform="translateX(105%)";setTimeout(()=>sh.remove(),200)}
 function runnerSheet(id){if(!sbUser||!sbData)return;const x=(sbData.profiles||[]).find(p=>p.id===id);if(!x){toast("Profiel niet gevonden");return}
-  if(id===sbUser.id){location.hash="profiel";return}
+  if(id===sbUser.id){document.getElementById("rnsheet")?.remove();goTab("lopers");return}
   document.getElementById("rnsheet")?.remove();
   const me2=sbUser.id,fol=()=>sbData.follows.some(f=>f.follower===me2&&f.followee===id),nF=()=>sbData.follows.filter(f=>f.followee===id).length,nI=sbData.follows.filter(f=>f.follower===id).length;
   const runs=(sbData.runs||[]).filter(r=>r.user_id===id).map(r=>{const rt=R.find(q=>q.id===r.route_id);return{r,rt,t:Date.parse(r.started_at||r.ran_on)||0,km:r.distance_m?r.distance_m/1000:(rt?rt.d:0),up:r.elev_gain_m!=null?r.elev_gain_m:(rt?rt.e:0)}}).sort((a,b)=>b.t-a.t);
@@ -5864,7 +5873,7 @@ function runnerSheet(id){if(!sbUser||!sbData)return;const x=(sbData.profiles||[]
    <div class="stg" style="margin-top:14px" data-go="scroll:rnacts"><div><b>${nf(M.km,M.km<100?1:0)}</b><small>km in 30 dagen</small></div><div><b>${nf(Y.km,Y.km<100?1:0)}</b><small>km dit jaar</small></div><div><b>${nf(T.km,T.km<100?1:0)}</b><small>km totaal</small></div><div><b>${nf(Math.round(M.up),0)}</b><small>hm in 30 dagen</small></div><div><b>${nf(Math.round(Y.up),0)}</b><small>hm dit jaar</small></div><div><b>${T.n}</b><small>${T.n===1?"run":"runs"}</small></div></div>
    <h2 class="hd">Badges</h2><div class="badges">${BAD.map(([i,t,on])=>`<div class="bdg${on?"":" off"}" data-go="toast:${on?"Behaald: ":"Nog te behalen: "}${t}"><i>${i}</i>${t}</div>`).join("")}</div>
    <h2 class="hd" id="rnacts">Activiteiten</h2>
-   ${runs.length?runs.slice(0,30).map(({r,rt,t,km,up})=>`<button class="rcard" ${rt?`data-rt="${rt.id}"`:""}>${trkSvg(r.track||rt?.trk)}<span style="flex:1;min-width:0"><b>${esc(noDate(r.title)||rt?.n||"Trailrun")}</b><small>${t?new Date(t).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"short",year:"numeric"}):""}${km?" · "+nf(km,1)+" km":""}${up?" · "+nf(Math.round(up),0)+" hm":""}</small></span>${rt?"›":""}</button>`).join(""):`<div class="emp"><i>🏃</i><b>Nog geen runs die je mag zien</b><p class="sample">Lopers kiezen zelf wie hun runs ziet.</p></div>`}</div>`;
+   ${runs.length?runs.slice(0,30).map(({r,rt,t,km,up})=>`<button class="rcard" ${vrAttr(r,rt)}>${trkSvg(r.track||rt?.trk)}<span style="flex:1;min-width:0"><b>${esc(noDate(r.title)||rt?.n||"Trailrun")}</b><small>${t?new Date(t).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"short",year:"numeric"}):""}${km?" · "+nf(km,1)+" km":""}${up?" · "+nf(Math.round(up),0)+" hm":""}</small></span>›</button>`).join(""):`<div class="emp"><i>🏃</i><b>Nog geen runs die je mag zien</b><p class="sample">Lopers kiezen zelf wie hun runs ziet.</p></div>`}</div>`;
    sh.firstElementChild.scrollTop=y0;sh.querySelector("[data-x]").onclick=()=>pageOut(sh);
    sh.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{sh.remove();location.hash="route-"+b.dataset.rt});
    sh.querySelectorAll("[data-fl]").forEach(b=>b.onclick=()=>{sh.remove();folSheet(b.dataset.fl,id)});
@@ -6480,7 +6489,7 @@ const GO={
   fols:a=>folSheet(a),
   events:()=>evSheet(),
   idea:()=>ideaSheet(),meld:()=>ideaSheet(1),
-  runner:a=>runnerSheet(a),
+  runner:a=>runnerSheet(a),vrun:a=>runSheet("v"+a),
   ptab:a=>{profTab=a;const el=$("runv");if(el)profRender(el)},
   acts:()=>{const s=$("asheet");if(s)s.classList.add("on");else{profTab="act";profRender($("runv"));$("asheet")?.classList.add("on")}},
   settings:()=>{if(!$("ssheet")){profTab="act";profRender($("runv"))}$("ssheet")?.classList.add("on")},

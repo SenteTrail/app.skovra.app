@@ -206,3 +206,5 @@ function profRand(el){|Probleem melden en hulp blijven op het profiel na wissele
 q._o===o&&!q._f|na een lange rust verder lopen: de vraag Loop je nog verdwijnt, geen kilometers kwijt
 const recOwn=()=>|runs zonder bereik komen vanzelf een keer in het juiste account
 okRuns|eigen runs apart opgehaald, geen dubbele runs
+const vrAttr=|runs van andere lopers openen als je ze aantikt
+async function vers(){|runs van wie je volgt blijven vers zonder herstart
