@@ -7,10 +7,10 @@
 // ---- waar ben ik: het nieuwste punt van opname, navigatie of kaart ----
 let sosGps=null;
 function sosPos(){const c=[];if(sosGps)c.push(sosGps);
-  if(rec&&rec.fix)c.push({la:rec.fix[0],lo:rec.fix[1],alt:rec.fix[2],acc:null,t:rec.fix[3]});
+  if(rec&&rec.ruw)c.push(rec.ruw);if(rec&&rec.fix)c.push({la:rec.fix[0],lo:rec.fix[1],alt:rec.fix[2],acc:null,t:rec.fix[3]});
   if(nav&&!nav.demo&&nav.pt&&nav.at)c.push({la:nav.pt[0],lo:nav.pt[1],alt:null,acc:nav.acc||null,t:nav.at});
   if(gpsPos&&gpsPos.t)c.push({la:gpsPos[0],lo:gpsPos[1],alt:null,acc:gpsPos[2],t:gpsPos.t});
-  return c.sort((a,b)=>b.t-a.t)[0]||null}
+  /* het nieuwste punt, maar een slecht punt (±500 m) wint niet van een goed punt van even geleden */const w=p=>p.t-(p.acc??30)*1000;return c.sort((a,b)=>w(b)-w(a))[0]||null}
 const sosLL=p=>p.la.toFixed(5)+", "+p.lo.toFixed(5);
 const sosAge=p=>{const s=Math.max(0,(Date.now()-p.t)/1000);return s<20?"nu":s<90?`${Math.round(s)} seconden geleden`:s<5400?`${Math.round(s/60)} minuten geleden`:`${Math.round(s/3600)} uur geleden`};
 // tekst voor sms of deelmenu, in de taal van de app
@@ -31,8 +31,9 @@ function siren(on){if(on===sirOn())return;if(on){sirN=0;sirT=0;sirStep()}else{si
   const b=$("sosir");if(b)b.setAttribute("aria-pressed",on),b.querySelector("span").textContent=on?"Stop het noodsignaal":"Luid noodsignaal"}
 
 // ---- automatisch verwittigen via de server ----
-// sosQ blijft bewaard op het toestel en wordt opnieuw geprobeerd tot het lukt (bereik komt en gaat), hoogstens 2 uur lang
-let sosCap=store.get("sos.caps",null),sosQ=store.get("sos.q",null),sosBusy=0;if(sosQ&&Date.now()-sosQ.at>72e5){sosQ=null;store.set("sos.q",null)}
+// sosQ blijft bewaard op het toestel en wordt opnieuw geprobeerd tot het lukt (bereik komt en gaat), hoogstens 12 uur lang
+const SOSMAX=12*36e5;/* wie zonder bereik ligt, kan uren later pas gevonden worden door het netwerk */
+let sosCap=store.get("sos.caps",null),sosQ=store.get("sos.q",null),sosBusy=0;if(sosQ&&Date.now()-sosQ.at>(sosQ.done?72e5:SOSMAX)){sosQ=null;store.set("sos.q",null)}
 async function sosCall(body,auth){await sbInit();let tok=SB_KEY;if(auth){const {data}=await sb.auth.getSession();tok=data.session&&data.session.access_token;if(!tok)throw Error("login")}
   const c=new AbortController(),t=setTimeout(()=>c.abort(),2e4);try{const r=await fetch(SB_URL+"/functions/v1/safety",{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+tok},body:JSON.stringify(body)});return{st:r.status,...await r.json().catch(()=>({}))}}finally{clearTimeout(t)}}
 async function sosCaps(){if(!SB_ON||!navigator.onLine||!sbUser)return;if(sosCap&&Date.now()-sosCap.t<(sosCap.email||sosCap.sms?36e5:3e4))return; /* "kan niets" niet onthouden: anders ontbreekt de knop tot een uur nadat het wel kan */try{const j=await sosCall({action:"caps"});if(j.ok||j.st===400){sosCap={email:!!(j.ok&&j.email),sms:!!(j.ok&&j.sms),t:Date.now()};store.set("sos.caps",sosCap)}}catch{}}
@@ -40,7 +41,7 @@ setTimeout(()=>{sosCaps();if(sbUser)ecLoad()},9000);
 // welke contacten bereikt de server echt? Sms enkel met landcode, mail enkel met een adres
 const sosReach=L=>!sbUser||!sosCap?[]:L.filter(c=>!String(c.id).startsWith("l")&&(sosCap.sms&&/^\s*(\+|00)/.test(c.phone||"")||sosCap.email&&c.email)).slice(0,5);
 function sosStart(kind){if(sosQ&&!sosQ.off)return;const p=sosPos();sosQ={id:crypto.randomUUID?crypto.randomUUID():rndTok().slice(0,32).replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,"$1-$2-$3-$4-$5"),kind,at:Date.now(),p,done:0};store.set("sos.q",sosQ);sosTry()}
-async function sosTry(){const q=sosQ;if(!q||q.done||sosBusy)return;if(Date.now()-q.at>72e5){sosQ=null;store.set("sos.q",null);return}
+async function sosTry(){const q=sosQ;if(!q||q.done||sosBusy)return;if(Date.now()-q.at>SOSMAX){sosQ=null;store.set("sos.q",null);return}
   sosBusy=1;q.try=Date.now();sosDraw();try{const p=sosPos()||q.p,j=await sosCall(q.off?{action:"sos_ok",id:q.id,lang:window.LANG||"nl"}:{action:"sos",id:q.id,kind:q.kind,at:q.at,lat:p&&p.la,lon:p&&p.lo,acc:p&&p.acc,seen:p&&p.t,lang:window.LANG||"nl",trip:safe&&safe.tok},true);
     if(sosQ!==q){if(sosQ)setTimeout(sosTry,50)}else if(j.ok&&(q.off||j.email+j.sms>0)){q.done=1;q.blind=!q.off&&!p;q.email=j.email;q.sms=j.sms;q.err=null;if(!q.off&&j.token&&!safe){safe={tok:j.token,eb:Date.now()+12*36e5,last:0,sos:1};store.set("safe.cur",safe)}if(q.off){sosQ=null;if(safe&&safe.sos)safeEnd(false);toast("Je contacten weten dat je oké bent.")}store.set("sos.q",sosQ)}
     else{q.err=j.st===429?"max":"srv";store.set("sos.q",q)}}catch{if(sosQ===q)q.err="net"}
@@ -48,7 +49,9 @@ async function sosTry(){const q=sosQ;if(!q||q.done||sosBusy)return;if(Date.now()
 // vertrok het bericht zonder plek, dan volgt er één keer een tweede zodra de gps er is
 setInterval(()=>{if(sosQ&&sosQ.done&&sosQ.blind&&sosPos())sosQ.done=0;if(sosQ&&!sosQ.done&&sosQ.err!=="max")sosTry()},2e4);addEventListener("online",()=>setTimeout(sosTry,1500));
 // vals alarm of weer in orde: wie al een bericht kreeg, krijgt er een tweede; anders vertrekt er niets meer
-function sosOk(){siren(false);const q=sosQ;if(q&&!q.off){if(!q.done&&!sosBusy&&!q.err){sosQ=null}else sosQ={...q,off:1,done:0,err:null,at:Date.now()};store.set("sos.q",sosQ);if(sosQ)sosTry()}}
+// app heropend terwijl een SOS nog openstaat: tonen, met de knop "Ik ben oké". Anders vertrekt er een noodbericht zonder dat je het weet
+setTimeout(()=>{if(sosQ&&!sosQ.off)sosSheet()},2000);
+function sosOk(){siren(false);const q=sosQ;if(q&&!q.off){if(!q.done&&!sosBusy&&!q.err){sosQ=null}else sosQ={...q,off:1,done:0,err:null,at:Date.now()};store.set("sos.q",sosQ);if(sosQ)sosTry();/* je eigen tocht loopt nog: vragen of je ook terug bent */if(safe&&!safe.sos&&!runLive())setTimeout(safeAsk,1500)}}
 
 // ---- het SOS-scherm ----
 let sosEl=null,sosEC=[],sosNo=0;

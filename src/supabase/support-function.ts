@@ -316,7 +316,7 @@ Deno.serve(async (req) => {
       account: { id: user.id, email: au?.user?.email, created_at: au?.user?.created_at, sign_in_methods: (au?.user?.identities || []).map((x: any) => x.provider) },
       profile: await t("profiles", "id"), home_zone: await t("home_zones"), runs: await t("runs"), saved_routes: await t("saved_routes"), reviews: await t("reviews"),
       reports: await t("reports"), route_status: await t("route_status"), emergency_contacts: await t("emergency_contacts"), community_routes: await t("community_routes"),
-      follows_given: await t("follows", "follower"), followers: await t("follows", "followee"), strava_linked: (await t("strava_tokens")).length > 0,
+      follows_given: await t("follows", "follower"), followers: await t("follows", "followee"), follow_requests: [...await t("follow_requests", "follower"), ...await t("follow_requests", "followee")], strava_linked: (await t("strava_tokens")).length > 0,
       support_conversations: await Promise.all(convs.map(async (c: any) => ({ ...c, messages: ((await admin.from("support_messages").select("role,created_at,content").eq("conv_id", c.id).order("id")).data || []).map((m: any) => ({ role: m.role, at: m.created_at, text: textOf(m.role, m.content) })).filter((m: any) => m.text) }))),
     };
     return J({ ok: true, data: out });

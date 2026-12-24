@@ -81,7 +81,7 @@ nav.tabs button[aria-current=page]{color:var(--acc)}
 @media (pointer:coarse){#fab .zbtn{display:none}}
 #map.ml .maplibregl-ctrl-bottom-right,#map .leaflet-bottom.leaflet-right{bottom:calc(var(--carh,122px) + 34px)}#map .leaflet-control-attribution{max-width:55vw;white-space:normal}
 .plnbig{position:absolute;left:12px;bottom:calc(var(--carh,122px) + 34px);z-index:510;display:flex;align-items:center;gap:8px;height:46px;padding:0 18px 0 14px;border:0;border-radius:999px;background:#E8743B;color:#1b0f08;font:700 15px Inter,sans-serif;box-shadow:0 6px 18px rgba(232,116,59,.45),0 2px 6px #0008}.plnbig svg{width:22px;height:22px}
-@media (min-width:1000px){.plnbig{bottom:24px;left:calc(var(--rail) + 16px)}}
+@media (min-width:1000px){.plnbig{left:calc(var(--rail) + 16px)}}
 .carousel{position:absolute;left:0;right:0;bottom:22px;z-index:500;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 12px;scrollbar-width:none}
 .carousel::-webkit-scrollbar{display:none}
 
@@ -677,9 +677,13 @@ button.climb{width:100%;color:inherit;font:inherit;font-size:15px;text-align:sta
 .perh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.perh .pnav:disabled{opacity:.3}#perb{display:grid;min-width:0}.perc{display:flex;gap:3px;height:132px;margin:14px 0 8px}.perc button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border:0;background:none;padding:0;color:var(--mute)}.perc i{display:block;width:100%;max-width:26px;border-radius:5px 5px 0 0;background:#8a9a8e}.perc button[aria-pressed=true] i{background:#E8743B}.perc small{flex:none;height:20px;padding-top:4px;font-size:12px;white-space:nowrap;border-top:1px solid var(--line);width:calc(100% + 3px);display:flex;justify-content:center}
 /* kleinste iPhone (320 px): titels van bladen breken niet midden in een woord, zoekveld toont zijn hele tip */
 @media(max-width:350px){.sheet .row>h2{font-size:24px}html[lang=de] .sheet .row>h2{font-size:21px}#q::placeholder{font-size:13px}#lq::placeholder{font-size:12px}.stk button{padding:10px 7px;gap:6px}.rtop{gap:5px}.rtop .st{padding:8px 9px;gap:6px;font-size:12.5px;max-width:none}.rtop .gpsq{padding:9px 7px}.nact{gap:5px}.nact .btn{font-size:12.5px;padding-left:2px;padding-right:2px}}
+/* liggende telefoon: de app is gemaakt voor staand formaat (in de iPhone-app staat dat vast), dus vraag om te draaien in plaats van een gebroken scherm te tonen */
+#ligt{display:none;position:fixed;inset:0;z-index:5000;background:var(--bg);color:var(--ink,#F4EFE6);flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center}html.ligt #ligt{display:flex}#ligt svg{width:54px;height:54px}#ligt b{font-size:18px}#ligt span{font-size:14px;color:var(--mute);max-width:360px}
 </style>
 </head>
 <body><div class="stcover" aria-hidden="true"></div>
+<div id="ligt" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="#E8743B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></svg><b>Draai je telefoon rechtop</b><span>Sente werkt in staand formaat. Een opname of navigatie loopt intussen gewoon door.</span></div>
+<script>(function(){function f(){var s=screen,o=s.orientation&&s.orientation.type,l=o?o.indexOf("landscape")===0:innerWidth>innerHeight&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||"");document.documentElement.classList.toggle("ligt",!!l&&Math.min(s.width,s.height)<500&&innerWidth>innerHeight)}f();addEventListener("resize",f);addEventListener("orientationchange",f);try{screen.orientation.addEventListener("change",f)}catch(e){}})()</script>
 
 <div id="splash"><div><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="228" fill="#1F3A2E"/><path d="M690 240 C520 190 320 250 350 400 C380 550 670 490 670 640 C670 790 450 830 320 770" fill="none" stroke="#F4EFE6" stroke-width="112" stroke-linecap="round"/><circle cx="700" cy="240" r="62" fill="#E8743B"/></svg><svg class="wm" viewBox="0 -152 725 156" role="img" aria-label="Sente"><defs><clipPath id="wmsl"><rect x="-10" y="-121" width="745" height="140"/></clipPath><clipPath id="wmsh"><rect x="-10" y="-200" width="745" height="72"/></clipPath></defs><path d="M147.8 -38.2Q147.8 -24.4 139.3 -15.1Q130.8 -5.8 115.3 -1.2Q99.8 3.4 78.6 3.4Q56.8 3.4 40.4 -1.8Q24 -7 14.6 -16.5Q5.2 -26 4.6 -38.6H51.2Q52.4 -34.6 56.2 -31.7Q60 -28.8 66.2 -27.4Q72.4 -26 81 -26Q91.8 -26 97.5 -27.9Q103.2 -29.8 103.2 -33.6Q103.2 -37 98.7 -38.6Q94.2 -40.2 83.6 -41L64.2 -42.4Q43.2 -43.8 30.8 -48.4Q18.4 -53 13 -60.6Q7.6 -68.2 7.6 -78.6Q7.6 -91.8 16 -100.6Q24.4 -109.4 39.5 -113.7Q54.6 -118 74.6 -118Q94.4 -118 109.8 -113Q125.2 -108 134.5 -99Q143.8 -90 145.4 -78H98.8Q97.8 -81.6 94.6 -84.3Q91.4 -87 86 -88.6Q80.6 -90.2 72.6 -90.2Q62.4 -90.2 57.4 -88.3Q52.4 -86.4 52.4 -82.8Q52.4 -79.6 55.5 -78Q58.6 -76.4 67.2 -75.8L93.2 -74Q113.8 -72.8 125.8 -68.3Q137.8 -63.8 142.8 -56.3Q147.8 -48.8 147.8 -38.2ZM230.4 3.4Q209.2 3.4 192.6 -4.2Q176 -11.8 166.4 -25.6Q156.8 -39.4 156.8 -57.8Q156.8 -75.8 166.1 -89.4Q175.4 -103 191.5 -110.5Q207.6 -118 227.6 -118Q248.6 -118 263.4 -109.1Q278.2 -100.2 286.1 -83.7Q294 -67.2 294 -44.8H194.2V-71H267.6L254.2 -62Q253.4 -69.8 250.2 -75.3Q247 -80.8 241.7 -83.6Q236.4 -86.4 229.2 -86.4Q221 -86.4 215.2 -83.2Q209.4 -80 206.3 -74.3Q203.2 -68.6 203.2 -61.4Q203.2 -51.2 207.7 -44.2Q212.2 -37.2 221.4 -33.5Q230.6 -29.8 244.2 -29.8Q256.6 -29.8 268.8 -32.8Q281 -35.8 291 -41.6V-13.2Q278.8 -5.2 263.7 -0.9Q248.6 3.4 230.4 3.4ZM302.8 -114.6H348.6L356.4 -67.2V0H310.6V-74.2ZM397.2 -118Q414 -118 425.6 -111.4Q437.2 -104.8 443.5 -92.7Q449.8 -80.6 449.8 -64.4V0H403.8V-57.8Q403.8 -69 397.9 -75Q392 -81 381.2 -81Q373.6 -81 368 -77.8Q362.4 -74.6 359.4 -68.8Q356.4 -63 356.4 -54.8L342.6 -62Q345.2 -80.6 353.1 -93Q361 -105.4 372.4 -111.7Q383.8 -118 397.2 -118ZM657.6 3.4Q636.4 3.4 619.8 -4.2Q603.2 -11.8 593.6 -25.6Q584 -39.4 584 -57.8Q584 -75.8 593.3 -89.4Q602.6 -103 618.7 -110.5Q634.8 -118 654.8 -118Q675.8 -118 690.6 -109.1Q705.4 -100.2 713.3 -83.7Q721.2 -67.2 721.2 -44.8H621.4V-71H694.8L681.4 -62Q680.6 -69.8 677.4 -75.3Q674.2 -80.8 668.9 -83.6Q663.6 -86.4 656.4 -86.4Q648.2 -86.4 642.4 -83.2Q636.6 -80 633.5 -74.3Q630.4 -68.6 630.4 -61.4Q630.4 -51.2 634.9 -44.2Q639.4 -37.2 648.6 -33.5Q657.8 -29.8 671.4 -29.8Q683.8 -29.8 696 -32.8Q708.2 -35.8 718.2 -41.6V-13.2Q706 -5.2 690.9 -0.9Q675.8 3.4 657.6 3.4Z" fill="#F4EFE6"/><path d="M458 -81V-100.8L480.8 -111.2L500.8 -145.6H526.8V-114.6H573.2V-81H526.8V-52.4Q526.8 -40.8 531.3 -36Q535.8 -31.2 549 -31.2Q557.2 -31.2 563.6 -32.5Q570 -33.8 575.2 -35.8V-2Q568.8 0 559 1.7Q549.2 3.4 538.4 3.4Q518.8 3.4 506.1 -2.6Q493.4 -8.6 487.1 -19.8Q480.8 -31 480.8 -46.2V-81Z" fill="#F4EFE6" clip-path="url(#wmsl)"/><path d="M458 -81V-100.8L480.8 -111.2L500.8 -145.6H526.8V-114.6H573.2V-81H526.8V-52.4Q526.8 -40.8 531.3 -36Q535.8 -31.2 549 -31.2Q557.2 -31.2 563.6 -32.5Q570 -33.8 575.2 -35.8V-2Q568.8 0 559 1.7Q549.2 3.4 538.4 3.4Q518.8 3.4 506.1 -2.6Q493.4 -8.6 487.1 -19.8Q480.8 -31 480.8 -46.2V-81Z" fill="#E8743B" clip-path="url(#wmsh)"/></svg></div></div>
 <!-- KAART -->
@@ -1083,10 +1087,11 @@ function checkAsk(m,src){if(!m||!m.r)return;const r=m.r,sh=document.createElemen
     sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute("aria-pressed",sel.has(k))});
   sh.onclick=e=>{if(e.target===sh||e.target.matches(".pill"))sh.remove()};
   fm.onsubmit=async e=>{e.preventDefault();if(!sel.size){toast("Tik eerst hoe de route erbij lag");return}const kinds=[...sel],ok=kinds.length===1&&kinds[0]==="goed",note=sh.querySelector("#chkn").value.trim()||null;sh.remove();
-    try{await sbInit();if(!sbUser){toast("Meld je aan om je check door te sturen");return}
-      const {error}=await sb.from("route_checks").insert({route_id:r.id,user_id:sbUser.id,ok,kinds,note,overlap:m.f!=null?+m.f.toFixed(2):null,src});if(error)throw error;
-      for(const k of kinds.filter(k=>["modder","afgesloten","gevaarlijk"].includes(k)))await sb.from("route_status").insert({route_id:r.id,user_id:sbUser.id,kind:k,note});
-      if(!ok)await sb.from("reports").insert({user_id:sbUser.id,route_id:r.id,body:("Check na loop: "+kinds.join(", ")+(note?" · "+note:"")).slice(0,2000)});
+    try{const u=recOwn();if(!u){toast("Meld je aan om je check door te sturen");return}
+      const y=await UIT.now([{id:uitId("c"),t:"route_checks",o:"insert",d:{route_id:r.id,user_id:u,ok,kinds,note,overlap:m.f!=null?+m.f.toFixed(2):null,src},ok:"Je check is doorgestuurd."},
+        ...kinds.filter(k=>["modder","afgesloten","gevaarlijk"].includes(k)).map(k=>({id:uitId("s"+k),t:"route_status",o:"insert",d:{route_id:r.id,user_id:u,kind:k,note}})),
+        ...(ok?[]:[{id:uitId("m"),t:"reports",o:"insert",d:{user_id:u,route_id:r.id,body:("Check na loop: "+kinds.join(", ")+(note?" · "+note:"")).slice(0,2000)}}])]);
+      if(!y){store.set("chk.n",store.get("chk.n",0)+1);toast("Geen bereik. Je check vertrekt vanzelf zodra er internet is.");return}
       store.set("chk.n",store.get("chk.n",0)+1);toast(ok?(m.f!=null?"Bedankt! Je check telt mee voor het label Gecheckt door lopers.":"Bedankt! Loop je hem met Sente, dan telt je check ook mee voor het label."):"Bedankt! Andere lopers zien je melding, en Sente kijkt er vandaag nog naar.");chkLoad()}
     catch(err){toast("Doorsturen lukte niet. Probeer later opnieuw.")}}}
 // Suggesties per regio (sug/index.json + sug/<regio>.json), lui geladen: regio's rond het kaartmidden, je zoekterm of je land.
@@ -1263,7 +1268,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="178";
+const APPV="179";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -2054,7 +2059,7 @@ async function supExport(){if(!sbUser){toast("Log eerst in om je gegevens te dow
   try{const j=await supCall({action:"export"});if(!j.ok)throw 0;const{data:vol}=await sb.from("run_tracks_full").select("run_id,track");const f=new File([JSON.stringify({...j.data,runs_volledig_spoor:vol||[],loopprofiel:store.get("pace",{}),runs_voor_tempo:[...store.get("pace.runs",[]),...store.get("pace.flat",[])],runs_op_dit_toestel:ACTS},null,2)],BESTAND+"-mijn-gegevens.json",{type:"application/json"});
     const u=await sendFile(f,f.name,"application/json");if(u==="fail")throw 0;if(u!=="cancel")toast("Je gegevens staan klaar")}
   catch{toast("Downloaden lukte niet. Probeer opnieuw.")}}
-function wisLokaal(){const weg=/^trail\.(sente\.recs|sente\.strava|rec\.|favs$|mine$|plan\.draft|nav\.cur|sb\.|prof\.|ec\.|safe\.|reviews$|reports$|pace|health\.|hr\.|ev\.|sup\.|blk$|chk\.|lv$|comm$|strava\.|sos\.q|swh\.|promo\.|trial\.)/;recs._a=[];recs._x=null;Object.keys(localStorage).forEach(k=>{if(weg.test(k)&&!/^trail\.(ev\.off)$/.test(k))localStorage.removeItem(k)})}
+function wisLokaal(){const weg=/^trail\.(sente\.recs|sente\.strava|rec\.|favs$|mine$|plan\.draft|nav\.cur|sb\.|prof\.|ec\.|safe\.|reviews$|reports$|pace|health\.|hr\.|ev\.|sup\.|blk$|chk\.|lv$|comm$|strava\.|sos\.q|uit$|swh\.|promo\.|trial\.)/;recs._a=[];recs._x=null;Object.keys(localStorage).forEach(k=>{if(weg.test(k)&&!/^trail\.(ev\.off)$/.test(k))localStorage.removeItem(k)})}
 function supDelete(){if(!sbUser){needAcc("Log eerst in om je account te verwijderen");return}
   const sh=document.createElement("div");sh.className="sheet on";document.body.appendChild(sh);const close=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)close()};
   sh.innerHTML=`<div class="rsum"><div class="row"><h2 style="margin:0">Account verwijderen</h2><button class="pill" id="sdx">Annuleer</button></div>
@@ -2078,32 +2083,70 @@ async function safeStart(){const r=rec&&rec.route&&R.find(x=>x.id===rec.route);c
   const est=r?tmin(r.d,r.e)*1.15:120; // +15% voor pauzes onderweg
   const sh=document.createElement("div");sh.className="sheet on";document.body.appendChild(sh);const close=()=>sh.remove();
   const back=new Date(Date.now()+est*60000+30*60000);const hm=d=>d.toTimeString().slice(0,5);
+  /* het uur dat je kiest: de eerstvolgende keer die het dichtst bij de verwachte duur ligt (een tocht van 26 uur eindigt niet over 2 uur) */
+  const pick=v=>{const[h,m]=v.split(":").map(Number);let b=null;for(let k=0;k<5;k++){const d=new Date();d.setDate(d.getDate()+k);d.setHours(h,m,0,0);if(d>Date.now()&&(!b||Math.abs(d-back)<Math.abs(b-back)))b=d}return b};
+  const tok=rndTok();let bezig=0,los=0;const wees=()=>{if(los&&!(safe&&safe.tok===tok))UIT.now([{id:"veilig"+tok,t:"safety_trips",o:"update",d:{status:"veilig"},m:{token:tok}}])};
   sh.innerHTML=`<form class="rsum"><div class="row"><h2 style="margin:0">Veilig onderweg</h2><button type="button" class="pill" id="sfc">Sluiten</button></div>
    <p class="sample" style="margin:0">${L.length?`Je noodcontacten (<span translate="no">${L.map(c=>esc(c.name)).join(", ")}</span>) krijgen een link met je route, verwachte terugkeer en laatst bekende plek.`:"Je hebt nog geen noodcontacten. Je kan de link ook gewoon met iemand delen."}</p>
-   <label>Verwacht terug om<input class="inp" id="sfb" type="time" value="${hm(back)}"></label>
+   <label>Verwacht terug om<input class="inp" id="sfb" type="time" required value="${hm(back)}"></label><p class="sosm" id="sfdag" style="margin:0" hidden></p>
    <p class="sample" style="margin:0;font-size:12px">Je plek wordt alleen doorgestuurd terwijl de opname loopt en Sente open is (scherm aan). Na "Veilig terug" stopt alles.</p>
    <button class="btn p" id="sfgo">Deel met noodcontacten</button><button type="button" class="btn s" data-go="fall">🚨 Valdetectie</button>${L.length?"":`<button type="button" class="btn s" id="sfec">Noodcontacten instellen</button>`}</form>`;
+  const dag=()=>{const v=$("sfb").value,d=v&&pick(v),e=$("sfdag"),x=d&&dagHm(d);e.hidden=!d||x===hm(d);if(d)e.innerHTML=`<span>Let op, dat is niet vandaag:</span> <b translate="no">${esc(x)}</b>`};$("sfb").oninput=dag;dag();
   sh.querySelector("#sfc").onclick=close;const se=sh.querySelector("#sfec");if(se)se.onclick=()=>{close();ecSheet()};
   sh.querySelector("form").onsubmit=async e=>{e.preventDefault();if(!sbUser){toast("Log in (Profiel) om Veilig onderweg te gebruiken");return}
-    const [hh,mm]=$("sfb").value.split(":").map(Number),eb=new Date();eb.setHours(hh,mm,0,0);if(eb<Date.now())eb.setDate(eb.getDate()+1);
-    const tok=rndTok(),nm=(sbProf&&sbProf.name)||"Je contact";const {error}=await sb.from("safety_trips").insert({user_id:sbUser.id,token:tok,runner_name:nm,route_id:r?r.id:null,route_name:r?r.n:"een trailrun",expected_back:eb.toISOString(),last_lat:gpsPos?gpsPos[0]:rec?.fix?.[0]??null,last_lon:gpsPos?gpsPos[1]:rec?.fix?.[1]??null,last_seen:new Date().toISOString()});
-    if(error){toast(errNl(error));return}
+    const eb=pick($("sfb").value);if(!eb||bezig)return;/* twee keer tikken gaf twee tochten, en van de eerste kwam je nooit "veilig terug" */bezig=1;const go=sh.querySelector("#sfgo");go.disabled=true;
+    const nm=(sbProf&&sbProf.name)||"Je contact";let {error}=await sb.from("safety_trips").insert({user_id:sbUser.id,token:tok,runner_name:nm,route_id:r?r.id:null,route_name:r?r.n:"een trailrun",expected_back:eb.toISOString(),last_lat:gpsPos?gpsPos[0]:rec?.fix?.[0]??null,last_lon:gpsPos?gpsPos[1]:rec?.fix?.[1]??null,last_seen:gpsPos||rec?.fix?new Date().toISOString():null}).then(x=>x,e=>({error:e}));bezig=0;go.disabled=false;
+    /* zelfde tocht nog eens: het eerste antwoord kwam niet aan, maar de server had ze al */if(error&&error.code==="23505"&&los)error=(await sb.from("safety_trips").update({expected_back:eb.toISOString()}).eq("token",tok)).error;
+    if(error){if(!error.code){los=1;new MutationObserver((m,o)=>{if(!sh.isConnected){o.disconnect();wees()}}).observe(document.body,{childList:true})}toast(errNl(error));return}
     safe={tok,eb:+eb,last:0};store.set("safe.cur",safe);close();recUI();
-    const link=location.origin+location.pathname+"#volg-"+tok,msg=`${nm} vertrekt nu voor ${r?r.n:"een trailrun"} en verwacht terug te zijn om ${$("sfb")?.value||hm(eb)}. Volg hier waar ik ben: ${link}`;
+    const link=location.origin+location.pathname+"#volg-"+tok,wie=sbProf&&sbProf.name,om=dagHm(eb),/* in de taal van de app: je contact moet dit begrijpen */
+      msg=({nl:`${wie||"Je contact"} vertrekt nu voor ${r?r.n:"een trailrun"} en verwacht terug te zijn: ${om}. Volg hier: ${link}`,fr:`${wie||"Ton contact"} part maintenant pour ${r?r.n:"un trail"}. Retour prévu : ${om}. Suis ici : ${link}`,de:`${wie||"Dein Kontakt"} startet jetzt: ${r?r.n:"ein Trailrun"}. Zurück erwartet: ${om}. Hier verfolgen: ${link}`})[window.LANG||"nl"]||`${wie||"Your contact"} is setting off now: ${r?r.n:"a trail run"}. Expected back: ${om}. Follow here: ${link}`;
     const ph=L.map(c=>c.phone).filter(Boolean);
-    try{if(navigator.share){await navigator.share({text:msg});toast("Veilig onderweg staat aan")}else{location.href=`sms:${ph.join(",")}${/iPhone|iPad/.test(navigator.userAgent)?"&":"?"}body=${encodeURIComponent(msg)}`}}catch{toast("Veilig onderweg staat aan. Deel de link later via de schildknop.")}}}
-async function safePing(ll){if(!safe||!sbUser||Date.now()-safe.last<120000)return;safe.last=Date.now();try{await sb.from("safety_trips").update({last_lat:ll[0],last_lon:ll[1],last_seen:new Date().toISOString()}).eq("token",safe.tok)}catch{}}
-async function safeEnd(ok){if(!safe)return;try{await sb.from("safety_trips").update({status:"veilig"}).eq("token",safe.tok)}catch{}safe=null;store.set("safe.cur",null);if(ok)toast("Veilig terug gemeld ✓")}
+    try{if(navigator.share){await navigator.share({text:msg});toast("Veilig onderweg staat aan")}else location.href=smsUrl(ph,msg)}catch{/* niets gedeeld: dan weet nog niemand dat je weg bent */$("rsafe").onclick();toast("Nog niemand heeft je link. Tik op Link opnieuw delen.")}}}
+// tijd, met de dag erbij als het niet vandaag is
+const dagHm=x=>{const d=new Date(x),t=d.toTimeString().slice(0,5);return d.toDateString()===new Date().toDateString()?t:d.toLocaleDateString(window.DLC||"nl-BE",{weekday:"long"})+" "+t};
+// "Ben je veilig terug?": na het stoppen, als je later bent dan afgesproken, en als de app heropend wordt met een tocht die nog loopt.
+// Stoppen met opnemen is niet hetzelfde als veilig thuis: enkel de loper zelf meldt dat.
+function safeAsk(){if(!safe||$("sfterug"))return;if(sosQ&&!sosQ.off){sosSheet();return}const s=safe,sh=document.createElement("div");sh.className="sheet on";sh.id="sfterug";
+  sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0">Ben je veilig terug?</h2><p class="sample" style="margin:0"><span>Veilig onderweg staat nog aan.</span>${s.sos?"":` <span>Verwacht terug:</span> <b translate="no">${esc(dagHm(s.eb))}</b>`}</p>
+    <button class="btn p" data-a="ja" style="margin:0">✓ Ik ben veilig terug</button>${s.sos?"":`<button class="btn s" data-a="uur" style="margin:0">Nog onderweg, een uur later terug</button>`}<button class="pill" data-a="x" style="width:100%">Sluiten</button></div>`;document.body.appendChild(sh);
+  sh.onclick=e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(!a&&e.target!==sh)return;sh.remove();if(a==="ja")safeEnd(true);else if(a==="uur")safeLater()}}
+async function safeLater(){if(!safe)return;const s=safe;s.eb=Math.max(s.eb,Date.now())+36e5;store.set("safe.cur",s);safeCheck();
+  const ok=await UIT.now([{id:"later"+s.tok,t:"safety_trips",o:"update",d:{expected_back:new Date(s.eb).toISOString(),status:"actief",alerted_at:null},m:{token:s.tok}}]);
+  toast(ok?"Een uur later terug: je contacten zien de nieuwe tijd.":"Nog geen bereik. Je contacten zien de nieuwe tijd pas als er weer bereik is.")}
+let safeVr=0,safeNt=0;
+function safeNag(){if(!safe||Date.now()<safe.eb)return;if(document.hidden){if(safeNt!==safe.eb){safeNt=safe.eb;notify("Ben je veilig terug?","Je bent later dan afgesproken. Meld je veilig, of kies een uur later.")}return}
+  if(safeVr===safe.eb||performance.now()<7e3||document.querySelector(".sheet.on"))return;safeVr=safe.eb;if(runLive())beep();safeAsk()}
+async function safePing(ll){if(!safe||!sbUser||Date.now()-safe.last<120000)return;const s=safe;s.last=Date.now();try{const{error}=await sb.from("safety_trips").update({last_lat:ll[0],last_lon:ll[1],last_seen:new Date().toISOString()}).eq("token",s.tok);if(error)throw 0}catch{/* geen bereik: over 20 s opnieuw, zo komt je plek door in een korte zone met bereik */s.last=Date.now()-1e5}}
+// Postvak uit: wat je zonder bereik doorstuurt (veilig terug, meldingen, checks, bewaarde routes) blijft staan tot de server het echt heeft.
+// Een regel = {id, u: account, t: tabel, o: insert|update|upsert|delete, d: gegevens, m: voorwaarden}. Zelfde id = de nieuwste wint.
+const UIT={busy:null,get:()=>store.get("uit",[]),set:L=>store.set("uit",L),
+  add(rows){const u=recOwn();if(!u)return false;const ids=new Set(rows.map(x=>x.id));UIT.set([...UIT.get().filter(x=>!ids.has(x.id)),...rows.map(x=>({...x,u,n:0,at:Date.now()}))].slice(-200));return true},
+  has:ids=>UIT.get().some(x=>ids.includes(x.id)),
+  send(){return UIT.busy=UIT.busy||(async()=>{await 0;/* eerst los: bij een leeg postvak was hij anders klaar vóór "busy" gezet werd, en vertrok er daarna nooit meer iets */try{if(!UIT.get().length)return;await sbInit();if(!sbUser||!(await sb.auth.getSession()).data.session)return;/* login nog niet ververst: dan raakt een wijziging niets aan, zonder fout */const uid=sbUser.id;
+      for(const x of UIT.get().filter(x=>x.u===uid)){let q=sb.from(x.t),e;q=x.o==="insert"?q.insert(x.d):x.o==="upsert"?q.upsert(x.d):x.o==="update"?q.update(x.d):q.delete();for(const k in x.m||{})q=q.eq(k,x.m[k]);if(x.o==="update")q=q.select(Object.keys(x.m)[0]);
+        try{const a=await q;e=a.error||(x.o==="update"&&!(a.data||[]).length?{code:"leeg"}:null)}catch(f){e=f}
+        const net=e&&(!e.code||/^PGRST30|^5/.test(e.code)),weg=!e||e.code==="23505"||!net&&x.n>=4;/* al binnen, of de server weigert het blijvend */
+        UIT.set(UIT.get().flatMap(y=>y.id!==x.id||y.at!==x.at?[y]:weg?[]:[{...y,n:y.n+(net?0:1)}]));if(!e&&x.ok&&Date.now()-x.at>9e3)toast(x.ok);if(net)break}}catch{}finally{UIT.busy=null}})()},
+  /* meteen proberen, maar bij zwak bereik niet blijven wachten: true = de server heeft het */
+  async now(rows){if(!UIT.add(rows))return false;const ids=rows.map(x=>x.id);await Promise.race([UIT.send().then(()=>UIT.has(ids)?UIT.send():0),new Promise(r=>setTimeout(r,8000))]);return!UIT.has(ids)}};
+addEventListener("online",()=>setTimeout(()=>UIT.send(),1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(()=>UIT.send(),1500)});setInterval(()=>{if(UIT.get().length&&navigator.onLine)UIT.send()},45e3);
+const uitId=k=>k+Date.now()+Math.random().toString(36).slice(2,6);
+async function safeEnd(ok){if(!safe)return;const tok=safe.tok;safe=null;store.set("safe.cur",null);UIT.set(UIT.get().filter(x=>x.id!=="later"+tok));
+  const gelukt=await UIT.now([{id:"veilig"+tok,t:"safety_trips",o:"update",d:{status:"veilig"},m:{token:tok},ok:"Veilig terug gemeld ✓"}]);if(!ok)return;if(gelukt){toast("Veilig terug gemeld ✓");return}
+  /* niet doen alsof: zonder bereik krijgen je contacten straks een bericht dat je te laat bent */
+  const sh=document.createElement("div");sh.className="sheet on";sh.id="sfnet";sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0">Nog niet gemeld: geen bereik</h2><p class="sample" style="margin:0">Sente meldt je veilig terug zodra er bereik is. Laat de app open. Ben je later terug dan afgesproken, bel of sms dan je noodcontact.</p><button class="btn p" style="margin:0">Oké</button></div>`;document.body.appendChild(sh);sh.onclick=e=>{if(e.target===sh||e.target.closest("button"))sh.remove()}}
 function safeCheck(){if(!safe)return;const late=Date.now()>safe.eb;const b=$("rsafe");if(b)b.classList.toggle("late",late)}
 // volg-pagina voor noodcontacten
 async function followView(tok){const el=document.createElement("div");el.className="sheet on";el.style.alignItems="stretch";el.innerHTML=`<div class="rsum" style="max-width:640px;margin:auto;border-radius:22px"><h2 style="margin:0">Sente · Veilig onderweg</h2><p class="sample" id="fvt">Laden…</p><div id="fvm" style="height:300px;border-radius:14px;overflow:hidden"></div><a class="btn s" href="./" style="text-align:center;text-decoration:none">Open Sente</a></div>`;document.body.appendChild(el);
-  try{const res=await fetch(SB_URL+"/functions/v1/safety",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},body:JSON.stringify({action:"view",token:tok})}),j=await res.json();
-    if(!j.ok){$("fvt").textContent=j.error||"Niet gevonden";return}const t=j.trip,hm=x=>new Date(x).toLocaleTimeString(window.DLC||"nl-BE",{hour:"2-digit",minute:"2-digit"});
-    $("fvt").innerHTML=`<b>${esc(t.runner_name||"Je contact")}</b> loopt ${esc(t.route_name||"een trailrun")}.<br>${t.sos&&Math.abs(new Date(t.expected_back)-new Date(t.started_at))<6e4?"":`Vertrokken ${hm(t.started_at)} · verwacht terug ${hm(t.expected_back)}.<br>`}${t.sos&&!t.sos.ended?`<b style="color:#e5484d">SOS om ${hm(t.sos.at)}.</b> <span>${t.sos.kind==="val"?"De telefoon merkte een val en kreeg geen reactie.":"Er is hulp gevraagd."}</span> <span>Bel eerst zelf. Geen antwoord? Bel 112.</span>`:t.status==="veilig"?`<b style="color:#3fb950">✓ Veilig terug gemeld.</b>`:t.late||t.status==="alarm"?`<b style="color:#e5484d">Nog niet terug gemeld en later dan verwacht.</b> Probeer te bellen. Geen antwoord en ongerust? Bel 112.`:"Onderweg."}${t.last_seen?`<br><small>Laatst bekende plek om ${hm(t.last_seen)}.</small>`:""}`;
-    const m=L.map("fvm",{zoomControl:true,attributionControl:false});topo(m);const r=t.route_id&&R.find(x=>x.id===t.route_id);let b=null;
-    if(r){const ln=L.polyline(r.trk.map(p=>[p[0],p[1]]),{color:"#E8743B",weight:4}).addTo(m);b=ln.getBounds()}
-    if(t.last_lat){L.circleMarker([t.last_lat,t.last_lon],{radius:9,color:"#fff",weight:3,fillColor:"#4ea3ff",fillOpacity:1}).addTo(m);if(!b)m.setView([t.last_lat,t.last_lon],14);else b.extend([t.last_lat,t.last_lon])}
-    if(b)m.fitBounds(b.pad(.1));else if(!t.last_lat)m.setView([48.5,9],4.5)}catch{$("fvt").textContent="Niet bereikbaar, probeer later opnieuw."}}
+  /* blijft vers zolang de pagina open staat: wie meekijkt moet een nieuwe plek of een SOS zien zonder te herladen */
+  let m=null,mk=null,was="";const vraag=async()=>{const res=await fetch(SB_URL+"/functions/v1/safety",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},body:JSON.stringify({action:"view",token:tok})}),j=await res.json(),hm=dagHm;
+    if(!el.isConnected)return;if(!j.ok){$("fvt").textContent=j.error||"Niet gevonden";return}const t=j.trip;was=`<b>${esc(t.runner_name||"Je contact")}</b> loopt ${esc(t.route_name||"een trailrun")}.<br>${t.sos&&Math.abs(new Date(t.expected_back)-new Date(t.started_at))<6e4?"":`<span>Vertrokken:</span> <span translate="no">${esc(hm(t.started_at))}</span> · <span>Verwacht terug:</span> <span translate="no">${esc(hm(t.expected_back))}</span><br>`}${t.sos&&!t.sos.ended?`<b style="color:#e5484d">SOS · <span translate="no">${esc(hm(t.sos.at))}</span></b> <span>${t.sos.kind==="val"?"De telefoon merkte een val en kreeg geen reactie.":"Er is hulp gevraagd."}</span> <span>Bel eerst zelf. Geen antwoord? Bel 112.</span>`:t.status==="veilig"?`<b style="color:#3fb950">✓ Veilig terug gemeld.</b>`:t.late||t.status==="alarm"?`<b style="color:#e5484d">Nog niet terug gemeld en later dan verwacht.</b> Probeer te bellen. Geen antwoord en ongerust? Bel 112.`:"Onderweg."}${t.last_lat!=null&&t.last_seen?`<br><small><span>Laatst bekende plek:</span> <span translate="no">${esc(hm(t.last_seen))}</span></small>`:`<br><small>Nog geen plek ontvangen.</small>`}`;
+    $("fvt").innerHTML=was;const ll=t.last_lat!=null?[t.last_lat,t.last_lon]:null;
+    if(!m){m=L.map("fvm",{zoomControl:true,attributionControl:false});topo(m);const r=t.route_id&&R.find(x=>x.id===t.route_id);let b=null;if(r)b=L.polyline(r.trk.map(p=>[p[0],p[1]]),{color:"#E8743B",weight:4}).addTo(m).getBounds();if(ll){if(b)b.extend(ll);else m.setView(ll,14)}if(b)m.fitBounds(b.pad(.1));else if(!ll)m.setView([48.5,9],4.5)}
+    if(ll){if(mk)mk.setLatLng(ll);else{mk=L.circleMarker(ll,{radius:9,color:"#fff",weight:3,fillColor:"#4ea3ff",fillOpacity:1}).addTo(m)}if(!m.getBounds().contains(ll))m.panTo(ll)}};
+  const doe=()=>vraag().catch(()=>{if(el.isConnected)$("fvt").innerHTML=(was?was+"<br>":"")+"<span>Niet bereikbaar, probeer later opnieuw.</span>"});await doe();
+  const iv=setInterval(()=>{if(!el.isConnected){clearInterval(iv);return}if(!document.hidden)doe()},6e4);document.addEventListener("visibilitychange",()=>{if(el.isConnected&&!document.hidden)doe()})}
 
 // ---------- offline ----------
 const isOff=id=>store.get("offline",[]).includes(id);
@@ -2130,7 +2173,7 @@ async function saveOffline(r,btn){
       for(let x=Math.floor(bb.getWest()*10);x<=Math.floor(bb.getEast()*10);x++)for(let y=Math.floor(bb.getSouth()*10);y<=Math.floor(bb.getNorth()*10);y++)if(idx.has(x+"_"+y))await fetch("l/"+x+"_"+y+".json")}catch{}
     let bytes=0;
     if(REMOTE)bytes=await vecSave(await vecPack(L.latLngBounds(r.trk.map(t=>[t[0],t[1]])).pad(.08),r.trk),n=>dset(b,"⏳",n+"%"));
-    const o=store.get("offline",[]);if(!o.includes(r.id))store.set("offline",[...o,r.id]);store.set("offline.t."+r.id,Date.now());if(r.sugid&&r.meta)store.set("offline.m."+r.id,{...r.meta,trk:undefined});
+    navigator.storage?.persist?.().catch(()=>{});/* vraag de telefoon om deze kaarten niet zelf op te ruimen */const o=store.get("offline",[]);if(!o.includes(r.id))store.set("offline",[...o,r.id]);store.set("offline.t."+r.id,Date.now());if(r.sugid&&r.meta)store.set("offline.m."+r.id,{...r.meta,trk:undefined});
     try{const osm=localStorage.getItem("osm3."+r.id);if(!osm)await enrich(r)}catch{}
     dset(b,"✓","Offline");b.disabled=false;notify("Offline kaart klaar","Kaart, paden en route staan op je telefoon.");toast(`Kaart, paden en route staan offline${bytes?` (±${Math.max(1,Math.round(bytes/1048576))} MB)`:""}. Ook navigatie werkt zonder bereik.`);renderOffList()}catch{dset(b,"⬇","Opnieuw");b.disabled=false;toast("Bewaren lukte niet volledig, probeer opnieuw met wifi")}
 }
@@ -2139,6 +2182,7 @@ async function saveArea(){if(!map)return;if(!("caches" in window)||!navigator.se
   if(P.us.length>1500){btn.disabled=false;toast("Dit gebied is te groot. Zoom wat verder in en probeer opnieuw.");return}
   let bytes=0;try{bytes=await vecSave(P,n=>{btn.textContent=`⬇️ Bezig… ${n}%`})}catch{btn.disabled=false;btn.textContent="⬇️ Offline";toast("Bewaren lukte niet volledig, probeer opnieuw met wifi");return}
   try{const idx=new Set(await fetch("l/index.json").then(x=>x.json()));for(let x=Math.floor(b.getWest()*10);x<=Math.floor(b.getEast()*10);x++)for(let y=Math.floor(b.getSouth()*10);y<=Math.floor(b.getNorth()*10);y++)if(idx.has(x+"_"+y))await fetch("l/"+x+"_"+y+".json").catch(()=>{})}catch{}
+  navigator.storage?.persist?.().catch(()=>{});
   const ct=b.getCenter(),tw=TOWNS.map(([n,lo,la])=>[n,hav([ct.lat,ct.lng],[la,lo])]).sort((a,b2)=>a[1]-b2[1])[0];
   const A=store.get("offA",[]);A.push({id:"a"+Date.now(),n:"Gebied rond "+(tw&&tw[1]<40?tw[0]:`${ct.lat.toFixed(2)}, ${ct.lng.toFixed(2)}`),b:[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()],v:1,t:Date.now(),mb:Math.max(1,Math.round(bytes/1048576))});store.set("offA",A);
   btn.disabled=false;btn.textContent="⬇️ Offline";$("lsheet").hidden=true;notify("Offline kaart klaar","Het gebied staat op je telefoon.");toast(`Gebied staat offline (±${A[A.length-1].mb} MB): kaart tot op paadjesniveau, water, paden en punten.`);renderOffList()}
@@ -2439,7 +2483,7 @@ function ptsEnc(P){let o="";const v=[0,0,0,0],T=P.length?P[0][3]||0:0;for(const 
     let d=x-v[k];v[k]=x;d=d<0?-2*d-1:2*d;while(d>=32){o+=String.fromCharCode(95+d%32);d=Math.floor(d/32)}o+=String.fromCharCode(63+d)}return o}
 function ptsDec(z,T){const o=[],v=[0,0,0,0];let i=0;while(i<z.length){for(let k=0;k<4;k++){let c,m=1,r=0;do{c=z.charCodeAt(i++)-63;r+=(c%32)*m;m*=32}while(c>=32);v[k]+=r%2?-(r+1)/2:r/2}o.push([v[0]/1e6,v[1]/1e6,v[2]===-99999?null:v[2]/10,T?T+v[3]*100:0])}return o}
 const noDate=n=>String(n||"").replace(/ · \d{1,2}[./-]\d{1,2}[./-]\d{4}$/,"");
-const recs={_r:null,_a:[],_l:null,_x:null,
+const recs={weg:new Set(),_r:null,_a:[],_l:null,_x:null,
   un(x){if(x&&x.z!=null){x.pts=ptsDec(x.z,x.zt);delete x.z;delete x.zt}if(x&&x.name)x.name=noDate(x.name);return x},
   pk(x){const P=x.pts;if(!P||!P.length||P.some(p=>p.length>4))return x;const {pts,...o}=x;return{...o,z:ptsEnc(P),zt:P[0][3]||0}},
   all(){const r=localStorage.getItem("trail.sente.recs"),l=localStorage.getItem("trail.rec.live");
@@ -2456,7 +2500,7 @@ const recs={_r:null,_a:[],_l:null,_x:null,
     const a=[x,...this._a.filter(y=>y.id!==x.id)].sort((p,q)=>(q.t0||0)-(p.t0||0));
     while(a.length>200){const i=a.map(y=>!!y.cloud).lastIndexOf(true);if(i<0)break;a.splice(i,1)}
     const ok=this.save(a);if(ok&&L&&L.id===x.id)localStorage.removeItem("trail.rec.live");paceDirty();return ok},
-  del(id){this.all();if(this._x&&this._x.id===id)localStorage.removeItem("trail.rec.live");if(this._a.some(y=>y.id===id))this.save(this._a.filter(y=>y.id!==id));paceDirty()},
+  del(id){this.weg.add(id);this.all();if(this._x&&this._x.id===id)localStorage.removeItem("trail.rec.live");if(this._a.some(y=>y.id===id))this.save(this._a.filter(y=>y.id!==id));paceDirty()},
   get(id){return this.all().find(y=>y.id===id)}};
 const fmtT=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${String(m).padStart(2,"0")}:${String(x).padStart(2,"0")}`:`${m}:${String(x).padStart(2,"0")}`};
 function recOpen(routeId){
@@ -2496,7 +2540,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)return;recA
   if(rec.stil&&rmap){rec.stil=0;rec.line.setLatLngs(rec.pts.map(p=>[p[0],p[1]]));if(rec.pos){if(rec.me)rec.me.setLatLng(rec.pos);if(rec.follow!==false&&rec.state==="run")rmap.setView(rec.pos,rmap.getZoom(),{animate:false})}}
   const o=rec,t=Date.now();setTimeout(()=>{if(rec!==o||document.hidden||o.done||(o.posT||0)>=t||o.deny||o.watch==null&&!o.bgs)return;if(o.watch!=null){navigator.geolocation.clearWatch(o.watch);o.watch=null}if(o.bgs){o.bgs();o.bgs=null}recWatch()},8000)});
 window.__recPos=q=>recPos(q);
-if(location.hostname==="localhost")window.__beep=()=>beep(),window.__run={open:id=>recSheet(id),runnerSheet,homeCut,homeFix,homeEnds,shareRec,cloud:async(x,q,u)=>{const o=[sb,sbUser,sbLoad];sb=q;sbUser=u;sbLoad=Promise.resolve(q);try{await recCloud(x)}finally{[sb,sbUser,sbLoad]=o}},vidNoGps,get nav(){return nav},get rec(){return rec},recs,ptsEnc,ptsDec,R:()=>R};
+if(location.hostname==="localhost")window.__beep=()=>beep(),window.__run={open:id=>recSheet(id),fav:(i,o)=>setFav(i,o),runnerSheet,homeCut,homeFix,homeEnds,shareRec,cloud:async(x,q,u)=>{const o=[sb,sbUser,sbLoad];sb=q;sbUser=u;sbLoad=Promise.resolve(q);try{await recCloud(x)}finally{[sb,sbUser,sbLoad]=o}},vidNoGps,get nav(){return nav},get rec(){return rec},recs,ptsEnc,ptsDec,R:()=>R};
 // Eén gps-punt bij een run. Na een pauze (gap) telt de sprong naar het nieuwe punt niet mee als afstand of klim.
 function trkAdd(o,c,t){const p=[+c.latitude.toFixed(6),+c.longitude.toFixed(6),c.altitude!=null?Math.round(c.altitude*10)/10:null,t],last=o.pts[o.pts.length-1];
   /* punten komen soms te laat of gebundeld binnen: nooit terug in de tijd. Het startpunt kreeg de klok van het toestel, die kan wat voorlopen op de gps */
@@ -2517,7 +2561,7 @@ function idleTrack(o,c,t){const ll=[c.latitude,c.longitude];if(c.accuracy>50)ret
   o.lastFix={ll,t};if(!o.anc||hav(o.anc.ll,ll)>.06){/* weer op weg na een lange rust: de oude vraag weg, anders knipt "Stop en bewaar" straks alles na die rust eraf */const q=document.getElementById("idle");if(q&&q._o===o&&!q._f)q.remove();o.anc={ll,t};if(!o.fast)o.asked=0}
   if(o.asked)return;if(o.fast&&t-o.fast.t>FAST_M)idleAsk(o,o.fast.t,1);else if(t-o.anc.t>IDLE_M)idleAsk(o,o.anc.t,0)}
 // de store-app krijgt geen gps-punten zolang je stilstaat: dan telt de klok
-setInterval(()=>{const o=rec&&rec.state==="run"?rec:nav&&nav.mode==="run"?nav.rc:null;if(NATIVE&&o&&o.anc&&!o.asked&&Date.now()-o.anc.t>IDLE_M)idleAsk(o,o.anc.t,0)},30e3);
+setInterval(()=>{const o=rec&&rec.state==="run"?rec:nav&&nav.mode==="run"?nav.rc:null;/* komen er wel punten maar zijn ze slecht (dicht bos), dan weten we niet of je stilstaat */const vers=rec&&o===rec?rec.posT:nav&&nav.at;if(NATIVE&&o&&o.anc&&!o.asked&&Date.now()-o.anc.t>IDLE_M&&Date.now()-(vers||0)>6e4)idleAsk(o,o.anc.t,0)},30e3);
 function idleAsk(o,since,fast){if(o.asked||document.getElementById("idle"))return;o.asked=1;const nv=!!(nav&&nav.rc===o),hm=new Date(since).toLocaleTimeString(window.DLC||"nl-BE",{hour:"2-digit",minute:"2-digit"});
   notify("Loop je nog?",fast?"Je gaat snel vooruit. Vergat je Sente te stoppen?":"Je staat al even stil. Vergat je Sente te stoppen?");beep();try{navigator.vibrate?.([200,100,200])}catch{}
   const sh=document.createElement("div");sh.className="sheet on";sh.id="idle";sh._o=o;sh._f=!!fast;sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0">Loop je nog?</h2><p class="sample" style="margin:0">${fast?"Je gaat sneller dan je kan lopen, dus misschien zit je al in de auto.":"Je staat al meer dan 15 minuten op dezelfde plek."} Stop je nu, dan bewaart Sente je run tot <b translate="no">${hm}</b>.</p>
@@ -2529,7 +2573,7 @@ function trkCut(o,t){while(o.pts.length>2&&o.pts[o.pts.length-1][3]>t){const b=o
   if(o.moving!=null&&o.lastT){o.moving=Math.max(0,recTime()-(Date.now()-t)/1000);o.lastT=null;o.state="pause"}}
 function recPos(q){const c=q.coords,ll=[c.latitude,c.longitude],t=q.timestamp||Date.now();if(!rec)return;rec.deny=0;rec.posT=Date.now();if(rec.state==="run"){const g=rec.g=rec.g||{n:0,uit:0,stil:0,laat:0};g.n++;if(document.hidden)g.uit++;if(g.t)g.stil=Math.max(g.stil,t-g.t);g.t=t;g.laat=Math.max(g.laat,Date.now()-t)}if(c.accuracy<=35)rec.okT=Date.now();if(c.accuracy<=35)rec.fix=[+ll[0].toFixed(6),+ll[1].toFixed(6),c.altitude!=null?Math.round(c.altitude*10)/10:null,t];
   $("racc").textContent=Math.round(c.accuracy)+" m";$("rgps").className="gpsq "+(c.accuracy<=10?"q3":c.accuracy<=25?"q2":"q1");if(c.altitude!=null)$("ralt").textContent=Math.round(c.altitude);
-  /* scherm uit: de kaart niet bijwerken, dat laadt kaarttegels en kost batterij */rec.pos=ll;if(document.hidden)rec.stil=1;else{
+  /* scherm uit: de kaart niet bijwerken, dat laadt kaarttegels en kost batterij */rec.pos=ll;rec.ruw={la:ll[0],lo:ll[1],alt:c.altitude??null,acc:c.accuracy,t};if(document.hidden)rec.stil=1;else{
   const hd=c.heading!=null&&!isNaN(c.heading)&&c.speed>0.5?c.heading:rec.hd;rec.hd=hd;
   const ic=L.divIcon({className:"",iconSize:[34,34],iconAnchor:[17,17],html:`<div class="meh">${hd!=null?`<svg style="transform:rotate(${hd}deg)" viewBox="0 0 34 34"><path d="M17 2l7 13H10z" fill="#4ea3ff" opacity=".9"/></svg>`:""}<i></i></div>`});
   if(!rec.me)rec.me=L.marker(ll,{icon:ic,interactive:false,zIndexOffset:1000}).addTo(rmap);else{rec.me.setLatLng(ll);if(hd!==rec.hdShown)rec.me.setIcon(ic)}rec.hdShown=hd}
@@ -2560,7 +2604,7 @@ function recUI(){if(!rec)return;const st=rec.state,tm=recTime();
   on("rgo",()=>{/* START staat onder de opnameknop: een dubbeltik daar mag geen opname starten */if(Date.now()-recTap<400)return;/* locatie geweigerd: geen klok laten lopen zonder spoor, wel tonen hoe je ze aanzet */if(rec.deny&&!rec.fix){locHelp(1);recAgain();return}rec.state="run";rec.t0=Date.now();rec.lastT=Date.now();if(rec.fix&&Date.now()-(rec.okT||0)<3e4){rec.pts.push([...rec.fix.slice(0,3),Date.now()]);rec.line.addLatLng([rec.fix[0],rec.fix[1]])}wakeRec();beep();recUI()});
   on("rpause",()=>{rec.moving=recTime();rec.state="pause";rec.lastT=null;recUI();recSave(true)});
   on("rres",()=>{recWatch();rec.state="run";rec.done=0;rec.gap=rec.pts.length>0;rec.anc=rec.fast=rec.lastFix=null;rec.asked=0;rec.lastT=Date.now();wakeRec();recUI()});
-  const stopFn=(()=>{if(rec.state==="run")rec.moving=recTime();rec.state="pause";rec.lastT=null;if(rec.fix&&!rec.gap&&(rec.pts.length<2||rec.fix[3]>rec.pts[rec.pts.length-1][3]&&hav(rec.fix,rec.pts[rec.pts.length-1])<.05))rec.pts.push([...rec.fix.slice(0,3),Math.max(rec.fix[3],rec.pts.length?rec.pts[rec.pts.length-1][3]:0)]);if(rec.pts.length<2){toast("Nog geen gps-signaal. Opname staat op pauze.");recUI();return}rec.done=1;recSave(false);recGpsOff();if(safe&&!sosQ)safeEnd(true);recSheet(rec.id);{const pts=rec.pts.slice();setTimeout(()=>checkAsk(runMatch(pts),"opname"),900)}});
+  const stopFn=(()=>{if(rec.state==="run")rec.moving=recTime();rec.state="pause";rec.lastT=null;if(rec.fix&&!rec.gap&&(rec.pts.length<2||rec.fix[3]>rec.pts[rec.pts.length-1][3]&&hav(rec.fix,rec.pts[rec.pts.length-1])<.05))rec.pts.push([...rec.fix.slice(0,3),Math.max(rec.fix[3],rec.pts.length?rec.pts[rec.pts.length-1][3]:0)]);if(rec.pts.length<2){/* er is nog geen spoor: niet vastzitten in een opname zonder uitweg */if(confirm(tr2("Er is nog geen gps-spoor. Deze opname weggooien?"))){recEnd(false);return}toast("Nog geen gps-signaal. Opname staat op pauze.");recUI();return}rec.done=1;recSave(false);recGpsOff();recSheet(rec.id);if(safe)setTimeout(safeAsk,600);{const pts=rec.pts.slice();setTimeout(()=>checkAsk(runMatch(pts),"opname"),900)}});
   rec.stopNow=stopFn;const sb2=$("rstop");if(sb2){let tm;const down=e=>{e.preventDefault();sb2.classList.add("hold");tm=setTimeout(()=>{sb2.classList.remove("hold");try{navigator.vibrate?.(60)}catch{}stopFn()},800)},up=e=>{clearTimeout(tm);if(e.type==="pointerup"&&sb2.classList.contains("hold"))toast("Hou de stopknop even ingedrukt om te stoppen");sb2.classList.remove("hold")};sb2.addEventListener("pointerdown",down);sb2.addEventListener("pointerup",up);sb2.addEventListener("pointerleave",up);sb2.addEventListener("pointercancel",up)}}
 function confirmLite(){toast("Te kort om te bewaren. Opname gestopt.");return true}
 async function wakeRec(){try{rec.wl=await navigator.wakeLock?.request("screen")}catch{}}
@@ -2611,7 +2655,7 @@ async function addPhotos(id,files){const x=recs.get(id);if(!x)return;x.photos=x.
       if(sbUser){await sbInit();const big=await new Promise(r=>shrink(f,1600).then(c=>c.toBlob(r,"image/jpeg",.82))),path=`${sbUser.id}/${id}/${Date.now()}${n}.jpg`;
         const up=await sb.storage.from("photos").upload(path,big,{contentType:"image/jpeg",cacheControl:"31536000"});if(!up.error)u=sb.storage.from("photos").getPublicUrl(path).data.publicUrl;else toast(errNl(up.error))}
       x.photos.push({u,th,path:u?`${sbUser.id}/${id}/`:null,...pos});n++}catch(e){toast("Een foto kon niet geopend worden")}}
-  if(rec&&rec.id===id)rec.photos=x.photos;recs.put(x);recPhotosUI(x);photoCloud(x);toast(n===1?"Foto toegevoegd":n+" foto's toegevoegd")}
+  if(rec&&rec.id===id)rec.photos=x.photos;/* het laden duurt: intussen kan de run een andere naam kregen hebben of gewist zijn */const nu=recs.get(id);if(!nu)return;nu.photos=x.photos;recs.put(nu);if($("rsheet").dataset.id===id)recPhotosUI(nu);photoCloud(nu);toast(n===1?"Foto toegevoegd":n+" foto's toegevoegd")}
 async function photoCloud(x){if(!sbUser)return;try{await sbInit();await sb.from("runs").update({photos:(x.photos||[]).filter(p=>p.u).map(({u,la,lo,t,src,v,dur})=>({u,...(la!=null&&nearHome([la,lo],x.pts)?{}:{la,lo}),t,src,v,dur}))}).eq("user_id",sbUser.id).eq("started_at",new Date(x.t0).toISOString())}catch{}}
 let phMap=null;
 function recPhotosUI(x){const el=$("rphotos");if(!el)return;const P=x.photos||[];
@@ -2682,7 +2726,7 @@ async function homeFix(){const M=sbData.myRuns||[],loc=recs.all(),D=new Map(loc.
   const need=M.filter(y=>y.distance_m&&!y.strava_api&&!y.full&&!D.has(Date.parse(y.started_at||0))).map(y=>String(y.id)).slice(0,60);if(!need.length)return;
   const{data}=await sb.from("run_tracks_full").select("run_id,track").in("run_id",need);(data||[]).forEach(f=>{const y=M.find(y=>String(y.id)===f.run_id);if(y){y.track=f.track;y.full=1}})}
 const cloudBusy=new Set();
-async function recCloud(x){if(cloudBusy.has(x.t0))return;cloudBusy.add(x.t0);const uid=sbUser.id;try{await sbInit();const {data,error}=await sb.from("runs").insert({user_id:sbUser.id,route_id:x.route,title:x.name,distance_m:x.dist,duration_s:runMov(x),elev_gain_m:runUp(x),started_at:new Date(x.t0).toISOString(),track:homeTrk(x.pts),ran_on:new Date(x.t0).toISOString().slice(0,10)}).select("id").single();if(!error){x.cloud=2;delete x.cu;recs.put(x);await homeFull(x,data.id)}else throw error}catch{if(!x.cloud&&x.cu!==uid&&recs.get(x.id)){x.cu=uid;recs.put(x)}}finally{cloudBusy.delete(x.t0)}}
+async function recCloud(x){if(cloudBusy.has(x.t0))return;cloudBusy.add(x.t0);const uid=sbUser.id;try{await sbInit();const {data,error}=await sb.from("runs").insert({user_id:sbUser.id,route_id:x.route,title:x.name,distance_m:x.dist,duration_s:runMov(x),elev_gain_m:runUp(x),started_at:new Date(x.t0).toISOString(),track:homeTrk(x.pts),ran_on:new Date(x.t0).toISOString().slice(0,10)}).select("id").single();if(!error){if(recs.weg.has(x.id)){/* intussen zelf gewist: dan ook online weg */await sb.from("runs").delete().eq("id",data.id);return}x.cloud=2;delete x.cu;recs.put(x);await homeFull(x,data.id)}else throw error}catch{if(!x.cloud&&x.cu!==uid&&recs.get(x.id)){x.cu=uid;recs.put(x)}}finally{cloudBusy.delete(x.t0)}}
 // van wie is een run: het account dat ingelogd is, of het laatst gekende (zonder bereik weet de app na herstarten nog niet dat je ingelogd bent)
 const recOwn=()=>sbUser?.id||store.get("sb.last",null);
 // opgenomen zonder bereik: zodra er weer internet is alsnog in je account (enkel runs van dit account, nooit dubbel)
@@ -2967,10 +3011,10 @@ async function stravaCheck(dicht){if(document.hidden||!sbUser||!sb)return;const 
   const {data}=await sb.from("strava_tokens").select("athlete_id").maybeSingle();if(!data){if(dicht)stravaNiet();return}store.set("strava.linked",1);store.set("sente.stravaTry",0);toast("Gekoppeld met Strava");if(location.hash==="#lopers")renderRunners();
   if(av){const {data:pp}=await sb.from("profiles").select("*").eq("id",sbUser.id).maybeSingle();if(pp)sbProf=pp;await sbRefresh();renderRunners()}stravaResume()}
 let recTap=0;$("trec").onclick=()=>{recTap=Date.now();goTab("opnemen")};
-safe=store.get("safe.cur",null);if(safe&&Date.now()-safe.eb>12*36e5){safe=null;store.set("safe.cur",null)}
-$("rsafe").onclick=()=>{if(!safe){safeStart();return}const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum"><h2 style="margin:0">Veilig onderweg staat aan</h2><p class="sample" style="margin:0">Verwacht terug om ${new Date(safe.eb).toTimeString().slice(0,5)}.</p><button class="btn p" id="sfok">✓ Ik ben veilig terug</button><button class="btn s" id="sfsh">Link opnieuw delen</button><button class="btn s" data-go="fall">🚨 Valdetectie</button><button class="pill" id="sfx">Sluiten</button></div>`;document.body.appendChild(sh);
-  sh.querySelector("#sfx").onclick=()=>sh.remove();sh.querySelector("#sfok").onclick=()=>{sh.remove();safeEnd(true);recUI()};sh.querySelector("#sfsh").onclick=async()=>{const link=location.origin+location.pathname+"#volg-"+safe.tok;try{await navigator.share({text:"Volg hier waar ik ben: "+link})}catch{}}};
-setInterval(()=>{safeCheck();const b=$("rsafe");if(b)b.classList.toggle("on",!!safe)},5000);
+safe=store.get("safe.cur",null);if(safe&&Date.now()-safe.eb>7*864e5){safe=null;store.set("safe.cur",null)}
+$("rsafe").onclick=()=>{if(!safe){safeStart();return}const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum"><h2 style="margin:0">Veilig onderweg staat aan</h2><p class="sample" style="margin:0"><span>Verwacht terug:</span> <b translate="no">${esc(dagHm(safe.eb))}</b></p><button class="btn p" id="sfok">✓ Ik ben veilig terug</button><button class="btn s" id="sfuur">Een uur later terug</button><button class="btn s" id="sfsh">Link opnieuw delen</button><button class="btn s" data-go="fall">🚨 Valdetectie</button><button class="pill" id="sfx">Sluiten</button></div>`;document.body.appendChild(sh);
+  sh.querySelector("#sfx").onclick=()=>sh.remove();sh.querySelector("#sfuur").onclick=()=>{sh.remove();safeLater()};sh.querySelector("#sfok").onclick=()=>{sh.remove();safeEnd(true);recUI()};sh.querySelector("#sfsh").onclick=async()=>{const link=location.origin+location.pathname+"#volg-"+safe.tok;const tx=(window.tr?tr("Volg mij hier:"):"Volg mij hier:")+" "+link;try{if(navigator.share)await navigator.share({text:tx});else{await navigator.clipboard.writeText(tx);toast("Gekopieerd")}}catch{}}};
+setInterval(()=>{safeCheck();safeNag();const b=$("rsafe");if(b)b.classList.toggle("on",!!safe)},5000);
 $("rback").onclick=()=>{if(rec&&rec.state!=="idle"){/* de opname blijft bestaan: de rode knop onderaan brengt je terug */location.hash="kaart";const t=rec.state==="run"?"Je opname loopt door. Tik op de rode knop om terug te gaan.":"Je opname staat op pauze. Tik op de rode knop om terug te gaan.";setTimeout(()=>toast(t),350);recBtn();return}recEnd(false);location.hash="kaart"};
 const recLive=()=>rec&&rec.id===$("rsheet").dataset.id; // een oude loop bekijken mag een lopende opname nooit stoppen
 $("rclose").onclick=()=>{$("rsheet").classList.remove("on");rsSeq++;if(recLive())recEnd(true)};$("racts").onclick=e=>{const b=e.target.closest("[data-rq]");if(!b)return;const q=b.dataset.rq;if(q==="strava"){const x=recs.get($("rsheet").dataset.id);if(x&&x.strava)$("rvos").scrollIntoView({behavior:"smooth",block:"center"});else stravaUpload($("rsheet").dataset.id)}else if(q==="rname"||q==="rphotos"){$(q).scrollIntoView({behavior:"smooth",block:"center"});if(q==="rname")$(q).focus({preventScroll:true})}else $(q).click()};
@@ -3818,7 +3862,7 @@ function onPos(pt,c,t=Date.now()){
   if(n.mode!=="run"){
     const g=navProj(n.ll,n.km,pt,0,n.D),tol=Math.max(.06,Math.min(.1,(n.acc||0)/1000*1.2)),s=navProj(n.ll,n.km,pt,0,Math.min(1,n.D*.3)),sv=n.resume;
     let at=null;if(sv){const v=navProj(n.ll,n.km,pt,sv.k-.3,sv.k+5);if(v.d<tol)at=v}
-    if(!at&&s.d<tol)at=s;else if(!at&&g.d<tol&&n.r.loop)at=g;
+    if(!at&&s.d<tol)at=s;else if(!at&&g.d<tol&&(n.r.loop||g.k<n.D*.85))at=g;/* halverwege een route van A naar B instappen mag ook; enkel aan het eindpunt sta je niet "op de route" */
     /* onderweg gesloten en nu naast de route: gewoon verder opnemen en de weg terug tonen, niet opnieuw naar de start sturen */
     if(!at&&sv&&n.rc&&n.rc.pts.length&&hav(pt,n.rc.pts[n.rc.pts.length-1])<2)at={k:sv.k,i:Math.max(0,n.km.findIndex(q=>q>=sv.k))};
     if(at){n.mode="run";n.k=at.k;n.k0=sv?sv.k0:at.k;n.trav=sv?sv.trav:0;n.i=at.i;n.kt=t;n.t0=sv?sv.t0:t;n.kmSaid=Math.floor(n.k);n.toStart.remove();if(bgOk()&&!n.bgs&&!n.demo)navGps(n,true);beep();
@@ -3840,7 +3884,7 @@ function onPos(pt,c,t=Date.now()){
   n.off=n.offD>Math.max(0.05,(n.acc||0)/1000*1.2)?n.off+1:0;
   navBack(n,pt);if(!document.hidden)navPaint(n);
   // aangekomen maar vergeten te stoppen: na 10 minuten gaat de gps uit, de run is dan al bewaard
-  if(n.finished&&n.bgs&&Date.now()-n.finAt>6e5){navRec(false);navGpsOff(n);return}
+  if(n.finished&&n.bgs&&Date.now()-n.finAt>6e5&&!(n.rc&&n.rc.anc&&t-n.rc.anc.t<6e5)/* loop je nog verder (naar huis, tweede ronde), dan blijft de opname lopen */){navRec(false);navGpsOff(n);return}
   if(!n.finished&&navFin(n)){n.finished=true;n.finAt=Date.now();notify("Je bent er!","Open Sente om je run te bewaren.");store.set(NAVK,null);beep();setTimeout(beep,600);say("Je bent er. Proficiat!");$("nstop").textContent="Klaar";if(!n.demo)navRec(false)/* de vraag "Alles oké op deze route?" kwam hier na 2,5 s over "Je bent er!" te liggen: ze komt nu na Klaar, als je je run gezien hebt */}
   upd();
 }
@@ -3906,7 +3950,7 @@ $("ndemo").onclick=()=>{const n=nav;if(!n)return;beep();
     let pt=[n.ll[i-1][0]+(n.ll[i][0]-n.ll[i-1][0])*t,n.ll[i-1][1]+(n.ll[i][1]-n.ll[i-1][1])*t];offT++;if(offT%60>45)pt=[pt[0]+0.0009,pt[1]+0.0012];
     n.mode="run";n.t0=Date.now()-tk*390e3;n.acc=null;onPos(pt);if(f>=1){clearInterval(n.demo);n.demo=null;$("ndemo").textContent="Demo"}},300)};
 $("nstop").onclick=()=>{const n=nav,id=n?.r.id,rid=n&&!n.demo&&n.rc&&n.rc.id;let ask=null;if(n&&!n.demo&&!n.asked&&n.mode==="run"){const f=n.trav/(n.D||1);if(f>=.6)ask={r:n.r0,f}}
-  stopNav.q=1;stopNav();stopNav.q=0;location.hash=id?"route-"+id:"";const x=rid&&recs.get(rid);if(x)setTimeout(()=>recSheet(rid),350);
+  stopNav.q=1;stopNav();stopNav.q=0;location.hash=id?"route-"+id:"";const x=rid&&recs.get(rid);if(x)setTimeout(()=>recSheet(rid),350);if(safe&&n&&!n.demo&&n.mode==="run")setTimeout(safeAsk,950);
   if(ask){if(!x)setTimeout(()=>checkAsk(ask,"nav"),1200);else{/* eerst je run, de vraag over de route pas als je dat blad sluit */let k=0;const iv=setInterval(()=>{const open=$("rsheet").classList.contains("on");if(++k>3&&!open||k>1200){clearInterval(iv);if(!open&&!nav&&!(rec&&rec.state!=="idle"))setTimeout(()=>checkAsk(ask,"nav"),400)}},500)}}};
 
 
@@ -3955,7 +3999,8 @@ async function sbAfterLogin(){
   sbProf=data||null;if(data)store.set("sb.prof."+uid,data);
   if(data)codeAfterLogin(); // pas als het profiel bestaat: wie via Google komt, maakt dat eerst af
   // bewaarde routes samenvoegen tussen toestel en account
-  const sv=await sb.from("saved_routes").select("route_id");const remote=(sv.data||[]).map(x=>x.route_id),local=favs.filter(x=>!remote.includes(x));
+  await UIT.send();const weg=new Set(UIT.get().filter(x=>x.u===uid&&x.t==="saved_routes"&&x.o==="delete").map(x=>x.m.route_id));/* zonder bereik weggehaald: niet opnieuw toevoegen */
+  const sv=await sb.from("saved_routes").select("route_id");const remote=(sv.data||[]).map(x=>x.route_id).filter(x=>!weg.has(x)),local=favs.filter(x=>!remote.includes(x));
   if(local.length)await sb.from("saved_routes").upsert(local.map(route_id=>({user_id:sbUser.id,route_id})));
   favs=[...new Set([...remote,...local])];store.set("favs",favs);carKey="";renderList();favNeed();
   $("favsub").textContent="Routes die je wil lopen. Bewaard in je account, dus ook op je andere toestellen.";
@@ -3964,9 +4009,9 @@ async function sbAfterLogin(){
   if(location.hash==="#lopers"||location.hash===""){/* net ingelogd: bovenaan je profiel beginnen, niet halverwege waar de knop stond */const f=document.getElementById("sbf");renderRunners();if(f&&location.hash==="#lopers")scrollTo(0,0)}
 }
 async function sbRefresh(){if(!sb||!sbUser)return;setTimeout(()=>{try{evLoad()}catch{}},1500);
-  const me0=sbUser.id,[p,f,r,o]=await Promise.all([sb.from("profiles").select("id,name,created_at,avatar_url,partner").limit(500).then(r=>r.error?sb.from("profiles").select("id,name,created_at,avatar_url").limit(500):r),sb.from("follows").select("follower,followee"),sb.from("runs").select("*").order("ran_on",{ascending:false}).limit(500),/* je eigen runs apart: bij veel andere lopers vielen ze anders uit de lijst */sb.from("runs").select("*").eq("user_id",me0).order("ran_on",{ascending:false}).limit(1000)]);if(sbUser?.id!==me0)return;if(sbData.uid!==me0)sbData={profiles:[],follows:[],runs:[],myRuns:[]};/* ander account: nooit de runs van het vorige tonen */const okRuns=!o.error&&!!o.data,own=okRuns?o.data:sbData.myRuns||[],mix=[...own,...(r.data||(r.error?sbData.runs:[])||[]).filter(x=>x.user_id!==me0)].sort((a,b)=>String(b.ran_on||"").localeCompare(String(a.ran_on||"")));
+  const me0=sbUser.id,[p,f,r,o,vq]=await Promise.all([sb.from("profiles").select("id,name,created_at,avatar_url,partner").limit(500).then(r=>r.error?sb.from("profiles").select("id,name,created_at,avatar_url").limit(500):r),sb.from("follows").select("follower,followee"),sb.from("runs").select("*").order("ran_on",{ascending:false}).limit(500),/* je eigen runs apart: bij veel andere lopers vielen ze anders uit de lijst */sb.from("runs").select("*").eq("user_id",me0).order("ran_on",{ascending:false}).limit(1000),sb.from("follow_requests").select("follower,followee").then(x=>x,()=>({}))]);if(sbUser?.id!==me0)return;if(sbData.uid!==me0)sbData={profiles:[],follows:[],runs:[],myRuns:[]};/* ander account: nooit de runs van het vorige tonen */const okRuns=!o.error&&!!o.data,own=okRuns?o.data:sbData.myRuns||[],mix=[...own,...(r.data||(r.error?sbData.runs:[])||[]).filter(x=>x.user_id!==me0)].sort((a,b)=>String(b.ran_on||"").localeCompare(String(a.ran_on||"")));
   sb.from("strava_tokens").select("athlete_id").maybeSingle().then(x=>{if(!x.error){store.set("strava.linked",x.data?1:null);store.set("strava.nee",x.data?0:sbUser?.id||0);stravaRij()}if(x.data)stravaHook()},()=>{});
-  mix.forEach(y=>{if(y.track&&y.track[0]&&y.track[0].length>3)y.track[0]=y.track[0].slice(0,3)});/* even geen verbinding: laten staan wat we al hadden */sbData={profiles:p.data||sbData.profiles||[],follows:f.data||sbData.follows||[],runs:mix,myRuns:own,okRuns,uid:me0,at:Date.now()};try{await blkLoad();sbData=blkFilter(sbData)}catch{}paceDirty();cloudRetry().catch(()=>{});homeFix().catch(()=>{});
+  mix.forEach(y=>{if(y.track&&y.track[0]&&y.track[0].length>3)y.track[0]=y.track[0].slice(0,3)});/* even geen verbinding: laten staan wat we al hadden */sbData={profiles:p.data||sbData.profiles||[],follows:f.data||sbData.follows||[],runs:mix,myRuns:own,okRuns,uid:me0,at:Date.now(),req:Array.isArray(vq&&vq.data)?vq.data:vq&&vq.error&&vq.error.code?[]:sbData.req||[]};try{await blkLoad();sbData=blkFilter(sbData)}catch{}paceDirty();cloudRetry().catch(()=>{});homeFix().catch(()=>{});
   myRunner=sbProf?{ran:sbData.myRuns.map(x=>({r:x.route_id,d:x.ran_on}))}:null;
 }
 // foutmeldingen in gewone taal, geen Engelse servertekst
@@ -4062,7 +4107,7 @@ function profRender(el){
     <div class="chips2"><span data-go="premium" class="prc">✦ ${premLabel()}</span>${pvOn()?partnerChip(1):pr.partner?partnerChip():""}${pr.utmb_url||pr.utmb_index?`<span data-go="edit:peu" style="cursor:pointer">🏁 ${pr.utmb_index?"Index "+pr.utmb_index:"Wedstrijdprofiel"}</span>`:`<span id="putmb" data-go="edit:peu" style="cursor:pointer">＋ UTMB-profiel</span>`}${linkS?`<span data-go="settings">✓ Strava</span>`:""}${nMade?`<span data-go="watch">⭐ ${nMade} ${nMade>1?"routes":"route"} gemaakt</span>`:""}</div></div>
     <button class="trof" id="pwup" style="width:100%;text-align:start;margin-top:10px;color:inherit;font:inherit">${(()=>{const n=myCommN(),T=trofee(n);return`${T.t?MEDAL(TCOL[TROF.indexOf(T.t)]):MEDAL("#8a9a8e")}<span><b>${T.t?T.t[1]:"Deel je horloge-routes"}</b><small>${T.nx?(n?`Nog ${T.nx[0]-n} tot ${T.nx[1]} · `:"")+"Garmin, Suunto, Coros: laad je trailroutes op":"Hoogste trofee behaald"}</small></span>`})()}</button>
    <div class="seg2" role="tablist"><button data-pt="act" aria-pressed="${profTab==="act"}">Jij</button><button data-pt="feed" aria-pressed="${profTab==="feed"}">Lopers</button></div>
-   <div id="ptab"></div>`;
+   ${reqIn().length?`<button type="button" class="suphelp" data-go="fols:in" style="margin-top:12px"><span>👋</span><span><b>${reqIn().length===1?"1 loper wil je volgen":`${reqIn().length} lopers willen je volgen`}</b><small>Tik om goed te keuren of te weigeren</small></span></button>`:""}<div id="ptab"></div>`;
   const tab=$("ptab");
   el.onclick=e=>{if(!e.target.closest||!e.target.closest("#pset"))return;e.preventDefault();if(!$("ssheet")){profTab="act";profRender(el)}const ss=$("ssheet");if(ss)ss.classList.add("on")};
   if(profTab==="act"){
@@ -4087,6 +4132,7 @@ function profRender(el){
         <button id="shelp"><span>💬 Hulp en contact</span><span class="sample" style="margin:0">Chat ›</span></button>
 <button data-go="follow"><span>📣 Volg Sente<small>Website, Instagram, Facebook, LinkedIn</small></span><span>›</span></button>
         </div><h3 class="seth">Privacy en account</h3><div class="set"><button data-go="privacy"><span>🔒 Privacy<small>Runs zichtbaar voor volgers · 500 m thuiszone</small></span><span>›</span></button>
+        ${sbProf&&typeof sbProf.follow_ask==="boolean"?`<button id="sfask" role="switch" aria-checked="${sbProf.follow_ask}"><span>👋 Volgers eerst goedkeuren<small>Je volgers zien je runs, zonder start en einde</small></span><span class="sample" style="margin:0">${sbProf.follow_ask?"Aan":"Uit"} ›</span></button>`:""}
         <button data-go="blocks"><span>🚫 Geblokkeerde lopers</span><span>›</span></button>
         <button id="sexp"><span>📦 Download mijn gegevens</span><span>›</span></button>
         <button data-go="credits"><span>📚 Bronnen en licenties</span><span>›</span></button>
@@ -4104,6 +4150,9 @@ function profRender(el){
     tab.querySelectorAll("[data-lk]").forEach(b=>b.onclick=async()=>{const p=b.dataset.lk,lbl=p==="google"?"Google":"Facebook";if((sbUser.identities||[]).some(i=>i.provider===p)){toast(lbl+" is al gekoppeld. Je kan er nu ook mee inloggen.");return}
       const {error}=await oauthGo(p,{redirectTo:location.origin+location.pathname+"#lopers"},true);
       if(error)toast(/manual linking/i.test(error.message)?"Koppelen wordt nog aangezet. Probeer het straks opnieuw.":"Koppelen met "+lbl+" lukte niet. "+errNl(error))});
+    $("sfask")?.addEventListener("click",async()=>{const b=$("sfask"),v=!sbProf.follow_ask;b.disabled=true;const{data,error}=await sb.from("profiles").update({follow_ask:v}).eq("id",sbUser.id).select().single();b.disabled=false;
+      if(error||!data||data.follow_ask!==v){toast("Bewaren lukte niet. Probeer opnieuw.");return}sbProf=data;store.set("sb.prof."+sbUser.id,data);b.setAttribute("aria-checked",v);b.lastElementChild.textContent=(v?"Aan":"Uit")+" ›";
+      toast(v?"Aan. Nieuwe volgers moeten eerst vragen. Je huidige volgers blijven.":"Uit. Iedereen met een account kan je meteen volgen.")});
     $("sstrava").onclick=async()=>{if(!linkS){await stravaGo();return}
       const {data:dc,error:de}=await sb.functions.invoke("strava",{body:{action:"disconnect"}});if(de||dc?.error){toast("Ontkoppelen lukte niet, probeer opnieuw");return}
       store.set("strava.linked",null);store.set("strava.photo",null);store.set("strava.bf",0);stravaRijWeg();/* wie zelf ontkoppelt vragen we het niet opnieuw */toast("Strava ontkoppeld. Je Strava-runs zijn uit Sente gewist.");try{await sbRefresh()}catch{}renderRunners()};
@@ -4113,11 +4162,9 @@ function profRender(el){
     tab.innerHTML=`<h2 class="hd" style="margin-top:20px">Recent gelopen door wie je volgt</h2>
       ${feed.length?feed.map(x=>{const rt=R.find(r=>r.id===x.route_id),n=P[x.user_id]?.name||"Loper";return`<button class="rcard" ${vrAttr(x,rt)}>${trkSvg(x.track||rt?.trk)}<span style="flex:1"><b>${esc(n)}</b><small>${esc(noDate(x.title)||rt?.n||"Trailrun")} · ${fdate(x.ran_on)}${x.distance_m?" · "+nf(x.distance_m/1000,1)+" km":""}</small></span></button>`}).join(""):`<div class="emp"><i>👋</i><b>${fol.length?`Je volgt ${fol.length} ${fol.length===1?"loper":"lopers"}`:"Nog niemand gevolgd"}</b><p class="sample">${fol.length?"Zodra ze een run delen, zie je die hier.":"Volg lopers hieronder en zie waar ze trailen."}</p>${fol.length?`<button class="pill" data-go="fols:out">Wie volg je? ›</button>`:""}</div>`}
       <h2 class="hd">Lopers op Sente</h2>
-      ${others.length?others.map(x=>`<div class="rn"><span data-go="runner:${x.id}" style="display:contents">${avHtml(x,x.name||"L","av")}<span class="tx"><b>${esc(x.name||"Loper")}</b><small>${cnt(x.id)} ${cnt(x.id)===1?"volger":"volgers"}</small></span></span><button class="fb${fol.includes(x.id)?" ghost":""}" data-f="${x.id}">${fol.includes(x.id)?"Volgend":"Volg"}</button></div>`).join("")+`<button class="btn s" id="pinv" style="width:100%;margin-top:12px">Nodig een loopvriend uit</button>`:`<div class="emp"><i>🤝</i><b>Nog geen andere lopers</b><p class="sample">Nodig je loopvrienden uit.</p><button class="btn p" id="pinv">Deel Sente</button></div>`}`;
+      ${others.length?others.map(x=>`<div class="rn"><span data-go="runner:${x.id}" style="display:contents">${avHtml(x,x.name||"L","av")}<span class="tx"><b>${esc(x.name||"Loper")}</b><small>${cnt(x.id)} ${cnt(x.id)===1?"volger":"volgers"}</small></span></span><button class="fb${folSt(x.id)?" ghost":""}" data-f="${x.id}">${["Volg","Aangevraagd","Volgend"][folSt(x.id)]}</button></div>`).join("")+`<button class="btn s" id="pinv" style="width:100%;margin-top:12px">Nodig een loopvriend uit</button>`:`<div class="emp"><i>🤝</i><b>Nog geen andere lopers</b><p class="sample">Nodig je loopvrienden uit.</p><button class="btn p" id="pinv">Deel Sente</button></div>`}`;
     tab.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{$("asheet")?.classList.remove("on");location.hash="route-"+b.dataset.rt});
-    tab.querySelectorAll("[data-f]").forEach(b=>b.onclick=async()=>{const id=b.dataset.f,on=fol.includes(id);b.disabled=true;
-      const r=on?await sb.from("follows").delete().eq("follower",me2).eq("followee",id):await sb.from("follows").insert({follower:me2,followee:id});
-      if(r.error)toast("Volgen lukte niet");await sbRefresh();renderRunners()});
+    tab.querySelectorAll("[data-f]").forEach(b=>b.onclick=async()=>{const id=b.dataset.f;b.disabled=true;await folTap(id);renderRunners()});
     $("pinv")?.addEventListener("click",async()=>{const d={title:"Sente",text:"Trailroutes die je nog niet kent:",url:APPURL};try{await navigator.share(d)}catch{try{await navigator.clipboard.writeText(d.url);toast("Link gekopieerd")}catch{}}});
   }
   el.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{profTab=b.dataset.pt;profRender(el)});stravaRij();profRand(el);
@@ -4127,7 +4174,7 @@ function profRender(el){
 if(location.hostname==="localhost")window.__profTest=(u,p,d,rc)=>{sbUser=u;sbProf=p;sbData=d;sb={from:()=>({}),functions:{invoke:async()=>({})}};rc&&recs.put(rc);profRender($("runv"))};
 const avOf=(p,me)=>p&&(p.avatar_url||(me&&sbUser&&!p.avatar_off?(sbUser.user_metadata?.avatar_url||sbUser.user_metadata?.picture):null))||null;
 // ---------- meldingen (Jonah 21/12: "van alles wat er gebeurt een melding", volgers voor iedereen) en ideeën ----------
-const EVK={account:["👋","Nieuw account"],follow:["➕","Nieuwe volger"],check:["✓","Route gecheckt"],report:["⚠️","Gemelde toestand"],route:["🌍","Nieuwe publieke route"],support:["💬","Supportvraag"],idea:["💡","Idee of suggestie"]};
+const EVK={account:["👋","Nieuw account"],follow:["➕","Nieuwe volger"],follow_ask:["👋","Wil je volgen"],follow_ok:["✓","Je mag deze loper volgen"],check:["✓","Route gecheckt"],report:["⚠️","Gemelde toestand"],route:["🌍","Nieuwe publieke route"],support:["💬","Supportvraag"],idea:["💡","Idee of suggestie"]};
 // naam en routenaam staan al in de titel van de melding: niet nog eens in de tekst
 const evTxt=(t,who,r)=>{t=String(t||"").trim();for(const x of[who,r&&r.n,r&&dispN(r)])if(x)t=t.split(x).join("").trim();return t.replace(/^[\s·:,–-]+|[\s·:,–-]+$/g,"")};
 let EVS=[];const evSeen=()=>store.get("ev.seen",0),evOff=()=>store.get("ev.off",[]);
@@ -4135,6 +4182,7 @@ const evNew=()=>EVS.filter(e=>Date.parse(e.created_at)>evSeen()&&!evOff().includ
 async function evLoad(){if(!sb||!sbUser)return;try{const {data,error}=await sb.from("events").select("id,kind,actor,target,ref,summary,created_at").order("created_at",{ascending:false}).limit(60);if(error||!data)return;
   const last=store.get("ev.last",0),fresh=data.filter(e=>Date.parse(e.created_at)>last&&!evOff().includes(e.kind)&&e.actor!==sbUser.id);EVS=data;
   if(data[0])store.set("ev.last",Date.parse(data[0].created_at));
+  if(fresh.some(e=>/^follow_/.test(e.kind))){sbData.at=0;setTimeout(vers,50)}
   if(last&&fresh.length){const e=fresh[0],k=EVK[e.kind]||["🔔","Melding"];const t=fresh.length>1?`${fresh.length} nieuwe meldingen`:k[1],b=fresh.length>1?fresh.slice(0,3).map(x=>(EVK[x.kind]||["",""])[1]).join(", "):(e.summary||"");
     if(document.hidden)notify(t,b);else toast(`${k[0]} ${t}${fresh.length===1&&e.summary?": "+e.summary.slice(0,60):""}`)}
   const d=$("evdot");if(d)d.hidden=!evNew()}catch{}}
@@ -4151,7 +4199,7 @@ function evSheet(){if(!sbUser){toast("Log in om meldingen te zien");return}const
    sh.querySelector("[data-x]").onclick=()=>sh.remove();
    sh.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k,o=evOff();store.set("ev.off",o.includes(k)?o.filter(x=>x!==k):[...o,k]);draw()});
    sh.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{const e=EVS.find(x=>String(x.id)===b.dataset.e);if(!e)return;const r=e.ref&&R.find(x=>x.id===e.ref);
-     if(r){sh.remove();location.hash="route-"+r.id}else if(e.actor&&P[e.actor]&&e.kind!=="idea"){sh.remove();runnerSheet(e.actor)}else if(e.summary)toast(e.summary.slice(0,180))});
+     if(r){sh.remove();location.hash="route-"+r.id}else if(e.kind==="follow_ask"&&e.target===sbUser.id&&reqIn().includes(e.actor)){sh.remove();folSheet("in")}else if(e.actor&&P[e.actor]&&e.kind!=="idea"){sh.remove();runnerSheet(e.actor)}else if(e.summary)toast(e.summary.slice(0,180))});
    if(founder&&sb.rpc)Promise.resolve(sb.rpc("owner_stats")).then(({data})=>{const x=$("evst");if(x&&data)x.textContent=`${data.accounts} ${data.accounts===1?"account":"accounts"} · ${data.new7} nieuw deze week · ${data.active7} ${data.active7===1?"actieve loper":"actieve lopers"} deze week · ${data.ideas7} ${data.ideas7===1?"idee":"ideeën"}`}).catch(()=>{})};
   sh.onclick=e=>{if(e.target===sh)sh.remove()};store.set("ev.seen",Date.now());const d=$("evdot");if(d)d.hidden=true;draw();evLoad().then(()=>{if(sh.isConnected)draw()})}
 // Zolang er getest wordt staat "Probleem melden" bovenaan het profiel. Test voorbij? Zet TESTFASE op false.
@@ -4170,6 +4218,11 @@ function ideaSheet(pb){const sh=document.createElement("div");sh.className="shee
 // Jonah: "ik wil het zien zoals ik mijn profiel zie": volledige pagina met dezelfde opbouw als je eigen profiel; enkel wat de loper laat zien
 // volledige pagina naar rechts wegschuiven; de pagina eronder staat er al
 function pageOut(sh){const p=sh.firstElementChild;if(!p||sh.dataset.out)return;sh.dataset.out=1;p.style.transition="transform .2s ease-in";p.style.transform="translateX(105%)";setTimeout(()=>sh.remove(),200)}
+// volgen: "Volg", "Aangevraagd" (de loper keurt volgers eerst goed) of "Volgend". Nog eens tikken trekt het in
+const folSt=id=>sbUser?(sbData.follows||[]).some(f=>f.follower===sbUser.id&&f.followee===id)?2:(sbData.req||[]).some(f=>f.follower===sbUser.id&&f.followee===id)?1:0:0;
+const reqIn=()=>sbUser?(sbData.req||[]).filter(f=>f.followee===sbUser.id&&!BLK.has(f.follower)).map(f=>f.follower):[];
+async function folTap(id){const me=sbUser.id,st=folSt(id),r=st===0?await sb.from("follows").insert({follower:me,followee:id}):await sb.from(st===2?"follows":"follow_requests").delete().eq("follower",me).eq("followee",id);
+  if(r.error)toast("Volgen lukte niet");await sbRefresh();if(!r.error&&st===0&&folSt(id)===1)toast("Aangevraagd. Deze loper keurt volgers eerst goed.")}
 function runnerSheet(id){if(!sbUser||!sbData)return;const x=(sbData.profiles||[]).find(p=>p.id===id);if(!x){toast("Profiel niet gevonden");return}
   if(id===sbUser.id){document.getElementById("rnsheet")?.remove();goTab("lopers");return}
   document.getElementById("rnsheet")?.remove();
@@ -4184,7 +4237,7 @@ function runnerSheet(id){if(!sbUser||!sbData)return;const x=(sbData.profiles||[]
     ${x.bio?`<p class="bio">${esc(x.bio)}</p>`:""}
     ${x.partner?`<div class="chips2">${partnerChip()}</div>`:""}
     <div class="fol"><span data-fl="in"><b>${n1}</b> ${n1===1?"volger":"volgers"}</span><span data-fl="out"><b>${nI}</b> ${LANG==="fr"&&nI===1?"abonnement":"volgend"}</span><span data-ra><b>${T.n}</b> ${T.n===1?"run":"runs"}</span></div>
-    <button class="btn ${fol()?"s":"p"}" id="rnf" style="margin:12px 0 0;width:100%">${fol()?"✓ Volgend":"Volg"}</button></div>
+    <button class="btn ${folSt(id)?"s":"p"}" id="rnf" style="margin:12px 0 0;width:100%">${["Volg","Aangevraagd","✓ Volgend"][folSt(id)]}</button></div>
    <div class="stg" style="margin-top:14px" data-go="scroll:rnacts"><div><b>${nf(M.km,M.km<100?1:0)}</b><small>km in 30 dagen</small></div><div><b>${nf(Y.km,Y.km<100?1:0)}</b><small>km dit jaar</small></div><div><b>${nf(T.km,T.km<100?1:0)}</b><small>km totaal</small></div><div><b>${nf(Math.round(M.up),0)}</b><small>hm in 30 dagen</small></div><div><b>${nf(Math.round(Y.up),0)}</b><small>hm dit jaar</small></div><div><b>${T.n}</b><small>${T.n===1?"run":"runs"}</small></div></div>
    <h2 class="hd">Badges</h2><div class="badges">${BAD.map(([i,t,on])=>`<div class="bdg${on?"":" off"}" data-go="toast:${on?"Behaald: ":"Nog te behalen: "}${t}"><i>${i}</i>${t}</div>`).join("")}</div>
    <h2 class="hd" id="rnacts">Activiteiten</h2>
@@ -4193,17 +4246,22 @@ function runnerSheet(id){if(!sbUser||!sbData)return;const x=(sbData.profiles||[]
    sh.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{sh.remove();location.hash="route-"+b.dataset.rt});
    sh.querySelectorAll("[data-fl]").forEach(b=>b.onclick=()=>{sh.remove();folSheet(b.dataset.fl,id)});
    sh.querySelector("[data-ra]").onclick=()=>sh.querySelector("#rnacts").scrollIntoView({behavior:"smooth"});
-   const fb=sh.querySelector("#rnf");fb.onclick=async()=>{fb.disabled=true;const on=fol();const r=on?await sb.from("follows").delete().eq("follower",me2).eq("followee",id):await sb.from("follows").insert({follower:me2,followee:id});if(r.error)toast("Volgen lukte niet");await sbRefresh();draw();try{renderRunners()}catch{}}};
+   const fb=sh.querySelector("#rnf");fb.onclick=async()=>{fb.disabled=true;await folTap(id);draw();try{renderRunners()}catch{}}};
   // naar rechts vegen = terug
   let sx=null,sy=0;sh.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});sh.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=Math.abs(e.changedTouches[0].clientY-sy);if(dx>80&&dy<60)pageOut(sh);sx=null},{passive:true});
   draw()}
 function folSheet(kind,id){if(!sbUser||!sbData)return;id=id||sbUser.id;const P=Object.fromEntries((sbData.profiles||[]).map(x=>[x.id,x]));
+  const own=kind==="in"&&id===sbUser.id,rq=own?reqIn():[];
   const ids=kind==="in"?sbData.follows.filter(f=>f.followee===id).map(f=>f.follower):sbData.follows.filter(f=>f.follower===id).map(f=>f.followee);
   const sh=document.createElement("div");sh.className="sheet on";sh.id="flsheet";document.body.appendChild(sh);
   sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px;max-height:88vh;overflow:auto"><div class="row"><h2 style="margin:0">${kind==="in"?"Volgers":"Volgend"}</h2><button class="pill" data-x>Sluiten</button></div>
-   ${ids.length?ids.map(u=>{const x=P[u]||{id:u};return`<button class="rn" data-u="${esc(u)}" style="width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:6px 0">${avHtml(x,x.name||"L","av")}<span class="tx"><b>${esc(x.name||"Loper")}</b><small>${esc(x.region||"")}</small></span><span aria-hidden="true">›</span></button>`}).join(""):`<p class="sample" style="margin:0">${kind==="in"?(id===sbUser.id?"Nog niemand volgt je. Deel je routes, dan vinden lopers je sneller.":"Nog geen volgers."):(id===sbUser.id?"Je volgt nog niemand. Tik op Volg bij een loper in Lopers op Sente.":"Volgt nog niemand.")}</p>`}</div>`;
+   ${rq.length?`<h3 class="seth" style="margin:0">Willen je volgen</h3>${rq.map(u=>{const x=P[u]||{id:u};return`<div class="rn" style="padding:10px;flex-wrap:wrap;gap:10px"><button data-u="${esc(u)}" style="display:flex;gap:10px;align-items:center;flex:1 1 100%;min-width:0;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:0">${avHtml(x,x.name||"L","av")}<span class="tx"><b translate="no">${esc(x.name||"Loper")}</b></span></button><button class="fb" style="flex:1" data-ja="${esc(u)}">Goedkeuren</button><button class="fb ghost" style="flex:1" data-nee="${esc(u)}">Weiger</button></div>`}).join("")}`:""}
+   ${ids.length?ids.map(u=>{const x=P[u]||{id:u};if(own)return`<div class="rn" style="padding:10px"><button data-u="${esc(u)}" style="display:flex;gap:10px;align-items:center;flex:1;min-width:0;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:0">${avHtml(x,x.name||"L","av")}<span class="tx"><b translate="no">${esc(x.name||"Loper")}</b><small>${esc(x.region||"")}</small></span></button><button class="fb ghost" data-uit="${esc(u)}">Verwijder</button></div>`;return`<button class="rn" data-u="${esc(u)}" style="width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:6px 0">${avHtml(x,x.name||"L","av")}<span class="tx"><b>${esc(x.name||"Loper")}</b><small>${esc(x.region||"")}</small></span><span aria-hidden="true">›</span></button>`}).join(""):`<p class="sample" style="margin:0">${kind==="in"?(id===sbUser.id?"Nog niemand volgt je. Deel je routes, dan vinden lopers je sneller.":"Nog geen volgers."):(id===sbUser.id?"Je volgt nog niemand. Tik op Volg bij een loper in Lopers op Sente.":"Volgt nog niemand.")}</p>`}</div>`;
   sh.querySelector("[data-x]").onclick=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)sh.remove()};
-  sh.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{sh.remove();runnerSheet(b.dataset.u)})}
+  sh.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{sh.remove();runnerSheet(b.dataset.u)});
+  if(own)sh.querySelectorAll("[data-ja],[data-nee],[data-uit]").forEach(b=>b.onclick=async()=>{const{ja,nee,uit}=b.dataset;if(uit&&!confirm(tr2("Deze volger verwijderen? Die ziet je runs dan niet meer.")))return;b.disabled=true;let r;
+    try{r=ja?await sb.rpc("follow_accept",{u:ja}):nee?await sb.from("follow_requests").delete().eq("follower",nee).eq("followee",sbUser.id):await sb.from("follows").delete().eq("follower",uit).eq("followee",sbUser.id)}catch(e){r={error:e}}
+    await sbRefresh();/* pas "gelukt" zeggen als het echt zo is */const u=ja||nee||uit,nog=(uit?sbData.follows.some(f=>f.follower===u&&f.followee===sbUser.id):reqIn().includes(u));toast(r.error||nog?"Dat lukte niet. Probeer het zo opnieuw.":ja?"Goedgekeurd":nee?"Geweigerd":"Volger verwijderd");sh.remove();if(location.hash==="#lopers")renderRunners();folSheet("in")})}
 const avHtml=(p,nm,cls,me)=>{const u=avOf(p,me);return u?`<span class="${cls} avph"><img src="${esc(u)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()"><b>${esc(initials(nm))}</b></span>`:`<span class="${cls}">${esc(initials(nm))}</span>`};
 // Profielfoto zelf schikken: slepen en knijpen in een cirkel (zoals Instagram/WhatsApp)
 async function cropAv(file){const img=await createImageBitmap(file).catch(()=>null);if(!img){toast("Deze foto kan ik niet openen");return null}
@@ -4259,7 +4317,7 @@ let isOwner=false,allReports=[],db=null,usr=null,me=null,runners={},follows={},m
 const ranIt=id=>!!myRunner?.ran?.some(x=>x.r===id);
 function setFav(id,on){
   favs=on?[...new Set([...favs,id])]:favs.filter(x=>x!==id);store.set("favs",favs);carKey="";
-  if(sbUser){(on?sb.from("saved_routes").upsert({user_id:sbUser.id,route_id:id}):sb.from("saved_routes").delete().eq("user_id",sbUser.id).eq("route_id",id)).then(r=>r.error&&toast("Bewaren in je account lukte niet, wel op dit toestel"));return}
+  if(SB_ON&&recOwn()){const d={user_id:recOwn(),route_id:id};UIT.now([on?{id:"fav:"+id,t:"saved_routes",o:"upsert",d}:{id:"fav:"+id,t:"saved_routes",o:"delete",m:d}]);return}
   if(db&&me){const ref=db.doc(`data/users/${me}/${id}`);(on?ref.set({at:Date.now()}):ref.delete()).catch(()=>toast("Bewaren in je account lukte niet, wel op dit toestel"))}
 }
 async function saveRunner(patch){
@@ -4327,7 +4385,7 @@ if(SB_ON)sbInit().then(()=>sb.auth.getSession()).then(({data})=>{sbUser=data.ses
   },()=>{});
 })();
 $("rep").onsubmit=async e=>{e.preventDefault();const it={r:$("sheet").dataset.id,t:$("rept").value,m:$("repm").value.slice(0,1000),at:new Date().toISOString(),done:false};reports.push(it);store.set("reports",reports);$("sheet").classList.remove("on");$("repm").value="";
-  if(sbUser){const r=await sb.from("reports").insert({user_id:sbUser.id,route_id:it.r,body:(it.t+": "+(it.m||"")).slice(0,2000)});if(!r.error){toast("Bedankt! Je melding is doorgestuurd.");return}}
+  if(SB_ON&&recOwn()){const y=await UIT.now([{id:uitId("m"),t:"reports",o:"insert",d:{user_id:recOwn(),route_id:it.r,body:(it.t+": "+(it.m||"")).slice(0,2000)},ok:"Je melding is doorgestuurd."}]);toast(y?"Bedankt! Je melding is doorgestuurd.":"Geen bereik. Je melding vertrekt vanzelf zodra er internet is.");return}
   if(db&&me){try{const s=await db.doc("reports/"+me).get();const cur=s.exists?(s.data().items||[]):[];await db.doc("reports/"+me).set({items:[...cur,it].slice(-50)});toast("Bedankt! Je melding is doorgestuurd.");if(isOwner)loadReports();return}catch{}}
   toast("Melding bewaard op dit toestel. Doorsturen lukt alleen als je aangemeld bent.")};
 $("repc").onclick=()=>$("sheet").classList.remove("on");
@@ -4670,7 +4728,7 @@ function route0(){
   const h=location.hash.slice(1);
   if(/access_token=|error_description=/.test(h)){try{sessionStorage.setItem("sb.fromlink","1")}catch{}const go=()=>{history.replaceState(null,"",location.pathname+"#lopers");route()};SB_ON?sbInit().then(()=>sb.auth.getSession()).then(({data})=>{sbUser=data.session?.user||sbUser;if(sbUser)sbAfterLogin()}).catch(()=>{}).finally(()=>setTimeout(go,100)):setTimeout(go,1500);return}
   if(!h.startsWith("nav-"))stopNav();
-  if(!/^opnemen(-|$)/.test(h))recIdleOff();
+  if(!/^opnemen(-|$)/.test(h)){recIdleOff();/* gestopt en bewaard, maar het overzicht werd niet met Sluiten verlaten: die opname mag een volgende navigatie niet beletten om op te nemen */if(rec&&rec.done){recGpsOff();rec=null;if(rmap){const m=rmap;rmap=null;safeRemove(m)}recBtn()}}
   if(h==="plannen"){show("plan");planOpen();if(plan.mode==="disc"&&!disc.start)setTimeout(()=>{if(plan.mode==="disc"&&!disc.start){gpsQuiet=Date.now();discMe()}},300);return}
   /* nooit twee opnames tegelijk: navigeren neemt zelf ook op */if(h.startsWith("nav-")&&rec&&rec.state!=="idle"&&!rec.done){location.replace("#opnemen");setTimeout(()=>toast("Stop eerst je opname, dan kan je navigeren."),350);return}
   if(h==="opnemen"||h.startsWith("opnemen-")){show("rec");recOpen(h.slice(8)||null);return}

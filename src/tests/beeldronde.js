@@ -2,7 +2,7 @@
 // offline routes, volgers, lange namen, korte opnames), zodat iemand het echt kan bekijken. Zoekt ook zelf naar NaN/undefined,
 // te kleine of afgekapte tekst en elementen buiten beeld.
 // Gebruik: python3 src/build.py --test && (python3 -m http.server 8777 &) && node src/tests/beeldronde.js
-//   W=375,393,430  L=nl,fr,en,de  ONLY=profiel,route  OUT=/tmp/shots  SCALE=1  FULL=1 (hele pagina)
+//   W=375,393,430  L=nl,fr,en,de  ONLY=profiel,route  OUT=/tmp/shots  SCALE=1  FULL=1 (hele pagina) H=390 (eigen hoogte, bv. liggend: W=844 H=390)  TZ=1.3 (grote letters)
 // Nodig: playwright. Kaarttegels (openfreemap, AWS Terrain) en lettertypes komen van het net, alle andere diensten zijn nagebootst.
 const {chromium}=require(process.env.PW||'playwright'),fs=require('fs'),path=require('path');
 const ROOT=path.join(__dirname,'../..'),BASE=process.argv[2]||'http://localhost:8777/test.html?remote=1',OUT=process.env.OUT||'/tmp/shots';
@@ -106,7 +106,7 @@ const SCAN=()=>{const out=[],top=[...document.querySelectorAll('.sheet.on')].pop
   return[...new Set(out)]};
 (async()=>{fs.mkdirSync(OUT,{recursive:true});const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const jobs=[];
  for(const L of LS)for(const W of WS)for(const s of SCR)if(!ONLY.length||ONLY.some(o=>o.endsWith('*')?s[0].startsWith(o.slice(0,-1)):s[0]===o))jobs.push([L,W,s]);const rep=[];
- const run=async([L,W,[name,data,open,o={}]])=>{const S={empty:o.empty,offline:0},H=W<390?667:W>420?932:852,sa=W<390?[20,0]:[59,34];
+ const run=async([L,W,[name,data,open,o={}]])=>{const S={empty:o.empty,offline:0},H=+process.env.H||(W<390?667:W>420?932:852),sa=W<390||process.env.H?[20,0]:[59,34];
   const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:+(process.env.SCALE||1.5),isMobile:true,hasTouch:true,locale:({nl:'nl-BE',fr:'fr-BE',en:'en-GB',de:'de-DE'})[L],timezoneId:'Europe/Brussels',geolocation:{latitude:(o.geo||[50.1836])[0],longitude:(o.geo||[0,5.5752])[1],accuracy:8},permissions:['geolocation'],serviceWorkers:'block'});
   await net(ctx,S);const st={...STORE[data],lang:data==='nieuw'?undefined:L},ses=data!=='nieuw'&&!o.out?SESSION:null;
   await ctx.addInitScript(([st,ses])=>{if(!localStorage.getItem('beeldronde')){for(const k in st)if(st[k]!==undefined)localStorage.setItem('trail.'+k,JSON.stringify(st[k]));if(ses)localStorage.setItem('sb-usewnqqhvswypxiotiih-auth-token',JSON.stringify(ses));localStorage.setItem('beeldronde','1')}},[st,ses]);
@@ -119,7 +119,10 @@ const SCAN=()=>{const out=[],top=[...document.querySelectorAll('.sheet.on')].pop
   await ctx.route(/test\.html/,async r=>{const x=await r.fetch();r.fulfill({response:x,body:(await x.text()).replace(/env\(safe-area-inset-top\)/g,sa[0]+'px').replace(/env\(safe-area-inset-bottom\)/g,sa[1]+'px')})});
   let res=[];try{await pg.goto(BASE,{waitUntil:'domcontentloaded'});await pg.waitForFunction(()=>document.getElementById('splash')?.classList.contains('gone'),null,{timeout:25000}).catch(()=>errs.push('opstartscherm bleef staan'));await w(data==='nieuw'?600:1200);
    if(o.off){S.offline=1;await ctx.setOffline(true);await w(400)}
-   await open(pg);await w(o.wait||1800);res=await pg.evaluate(SCAN);(TX[L]=TX[L]||{})[name]=await pg.evaluate(TEKST);if(L!=='nl')res=[...await pg.evaluate(RESTNL),...res.filter(x=>!/tikvlak|klein /.test(x))];
+   await open(pg);await w(o.wait||1800);
+   // TZ=1.3: grote letters nabootsen zoals Android ze oplegt (tekst groeit, vakken niet)
+   if(process.env.TZ){await pg.evaluate(z=>{const L=[];document.querySelectorAll('body *').forEach(e=>{if(e.matches('input,textarea,select,button')||[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))L.push([e,parseFloat(getComputedStyle(e).fontSize)])});L.forEach(([e,f])=>e.style.setProperty('font-size',(f*z).toFixed(1)+'px','important'))},+process.env.TZ);await w(500)}
+   res=await pg.evaluate(SCAN);(TX[L]=TX[L]||{})[name]=await pg.evaluate(TEKST);if(L!=='nl')res=[...await pg.evaluate(RESTNL),...res.filter(x=>!/tikvlak|klein /.test(x))];
    // helemaal onderaan: niets mag achter de vaste knop of de menubalk blijven zitten
    if(o.full){const v=await pg.evaluate(async()=>{const v=document.querySelector('.view.on')||document.body;const s=[v,document.scrollingElement];for(let i=0;i<3;i++){s.forEach(e=>e.scrollTop=1e6);await new Promise(r=>setTimeout(r,250))}
      const bars=[...document.querySelectorAll('.sticky,nav,.tabs,.nav')].filter(e=>getComputedStyle(e).position==='fixed'&&e.offsetHeight&&e.getBoundingClientRect().top>innerHeight/2),top=Math.min(...bars.map(e=>{const k=e.querySelector('.btn');return(k||e).getBoundingClientRect().top}));

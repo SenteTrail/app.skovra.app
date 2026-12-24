@@ -208,3 +208,8 @@ const recOwn=()=>|runs zonder bereik komen vanzelf een keer in het juiste accoun
 okRuns|eigen runs apart opgehaald, geen dubbele runs
 const vrAttr=|runs van andere lopers openen als je ze aantikt
 async function vers(){|runs van wie je volgt blijven vers zonder herstart
+const UIT={busy:null|veilig terug, meldingen en checks zonder bereik worden later echt verstuurd
+const folSt=id=>|volgers eerst goedkeuren: Volg, Aangevraagd, Volgend
+$("sfask")|schakelaar Volgers eerst goedkeuren bij Privacy
+await 0;/* eerst los|postvak uit blijft werken nadat het een keer leeg was (veilig terug, meldingen)
+function safeAsk()|Veilig onderweg: vragen of je terug bent, nooit zelf "veilig" melden

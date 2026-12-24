@@ -100,7 +100,9 @@ async function sos(admin: any, req: Request, body: any) {
   }
   if (has && row.trip_id) await admin.from("safety_trips").update({ last_lat: lat, last_lon: lon, last_seen: seen }).eq("id", row.trip_id);
   const tok = row.trip_id ? await tripTok(row.trip_id) : null;
-  const text = [T(t[row.kind as "knop" | "val"]), has ? t.place(`https://maps.google.com/?q=${lat!.toFixed(5)},${lon!.toFixed(5)}`) + (acc ? ` (±${Math.round(acc)} m)` : "") : t.noplace, tok ? t.live(`${APP}#volg-${tok}`) : "", t.call].filter(Boolean).join("\n");
+  // een oude plek nooit als "hier is hij nu" doorgeven
+  const min = seenN ? Math.round((Date.now() - seenN) / 6e4) : 0, ago = min < 5 ? "" : ({ nl: ` (${min} minuten geleden)`, fr: ` (il y a ${min} minutes)`, de: ` (vor ${min} Minuten)` } as Record<string, string>)[body.lang] || ` (${min} minutes ago)`;
+  const text = [T(t[row.kind as "knop" | "val"]), has ? t.place(`https://maps.google.com/?q=${lat!.toFixed(5)},${lon!.toFixed(5)}`) + (acc ? ` (±${Math.round(acc)} m)` : "") + ago : t.noplace, tok ? t.live(`${APP}#volg-${tok}`) : "", t.call].filter(Boolean).join("\n");
   const n = await tell(cs || [], T(t.subj), text);
   await admin.from("sos_alerts").update({ ...(has ? { lat, lon, acc, seen_at: seen } : {}), emails: row.emails + n.email, sms: row.sms + n.sms }).eq("id", row.id);
   if (!n.email && !n.sms && row.emails + row.sms === 0) return J({ error: "niemand bereikt" }, 502);
@@ -120,7 +122,8 @@ Deno.serve(async (req) => {
     if (typeof body.token !== "string" || body.token.length < 20) return J({ error: "Ongeldige link" }, 400);
     const { data: t } = await admin.from("safety_trips").select("id,runner_name,route_id,route_name,started_at,expected_back,last_lat,last_lon,last_seen,status").eq("token", body.token).maybeSingle();
     if (!t) return J({ error: "Deze link bestaat niet (meer)." }, 404);
-    const old = Date.parse(t.started_at) < Date.now() - 2 * 864e5;
+    // nog niet terug gemeld: de laatste plek blijft een week zichtbaar, die kan dan net nodig zijn
+    const old = Math.max(Date.parse(t.started_at), t.status === "veilig" ? 0 : Date.parse(t.expected_back)) < Date.now() - (t.status === "veilig" ? 2 : 7) * 864e5;
     if (old) return J({ error: "Deze tocht is afgelopen." }, 410);
     const { data: a } = await admin.from("sos_alerts").select("kind,created_at,ended_at").eq("trip_id", t.id).order("created_at", { ascending: false }).limit(1).maybeSingle();
     delete (t as Record<string, unknown>).id;
