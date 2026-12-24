@@ -216,3 +216,6 @@ function safeAsk()|Veilig onderweg: vragen of je terug bent, nooit zelf "veilig"
 function trkKeep(P|GPX en publieke routes houden hun bochten (vroeger 120 punten)
 !SUGNET["sug-ids.json"]|offline bewaarde route verdwijnt niet als je een overlappende streek bekijkt
 async function offRuim(|offline route of gebied wissen maakt echt plaats
+async function setAvatar(|profielfoto wordt echt in je profiel bewaard
+signOut({scope:"local"})|afmelden werkt ook zonder bereik
+function fotoWeg(|gewiste foto's en runs verdwijnen ook van de server

@@ -620,6 +620,7 @@ Object.assign(window.I18N,{
 "Let op, dat is niet vandaag:":["Attention, ce n'est pas aujourd'hui :", "Note, that is not today:", "Achtung, das ist nicht heute:"],"Nog niemand heeft je link. Tik op Link opnieuw delen.":["Personne n'a encore ton lien. Touche Repartager le lien.", "Nobody has your link yet. Tap Share link again.", "Noch niemand hat deinen Link. Tippe auf Link erneut teilen."],"Ben je veilig terug?":["Es-tu bien rentré ?", "Are you back safely?", "Bist du sicher zurück?"],"Veilig onderweg staat nog aan.":["« En sécurité » est encore activé.", "Safe on the trail is still on.", "Sicher unterwegs ist noch an."],"Verwacht terug:":["Retour prévu :", "Expected back:", "Zurück erwartet:"],"Nog onderweg, een uur later terug":["Encore en route, retour une heure plus tard", "Still out, back an hour later", "Noch unterwegs, eine Stunde später zurück"],"Een uur later terug":["Retour une heure plus tard", "Back an hour later", "Eine Stunde später zurück"],"Een uur later terug: je contacten zien de nieuwe tijd.":["Retour une heure plus tard : tes contacts voient la nouvelle heure.", "Back an hour later: your contacts see the new time.", "Eine Stunde später: deine Kontakte sehen die neue Zeit."],"Nog geen bereik. Je contacten zien de nieuwe tijd pas als er weer bereik is.":["Pas de réseau. Tes contacts verront la nouvelle heure dès que tu auras du réseau.", "No signal yet. Your contacts only see the new time once you have signal.", "Noch kein Netz. Deine Kontakte sehen die neue Zeit erst, wenn du wieder Netz hast."],"Je bent later dan afgesproken. Meld je veilig, of kies een uur later.":["Tu es plus tard que prévu. Signale que tu vas bien, ou choisis une heure plus tard.", "You are later than agreed. Report back safely, or choose an hour later.", "Du bist später als vereinbart. Melde dich sicher zurück oder wähle eine Stunde später."],"Er is nog geen gps-spoor. Deze opname weggooien?":["Il n'y a pas encore de trace GPS. Supprimer cet enregistrement ?", "There is no GPS track yet. Discard this recording?", "Es gibt noch keine GPS-Spur. Diese Aufzeichnung verwerfen?"],"Vertrokken:":["Départ :","Left:","Gestartet:"],"Laatst bekende plek:":["Dernière position connue :","Last known position:","Letzter bekannter Ort:"],
 "Nog geen plek ontvangen.":["Aucune position reçue pour l'instant.", "No position received yet.", "Noch keine Position erhalten."],
 "De hoogte van deze route is nog niet bekend. Probeer zo opnieuw.":["Le dénivelé de ce parcours n'est pas encore connu. Réessaie bientôt.", "The elevation of this route is not known yet. Try again in a moment.", "Die Höhenmeter dieser Route sind noch nicht bekannt. Versuche es gleich noch einmal."],"# km gevonden. De hoogte staat niet in het bestand en volgt zodra er internet is.":["# km trouvés. Le dénivelé n'est pas dans le fichier et suivra dès qu'il y a internet.", "# km found. The file has no elevation; it follows once there is internet.", "# km gefunden. Die Höhe fehlt in der Datei und folgt, sobald es Internet gibt."],
+"Deze link is verlopen of al gebruikt. Vraag een nieuwe via Wachtwoord vergeten, of log in.":["Ce lien a expiré ou a déjà servi. Demandes-en un nouveau via Mot de passe oublié, ou connecte-toi.","This link has expired or was already used. Request a new one via Forgot password, or log in.","Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere über Passwort vergessen einen neuen an oder melde dich an."],
 "＋ regio":["＋ région","＋ region","＋ Region"],
 "Je route komt al terug bij je start":["Ton parcours revient déjà au départ","Your route already returns to your start","Deine Route führt schon zum Start zurück"],
 "Tik op de kaart om je lus daarlangs te leiden":["Touche la carte pour y faire passer ta boucle","Tap the map to route your loop through that point","Tippe auf die Karte, um deine Runde dort entlangzuführen"],
@@ -2847,7 +2848,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="181";
+const APPV="182";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -3556,7 +3557,7 @@ function seasonShow(r,d){const el=$("season");if(!el)return;const S=seasonTips(r
 // ---------- veilig onderweg: noodcontacten ----------
 let ecCache=null;
 // zonder bereik: de laatst gekende lijst uit je account, plus wat enkel op dit toestel staat
-function ecKnown(){const l=store.get("ec.local",[]),c=store.get("ec.cache",null),a=!sbUser?[]:ecCache||(c&&c.u===sbUser.id?c.L:[]);return[...a,...l]}
+function ecKnown(){const l=store.get("ec.local",[]).filter(c=>!c.u||!sbUser||c.u===sbUser.id),c=store.get("ec.cache",null),a=!sbUser?[]:ecCache||(c&&c.u===sbUser.id?c.L:[]);return[...a,...l]}
 // contact toegevoegd zonder bereik: later alsnog in je account, want alleen dan kan de server hem verwittigen
 let ecBusy=0;async function ecPush(){if(ecBusy)return;ecBusy=1;const uid=sbUser.id,k=c=>[c.name,c.phone||"",c.email||""].join("|");try{for(const c of store.get("ec.local",[]).filter(c=>c.u===uid)){
     if(!(ecCache||[]).some(d=>k(d)===k(c))){const{id,u,...o}=c,{data,error}=await sb.from("emergency_contacts").insert({...o,user_id:uid}).select("*").single();if(error)break;ecCache=[...(ecCache||[]),data]}
@@ -3574,11 +3575,11 @@ async function ecSheet(){const sh=document.createElement("div");sh.className="sh
     sh.querySelector("#ecc").onclick=close;
     if(ed){$("ecn").value=ed.name||"";$("ecp").value=ed.phone||"";$("ece").value=ed.email||""}
     sh.querySelectorAll("[data-ece]").forEach(b=>b.onclick=async e=>{if(e.target.closest("[data-ecd]"))return;ed=L.find(c=>String(c.id)===b.dataset.ece)||null;draw();const f=$("ece");if(f){f.scrollIntoView({block:"center"});f.focus()}});
-    sh.querySelectorAll("[data-ecd]").forEach(b=>b.onclick=async()=>{if(ed&&String(ed.id)===b.dataset.ecd)ed=null;await del(b.dataset.ecd);await ecLoad();draw()});
+    sh.querySelectorAll("[data-ecd]").forEach(b=>b.onclick=async()=>{if(ed&&String(ed.id)===b.dataset.ecd)ed=null;b.disabled=true;if(!await del(b.dataset.ecd)){b.disabled=false;/* anders denk je dat die geen link of alarm meer krijgt */toast("Wissen lukte niet. Probeer opnieuw.");return}await ecLoad();draw()});
     sh.querySelector("form").onsubmit=async e=>{e.preventDefault();const c={name:$("ecn").value.trim(),phone:$("ecp").value.trim()||null,email:$("ece").value.trim()||null};if(!c.name||!(c.phone||c.email)){toast("Vul een naam en een gsm of e-mail in");return}
       if(c.phone&&!/^\s*(\+|00)/.test(c.phone)){toast("Begin het nummer met de landcode, bv. +32. Dan werkt het ook in het buitenland.");return}
-      let loc=0;if(sbUser){const {error}=await sb.from("emergency_contacts").insert({...c,user_id:sbUser.id});if(error&&ed){toast("Aanpassen lukte niet. Probeer opnieuw met internet.");return}if(error){store.set("ec.local",[...store.get("ec.local",[]),{...c,id:"l"+Date.now(),u:sbUser.id}]);loc=1}}else store.set("ec.local",[...store.get("ec.local",[]),{...c,id:"l"+Date.now()}]);
-      const o=ed;ed=null;if(o)await del(String(o.id));toast(loc?"Bewaard op dit toestel. Komt in je account zodra er internet is.":o?"Noodcontact aangepast":"Noodcontact toegevoegd");draw();await ecLoad();if(sh.isConnected&&!ed&&![...sh.querySelectorAll("input")].some(x=>x.value||x===document.activeElement))draw()}};
+      let loc=0;const opS=ed&&sbUser&&!String(ed.id).startsWith("l");if(sbUser){const T=sb.from("emergency_contacts"),{error}=await(opS?T.update(c).eq("id",+ed.id):T.insert({...c,user_id:sbUser.id}));if(error&&ed){toast("Aanpassen lukte niet. Probeer opnieuw met internet.");return}if(error){store.set("ec.local",[...store.get("ec.local",[]),{...c,id:"l"+Date.now(),u:sbUser.id}]);loc=1}}else store.set("ec.local",[...store.get("ec.local",[]),{...c,id:"l"+Date.now()}]);
+      const o=ed;ed=null;if(o&&!opS)await del(String(o.id));toast(loc?"Bewaard op dit toestel. Komt in je account zodra er internet is.":o?"Noodcontact aangepast":"Noodcontact toegevoegd");draw();await ecLoad();if(sh.isConnected&&!ed&&![...sh.querySelectorAll("input")].some(x=>x.value||x===document.activeElement))draw()}};
   // eerst wat we al weten (ook zonder internet), daarna de lijst van de server, zonder iets te wissen dat je al typte
   draw();const was=JSON.stringify([ecKnown(),sosCap]);await Promise.all([ecLoad(),sosCaps()]);
   if(sh.isConnected&&!ed&&JSON.stringify([ecKnown(),sosCap])!==was&&![...sh.querySelectorAll("input")].some(x=>x.value||x===document.activeElement))draw()}
@@ -3644,8 +3645,9 @@ async function supExport(){if(!sbUser){toast("Log eerst in om je gegevens te dow
   try{const j=await supCall({action:"export"});if(!j.ok)throw 0;const{data:vol}=await sb.from("run_tracks_full").select("run_id,track");const f=new File([JSON.stringify({...j.data,runs_volledig_spoor:vol||[],loopprofiel:store.get("pace",{}),runs_voor_tempo:[...store.get("pace.runs",[]),...store.get("pace.flat",[])],runs_op_dit_toestel:ACTS},null,2)],BESTAND+"-mijn-gegevens.json",{type:"application/json"});
     const u=await sendFile(f,f.name,"application/json");if(u==="fail")throw 0;if(u!=="cancel")toast("Je gegevens staan klaar")}
   catch{toast("Downloaden lukte niet. Probeer opnieuw.")}}
-function wisLokaal(){const weg=/^trail\.(sente\.recs|sente\.strava|rec\.|favs$|mine$|plan\.draft|nav\.cur|sb\.|prof\.|ec\.|safe\.|reviews$|reports$|pace|health\.|hr\.|ev\.|sup\.|blk$|chk\.|lv$|comm$|strava\.|sos\.q|uit$|swh\.|promo\.|trial\.)/;recs._a=[];recs._x=null;Object.keys(localStorage).forEach(k=>{if(weg.test(k)&&!/^trail\.(ev\.off)$/.test(k))localStorage.removeItem(k)})}
+function wisLokaal(){const weg=/^trail\.(sente\.recs|sente\.strava|rec\.|favs(\.|$)|mine$|plan\.draft|nav\.cur|sb\.|prof\.|ec\.|safe\.|reviews$|reports$|pace|health\.|hr\.|ev\.|sup\.|blk$|chk\.|lv$|comm$|strava\.|sos\.q|uit$|swh\.|promo\.|trial\.)/;recs._a=[];recs._x=null;Object.keys(localStorage).forEach(k=>{if(weg.test(k)&&!/^trail\.(ev\.off)$/.test(k))localStorage.removeItem(k)})}
 function supDelete(){if(!sbUser){needAcc("Log eerst in om je account te verwijderen");return}
+  if(safe){/* je contacten volgen je nog: eerst veilig terug melden */safeAsk();return}
   const sh=document.createElement("div");sh.className="sheet on";document.body.appendChild(sh);const close=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)close()};
   sh.innerHTML=`<div class="rsum"><div class="row"><h2 style="margin:0">Account verwijderen</h2><button class="pill" id="sdx">Annuleer</button></div>
     <p style="margin:0">Dit wist <b>definitief</b> je account, runs, routes, foto's, reviews, volgers, noodcontacten en je Strava-koppeling. Dit kan je niet ongedaan maken.</p>
@@ -3654,7 +3656,7 @@ function supDelete(){if(!sbUser){needAcc("Log eerst in om je account te verwijde
     <button type="button" class="btn" id="sdgo" style="background:#e5484d;color:#fff">Ja, verwijder alles definitief</button></div>`;
   sh.querySelector("#sdx").onclick=close;sh.querySelector("#sdexp").onclick=()=>supExport();
   sh.querySelector("#sdgo").onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent="Bezig met wissen…";
-    try{const j=await supCall({action:"delete_account",confirm:"VERWIJDER"});if(!j.ok)throw 0;try{await sb.auth.signOut()}catch{}
+    try{const j=await supCall({action:"delete_account",confirm:"VERWIJDER"});if(!j.ok)throw 0;await sbUit();
       ["sup.conv","strava.linked","strava.photo"].forEach(k=>store.set(k,null));/* ook wat op het toestel staat: opnames, eigen routes, bewaarde lijst, profiel, noodcontacten. Kaarten en instellingen blijven */wisLokaal();store.set("pace",{});store.set("pace.runs",[]);store.set("pace.flat",[]);store.set("health.on",0);store.set("pace.ask",{});["hr.ok","hr.max"].forEach(k=>store.set(k,0));ADB.wipe().catch(()=>{});close();document.querySelectorAll(".sheet.sup").forEach(s=>s.remove());
       toast("Je account en al je gegevens zijn gewist. Bedankt dat je Skovra probeerde.");setTimeout(()=>{wisLokaal();location.reload()},4000)}
     catch{b.disabled=false;b.textContent="Ja, verwijder alles definitief";toast("Wissen lukte niet. Probeer opnieuw.")}}}
@@ -4267,7 +4269,9 @@ function photoView(x,i){const P=x.photos;const o=document.createElement("div");o
   requestAnimationFrame(()=>{sc.scrollLeft=i*sc.clientWidth;info()});sc.onscroll=()=>{const c=Math.round(sc.scrollLeft/sc.clientWidth);if(c!==cur){cur=c;info();sc.querySelectorAll("video").forEach(v=>v.pause())}};
   o.querySelector("#phx").onclick=()=>o.remove();
   o.querySelector("#phdel").onclick=async()=>{const p=P[cur];P.splice(cur,1);recs.put(x);o.remove();recPhotosUI(x);photoCloud(x);
-    if(p&&p.u&&sbUser){const path=p.u.split("/object/public/photos/")[1];if(path)sb.storage.from("photos").remove([decodeURIComponent(path)]).catch(()=>{})}}}
+    if(p)fotoWeg([p])}}
+// foto's en video's van een run ook van de server wissen, niet enkel uit de lijst
+function fotoWeg(P){if(!sbUser)return;const f=P.map(p=>String(p.u||"").split("/object/public/photos/")[1]).filter(Boolean).map(decodeURIComponent);if(f.length)sb.storage.from("photos").remove(f).catch(()=>{})}
 
 async function vidLoc(f){try{const chunks=[f.slice(0,524288),f.slice(Math.max(0,f.size-524288))];for(const c of chunks){const t=new TextDecoder("latin1").decode(await c.arrayBuffer());const i=t.indexOf("\u00a9xyz");const m=(i>=0?t.slice(i,i+80):t).match(/([+-]\d{1,2}\.\d{3,})([+-]\d{1,3}\.\d{3,})/);if(m&&i>=0)return{la:+(+m[1]).toFixed(6),lo:+(+m[2]).toFixed(6)}}}catch{}return{}}
 function vidThumb(f){return new Promise(ok=>{const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="metadata";v.src=URL.createObjectURL(f);
@@ -4587,7 +4591,7 @@ async function stravaCallback(){const R0=STRAVA_RET;if(!R0)return;if(R0.app)stra
     if(error||data?.error){toast("Koppelen met Strava lukte niet: "+(data?.error||await errMsg(error)));return}
     store.set("strava.linked",1);if(data.photo)store.set("strava.photo",data.photo);
     if(!sbUser){stravaDone(data);return}
-    toast("Gekoppeld met Strava");if(store.get("sente.stravaAvatar",0)){store.set("sente.stravaAvatar",0);if(data.photo){await setAvatar(data.photo);toast("Strava-foto overgenomen")}else toast("Je hebt nog geen foto op Strava")}
+    toast("Gekoppeld met Strava");if(store.get("sente.stravaAvatar",0)){store.set("sente.stravaAvatar",0);if(data.photo){if(await setAvatar(data.photo))toast("Strava-foto overgenomen")}else toast("Je hebt nog geen foto op Strava")}
     stravaResume()}catch(e){toast("Koppelen met Strava lukte niet: "+(e?.message||e))}}
 // Geopend vanuit de store-app: dit venster kent je login niet. Dus een vol scherm met enkel de uitkomst, geen inlogscherm erachter
 function stravaDone(d){$("svol")?.remove();const o=document.createElement("div");if(d.app)o.id="svol";else o.className="sheet on";
@@ -4626,11 +4630,11 @@ $("rnewb").onclick=()=>$("rshare").click();
 $("rshare").onclick=()=>{const x=recs.get($("rsheet").dataset.id)||RSX;if(x&&x.pts&&x.pts.length>1)openShareD(shareRec(x));else toast("Deze opname heeft nog geen spoor")};
 const hasTrk=x=>!!x&&!!x.pts&&x.pts.length>1&&x.dist>=50;
 $("rgpx").onclick=()=>{const x=recs.get($("rsheet").dataset.id)||RSX;if(!x)return;if(!hasTrk(x)){toast("Deze run heeft geen gps-spoor om te bewaren.");return}saveFile(new Blob([gpxOf(x)],{type:"application/gpx+xml"}),fileNm(x.name,BESTAND)+".gpx","application/gpx+xml")};
-$("rdel").onclick=async()=>{const id=$("rsheet").dataset.id,x=recs.get(id);if(!confirm("Deze run definitief wissen?"))return;
+$("rdel").onclick=async()=>{const id=$("rsheet").dataset.id,x=recs.get(id),foto=(x||(sbData.myRuns||[]).find(y=>"c"+y.id===id)||{}).photos||[];if(!confirm("Deze run definitief wissen?"))return;
   try{if(!x&&/^c/.test(id)){const {error}=await sb.from("runs").delete().eq("id",id.slice(1));if(error)throw error;sbData.myRuns=sbData.myRuns.filter(y=>"c"+y.id!==id)}
     else if(x){if(x.cloud&&sbUser){const t=new Date(x.t0).toISOString(),{error}=await sb.from("runs").delete().eq("user_id",sbUser.id).eq("started_at",t);if(error)throw error;sbData.myRuns=sbData.myRuns.filter(y=>Date.parse(y.started_at||0)!==x.t0)}/* misschien toch online geraakt terwijl het antwoord wegviel */else if(x.tr&&sbUser)await sb.from("runs").delete().eq("user_id",sbUser.id).eq("started_at",new Date(x.t0).toISOString()).then(()=>{},()=>{});recs.del(id)}
     else{await ADB.del(id);ACTS=ACTS.filter(y=>y.id!==id)}}catch{toast("Wissen lukte niet. Probeer opnieuw.");return}
-  $("rsheet").classList.remove("on");rsSeq++;if(recLive())recEnd(false);toast("Run gewist");actsNew()};
+  if(foto.length)fotoWeg(foto);$("rsheet").classList.remove("on");rsSeq++;if(recLive())recEnd(false);toast("Run gewist");actsNew()};
 setTimeout(stravaCallback,0); // na alle let-declaraties (sbLoad e.a.)
 
 // ---------- routeplanner: tik punten, volgt paden via BRouter (publieke testserver; eigen server vóór lancering) ----------
@@ -5704,7 +5708,7 @@ if(NATIVE){document.documentElement.classList.add("native");
   // inloggen met Google/Facebook/Apple gebeurt in de systeembrowser (Google weigert ingebouwde webviews) en komt terug via com.skovra.app://auth
   CP.App?.addListener("appUrlOpen",async e=>{const u=String(e.url||"");if(!u.startsWith(AUTH_CB))return;try{await CP.Browser?.close()}catch{}if(/[?&]strava=1/.test(u)){stravaCheck(1);return}
     const h=new URLSearchParams(u.split("#")[1]||u.split("?")[1]||""),at=h.get("access_token"),rt=h.get("refresh_token");
-    if(at&&rt){try{await sbInit();const {error}=await sb.auth.setSession({access_token:at,refresh_token:rt});if(error)throw error;location.hash="lopers"}catch{toast("Inloggen lukte niet. Probeer opnieuw.")}}else if(h.get("error_description"))toast(h.get("error_description"))});
+    if(at&&rt){try{await sbInit();const {error}=await sb.auth.setSession({access_token:at,refresh_token:rt});if(error)throw error;location.hash="lopers"}catch{toast("Inloggen lukte niet. Probeer opnieuw.")}}else if(h.get("error_description"))toast("Inloggen lukte niet. Probeer opnieuw.")});
   const brDicht=()=>{if(Date.now()-store.get("sente.stravaTry",0)<15*6e4)setTimeout(()=>stravaCheck(1),400)};CP.Browser?.addListener?.("browserFinished",brDicht);if(location.hostname==="localhost")window.__brDicht=brDicht;
   // Android-terugknop: eerst het bovenste scherm sluiten, dan terug, en op de kaart de app naar achter
   CP.App?.addListener("backButton",()=>{const s=[...document.querySelectorAll(".sheet.on")].pop();if(s){s.dispatchEvent(new MouseEvent("click",{bubbles:true}));if(s.classList.contains("on")&&s.isConnected)closeSheet(s);return}
@@ -5721,6 +5725,8 @@ let sbRecovery=/type=recovery/.test(location.hash),sb=null,sbUser=null,sbProf=nu
 function sbInit(){if(sbLoad)return sbLoad;sbLoad=new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="sb.js";sc.onload=()=>{
     sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit"}});
     sb.auth.onAuthStateChange((ev,ses)=>{const u=ses?.user||null;const changed=(u?.id||null)!==(sbUser?.id||null);sbUser=u;if(changed)sbAfterLogin()});ok(sb)};sc.onerror=no;document.head.appendChild(sc)});return sbLoad}
+// Afmelden op dit toestel. "local" wist eerst de login op de telefoon: zonder bereik bleef die anders staan en was je na heropenen weer aangemeld.
+const sbUit=()=>sb.auth.signOut({scope:"local"}).catch(()=>{});
 async function sbAfterLogin(){
   if(!sbUser){sbProf=null;if(location.hash==="#lopers")renderRunners();return}
   const uid=sbUser.id;store.set("sb.last",uid);
@@ -5735,9 +5741,9 @@ async function sbAfterLogin(){
   if(data)codeAfterLogin(); // pas als het profiel bestaat: wie via Google komt, maakt dat eerst af
   // bewaarde routes samenvoegen tussen toestel en account
   await UIT.send();const weg=new Set(UIT.get().filter(x=>x.u===uid&&x.t==="saved_routes"&&x.o==="delete").map(x=>x.m.route_id));/* zonder bereik weggehaald: niet opnieuw toevoegen */
-  const sv=await sb.from("saved_routes").select("route_id");const remote=(sv.data||[]).map(x=>x.route_id).filter(x=>!weg.has(x)),local=favs.filter(x=>!remote.includes(x));
+  const sv=await sb.from("saved_routes").select("route_id");const remote=(sv.data||[]).map(x=>x.route_id).filter(x=>!weg.has(x)),/* ander account op deze telefoon: de lijst van het vorige niet overnemen, enkel wat je zonder account bewaarde */vorig=store.get("favs.u",null),local=(vorig&&vorig!==uid?store.get("favs.los",[]):favs).filter(x=>!remote.includes(x));
   if(local.length)await sb.from("saved_routes").upsert(local.map(route_id=>({user_id:sbUser.id,route_id})));
-  favs=[...new Set([...remote,...local])];store.set("favs",favs);carKey="";renderList();favNeed();
+  favs=[...new Set([...remote,...local])];store.set("favs",favs);store.set("favs.u",uid);store.set("favs.los",[]);carKey="";renderList();favNeed();
   $("favsub").textContent="Routes die je wil lopen. Bewaard in je account, dus ook op je andere toestellen.";
   await sbRefresh();
   // gelopen routes van dit toestel meenemen
@@ -5904,7 +5910,7 @@ function profRender(el){
   }
   el.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{profTab=b.dataset.pt;profRender(el)});stravaRij();profRand(el);
   $("pedit").onclick=()=>profEdit(pr);$("pwup")?.addEventListener("click",watchImportSheet);
-  $("sbout")?.addEventListener("click",async()=>{/* afgemeld kan je je niet meer veilig terug melden, dan krijgen je contacten vals alarm */if(safe){safeAsk();return}await sb.auth.signOut();sbUser=null;store.set("sb.last",null);ecCache=null;store.set("ec.cache",null);sbProf=null;myRunner=null;renderRunners()});
+  $("sbout")?.addEventListener("click",async()=>{/* afgemeld kan je je niet meer veilig terug melden, dan krijgen je contacten vals alarm */if(safe){safeAsk();return}await sbUit();sbUser=null;store.set("sb.last",null);ecCache=null;store.set("ec.cache",null);store.set("prof.extra",{});EVS=[];sbProf=null;myRunner=null;renderRunners()});
 }
 if(location.hostname==="localhost")window.__profTest=(u,p,d,rc)=>{sbUser=u;sbProf=p;sbData=d;sb={from:()=>({}),functions:{invoke:async()=>({})}};rc&&recs.put(rc);profRender($("runv"))};
 const avOf=(p,me)=>p&&(p.avatar_url||(me&&sbUser&&!p.avatar_off?(sbUser.user_metadata?.avatar_url||sbUser.user_metadata?.picture):null))||null;
@@ -6020,10 +6026,15 @@ async function cropAv(file){const img=await createImageBitmap(file).catch(()=>nu
     const fin=b=>{ov.remove();done(b)};ov.querySelector("[data-c]").onclick=()=>fin(null);
     ov.querySelector("[data-ok]").onclick=()=>{const o=document.createElement("canvas");o.width=o.height=512;o.getContext("2d").drawImage(img,-ox/sc,-oy/sc,S/sc,S/sc,0,0,512,512);o.toBlob(b=>fin(b),"image/jpeg",.88)};
     draw()})}
-async function uploadAv(file){const b=await cropAv(file);if(!b)return;toast("Foto uploaden…");const path=sbUser.id+"/avatar.jpg";
-  const up=await sb.storage.from("avatars").upload(path,b,{upsert:true,contentType:"image/jpeg",cacheControl:"3600"});
+// Profielfoto vastleggen in je profiel (u = adres, of null = geen foto). true = de server heeft ze.
+async function setAvatar(u){if(!sbUser)return false;const uid=sbUser.id,{data,error}=await sb.from("profiles").update({avatar_url:u}).eq("id",uid).select().single().then(x=>x,e=>({error:e}));
+  if(error||!data){toast(errNl(error));return false}store.set("av.off",u?0:1);/* zonder eigen foto ook niet die van Google of Facebook tonen */sbProf=data;store.set("sb.prof."+uid,data);const me=(sbData.profiles||[]).find(x=>x.id===uid);if(me)me.avatar_url=u;if(location.hash==="#lopers")renderRunners();return true}
+async function uploadAv(file){const b=await cropAv(file);if(!b)return;toast("Foto uploaden…");const oud=(sbProf&&sbProf.avatar_url)||"",path=sbUser.id+"/avatar-"+Date.now()+".jpg";/* telkens een nieuwe naam: overschrijven vraagt extra rechten, en zo ziet niemand nog de oude */
+  const up=await sb.storage.from("avatars").upload(path,b,{contentType:"image/jpeg",cacheControl:"31536000"}).then(x=>x,e=>({error:e}));
   if(up.error){toast(errNl(up.error));return}
-  const u=sb.storage.from("avatars").getPublicUrl(path).data.publicUrl+"?v="+Date.now();if(await setAvatar(u))toast("Profielfoto bewaard")}
+  const u=sb.storage.from("avatars").getPublicUrl(path).data.publicUrl;if(await setAvatar(u)){avWeg(oud);toast("Profielfoto bewaard")}else avWeg(u)}
+// het bestand zelf ook van de server (enkel eigen bestanden, niet de foto van Google of Strava)
+function avWeg(u){const f=String(u||"").split("/object/public/avatars/")[1];if(f)sb.storage.from("avatars").remove([decodeURIComponent(f.split("?")[0])]).catch(()=>{})}
 function profEdit(pr,utmb){
   const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<form class="rsum" id="pef" style="max-height:calc(100dvh - var(--st) - 24px);overflow:auto;padding-top:22px"><div class="row"><h2 style="margin:0">Bewerk profiel</h2><button type="button" class="pill" id="pec">Sluiten</button></div>
     <div class="pav">${avHtml(pr,pr.name||"T","avl",1)}<div style="display:grid;gap:6px;flex:1"><label class="btn s" style="text-align:center;margin:0">📷 Kies foto<input type="file" id="pefile" accept="image/*" hidden></label>
@@ -6040,18 +6051,19 @@ function profEdit(pr,utmb){
   sh.querySelector("#pec").onclick=()=>sh.remove();
   sh.querySelector("#pefile").onchange=async e=>{const f=e.target.files[0];if(f){sh.remove();await uploadAv(f)}};
   const so=sh.querySelector("#pesoc");if(so)so.onclick=async()=>{sh.remove();if(await setAvatar(sbUser.user_metadata.avatar_url||sbUser.user_metadata.picture))toast("Profielfoto overgenomen")};
-  const dl=sh.querySelector("#pedel");if(dl)dl.onclick=async()=>{sh.remove();await sb.storage.from("avatars").remove([sbUser.id+"/avatar.jpg"]).catch(()=>{});await setAvatar(null);toast("Foto verwijderd")};
+  const dl=sh.querySelector("#pedel");if(dl)dl.onclick=async()=>{const oud=(sbProf&&sbProf.avatar_url)||"";sh.remove();if(!await setAvatar(null))return;avWeg(oud);toast("Foto verwijderd")};
   sh.querySelector("#pef").onsubmit=async e=>{e.preventDefault();let u=$("peu").value.trim();if(u&&!/^https:\/\/([a-z]+\.)?utmb\.world\//.test(u)){toast("Gebruik een link van utmb.world");return}
     const ex={region:$("per").value.trim()||null,bio:$("peb").value.trim()||null,utmb_url:u||null,utmb_index:$("pei").value?+$("pei").value:null};
-    const nmv=$("pen").value.trim();let r=await sb.from("profiles").update({name:nmv,...ex}).eq("id",sbUser.id).select().single();
-    if(r.error){r=await sb.from("profiles").update({name:nmv}).eq("id",sbUser.id).select().single();store.set("prof.extra",ex)}else store.set("prof.extra",{});
-    if(r.data)sbProf=r.data;sh.remove();toast("Profiel bewaard");await sbRefresh();renderRunners()};
+    const btn=sh.querySelector(".btn.p"),nmv=$("pen").value.trim();btn.disabled=true;const r=await sb.from("profiles").update({name:nmv,...ex}).eq("id",sbUser.id).select().single().then(x=>x,e=>({error:e}));btn.disabled=false;
+    if(r.error||!r.data){/* niet bewaard: het blad blijft open met wat je typte */toast(errNl(r.error));return}
+    store.set("prof.extra",{});sbProf=r.data;store.set("sb.prof."+sbUser.id,r.data);sh.remove();toast("Profiel bewaard");await sbRefresh();renderRunners()};
 }
 // ---------- lopers, bewaren, meldingen (gedeeld via db) ----------
 let isOwner=false,allReports=[],db=null,usr=null,me=null,runners={},follows={},myRunner=null,myFollow=null,favSynced=false;
 const ranIt=id=>!!myRunner?.ran?.some(x=>x.r===id);
 function setFav(id,on){
   favs=on?[...new Set([...favs,id])]:favs.filter(x=>x!==id);store.set("favs",favs);carKey="";
+  if(!recOwn()){const l=store.get("favs.los",[]).filter(x=>x!==id);store.set("favs.los",on?[...l,id]:l)}
   if(SB_ON&&recOwn()){const d={user_id:recOwn(),route_id:id};UIT.now([on?{id:"fav:"+id,t:"saved_routes",o:"upsert",d}:{id:"fav:"+id,t:"saved_routes",o:"delete",m:d}]);return}
   if(db&&me){const ref=db.doc(`data/users/${me}/${id}`);(on?ref.set({at:Date.now()}):ref.delete()).catch(()=>toast("Bewaren in je account lukte niet, wel op dit toestel"))}
 }
@@ -6844,6 +6856,7 @@ function show(v){
 function route(){try{route0()}catch(e){console.error("route",e);const h=location.hash.slice(1);try{show(h==="plannen"?"plan":/^opnemen(-|$)/.test(h)?"rec":h.startsWith("route-")?"detail":VIEWS[h]||"map")}catch{}}}
 function route0(){
   const h=location.hash.slice(1);
+  if(/error_description=/.test(h)){store.set("sb.mode","in");accWhy=/otp_expired/.test(h)?"Deze link is verlopen of al gebruikt. Vraag een nieuwe via Wachtwoord vergeten, of log in.":"Inloggen lukte niet. Probeer opnieuw."}
   if(/access_token=|error_description=/.test(h)){try{sessionStorage.setItem("sb.fromlink","1")}catch{}const go=()=>{history.replaceState(null,"",location.pathname+"#lopers");route()};SB_ON?sbInit().then(()=>sb.auth.getSession()).then(({data})=>{sbUser=data.session?.user||sbUser;if(sbUser)sbAfterLogin()}).catch(()=>{}).finally(()=>setTimeout(go,100)):setTimeout(go,1500);return}
   if(!h.startsWith("nav-"))stopNav();
   if(!/^opnemen(-|$)/.test(h)){recIdleOff();/* gestopt en bewaard, maar het overzicht werd niet met Sluiten verlaten: die opname mag een volgende navigatie niet beletten om op te nemen */if(rec&&rec.done){recGpsOff();rec=null;if(rmap){const m=rmap;rmap=null;safeRemove(m)}recBtn()}}

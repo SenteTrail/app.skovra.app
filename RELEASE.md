@@ -21,6 +21,7 @@ Jonah wil nooit meer dat een update iets weghaalt dat eerder gebouwd is.
 - Oude app-adressen blijven de volledige app draaien en krijgen elke release mee (`tools/deploy-domains.sh`).
 - Na een wissel van naam of adres: `node src/tests/naamtest.js` (gegevens, login, offline kaart en oude links blijven werken).
 - Na een wijziging aan offline bewaren, de lijst met routes of `sw.js`: `node src/tests/offlinetest.js` (bewaren, geen of heel zwak bereik, navigeren, wissen).
+- Voor elke release: `node src/tests/codetest.js` (na de build, nodig: eslint). Vindt aanroepen van functies die niet bestaan.
 
 ## Website
 - `tools/release.sh` bouwt bij elke release ook `site/` opnieuw uit de app-data (routes, wedstrijden, aantallen): `node site/tools/prep.js && node site/tools/build.js`.

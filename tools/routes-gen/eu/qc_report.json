@@ -191,6 +191,18 @@
 "n": "la Bonaigua de Baix – Riu de Sant Nicolau 104 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 41920
+},
+{
+"id": "s90126b5e88",
+"n": "Espot – Estany de Sant Maurici 26 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3456
+},
+{
+"id": "s7b9d388233",
+"n": "Barruera – Noguera de Tor 67 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3390
 }
 ]
 },
@@ -304,12 +316,109 @@
 "n": "Riefensberg – Obere Argen 106 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 20900
+},
+{
+"id": "sba618b1be3",
+"n": "Sibratsgfäll – Kopachgraben 22 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2415
+},
+{
+"id": "sa471e945ab",
+"n": "Obermaiselstein – Rotbach 29 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3711
+},
+{
+"id": "scd9c726c1c",
+"n": "Immenstadt im Allgäu – Weißach 32 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2073
+},
+{
+"id": "sebd10b4bcf",
+"n": "Rohrmoos – Gatterbach 43 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2670
+},
+{
+"id": "s9923956d5e",
+"n": "Balderschwang – Aubach 55 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2578
+},
+{
+"id": "s3e068a4113",
+"n": "Ofterschwang – Iller 60 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3695
+},
+{
+"id": "s71f54a5930",
+"n": "Ofterschwang – Hinanger Bach 68 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4096
+},
+{
+"id": "s0fc105bf22",
+"n": "Kranzegg – Iller 75 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3724
+},
+{
+"id": "s036cc40e1e",
+"n": "Rohrmoos – Weißach 79 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5347
+},
+{
+"id": "s73cb344af5",
+"n": "Oberstdorf – Bolgenach 96 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5667
+},
+{
+"id": "s0f0b3cf71f",
+"n": "Tannheim – Tiroler Lech 80 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4071
+},
+{
+"id": "s273fa7f1e3",
+"n": "Jungholz – Vils 25 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3216
 }
 ]
 },
 "alsace-noord": {
 "checked": 58,
-"removed": []
+"removed": [
+{
+"id": "s0dd7c148c5",
+"n": "Ingwiller – Moder 14 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2175
+},
+{
+"id": "sc89828ba69",
+"n": "Eschbourg – Zinsel du Sud 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2076
+},
+{
+"id": "s2542c025aa",
+"n": "La Hoube – Mossig 49 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2348
+},
+{
+"id": "sd5c86f609c",
+"n": "Phalsbourg – Zorn 54 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2521
+}
+]
 },
 "annecy-chablais": {
 "checked": 80,
@@ -373,6 +482,42 @@
 "n": "Les Gets – Giffre 105 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 37820
+},
+{
+"id": "se52ca5f833",
+"n": "Bons-en-Chablais – Folle 23 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2798
+},
+{
+"id": "sf374bd629b",
+"n": "Villaz – Nant du Dard 28 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3778
+},
+{
+"id": "s7b4d757acc",
+"n": "Le Petit-Bornand-les-Glières – Flan 34 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3387
+},
+{
+"id": "s747f7ea821",
+"n": "Taninges – Giffre 40 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2727
+},
+{
+"id": "s56e80dd587",
+"n": "La Balme-de-Thuy – Fier 47 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2065
+},
+{
+"id": "sa2749c7e53",
+"n": "Matringes – Foron 57 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2731
 }
 ]
 },
@@ -432,6 +577,30 @@
 "n": "Cogne – Torrent d'Urtier 95 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 9860
+},
+{
+"id": "sfe5ef0b04d",
+"n": "Pollein – Torrente di Comboé 30 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2837
+},
+{
+"id": "s3bf767a535",
+"n": "Laiché – Dora Baltea 39 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2712
+},
+{
+"id": "s21b5dfe4f5",
+"n": "Quart – Torrente Buthier 81 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3283
+},
+{
+"id": "sf156dc11ce",
+"n": "Pila – Torrent d'Urtier 91 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3802
 }
 ]
 },
@@ -473,6 +642,36 @@
 "n": "Minazzana – Torrente Pescaglia 99 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 23720
+},
+{
+"id": "s0c20941f82",
+"n": "Fornovolasco – Torrente Caraglione 14 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3740
+},
+{
+"id": "s592aa98ef5",
+"n": "Gramolazzo – Torrente Serchio di Gramolazzo 37 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 6070
+},
+{
+"id": "s66a5a281fe",
+"n": "Roggio – Torrente Edron 44 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2472
+},
+{
+"id": "sadcce95375",
+"n": "Casette – Torrente Carrione 50 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3013
+},
+{
+"id": "s6af3c726a0",
+"n": "Gallicano – Rio Usceto 52 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2364
 }
 ]
 },
@@ -508,83 +707,96 @@
 "n": "Nasbinals – Nuech 104 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 29800
+},
+{
+"id": "sc2689fa614",
+"n": "Saint-Laurent-de-Veyrès – bergen 15 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3663
+},
+{
+"id": "s732a120f97",
+"n": "Chauchailles – Bédaule 23 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2349
+},
+{
+"id": "s158d8e3f8c",
+"n": "Montpeyroux – Boralde Flaujaguèse 56 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3104
 }
 ]
 },
 "auvergne-vulkanen": {
-"checked": 70,
+"checked": 112,
 "removed": [
 {
-"id": "scf40426d93",
-"n": "Orcines – Chassagnes 14 km",
+"id": "s9d81ce819a",
+"n": "Orcines – bossen 9 km",
 "why": "militair terrein",
-"m": 269
+"m": 256
 },
 {
-"id": "sfc4fb6959a",
-"n": "Orcines – Valettes 21 km",
+"id": "sc39a450064",
+"n": "Orcines – bossen 10 km",
 "why": "militair terrein",
-"m": 238
+"m": 258
 },
 {
-"id": "s8309f5df8f",
-"n": "Nébouzat – Gigeole 8 km",
-"why": "minder dan 70% onverhard",
-"m": 34
+"id": "sd8af216263",
+"n": "Orcines – bossen 13 km",
+"why": "militair terrein",
+"m": 258
 },
 {
-"id": "s5b6fb54470",
-"n": "Nébouzat – Gigeole 9 km",
-"why": "minder dan 70% onverhard",
-"m": 63
+"id": "s11ef7a2b74",
+"n": "Orcines – bossen 17 km",
+"why": "militair terrein",
+"m": 258
 },
 {
-"id": "s247381ff84",
-"n": "Romagnat – Saint-Genès 14 km",
-"why": "minder dan 70% onverhard",
-"m": 69
+"id": "s24462f47b0",
+"n": "Orcival – Sioulot 50 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2124
 },
 {
-"id": "s443c15b336",
-"n": "Saulzet-le-Froid – Monne 26 km",
-"why": "minder dan 70% onverhard",
-"m": 66
-},
-{
-"id": "s91a84bc95c",
-"n": "Mazayes – Sioule 34 km",
-"why": "minder dan 70% onverhard",
-"m": 69
-},
-{
-"id": "s41884bfb96",
-"n": "Murol – Lac Chambon 41 km",
-"why": "minder dan 70% onverhard",
-"m": 68
-},
-{
-"id": "s5f5c349bec",
-"n": "Nébouzat – Sioulot 45 km",
-"why": "minder dan 70% onverhard",
-"m": 66
-},
-{
-"id": "s77e3b24bcd",
-"n": "Le Cros Haut – Lac de Guéry 51 km (2)",
-"why": "minder dan 70% onverhard",
-"m": 63
-},
-{
-"id": "s42877d55c9",
-"n": "La Bourboule – Clamousse 106 km",
-"why": "minder dan 70% onverhard",
-"m": 67
+"id": "s9789f0e054",
+"n": "Orcival – Sioulot 96 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4009
 }
 ]
 },
 "beaufortain": {
 "checked": 26,
-"removed": []
+"removed": [
+{
+"id": "s9fe4cad07d",
+"n": "Cohennoz – Nant Blanc 27 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4184
+},
+{
+"id": "sedd6022fd3",
+"n": "L'Ami – Treicol 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2163
+},
+{
+"id": "s89bbcfa7b4",
+"n": "Le Boulissoir – Torrent de Glaize 78 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5852
+},
+{
+"id": "s92213c099e",
+"n": "Beaufort – Doron 54 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2665
+}
+]
 },
 "berchtesgaden": {
 "checked": 30,
@@ -618,6 +830,12 @@
 "n": "Puch bei Hallein – Königsseeache 88 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 12260
+},
+{
+"id": "s89772f4438",
+"n": "Marktschellenberg – Berchtesgadener Ache 32 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2857
 }
 ]
 },
@@ -641,6 +859,48 @@
 "n": "Breiviken – Tarlebøvatnet 35 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 10820
+},
+{
+"id": "s31ad8dc5b6",
+"n": "Knarvik – bossen 19 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2565
+},
+{
+"id": "s0f30e982bf",
+"n": "Bergen – Christieelven 22 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3503
+},
+{
+"id": "s6c6be6eb36",
+"n": "Breistein – Spåkevatnet 34 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2503
+},
+{
+"id": "s664e0fef60",
+"n": "Nordvik – Gåssandvatnet 40 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2174
+},
+{
+"id": "se1d4bef678",
+"n": "Søreide – Apeltunvatnet 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2238
+},
+{
+"id": "s422bf9e95b",
+"n": "Norheimsund – Hjartåna 55 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4722
+},
+{
+"id": "s653ad5c9f8",
+"n": "Blomsterdalen – Øvredalselva 98 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5210
 }
 ]
 },
@@ -742,6 +1002,90 @@
 "n": "Thun – Thunersee 80 km",
 "why": "minder dan 70% onverhard",
 "m": 66
+},
+{
+"id": "s38bea590b7",
+"n": "Forst – Gürbe 14 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2286
+},
+{
+"id": "s4136d37228",
+"n": "Leissigen – Eybach 16 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2434
+},
+{
+"id": "s083a021e96",
+"n": "Kiental – Spiggebach 22 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2566
+},
+{
+"id": "scdb9a733de",
+"n": "Brienzwiler – Eistlenbach 28 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2958
+},
+{
+"id": "s61ef80fc8e",
+"n": "Leissigen – Thunersee 28 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2437
+},
+{
+"id": "s86ffcb006a",
+"n": "Erlenbach im Simmental – Wildebach 37 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2084
+},
+{
+"id": "sac1279900f",
+"n": "Erlenbach im Simmental – Wildebach 41 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2059
+},
+{
+"id": "s3d8ff857dd",
+"n": "Brienzwiler – Lammbach 45 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2179
+},
+{
+"id": "se6ca9cdc9c",
+"n": "Lütschental – Schwarze Lütschine 54 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3973
+},
+{
+"id": "s9c5f0b10c7",
+"n": "Innertkirchen – Reichenbach 41 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3477
+},
+{
+"id": "sd6f028fe1e",
+"n": "Brienzwiler – Oltschibach 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2874
+},
+{
+"id": "sd8c058f308",
+"n": "Lütschental – Schwarze Lütschine 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3163
+},
+{
+"id": "s0941dd3e9e",
+"n": "Erlenbach im Simmental – Chirel 57 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3168
+},
+{
+"id": "s496fcda7c0",
+"n": "Brienzwiler – Reichenbach 59 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3630
 }
 ]
 },
@@ -771,6 +1115,18 @@
 "n": "Brecon – Nant Sere 10 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 7660
+},
+{
+"id": "sb07394d7df",
+"n": "Libanus – Afon Tarell 57 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3026
+},
+{
+"id": "s5334d79d38",
+"n": "Trecastle – River Usk 68 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 8470
 }
 ]
 },
@@ -812,6 +1168,30 @@
 "n": "Esquibien – bossen 43 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "sd649eb0e97",
+"n": "Saint-Cadou – Faou 39 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2041
+},
+{
+"id": "scc4a24f4be",
+"n": "Lanvéoc – Aber 41 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2880
+},
+{
+"id": "s4030112fb2",
+"n": "Pont-Croix – Goyen 52 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4220
+},
+{
+"id": "sd510db4f38",
+"n": "Pont-Croix – Goyen 58 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3129
 }
 ]
 },
@@ -853,59 +1233,119 @@
 "n": "Sinaia – Valea Brăteiului 95 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 26580
+},
+{
+"id": "s6705be511e",
+"n": "Bușteni – Valea Jepilor 14 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3534
 }
 ]
 },
 "cevennen": {
-"checked": 62,
+"checked": 102,
 "removed": [
 {
-"id": "s3251d5ea88",
-"n": "Saint-Sauveur-Camprieu – Croix de Fer 18 km",
-"why": "minder dan 70% onverhard",
-"m": 49
+"id": "s42fcd094a6",
+"n": "Saint-André-de-Majencoules – Coudoulous 102 km",
+"why": "niet op een bestaand pad",
+"m": 31220
 },
 {
-"id": "s5817197f43",
-"n": "Saint-Hippolyte-du-Fort – Vidourle 14 km",
+"id": "s2567608a72",
+"n": "Cros – Argentesse 14 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 1660
+"m": 1860
 },
 {
-"id": "seefefe9f0e",
-"n": "Saint-Hippolyte-du-Fort – Vidourle 40 km",
+"id": "s951437e6de",
+"n": "Saint-Roman-de-Codières – Vidourle 32 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 5040
+"m": 10320
 },
 {
-"id": "s31af0fde1a",
-"n": "Saint-Hippolyte-du-Fort – Vidourle 41 km",
+"id": "s5cfe1f14db",
+"n": "L'Espérou – Béthuzon 34 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 12260
+"m": 10920
 },
 {
-"id": "s106598b984",
-"n": "Saint-Hippolyte-du-Fort – Vidourle 65 km",
+"id": "s0f7a322071",
+"n": "Saint-Hippolyte-du-Fort – Vidourle 39 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 16980
+"m": 5260
 },
 {
-"id": "sfcc898d1d0",
-"n": "Lasalle – Salindrenque 71 km",
+"id": "s0f2bf526b8",
+"n": "Saint-Hippolyte-du-Fort – Vidourle 43 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 18920
+"m": 10300
 },
 {
-"id": "sca92db68c9",
-"n": "Fressac – Vidourle 89 km",
+"id": "s126981eaa7",
+"n": "Cros – Merdanson 50 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 21060
+"m": 12420
 },
 {
-"id": "s10f4c3d20c",
-"n": "Thoiras – Vidourle 98 km",
+"id": "sba65e14a80",
+"n": "Saint-Hippolyte-du-Fort – Vidourle 58 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 30040
+"m": 13460
+},
+{
+"id": "s0895e6baa0",
+"n": "Saint-Roman-de-Codières – Rieutord 75 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 19400
+},
+{
+"id": "sdea101c247",
+"n": "Saint-Hippolyte-du-Fort – Elbes 77 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 14580
+},
+{
+"id": "s7eda358735",
+"n": "Valleraugue – Lingas 79 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 19720
+},
+{
+"id": "se914ef5f8e",
+"n": "Thoiras – Vidourle 80 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17680
+},
+{
+"id": "sdb4bed9366",
+"n": "Lasalle – Vidourle 101 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 31180
+},
+{
+"id": "s91eb55fed4",
+"n": "Saint-Jean-du-Gard – Crieulon 110 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 28700
+},
+{
+"id": "s92c31f0c1c",
+"n": "Florac Trois Rivières – Mimente 23 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2065
+},
+{
+"id": "s6bb3297f10",
+"n": "Salagosse – Trèvezel 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2436
+},
+{
+"id": "s2c8b4c66ab",
+"n": "Saint-Frézal-de-Ventalon – Mimente 90 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4511
 }
 ]
 },
@@ -953,6 +1393,72 @@
 "n": "Le Crozat – Arve 104 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 25820
+},
+{
+"id": "s180641fdd7",
+"n": "Fully – Dorénaz 24 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2327
+},
+{
+"id": "s82f1b16288",
+"n": "Megève – Torrent de Jaillet 27 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2429
+},
+{
+"id": "sce079a4801",
+"n": "Le Leutaz – Cassioz 34 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2358
+},
+{
+"id": "sc13acb87cb",
+"n": "Collonges – Lac Supérieur de Fully 35 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2433
+},
+{
+"id": "s740e76928e",
+"n": "Le Leutaz – Varins 40 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4009
+},
+{
+"id": "s2c1316ef8d",
+"n": "La Combe – Dranse de la Manche 46 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2214
+},
+{
+"id": "s6ed9df3938",
+"n": "Collonges – Lac Supérieur de Fully 53 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2868
+},
+{
+"id": "s5e73e77f55",
+"n": "Fully – Dranse 70 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3233
+},
+{
+"id": "s8a7a904503",
+"n": "Le Béné – Arve 77 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5154
+},
+{
+"id": "se151bca7ac",
+"n": "Collonges – Trient 27 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3426
+},
+{
+"id": "s2a6ac089ca",
+"n": "Saint-Gervais-les-Bains – Arve 44 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2213
 }
 ]
 },
@@ -982,6 +1488,30 @@
 "n": "Suvero – Canale di Suvero 40 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 21820
+},
+{
+"id": "s2b27e14a23",
+"n": "Suvero – Canale di Suvero 30 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2237
+},
+{
+"id": "sf3caf5de96",
+"n": "Casarza Ligure – Torrente Petronio 44 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2937
+},
+{
+"id": "sfa520c5444",
+"n": "Framura – Torrente Deiva 70 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2931
+},
+{
+"id": "s9bf3929e93",
+"n": "Framura – Torrente Ghiararo 39 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2355
 }
 ]
 },
@@ -1065,6 +1595,36 @@
 "n": "Bene Lario – Lago di Carmena 108 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 35660
+},
+{
+"id": "s69bf76fdd7",
+"n": "Laghetto – Lago di Como 26 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3029
+},
+{
+"id": "s6c905b0692",
+"n": "Laglio – Lago di Como 28 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2708
+},
+{
+"id": "sb0ce997b73",
+"n": "Vercurago – Lago di Como 94 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4119
+},
+{
+"id": "s26c9a7d572",
+"n": "Albavilla – Lago di Como 82 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3400
+},
+{
+"id": "sc4dee6bcde",
+"n": "Malgrate – Lago di Como 99 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4973
 }
 ]
 },
@@ -1094,6 +1654,12 @@
 "n": "Solaro – Cipitosa 49 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 3900
+},
+{
+"id": "sad29659931",
+"n": "Velone-Orneto – Canapajo 32 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2171
 }
 ]
 },
@@ -1135,6 +1701,48 @@
 "n": "Schalders – Schalderer Bach 100 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 20020
+},
+{
+"id": "s64f05bb7f2",
+"n": "Alleghe – Lago di Alleghe 25 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2017
+},
+{
+"id": "s69e9829d67",
+"n": "Zoppè di Cadore – Ru Assola 27 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2936
+},
+{
+"id": "s817c8077de",
+"n": "St. Magdalena – Broglesbach 41 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2567
+},
+{
+"id": "s0d0f960543",
+"n": "Soffranco – Torrente Maè 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2400
+},
+{
+"id": "s966495a147",
+"n": "Kreuztal – Kaserbach 51 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2067
+},
+{
+"id": "s1e76e7bc03",
+"n": "Tesero – Via Cerin 17 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2405
+},
+{
+"id": "s68589bc2a9",
+"n": "Cencenighe Agordino – Torrente Corpassa 43 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2454
 }
 ]
 },
@@ -1146,6 +1754,18 @@
 "n": "Žabljak – Jablan Jezero 23 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 5600
+},
+{
+"id": "s3173a95e05",
+"n": "Podgora – bergen 9 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2271
+},
+{
+"id": "s7737d5918c",
+"n": "Podgora – Crno Jezero 53 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3761
 }
 ]
 },
@@ -1229,6 +1849,12 @@
 "n": "Vallouise – Onde 52 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 12600
+},
+{
+"id": "sf0a1b07f43",
+"n": "Puy-Saint-Vincent – Onde 53 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2290
 }
 ]
 },
@@ -1240,6 +1866,72 @@
 "n": "Merzbach – Steinbachtalsperre 45 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 6080
+},
+{
+"id": "s0902106990",
+"n": "Ondenval – Amblève 10 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2339
+},
+{
+"id": "s3760518a7d",
+"n": "Vossenack – Kall 31 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3349
+},
+{
+"id": "s544e896bd0",
+"n": "Imgenbroich – Rur 34 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3391
+},
+{
+"id": "sa0ea445504",
+"n": "Kall – Olef 39 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3312
+},
+{
+"id": "sc47edbcb24",
+"n": "Eupen – Lac de la Gileppe 40 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2285
+},
+{
+"id": "s9a9c52e411",
+"n": "Blumenthal – Olef 40 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2435
+},
+{
+"id": "sba28dead1b",
+"n": "Birresborn – Lieser 71 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5524
+},
+{
+"id": "s69601a557b",
+"n": "Blankenheim – Urft 78 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3398
+},
+{
+"id": "s75d76d25f9",
+"n": "Witterschlick – Ahr 100 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 6409
+},
+{
+"id": "se05d2ff605",
+"n": "Imgenbroich – Rursee 81 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4841
+},
+{
+"id": "sb473fdd350",
+"n": "Raeren – Perlenbachtalsperre 108 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4734
 }
 ]
 },
@@ -1286,6 +1978,18 @@
 "n": "Solicchiata – Fiume Flascio 100 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 15700
+},
+{
+"id": "s6d108d9c06",
+"n": "Calcerana-Marina – bergen 14 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2750
+},
+{
+"id": "s2a8f47b049",
+"n": "Moio Alcantara – Fiume Alcantara 41 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2945
 }
 ]
 },
@@ -1309,6 +2013,18 @@
 "n": "Grez-sur-Loing – Loing 54 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 16460
+},
+{
+"id": "s8d477cb3bd",
+"n": "Grez-sur-Loing – Ru de Foljuif 29 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3086
+},
+{
+"id": "s37a7d25815",
+"n": "Darvault – Lunain 52 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2855
 }
 ]
 },
@@ -1326,6 +2042,12 @@
 "n": "Leutenbach – Ehrenbach 10 km",
 "why": "minder dan 70% onverhard",
 "m": 64
+},
+{
+"id": "sfde36b43e7",
+"n": "Ebermannstadt – Leinleiter 28 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3050
 }
 ]
 },
@@ -1415,6 +2137,48 @@
 "n": "Ronzo-Chienis – Lago di Garda 106 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 16060
+},
+{
+"id": "s2e3eba6bcc",
+"n": "Molina di Ledro – Lago di Garda 27 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3112
+},
+{
+"id": "s4deb750add",
+"n": "Ronzo-Chienis – Rio Cameras 32 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2113
+},
+{
+"id": "sde366ba95d",
+"n": "Tiarno di Sopra – Torrente San Michele 71 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3298
+},
+{
+"id": "s9437d513de",
+"n": "Cavedine – Sarca 52 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2473
+},
+{
+"id": "s0988b08691",
+"n": "Pregasina – Lago di Garda 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3557
+},
+{
+"id": "sd3ae624439",
+"n": "Tiarno di Sopra – Rio Giumella 52 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3308
+},
+{
+"id": "s767ec52d23",
+"n": "Pregasina – Rio Giumella 57 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2844
 }
 ]
 },
@@ -1456,6 +2220,12 @@
 "n": "Torneiros – Rio Homem 82 km",
 "why": "strikt natuurreservaat (geen toegang)",
 "m": 6657
+},
+{
+"id": "s5eaff45b15",
+"n": "Rio Caldo – Albufeira da Caniçada 22 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2027
 }
 ]
 },
@@ -1503,6 +2273,48 @@
 "n": "Gatuzières – Jonte 78 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 18440
+},
+{
+"id": "scfe5c8c252",
+"n": "Meyrueis – Béthuzon 29 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2878
+},
+{
+"id": "s836b679cda",
+"n": "Gatuzières – Jonte 43 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2062
+},
+{
+"id": "s608875dded",
+"n": "Lanuéjols – Béthuzon 45 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2687
+},
+{
+"id": "sf91fb5fd88",
+"n": "Meyrueis – Jonte 47 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2542
+},
+{
+"id": "s1045f2decd",
+"n": "Meyrueis – Jonte 54 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2885
+},
+{
+"id": "sf14939e3f4",
+"n": "Mas-Saint-Chély – Tarn 27 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2092
+},
+{
+"id": "sc2dea539de",
+"n": "Novis – Jonte 72 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2968
 }
 ]
 },
@@ -1520,6 +2332,48 @@
 "n": "Los Palmitos – Barranco de Tirajana 103 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 23820
+},
+{
+"id": "s9fc9d70fce",
+"n": "Agüimes – Barranco de los Aromeros 25 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3160
+},
+{
+"id": "s8f174730d8",
+"n": "El Román – Barranco del Pinto 25 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3274
+},
+{
+"id": "s7e20a16cc8",
+"n": "Teror – Barranco Barbuzano 33 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3018
+},
+{
+"id": "s9dd1a1ee4c",
+"n": "Agaete – Barranco de Agaete 34 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2647
+},
+{
+"id": "s771610c276",
+"n": "Moya – Barranco Hondo 68 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3026
+},
+{
+"id": "s10b5708b0b",
+"n": "Era del Cardón – Barranco de los Cernícalos 80 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3941
+},
+{
+"id": "s12c5ade2b3",
+"n": "Ingenio – Barranco del Tabuco 27 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3668
 }
 ]
 },
@@ -1531,6 +2385,12 @@
 "n": "Castel del Monte – bergen 27 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 18640
+},
+{
+"id": "s8341a344dd",
+"n": "Collebrincioni – Vera 31 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3356
 }
 ]
 },
@@ -1690,6 +2550,48 @@
 "n": "Clausthal-Zellerfeld – Oker 102 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 16620
+},
+{
+"id": "s7605394b9f",
+"n": "Sieber – Kulmke 28 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2364
+},
+{
+"id": "sca8b7549da",
+"n": "Torfhaus – Schwarzes Schluftwasser 32 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3843
+},
+{
+"id": "s211c75b9d6",
+"n": "Sieber – Große Kulmke 38 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4622
+},
+{
+"id": "s932a29655c",
+"n": "Schierke – Ilse 39 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2772
+},
+{
+"id": "s0ff5484864",
+"n": "Schierke – Ilse 40 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2801
+},
+{
+"id": "sf59ed8058e",
+"n": "Schierke – Ecker 41 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2808
+},
+{
+"id": "s602ac9e884",
+"n": "Sieber – Oder 52 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4629
 }
 ]
 },
@@ -1755,6 +2657,42 @@
 "n": "Saint-Pons-de-Thomières – Jaur 54 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 17700
+},
+{
+"id": "s30d2fc3a15",
+"n": "Lacaune – Grande Vergne 34 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3070
+},
+{
+"id": "s1dc070c0ad",
+"n": "Le Poujol-sur-Orb – Orb 68 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3394
+},
+{
+"id": "se1beb59aa0",
+"n": "Roquebrun – Souydou 78 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3699
+},
+{
+"id": "s13f47ddfa2",
+"n": "Graissessac – Espaze 24 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2771
+},
+{
+"id": "sfdd2ee2fab",
+"n": "Saint-Vincent-d'Olargues – Tourre 80 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3673
+},
+{
+"id": "s3c06bc6ba9",
+"n": "Castanet-le-Haut – Orque 98 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4360
 }
 ]
 },
@@ -1802,6 +2740,24 @@
 "n": "Małe Ciche – Sucha Woda Gąsienicowa 101 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 6460
+},
+{
+"id": "s550a4826ca",
+"n": "Zakopane – Lejowy Potok 39 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3248
+},
+{
+"id": "s33a78d8702",
+"n": "Murzasichle – Sucha Woda Gąsienicowa 95 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 6165
+},
+{
+"id": "s51c5512ed0",
+"n": "Małe Ciche – Poroniec 70 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3410
 }
 ]
 },
@@ -1813,6 +2769,12 @@
 "n": "Bucheben – Fuscher Ache 74 km",
 "why": "niet op een bestaand pad",
 "m": 17220
+},
+{
+"id": "sc7679c14b4",
+"n": "Enzingerboden – Stubache 44 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4148
 }
 ]
 },
@@ -1936,6 +2898,42 @@
 "n": "Kranjska Gora – Bartolo 108 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 12640
+},
+{
+"id": "sbfbc573c89",
+"n": "Kobarid – Soča 21 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2277
+},
+{
+"id": "sbb1ba356f6",
+"n": "Radovljica – Grabnarica 24 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2568
+},
+{
+"id": "sf4d1971cd2",
+"n": "Zakojca – Podjavorščca 26 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3236
+},
+{
+"id": "sdcc9de8ce5",
+"n": "Drežniške Ravne – Soča 43 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2098
+},
+{
+"id": "sa0818d30c2",
+"n": "Kobarid – Idrija 15 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2381
+},
+{
+"id": "sce7f97792d",
+"n": "Fusine in Valromana – Lago di Fusine inferiore 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2060
 }
 ]
 },
@@ -1953,6 +2951,96 @@
 "n": "Saint-Cergue – Valserine 104 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 39780
+},
+{
+"id": "sdd24e55990",
+"n": "Saint-Laurent-en-Grandvaux – Bienne 26 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2851
+},
+{
+"id": "s0a557e544c",
+"n": "Châtelblanc – bergen 28 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2111
+},
+{
+"id": "s9f19e4788f",
+"n": "Saint-Cergue – bergen 39 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2436
+},
+{
+"id": "s3e8f24a3a7",
+"n": "Le Chenit – Orbe 41 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2054
+},
+{
+"id": "sd29fc8b141",
+"n": "Le Pont – Lac de Joux 43 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2509
+},
+{
+"id": "s217fa04364",
+"n": "Le Crouzet – Entre Côtes 45 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2214
+},
+{
+"id": "s89449c5e9c",
+"n": "Bellefontaine – Brassus 54 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3250
+},
+{
+"id": "sf56ebaec92",
+"n": "Les Rousses – Orbe 55 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4572
+},
+{
+"id": "s5d34b4340b",
+"n": "Lamoura – Valserine 56 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2313
+},
+{
+"id": "sbd9e19e6cb",
+"n": "Mouthe – Lac de Joux 58 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2341
+},
+{
+"id": "sa70ac76c91",
+"n": "Mijoux – Valserine 69 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3472
+},
+{
+"id": "sa22c7cd887",
+"n": "Céligny – Versoix 89 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 6639
+},
+{
+"id": "s0e03c85eeb",
+"n": "Chaux-des-Crotenay – Lac de Bellefontaine 95 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4540
+},
+{
+"id": "sf63281df0d",
+"n": "Saint-George – Brassus 95 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4572
+},
+{
+"id": "sb5314e88e3",
+"n": "Le Crouzet – Lac de Narlay 101 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4565
 }
 ]
 },
@@ -1988,21 +3076,33 @@
 "n": "Επανωχώρι – bergen 103 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 35180
+},
+{
+"id": "s93e53f00e4",
+"n": "Loutro – bossen 16 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2279
+},
+{
+"id": "sa5a99b9a5b",
+"n": "Loutro – bossen 26 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2741
 }
 ]
 },
 "krkonose": {
-"checked": 36,
+"checked": 61,
 "removed": []
 },
 "la-gomera": {
-"checked": 12,
+"checked": 21,
 "removed": [
 {
-"id": "s7dd6abb68f",
-"n": "Hermigua – Barranco del Cedro 11 km",
+"id": "sa23e3503a7",
+"n": "Meriga – Barranco del Cedro 27 km",
 "why": "minder dan 70% onverhard",
-"m": 69
+"m": 68
 }
 ]
 },
@@ -2020,6 +3120,12 @@
 "n": "San José – Barranco Amargavino 25 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "s135df1015c",
+"n": "San Pedro – Barranco Hondo de Nogales 49 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2455
 }
 ]
 },
@@ -2043,11 +3149,59 @@
 "n": "Bassenthwaite – Derwent Water 58 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 20040
+},
+{
+"id": "s60a76d6aa4",
+"n": "Seathwaite – River Duddon 32 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2288
+},
+{
+"id": "se54c56ff97",
+"n": "Threlkeld – River Glenderamackin 38 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3851
+},
+{
+"id": "sd6e40cdf7e",
+"n": "Eskdale Green – River Duddon 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2056
+},
+{
+"id": "s0d12ae9ba4",
+"n": "Thornthwaite – River Cocker 44 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2346
+},
+{
+"id": "s09a129f5c7",
+"n": "Seathwaite – River Esk 73 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3341
+},
+{
+"id": "sa0fc6d01d2",
+"n": "Eskdale Green – River Liza 78 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4617
+},
+{
+"id": "sb65ff4e161",
+"n": "Bassenthwaite – River Derwent 101 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5059
+},
+{
+"id": "sec789a6b4e",
+"n": "Nether Wasdale – Wast Water 34 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3248
 }
 ]
 },
 "lofoten": {
-"checked": 11,
+"checked": 9,
 "removed": [
 {
 "id": "s07a2f9b012",
@@ -2101,12 +3255,49 @@
 "n": "Remich – Leuk 58 km",
 "why": "minder dan 70% onverhard",
 "m": 68
+},
+{
+"id": "s6ff1c232af",
+"n": "Esch-sur-Alzette – bossen 16 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2191
+},
+{
+"id": "sa85b2e9902",
+"n": "Bissen – Schwaarzbaach 20 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2008
+},
+{
+"id": "s54befe07da",
+"n": "Esch-sur-Alzette – Moulaine 36 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3135
+},
+{
+"id": "se26daa76c7",
+"n": "Helmsange – Mamer 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2057
+},
+{
+"id": "sb06709cd96",
+"n": "Helmsange – Mamer 32 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2341
 }
 ]
 },
 "lyngen-tromso": {
 "checked": 8,
-"removed": []
+"removed": [
+{
+"id": "s55c8e92a19",
+"n": "Tromsø – Tromsdalselva 41 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3129
+}
+]
 },
 "madeira": {
 "checked": 27,
@@ -2164,77 +3355,90 @@
 "n": "Curral das Freiras – Ribeira dos Socorridos 69 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 41680
+},
+{
+"id": "s094f913185",
+"n": "Prazeres – Ribeira do Paúl 28 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 6271
+},
+{
+"id": "s5647837714",
+"n": "Ponta do Pargo – Levada Nova da Calheta 106 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 6249
 }
 ]
 },
 "mallorca-tramuntana": {
-"checked": 43,
+"checked": 42,
 "removed": [
 {
-"id": "sdde87ee7af",
-"n": "Lloseta – Torrent de s'Estorell 9 km",
-"why": "minder dan 70% onverhard",
-"m": 69
-},
-{
-"id": "s2644d6b783",
-"n": "Campanet – Torrent de Maçana 37 km",
-"why": "minder dan 70% onverhard",
-"m": 66
-},
-{
-"id": "s6545cc8993",
-"n": "Sa Calobra – Torrent de Coanegra 101 km",
-"why": "minder dan 70% onverhard",
-"m": 67
-},
-{
-"id": "s547db891f7",
-"n": "Lluc – Torrent des Picarols 38 km",
+"id": "sb666ce678f",
+"n": "Alaró – Torrent de s'Estret 12 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 12660
+"m": 4100
 },
 {
-"id": "s6c97fc3156",
-"n": "Alaró – Torrent de Biniaraix 50 km",
+"id": "saaf7363026",
+"n": "Alaró – Torrent de Coanegra 19 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 13760
+"m": 9480
 },
 {
-"id": "s4c07e22e44",
-"n": "sa Pobla – Torrent d'en Carròs 55 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 9760
-},
-{
-"id": "sbae36430e0",
-"n": "Fornalutx – Embassament de Cúber 69 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 21100
-},
-{
-"id": "sa9442727b3",
-"n": "Alaró – Coma de s'Ermita 92 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 23860
-},
-{
-"id": "s85b7634f6a",
-"n": "Búger – Torrent de Sant Miquel 107 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 21300
-},
-{
-"id": "se5af9dfc42",
+"id": "s159c7f639e",
 "n": "Lluc – Torrent de s'Estorell 107 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 30380
+"m": 30220
+},
+{
+"id": "sa64c56170e",
+"n": "Mancor de la Vall – Embassament de Cúber 49 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2015
 }
 ]
 },
 "massif-des-maures-esterel": {
 "checked": 32,
-"removed": []
+"removed": [
+{
+"id": "s3e8f23c16b",
+"n": "Saint-Raphaël – Garonne 24 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2997
+},
+{
+"id": "sc13c1bdd6b",
+"n": "Grimaud – Val de Périer 44 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2585
+},
+{
+"id": "s7f8cd2d8fa",
+"n": "Saint-Tropez – Giscle 53 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4757
+},
+{
+"id": "sd35f176241",
+"n": "La Garde-Freinet – Garde 68 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3207
+},
+{
+"id": "s0e2af57d88",
+"n": "Sainte-Maxime – Giscle 71 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 7443
+},
+{
+"id": "s2c0f2f60cd",
+"n": "Cogolin – Préconil 102 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 7825
+}
+]
 },
 "mercantour-nice": {
 "checked": 70,
@@ -2298,12 +3502,55 @@
 "n": "Saint-Martin-Vésubie – Canal d'arrosage de Sarsa 111 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 51300
+},
+{
+"id": "s14de9f8351",
+"n": "Palanfrè – Valle Grande 21 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2698
+},
+{
+"id": "scd2148e059",
+"n": "Saint-Martin-Vésubie – Sanghé 29 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2175
+},
+{
+"id": "s0e2ea9d184",
+"n": "Roubion – Canal de la Vionène 32 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2101
+},
+{
+"id": "sc8afa740d8",
+"n": "Roquebillière – Monar 39 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3555
+},
+{
+"id": "sfd25a891d2",
+"n": "Marie – Lac Petit 104 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4969
 }
 ]
 },
 "mont-ventoux-luberon": {
 "checked": 60,
-"removed": []
+"removed": [
+{
+"id": "sfc0db3e9ee",
+"n": "Goult – Canal de Carpentras 69 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4780
+},
+{
+"id": "s6541aabc33",
+"n": "Bédoin – Nesque 72 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3946
+}
+]
 },
 "monti-sibillini": {
 "checked": 13,
@@ -2384,6 +3631,12 @@
 "n": "Lliors – Riera de la Bessa 31 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 8020
+},
+{
+"id": "sa73231b755",
+"n": "Bonmatí – Riu Ter 104 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5242
 }
 ]
 },
@@ -2407,39 +3660,88 @@
 "n": "Masquefa – Riu de Bitlles 99 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 29160
+},
+{
+"id": "sb4dfa1adce",
+"n": "Masquefa – Rierussa 21 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2204
+},
+{
+"id": "s212919c2a0",
+"n": "Martorell – Riu Anoia 34 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2223
+},
+{
+"id": "sb81f91a37a",
+"n": "Olesa de Montserrat – Torrent de Can Pi de la Serra 58 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3152
 }
 ]
 },
 "morvan-bourgogne": {
 "checked": 46,
-"removed": []
-},
-"olympus": {
-"checked": 15,
 "removed": [
 {
-"id": "s2a3a6022c4",
-"n": "Kontariotissa – Mavrolongos 73 km",
-"why": "militair terrein",
-"m": 1156
+"id": "s1d41af227f",
+"n": "Bazoches – Prés de la Queudre 19 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2263
 },
 {
-"id": "sa72617a6fd",
-"n": "Karyes – bergen 7 km",
-"why": "minder dan 70% onverhard",
-"m": 31
+"id": "s220c9a4518",
+"n": "Lormes – Auxois 19 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2939
 },
 {
-"id": "sb57c6dc3a2",
-"n": "Kontariotissa – Xirolakki 19 km",
-"why": "minder dan 70% onverhard",
-"m": 59
+"id": "s91f93116c1",
+"n": "La Petite-Verrière – Chaloire 29 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2643
 },
 {
-"id": "s876d046dd9",
-"n": "Λιτόχωρο – Ενιπέας 68 km",
+"id": "sd54241700b",
+"n": "Voudenay – Gué de Naillon 39 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3898
+},
+{
+"id": "s051ffc261b",
+"n": "La Petite-Verrière – Chaloire 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3218
+},
+{
+"id": "s0da47f3e74",
+"n": "Le Cerney – Lac des Settons 50 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2032
+}
+]
+},
+"olympus": {
+"checked": 23,
+"removed": [
+{
+"id": "s648396dc15",
+"n": "Petra – Stalamatia 59 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 23820
+"m": 11580
+},
+{
+"id": "sbe3a20976f",
+"n": "Litochoro – Enipeas 74 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 30760
+},
+{
+"id": "saf0d6f12bb",
+"n": "Agios Dimitrios – Stalamatia 102 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 22360
 }
 ]
 },
@@ -2493,6 +3795,12 @@
 "n": "Gavarnie – Rio Ara 107 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 43800
+},
+{
+"id": "s128cd581f8",
+"n": "Gistaín/Chistén – Rio Cinqueta 32 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2716
 }
 ]
 },
@@ -2840,6 +4148,12 @@
 "n": "Lørenskog – Movannsbekken 102 km",
 "why": "strikt natuurreservaat (geen toegang)",
 "m": 1797
+},
+{
+"id": "s526d52b454",
+"n": "Maridalen – Grytebekken 26 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2410
 }
 ]
 },
@@ -2917,6 +4231,36 @@
 "n": "Saint-Martin-d'Arrossa – Nive 103 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 35100
+},
+{
+"id": "sd1413813b0",
+"n": "Urepel – Inbeleztegiko erreka 23 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2193
+},
+{
+"id": "s3182c43d15",
+"n": "Hélette – Gatharriko erreka 27 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2889
+},
+{
+"id": "s9fda9b99d3",
+"n": "Banca – Hairako erreka 32 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2450
+},
+{
+"id": "scf056f61a8",
+"n": "Saint-Étienne-de-Baïgorry – Baztan 66 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3356
+},
+{
+"id": "s2b4dc44afe",
+"n": "Souraïde – Nivelle 79 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3450
 }
 ]
 },
@@ -2928,6 +4272,24 @@
 "n": "Low Bradfield – Strines Dike 16 km",
 "why": "minder dan 70% onverhard",
 "m": 65
+},
+{
+"id": "s1061536cbd",
+"n": "Peak Forest – Peakshole Water 24 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2540
+},
+{
+"id": "sceed34447d",
+"n": "Thornhill – Redmires Upper Reservoir 41 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2115
+},
+{
+"id": "sd687d6ff7f",
+"n": "Glossop – River Ashop 73 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4060
 }
 ]
 },
@@ -3064,6 +4426,12 @@
 "n": "Llánaves de la Reina – Río Deva 94 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 9760
+},
+{
+"id": "sa0ce1dce7c",
+"n": "Espinama – Río Deva 25 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2521
 }
 ]
 },
@@ -3099,6 +4467,54 @@
 "n": "Kope – Mislinja 54 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 600
+},
+{
+"id": "s53552a2441",
+"n": "Solčava – bergen 11 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2233
+},
+{
+"id": "sd493e5aaea",
+"n": "Prevalje – Zelenbreški potok 27 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2038
+},
+{
+"id": "s51d2fcefe6",
+"n": "Rogla – Radoljna 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2873
+},
+{
+"id": "sb24a8ef8c7",
+"n": "Dobrna – Ljubela 69 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2925
+},
+{
+"id": "s4c896b3dbb",
+"n": "Podolševa – Dupljenik 106 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 6355
+},
+{
+"id": "scf9971ed13",
+"n": "Wildenstein – Wildensteiner Bach 39 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2454
+},
+{
+"id": "s38fc78a6a7",
+"n": "Ebriach/Obirsko – Koschlakbach 70 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3200
+},
+{
+"id": "s17a5b04327",
+"n": "Solčava – Lučka Bela 107 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4877
 }
 ]
 },
@@ -3266,6 +4682,36 @@
 "n": "Isil – Noguera Pallaresa 110 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 30020
+},
+{
+"id": "se26ef585d8",
+"n": "Montferrer – Plaça del Castell 17 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2271
+},
+{
+"id": "sa20140669b",
+"n": "Ribes de Freser – El Rigat 29 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2431
+},
+{
+"id": "s019f97894c",
+"n": "Montferrer – Plaça del Castell 46 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2465
+},
+{
+"id": "sea6856d8cb",
+"n": "Anserall – Riu de Civís 95 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 6077
+},
+{
+"id": "s60ed6d8d76",
+"n": "Bixessarri – Riu Madriu 102 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5210
 }
 ]
 },
@@ -3319,6 +4765,12 @@
 "n": "Arbéost – Gave de Soussouéou 105 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 23160
+},
+{
+"id": "sf387c0f0db",
+"n": "Cauterets – Gave du Marcadau 43 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3417
 }
 ]
 },
@@ -3390,12 +4842,67 @@
 "n": "Ardengost – Pin 99 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 31980
+},
+{
+"id": "s54851ddd74",
+"n": "Garin – Neste d'Oô 21 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2799
+},
+{
+"id": "s73c05e073b",
+"n": "Boutx – Coume Taillade 24 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2710
+},
+{
+"id": "sdd86acdb97",
+"n": "Ardengost – Pin 58 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3191
+},
+{
+"id": "s4822200353",
+"n": "Génos – Neste du Louron 68 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3239
+},
+{
+"id": "s70df778b56",
+"n": "Fréchet – Coulantigue 70 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5186
+},
+{
+"id": "sa611aae52f",
+"n": "Arreau – Neste 79 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4740
+},
+{
+"id": "s1294ae464c",
+"n": "Bareilles – Lastie 102 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 9640
+},
+{
+"id": "s935e9ce396",
+"n": "Boutx – Arriu de Varradòs 110 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 6922
 }
 ]
 },
 "queyras": {
 "checked": 23,
-"removed": []
+"removed": [
+{
+"id": "s4e1b5fd705",
+"n": "Ristolas – Torrent de Combe Morelle 34 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2392
+}
+]
 },
 "rila-pirin": {
 "checked": 29,
@@ -3411,12 +4918,49 @@
 "n": "метох Пчелино – Рилска река 55 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 23560
+},
+{
+"id": "s94f798044f",
+"n": "Eleshnitsa – Palatik 34 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3280
+},
+{
+"id": "sf8b59cf775",
+"n": "Dobrinishche – Disilitsa 48 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4137
+},
+{
+"id": "s1bb185b6a8",
+"n": "Bania – Bela reka 67 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5386
+},
+{
+"id": "s2084d5b91d",
+"n": "Dobrinishche – Disilitsa 98 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 7034
+},
+{
+"id": "s07ed0e304f",
+"n": "Razlog – Banderitsa 106 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 8416
 }
 ]
 },
 "romsdal": {
 "checked": 11,
-"removed": []
+"removed": [
+{
+"id": "sf9f60e2db4",
+"n": "Erstad – Saufonngrova 13 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2906
+}
+]
 },
 "ronda-grazalema": {
 "checked": 21,
@@ -3432,6 +4976,18 @@
 "n": "Ronda – Río Guadiaro 40 km",
 "why": "militair terrein",
 "m": 1067
+},
+{
+"id": "s99650840a0",
+"n": "Grazalema – Río Guadalete 20 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2218
+},
+{
+"id": "sc6fd6016a1",
+"n": "Júzcar – Rio Genal 98 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4322
 }
 ]
 },
@@ -3563,6 +5119,42 @@
 "n": "Bjørnhollia – Musvolåe 78 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 51540
+},
+{
+"id": "s0256a65ef4",
+"n": "Hamna – Atnbrufossen 12 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2055
+},
+{
+"id": "s8d24d31e2c",
+"n": "Pungen – Storula 19 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2682
+},
+{
+"id": "sa042868f08",
+"n": "Pungen – Dalsbekken 30 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4572
+},
+{
+"id": "sf7f750223b",
+"n": "Sjølisætra – Skjellåa 35 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4315
+},
+{
+"id": "sf8e9d79990",
+"n": "Pungen – Storula 52 km (2)",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3829
+},
+{
+"id": "sb7081b4813",
+"n": "Hovde – Illmannåe 90 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4924
 }
 ]
 },
@@ -3604,6 +5196,12 @@
 "n": "Arnoltice – Kirnitzsch 83 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 24080
+},
+{
+"id": "s71e77522c2",
+"n": "Pirna – Wesenitz 45 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3317
 }
 ]
 },
@@ -3693,6 +5291,24 @@
 "n": "Neukirchen bei Altmünster – Traun 106 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 23500
+},
+{
+"id": "sae0ce02487",
+"n": "Hallstatt – Hallstätter See 28 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3056
+},
+{
+"id": "s0b84a20c2f",
+"n": "Seefeld – Attersee 97 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3976
+},
+{
+"id": "s4d4198e56a",
+"n": "Strobl – Ischl 35 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3944
 }
 ]
 },
@@ -3746,6 +5362,30 @@
 "n": "Cala Gonone – Bacu Dulcolce 97 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 24220
+},
+{
+"id": "sd527ffc363",
+"n": "Orthullè/Urzulei – Riu Pramaera 15 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2243
+},
+{
+"id": "s3af7961602",
+"n": "Nùgoro/Nuoro – Riu de Su Grumene 55 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4479
+},
+{
+"id": "sb46d6f1e81",
+"n": "Biddamanna Istrisàili/Villagrande Strisaili – Gutturu su Mele 87 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3693
+},
+{
+"id": "s8b899563e0",
+"n": "Nùgoro/Nuoro – Trainu Santa Maria 95 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3984
 }
 ]
 },
@@ -3793,19 +5433,30 @@
 "n": "Huxel – Orke 106 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 10080
+},
+{
+"id": "s3612f50a41",
+"n": "Saalhausen – Lenne 41 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2143
+},
+{
+"id": "sacfa2ac3e7",
+"n": "Huxel – Lenne 52 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2835
+},
+{
+"id": "s279919e019",
+"n": "Züschen – Ahre 53 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2375
 }
 ]
 },
 "schotse-hooglanden": {
-"checked": 13,
-"removed": [
-{
-"id": "s160aaf2ca6",
-"n": "Spean Bridge – Allt Leachdach 102 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 45520
-}
-]
+"checked": 14,
+"removed": []
 },
 "schwarzwald": {
 "checked": 100,
@@ -3862,6 +5513,18 @@
 "n": "Teixeira – Albufeira do Covão do Forno 95 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 23900
+},
+{
+"id": "s9ec9d2042f",
+"n": "Sabugueiro – Ribeira da Fervença 43 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2100
+},
+{
+"id": "s4fe74899cc",
+"n": "Manteigas – Rio Zêzere 36 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2819
 }
 ]
 },
@@ -3873,6 +5536,12 @@
 "n": "Aguas – Embalse de Vadiello 80 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 54360
+},
+{
+"id": "s074876bd0a",
+"n": "Bárcabo – Rio Vero 54 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2200
 }
 ]
 },
@@ -3943,25 +5612,30 @@
 "n": "Fernão Ferro – Ribeira da Pateira 103 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 27220
+},
+{
+"id": "s622c1066ba",
+"n": "Amora – bossen 23 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3404
+},
+{
+"id": "s1375f47127",
+"n": "Fonte da Telha – bossen 24 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3441
+},
+{
+"id": "s75888cead9",
+"n": "Coina – Ribeira da Ferraria 78 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3458
 }
 ]
 },
 "snowdonia": {
-"checked": 56,
-"removed": [
-{
-"id": "s3553afa19b",
-"n": "Pentre Gwynfryn – Afon Gain 102 km",
-"why": "minder dan 70% onverhard",
-"m": 69
-},
-{
-"id": "s0b9bb01ce8",
-"n": "Trawsfynydd – Afon Gamlan 54 km",
-"why": "minder dan 70% onverhard",
-"m": 69
-}
-]
+"checked": 67,
+"removed": []
 },
 "stubai-innsbruck": {
 "checked": 48,
@@ -4013,6 +5687,30 @@
 "n": "Ranggen – Taxer-See-Bach 102 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 21900
+},
+{
+"id": "s292594516a",
+"n": "Birgitz – Axamer Bach 16 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2066
+},
+{
+"id": "s1cafd18e10",
+"n": "Unterperfuss – Blachfelder Gießen 33 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2143
+},
+{
+"id": "se7f2d73f8d",
+"n": "Aldrans – Langebach 39 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4297
+},
+{
+"id": "sd1e1d60be0",
+"n": "Aldrans – Axamer Bach 55 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2667
 }
 ]
 },
@@ -4078,6 +5776,66 @@
 "n": "Rodrigo – Los Barrancos 108 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 12320
+},
+{
+"id": "sc732bf3d0d",
+"n": "Jardina – Barranco de Tahodio 27 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2199
+},
+{
+"id": "s98a4901526",
+"n": "San Cristóbal de La Laguna – Valle Oliva 28 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2607
+},
+{
+"id": "s9aeea26eae",
+"n": "Vilaflor de Chasna – Barranco del Chorrillo 50 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2693
+},
+{
+"id": "s61cf0b0717",
+"n": "Santa Úrsula – Barranco Acentejo o de San Antonio 57 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2813
+},
+{
+"id": "sd47f5625cf",
+"n": "Icod de los Vinos – Barranco de Cuevas Negras 70 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3488
+},
+{
+"id": "s696a36e14d",
+"n": "Granadilla de Abona – Barranco el Charcón 82 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4984
+},
+{
+"id": "s253bb947fd",
+"n": "Taganana – Barranco del Río 57 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2892
+},
+{
+"id": "sc6726c63ef",
+"n": "Candelaria – Barranco Torres 33 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2256
+},
+{
+"id": "s1fe6234868",
+"n": "Guaza – Barranco de Badajoz 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2771
+},
+{
+"id": "s4173534eb8",
+"n": "Los Cristianos – Barranco de Las Galletas 79 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3753
 }
 ]
 },
@@ -4107,6 +5865,24 @@
 "n": "Giornico – Ticino 25 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "s1d8afe7719",
+"n": "Lodrino – Riale di Lodrino 14 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2369
+},
+{
+"id": "sc017c97b19",
+"n": "Iragna – Ticino 102 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5020
+},
+{
+"id": "s66f86f771b",
+"n": "Sonogno – Verzasca 50 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2600
 }
 ]
 },
@@ -4202,6 +5978,24 @@
 "n": "Völs – Gleirschbach 81 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 11700
+},
+{
+"id": "s835b0b70f3",
+"n": "St. Peter – Sill 44 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2868
+},
+{
+"id": "s9859603f2b",
+"n": "Fritzens – Vomperbach 79 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3720
+},
+{
+"id": "sa32e03d3b6",
+"n": "Fritzens – Isar 97 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4102
 }
 ]
 },
@@ -4213,6 +6007,18 @@
 "n": "Stenbueng – Gjørdøla 94 km",
 "why": "strikt natuurreservaat (geen toegang)",
 "m": 1179
+},
+{
+"id": "sc77db75a62",
+"n": "Ålvundeidet – Ålvundelva 15 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3169
+},
+{
+"id": "sf09c3fa36d",
+"n": "Vognillan – bossen 15 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4247
 }
 ]
 },
@@ -4364,6 +6170,48 @@
 "n": "Saint-Nazaire-les-Eymes – Vence 77 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 12680
+},
+{
+"id": "see53384d5c",
+"n": "Saint-Pierre-de-Chartreuse – Corbelliers 27 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2148
+},
+{
+"id": "s4b2119babf",
+"n": "Saint-Laurent-du-Pont – Guiers Mort 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3101
+},
+{
+"id": "s81814d2418",
+"n": "Chamrousse – Drac 107 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4467
+},
+{
+"id": "s74a40ea10d",
+"n": "Fontanil-Cornillon – Beauregard 35 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2947
+},
+{
+"id": "s8c0d19c4a9",
+"n": "Saint-Laurent-du-Pont – Guiers Mort 45 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2010
+},
+{
+"id": "s7324431266",
+"n": "Voreppe – Isère 51 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2634
+},
+{
+"id": "s5909ecd904",
+"n": "Saint-Hilaire-du-Touvet – Guiers Vif 57 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2724
 }
 ]
 },
@@ -4423,16 +6271,66 @@
 "n": "Sillans-la-Cascade – Cassole 91 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "s11752cf114",
+"n": "Saint-Jurs – Ravin de Grais 20 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3696
+},
+{
+"id": "sb6ca5537d1",
+"n": "Claviers – Vallon de Glouriti 43 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2454
+},
+{
+"id": "s41deabe5a0",
+"n": "Esparron-de-Verdon – Lac d'Esparron 45 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2507
+},
+{
+"id": "s2bfd146d7b",
+"n": "Riez – Verdon 54 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2782
+},
+{
+"id": "sbe6494214a",
+"n": "Claviers – Vallon de Glouriti 54 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3087
+},
+{
+"id": "sdd19c960df",
+"n": "Figanières – Lac de Méaulx 60 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3066
 }
 ]
 },
 "vogezen": {
 "checked": 120,
-"removed": []
+"removed": [
+{
+"id": "s48306cb5b1",
+"n": "Bassemberg – Giessen 45 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2009
+}
+]
 },
 "wicklow": {
 "checked": 8,
-"removed": []
+"removed": [
+{
+"id": "s5429c36ca2",
+"n": "Glenmalure – Avonbeg 32 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5763
+}
+]
 },
 "zermatt-wallis2": {
 "checked": 41,
@@ -4448,6 +6346,12 @@
 "n": "Kulm – Chrummbach 93 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 24520
+},
+{
+"id": "s9d34f6f56b",
+"n": "Vercorin – Illbach 44 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2573
 }
 ]
 },
@@ -4542,6 +6446,12 @@
 "n": "Hommersåk – Frøylandsvatnet 30 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "sc75907165b",
+"n": "Fløysvik – Frøylandsvatnet 18 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2856
 }
 ]
 },
@@ -4564,7 +6474,14 @@
 },
 "hoga-kusten": {
 "checked": 9,
-"removed": []
+"removed": [
+{
+"id": "s02c71a2a70",
+"n": "Rössjö – Hinnsjön 24 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5633
+}
+]
 },
 "jamtland-are": {
 "checked": 42,
@@ -4619,6 +6536,12 @@
 "n": "Juviles – Río Trevélez 90 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 41380
+},
+{
+"id": "s1f820406a1",
+"n": "Carataunas – Río Chico 49 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2257
 }
 ]
 },
@@ -4628,7 +6551,14 @@
 },
 "azoren-sao-miguel": {
 "checked": 5,
-"removed": []
+"removed": [
+{
+"id": "sbee1ac79be",
+"n": "Ginetes – Lagoa do Caldeirão Grande 53 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2678
+}
+]
 },
 "bornholm": {
 "checked": 15,
@@ -4656,6 +6586,18 @@
 "n": "Nyker – Øle Å 100 km",
 "why": "militair terrein",
 "m": 4618
+},
+{
+"id": "s12f46b6014",
+"n": "Vestermarie – Læså 13 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2048
+},
+{
+"id": "s5c4123361e",
+"n": "Rø – Døndal Å 28 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4925
 }
 ]
 },
@@ -4732,11 +6674,31 @@
 },
 "fulufjallet-salen": {
 "checked": 18,
-"removed": []
+"removed": [
+{
+"id": "s248016f07f",
+"n": "Myrflodammen – Stora Tandån 25 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2541
+},
+{
+"id": "s3c21beea54",
+"n": "Sälen – Västerdalälven 45 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2057
+}
+]
 },
 "gauja-sigulda": {
 "checked": 15,
-"removed": []
+"removed": [
+{
+"id": "sdaf45ce2ef",
+"n": "Meijermuiža – Pirtsupīte 17 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2232
+}
+]
 },
 "goteborg-bohuslan": {
 "checked": 54,
@@ -4818,12 +6780,43 @@
 "n": "Alafors – Surtesjön 106 km",
 "why": "minder dan 70% onverhard",
 "m": 68
+},
+{
+"id": "s4f027c4f88",
+"n": "Mölnlycke – Stora Delsjön 28 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2016
+},
+{
+"id": "s51bb2d8584",
+"n": "Jonsered – Surtesjön 95 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5433
+},
+{
+"id": "s0595791d33",
+"n": "Partille – Stora Kåsjön 34 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2654
+},
+{
+"id": "sddb24a3a61",
+"n": "Surte – Surtesjön 59 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 6842
 }
 ]
 },
 "kemeri-jurmala": {
 "checked": 9,
-"removed": []
+"removed": [
+{
+"id": "sdd8fcf0c19",
+"n": "Kūdra – Vēršupīte 68 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3018
+}
+]
 },
 "koli": {
 "checked": 10,
@@ -4891,11 +6884,55 @@
 },
 "lanzarote": {
 "checked": 25,
-"removed": []
+"removed": [
+{
+"id": "s95188d8ec3",
+"n": "Las Laderas – Barranco de la Poceta 32 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2772
+},
+{
+"id": "s7698898f78",
+"n": "Yaiza – Barranco del Aqua 51 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2237
+},
+{
+"id": "sa187b4424a",
+"n": "Arrecife – Barranco de Manguía 54 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4649
+},
+{
+"id": "sc088a3a1c5",
+"n": "Arrecife – Barranco del Quiquere 69 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3996
+},
+{
+"id": "s8d04a60767",
+"n": "Arrecife – Barranco de la Poceta 96 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4099
+}
+]
 },
 "mols-bjerge": {
 "checked": 17,
-"removed": []
+"removed": [
+{
+"id": "scbea4cc602",
+"n": "Boeslum – Havmølle Å 24 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2371
+},
+{
+"id": "sf295a79e5c",
+"n": "Feldballe – Øjesø 51 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2086
+}
+]
 },
 "noord-seeland": {
 "checked": 35,
@@ -4923,6 +6960,36 @@
 "n": "Ny Hammersholt – Usserød Å 99 km",
 "why": "militair terrein",
 "m": 2811
+},
+{
+"id": "s2ba3b4710c",
+"n": "Langesø – Gurre Sø 30 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2148
+},
+{
+"id": "s4a017f1bad",
+"n": "Græsted – Esrum Sø 32 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3328
+},
+{
+"id": "s324b27945a",
+"n": "Humlebæk – Sølyst Sø 70 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3824
+},
+{
+"id": "sd2ae3aed2a",
+"n": "Bækkekrog – Store Gribsø 78 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4152
+},
+{
+"id": "s1ace934b97",
+"n": "Nivå – Teglsøen 78 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5271
 }
 ]
 },
@@ -5000,6 +7067,24 @@
 "n": "Kaarela – Silvolan tekojärvi 108 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 56680
+},
+{
+"id": "s3e28a05211",
+"n": "Lentokenttä – Keravanjoki 55 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4094
+},
+{
+"id": "s6a98fc1a59",
+"n": "Ojakkala – Iso-Parikas 52 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2392
+},
+{
+"id": "sd85f4dedf2",
+"n": "Myyras – Keravanjoki 77 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4022
 }
 ]
 },
@@ -5033,7 +7118,14 @@
 },
 "pallas-yllas": {
 "checked": 20,
-"removed": []
+"removed": [
+{
+"id": "saa089db23e",
+"n": "Ylläsjärvi – Palovaaranoja 14 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2447
+}
+]
 },
 "picos-de-urbion": {
 "checked": 35,
@@ -5049,6 +7141,12 @@
 "n": "Santa Inés – Río Portilla 73 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 15580
+},
+{
+"id": "s96f6a6e013",
+"n": "El Quintanarejo – Río Remonicio 44 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2013
 }
 ]
 },
@@ -5114,23 +7212,29 @@
 "n": "Siikakoski – Tihvetjärvi 105 km",
 "why": "militair terrein",
 "m": 13670
+},
+{
+"id": "s84d15b234a",
+"n": "Kääpälä – Härkäoja 8 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2355
 }
 ]
 },
 "rold-skov": {
 "checked": 10,
-"removed": []
-},
-"sierra-de-cazorla": {
-"checked": 20,
 "removed": [
 {
-"id": "s7e20266c98",
-"n": "Loma de María Ángela – Río Guadalquivir 66 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 8280
+"id": "s323eef0a88",
+"n": "Arden – Madum Sø 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5053
 }
 ]
+},
+"sierra-de-cazorla": {
+"checked": 31,
+"removed": []
 },
 "silkeborg": {
 "checked": 33,
@@ -5152,6 +7256,36 @@
 "n": "Engesvang – Bølling Sø 11 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 6640
+},
+{
+"id": "s953b358de4",
+"n": "Engesvang – Bølling Sø 23 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2051
+},
+{
+"id": "s2eabbc8a80",
+"n": "Them – Salten Å 41 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2048
+},
+{
+"id": "s5eb413c8c1",
+"n": "Silkeborg – Gudenå 46 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2139
+},
+{
+"id": "s15bcdeadd2",
+"n": "Bryrup – Funder Å 51 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5341
+},
+{
+"id": "s3aa5bf1f19",
+"n": "Sejs-Svejbæk – Gudenå 58 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2534
 }
 ]
 },
@@ -5187,6 +7321,66 @@
 "n": "Helsingborg – Görslövsån 50 km",
 "why": "minder dan 70% onverhard",
 "m": 52
+},
+{
+"id": "s2babbfa0a6",
+"n": "Tormestorp – Hammarmölledammen 21 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2116
+},
+{
+"id": "s5a00b6bc43",
+"n": "Skodsborg – Mølleåen 26 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2198
+},
+{
+"id": "s89a87a3165",
+"n": "Hørsholm – Ubberød Dam 32 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2421
+},
+{
+"id": "s10673822e6",
+"n": "Skodsborg – Usserød Å 39 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2189
+},
+{
+"id": "sfe69a2ba3d",
+"n": "Kongens Lyngby – Lyngby Sø 40 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2230
+},
+{
+"id": "s47ad7df4e1",
+"n": "Trørød – Mølleåen 44 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2515
+},
+{
+"id": "s3d39fc5aa6",
+"n": "Jægersborg – Mølleåen 45 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2087
+},
+{
+"id": "s21f3be438c",
+"n": "Kongens Lyngby – Furesø 45 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2344
+},
+{
+"id": "s750b34295f",
+"n": "Hørsholm – Mølleåen 46 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2069
+},
+{
+"id": "s2af485b23d",
+"n": "Birkerød – Gentofte Sø 57 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4173
 }
 ]
 },
@@ -5268,6 +7462,42 @@
 "n": "Huddinge – bossen 22 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "s51e89ca756",
+"n": "Vidja – Kvarnsjön 17 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2694
+},
+{
+"id": "s8b215cc315",
+"n": "Älta – Drevviken 26 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2396
+},
+{
+"id": "sed23516cd7",
+"n": "Ladängarna – Stensjön 28 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4105
+},
+{
+"id": "sce468e3d6f",
+"n": "Fållan – Öringesjön 53 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2934
+},
+{
+"id": "s199eb8c951",
+"n": "Ladängarna – Albysjön 71 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3207
+},
+{
+"id": "s1f81c91156",
+"n": "Tyresö – Drevviken 52 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3168
 }
 ]
 },
@@ -5314,7 +7544,32 @@
 },
 "hengill-reykjavik": {
 "checked": 29,
-"removed": []
+"removed": [
+{
+"id": "s0c4bd8a5ea",
+"n": "Sveitarfélagið Ölfus – bossen 17 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2110
+},
+{
+"id": "sbb4e9f318c",
+"n": "Almannadalur – Varmá 50 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2054
+},
+{
+"id": "s02ab596282",
+"n": "Mosfellsbær – Úlfarsá 51 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2652
+},
+{
+"id": "s2fa9acaaf4",
+"n": "Almannadalur – Varmá 61 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3752
+}
+]
 },
 "landmannalaugar": {
 "checked": 5,
@@ -5334,6 +7589,18 @@
 "n": "Vellinsärpimä – Luttojoki 69 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 30020
+},
+{
+"id": "s96e3591382",
+"n": "Paskatunturi – Tammijärvi 28 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2509
+},
+{
+"id": "s2eca7e38f8",
+"n": "Moitakuru – Luttojoki 30 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2462
 }
 ]
 },
@@ -5375,6 +7642,12 @@
 "n": "Pucara – Reginna Major 103 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 10500
+},
+{
+"id": "s7d5fabb14e",
+"n": "Castellammare di Stabia – Vallone Porto 39 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2718
 }
 ]
 },
@@ -5428,6 +7701,12 @@
 "n": "Michaelerberg – Enns 101 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 16820
+},
+{
+"id": "s46043ac160",
+"n": "Michaelerberg – Sattentalbach 29 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2608
 }
 ]
 },
@@ -5439,6 +7718,30 @@
 "n": "San Nicolò di Comelico – Torrente Molinà 106 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 7780
+},
+{
+"id": "s966a9a469c",
+"n": "San Vito di Cadore – Torrente Rudavoi 40 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2631
+},
+{
+"id": "s7b37d6d5e7",
+"n": "San Vito di Cadore – Torrente Boite 24 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2603
+},
+{
+"id": "s7a51c35274",
+"n": "Moos – Giralba 52 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2437
+},
+{
+"id": "sc8b7cda4ea",
+"n": "Terme di Valgrande – Lago di Santa Caterina 77 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5566
 }
 ]
 },
@@ -5450,6 +7753,18 @@
 "n": "Mattinata – Piscina 22 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 7120
+},
+{
+"id": "s1bfa2fb247",
+"n": "Vico del Gargano – Torrente Calenella 40 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2005
+},
+{
+"id": "s429d1e60c2",
+"n": "Ischitella – Fosso dei Valloni 40 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3146
 }
 ]
 },
@@ -5513,6 +7828,12 @@
 "n": "Pacentro – Fiume Orta 103 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 21180
+},
+{
+"id": "sba3ef2c510",
+"n": "Pacentro – Fiume Orta 57 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5106
 }
 ]
 },
@@ -5703,6 +8024,12 @@
 "n": "Alpe Cortemezzo – Rio Pianezzoli 107 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 17080
+},
+{
+"id": "s57f3bea382",
+"n": "Spruga – Isorno 90 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3897
 }
 ]
 },
@@ -5714,6 +8041,18 @@
 "n": "Schönbühel an der Donau – Rossbach 10 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 260
+},
+{
+"id": "sdac633c4ac",
+"n": "Schenkenbrunn – Dürnbach 16 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2943
+},
+{
+"id": "s1f7bd19abf",
+"n": "Gansbach – Dachsgraben 64 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4077
 }
 ]
 },
@@ -5779,6 +8118,18 @@
 "n": "Schwendau – Stilluppbach 106 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 23660
+},
+{
+"id": "sc4872b14dd",
+"n": "Zellbergeben – Talbach 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3843
+},
+{
+"id": "s735aa35e0e",
+"n": "Zellbergeben – Niklasbach 72 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4025
 }
 ]
 },
@@ -6540,6 +8891,12 @@
 "n": "Sertig Dörfli – Landwasser 79 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 23100
+},
+{
+"id": "s5e0b72cac8",
+"n": "Davos – Plessur 101 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5679
 }
 ]
 },
@@ -6549,7 +8906,14 @@
 },
 "ahrtal-westerwald": {
 "checked": 30,
-"removed": []
+"removed": [
+{
+"id": "s3850c36060",
+"n": "Schalkenbach – Ahr 58 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3256
+}
+]
 },
 "appenzell-alpstein": {
 "checked": 6,
@@ -6575,6 +8939,30 @@
 "n": "Kirchdorf im Wald – Schwarzer Regen 106 km",
 "why": "militair terrein",
 "m": 1760
+},
+{
+"id": "s4b320ece2a",
+"n": "Kirchdorf im Wald – Ebenaubach 23 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2023
+},
+{
+"id": "sf9e0212abf",
+"n": "Modrava – Vydra 24 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3051
+},
+{
+"id": "s7c1de74b65",
+"n": "Guglöd – Reschbach 74 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5410
+},
+{
+"id": "s5629c5eea4",
+"n": "Althütte – Großer Regen 104 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 6906
 }
 ]
 },
@@ -6604,6 +8992,54 @@
 "n": "Fournet-Blancheroche – Cours du Doubs 73 km",
 "why": "militair terrein",
 "m": 760
+},
+{
+"id": "sc376ef5e30",
+"n": "Noiraigue – Areuse 21 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2005
+},
+{
+"id": "se8a0ba71f5",
+"n": "La Chaux-de-Fonds – bergen 25 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2507
+},
+{
+"id": "s7e33dd3e6b",
+"n": "Bevaix – Lac de Neuchâtel 26 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2819
+},
+{
+"id": "sc26661f8e0",
+"n": "Gorgier – bergen 27 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3128
+},
+{
+"id": "sb3df8cd859",
+"n": "Villers-le-Lac – Doubs 40 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2364
+},
+{
+"id": "s636fd60a52",
+"n": "Les Ponts-de-Martel – Doubs 60 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4439
+},
+{
+"id": "s4cde042fa3",
+"n": "Les Geneveys-sur-Coffrane – Grand Bied 71 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2867
+},
+{
+"id": "sc3e482a386",
+"n": "La Chaux-de-Fonds – Cours du Doubs 71 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3115
 }
 ]
 },
@@ -6627,6 +9063,24 @@
 "n": "Niedersohren – Hahnenbach 104 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 19240
+},
+{
+"id": "s5c4228d159",
+"n": "Traben-Trarbach – Mosel 24 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2386
+},
+{
+"id": "s534f91d141",
+"n": "Bad Bertrich – Alfbach 26 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2529
+},
+{
+"id": "sdfeedfa751",
+"n": "Bausendorf – Alfbach 43 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2142
 }
 ]
 },
@@ -6715,6 +9169,12 @@
 "n": "Lemgo – Laubker Bach 10 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 4400
+},
+{
+"id": "s67d2feb661",
+"n": "Schönemark – Wiembecke 34 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2410
 }
 ]
 },
@@ -6742,6 +9202,30 @@
 "n": "Beckenried – Vierwaldstättersee 30 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "s63490f9da0",
+"n": "Emmetten – Choltalbach 34 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2080
+},
+{
+"id": "s93b13fd629",
+"n": "Goldau – Rigiaa 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3106
+},
+{
+"id": "s56bfedea6d",
+"n": "Lauerz – Chlausenbach 57 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3987
+},
+{
+"id": "s271f66e0af",
+"n": "Steinen – Goldbach 70 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3061
 }
 ]
 },
@@ -6780,15 +9264,65 @@
 },
 "babia-gora-gorce": {
 "checked": 47,
-"removed": []
+"removed": [
+{
+"id": "s4df7359f05",
+"n": "Szczawa – Potok Zasadny 25 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2043
+},
+{
+"id": "saf12678e7d",
+"n": "Kamienica – bossen 26 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2014
+},
+{
+"id": "s824225c1f4",
+"n": "Zagrody – Skalnica 32 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2133
+},
+{
+"id": "sd2745fe6c8",
+"n": "Stańcowa – Priehybský potok 52 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2506
+},
+{
+"id": "s3e47ebfe8c",
+"n": "Chabówka – Poniczanka 57 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4544
+},
+{
+"id": "s500ea64e99",
+"n": "Harkabuz – Sidzina 91 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5875
+},
+{
+"id": "s3e0656ccc7",
+"n": "Raba Wyżna – Skawa 97 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5880
+}
+]
 },
 "bieszczady": {
 "checked": 13,
 "removed": []
 },
 "biokovo-makarska": {
-"checked": 7,
-"removed": []
+"checked": 5,
+"removed": [
+{
+"id": "sd8eb3676ca",
+"n": "Makarska – bergen 38 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2154
+}
+]
 },
 "elbsandstein-boheems": {
 "checked": 24,
@@ -6822,12 +9356,25 @@
 "n": "Hřensko – Kirnitzsch 103 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 31820
+},
+{
+"id": "s882f41c785",
+"n": "Chřibská – Chřibská Kamenice 25 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2067
 }
 ]
 },
 "karkonosze-szklarska": {
 "checked": 22,
-"removed": []
+"removed": [
+{
+"id": "sc9a1ec42c2",
+"n": "Staniszów – Podgórna 26 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2347
+}
+]
 },
 "mala-fatra": {
 "checked": 8,
@@ -6835,7 +9382,14 @@
 },
 "nizke-tatry": {
 "checked": 25,
-"removed": []
+"removed": [
+{
+"id": "s21f3c8673b",
+"n": "Jarabá – Mlynná 88 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4421
+}
+]
 },
 "piatra-craiului-fagaras": {
 "checked": 22,
@@ -6891,6 +9445,66 @@
 "n": "Stožec – Blanice 71 km",
 "why": "militair terrein",
 "m": 2462
+},
+{
+"id": "sf4ea46cdb4",
+"n": "Nové Hutě – Studený potok 10 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2135
+},
+{
+"id": "s15716e737e",
+"n": "Zátoň – Kaplický potok 25 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2555
+},
+{
+"id": "sec97b8522c",
+"n": "Kvilda – Teplá Vltava 27 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2471
+},
+{
+"id": "sd945849532",
+"n": "Kubova Huť – Teplá Vltava 38 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2293
+},
+{
+"id": "s5ccc56143f",
+"n": "Stožec – Teplá Vltava 41 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3057
+},
+{
+"id": "s372a78b23d",
+"n": "Boubská – Pravětínský potok 43 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2199
+},
+{
+"id": "sd56ec9e2eb",
+"n": "Lenora – Teplá Vltava 57 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4289
+},
+{
+"id": "s5d84a2b101",
+"n": "Stožec – Teplá Vltava 74 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3059
+},
+{
+"id": "s629002cfb4",
+"n": "Horská Kvilda – Hamerský potok 94 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 7291
+},
+{
+"id": "s004f6e997e",
+"n": "Horská Kvilda – Hamerský potok 104 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4286
 }
 ]
 },
@@ -6908,20 +9522,71 @@
 "n": "Brest pod Učkom – Potok 57 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 25340
+},
+{
+"id": "s98320ba5fa",
+"n": "Oprić – Banjina 22 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2217
+},
+{
+"id": "s7f9233aab3",
+"n": "Boljunsko Polje – Boljunčica 57 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3599
+},
+{
+"id": "sea31e3d963",
+"n": "Grabrova – Boljunčica 79 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3235
 }
 ]
 },
 "algarve-monchique": {
 "checked": 13,
-"removed": []
+"removed": [
+{
+"id": "sd9915a0c4c",
+"n": "Monchique – Ribeira de Boina 27 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2218
+}
+]
 },
 "arrabida-alentejo": {
 "checked": 13,
-"removed": []
+"removed": [
+{
+"id": "s5f8bf43d3b",
+"n": "Mombeja – Albufeira do Pisão 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4703
+},
+{
+"id": "see3ca26c8c",
+"n": "Mina da Juliana – Barranco do Coveiro 77 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4282
+},
+{
+"id": "s6de0e6517f",
+"n": "Santa Vitória – Albufeira do Vilar 90 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5411
+}
+]
 },
 "kerry": {
 "checked": 2,
-"removed": []
+"removed": [
+{
+"id": "s281cbd1ccf",
+"n": "Beaufort – Lough Gouragh 56 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4503
+}
+]
 },
 "madeira-oost": {
 "checked": 8,
@@ -6931,6 +9596,18 @@
 "n": "Camacha – Linha de Água 56 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 18780
+},
+{
+"id": "sc0c535c3d1",
+"n": "Água de Pena – Ribeiro do Pico 16 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2340
+},
+{
+"id": "sb5effa8c0c",
+"n": "Camacha – Ribeira de João Gomes 22 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3706
 }
 ]
 },
@@ -6958,12 +9635,37 @@
 "n": "Bansko – Banderitsa 10 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "s8871718f7a",
+"n": "Bansko – Demianitsa 44 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2884
+},
+{
+"id": "safa0a87263",
+"n": "Bansko – Banderitsa 58 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3712
 }
 ]
 },
 "plitvice-velebit-noord": {
 "checked": 5,
-"removed": []
+"removed": [
+{
+"id": "sc87d410860",
+"n": "Plitvička Jezera – Jezero Kozjak 23 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2949
+},
+{
+"id": "s3542ad2ea5",
+"n": "Plitvica Selo – Jezero Kozjak 24 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2857
+}
+]
 },
 "prokletije": {
 "checked": 32,
@@ -7033,12 +9735,37 @@
 "n": "Nikgjonaj (Theth) – Përroi Runicës 89 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 33900
+},
+{
+"id": "s082e26b852",
+"n": "Plav – Treskavička rijeka 32 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4107
+},
+{
+"id": "sa4dfc59436",
+"n": "Višnjevo – Trokuska rijeka 49 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4513
+},
+{
+"id": "s5a16e14dee",
+"n": "Çerem – Maloselski potok 53 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3026
 }
 ]
 },
 "slovaaks-paradijs": {
 "checked": 10,
-"removed": []
+"removed": [
+{
+"id": "s9e537f8a66",
+"n": "Smižany – Hornád 39 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2230
+}
+]
 },
 "tatra-zakopane": {
 "checked": 4,
@@ -7074,6 +9801,18 @@
 "n": "Szob – Nőtincsi Szent István-tó 101 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 13780
+},
+{
+"id": "se7acf251d8",
+"n": "Kisoroszi – Apátkúti-patak 24 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3059
+},
+{
+"id": "s91a9febe54",
+"n": "Kismaros – Malom-patak 26 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2123
 }
 ]
 },
@@ -7212,11 +9951,25 @@
 },
 "pelion": {
 "checked": 7,
-"removed": []
+"removed": [
+{
+"id": "s116c52acb9",
+"n": "Portaria – Kravsidon 57 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3509
+}
+]
 },
 "sutjeska-maglic": {
 "checked": 9,
-"removed": []
+"removed": [
+{
+"id": "s2787c0074b",
+"n": "Rudinske kolibe – Sutjeska 49 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 8817
+}
+]
 },
 "tara-servie": {
 "checked": 19,
@@ -7235,7 +9988,7 @@
 "removed": []
 },
 "dartmoor": {
-"checked": 33,
+"checked": 29,
 "removed": [
 {
 "id": "s8586bb9a34",
@@ -7250,10 +10003,16 @@
 "m": 3509
 },
 {
-"id": "s996e002a96",
-"n": "Widecombe-in-the-Moor – River Bovey 53 km",
+"id": "sc2b17ff039",
+"n": "Postbridge – Fernworthy Reservoir 26 km",
 "why": "militair terrein",
-"m": 2555
+"m": 4436
+},
+{
+"id": "s144e9612b3",
+"n": "Postbridge – East Dart River 50 km",
+"why": "militair terrein",
+"m": 2082
 },
 {
 "id": "s08566c33cc",
@@ -7262,28 +10021,16 @@
 "m": 8814
 },
 {
-"id": "se2cff380ef",
-"n": "Buckland in the Moor – Dart 70 km",
-"why": "militair terrein",
-"m": 3999
-},
-{
-"id": "sb3a46fa5bf",
-"n": "Moretonhampstead – River Teign 76 km",
-"why": "militair terrein",
-"m": 21840
-},
-{
-"id": "sed50e995fb",
-"n": "Postbridge – River Teign 78 km",
-"why": "militair terrein",
-"m": 4537
-},
-{
 "id": "s1c8c5ee604",
 "n": "Princetown – River Erme 80 km",
 "why": "militair terrein",
 "m": 2087
+},
+{
+"id": "sbff3adc43e",
+"n": "Widecombe-in-the-Moor – River Teign 91 km",
+"why": "militair terrein",
+"m": 4518
 },
 {
 "id": "s63362a546e",
@@ -7310,16 +10057,22 @@
 "m": 10700
 },
 {
+"id": "s0a7e02c7fc",
+"n": "Widecombe-in-the-Moor – East Dart River 29 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 15700
+},
+{
+"id": "sf551e2d7a8",
+"n": "Chagford – Fernworthy Reservoir 33 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17260
+},
+{
 "id": "s87bffbbad4",
 "n": "Princetown – East Dart River 34 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 18040
-},
-{
-"id": "s229dfa09c7",
-"n": "Combe – Mires Pool 39 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 23540
 },
 {
 "id": "sf907c21265",
@@ -7328,28 +10081,29 @@
 "m": 26540
 },
 {
-"id": "sbaf4304e7c",
-"n": "Ashburton – River Avon 43 km",
+"id": "sca9d3b28e0",
+"n": "Buckland in the Moor – River Bovey 56 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 16840
-},
-{
-"id": "sd6cdd6fea4",
-"n": "Postbridge – Dart 50 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 20500
-},
-{
-"id": "s5245f3aacc",
-"n": "Chagford – River Teign 53 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 23380
+"m": 24880
 }
 ]
 },
 "galtees-knockmealdown": {
 "checked": 3,
-"removed": []
+"removed": [
+{
+"id": "sa22c39a0e1",
+"n": "Kilbehenny – Attychraan River 21 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3219
+},
+{
+"id": "sd2624f7ac5",
+"n": "Clogheen – Bay Lough 29 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4412
+}
+]
 },
 "julische-alpen-soca": {
 "checked": 46,
@@ -7431,16 +10185,60 @@
 "n": "Kal-Koritnica – Soča 107 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 9800
+},
+{
+"id": "sc539c2a4da",
+"n": "Poljubinj – Godiča 25 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4530
+},
+{
+"id": "s5d91c619a6",
+"n": "Smast – Soča 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3380
 }
 ]
 },
 "kreta-oost": {
 "checked": 22,
-"removed": []
+"removed": [
+{
+"id": "s1c31b2d4ec",
+"n": "Avdou – Aposelemis 39 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2331
+},
+{
+"id": "sb4a6e45c71",
+"n": "Metaxochori – Psoriaris r. 41 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 11668
+},
+{
+"id": "sd3bae7ffcb",
+"n": "Epano Kera – Aposelemis 45 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 5638
+},
+{
+"id": "s3e001b883a",
+"n": "Agios Nikolaos – Kalos Potamos 56 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3476
+}
+]
 },
 "mourne": {
 "checked": 6,
-"removed": []
+"removed": [
+{
+"id": "sdacc76ec3d",
+"n": "Mourne Mountains East – Rocky Water 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4438
+}
+]
 },
 "schwabische-alb": {
 "checked": 50,
@@ -7484,14 +10282,8 @@
 ]
 },
 "yorkshire-dales": {
-"checked": 34,
+"checked": 32,
 "removed": [
-{
-"id": "sdda4f3ccdd",
-"n": "Horton in Ribblesdale – Hull Pot Beck 20 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 12960
-},
 {
 "id": "sa4eac77936",
 "n": "Cotterdale – Hearne Beck 28 km",
@@ -7499,10 +10291,16 @@
 "m": 14340
 },
 {
-"id": "s219d894bfc",
-"n": "Askrigg – River Ure 42 km",
+"id": "se93aaea13c",
+"n": "Horton in Ribblesdale – River Skirfare 33 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 17820
+"m": 18080
+},
+{
+"id": "s4b55844d65",
+"n": "Aysgarth – River Ure 43 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 17100
 },
 {
 "id": "sb258b1d9da",
@@ -7514,37 +10312,49 @@
 "id": "seef0a4a2c5",
 "n": "Buckden – River Cover 68 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 16220
+"m": 16180
 },
 {
 "id": "s74d6691b76",
 "n": "Arkleside – River Ure 70 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 13960
+"m": 13980
 },
 {
-"id": "sdb45057b67",
-"n": "Buckden – Wharfe 74 km",
+"id": "s02f38c4500",
+"n": "Hawes – River Ure 75 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 23440
-},
-{
-"id": "sfb95679795",
-"n": "Carperby – River Ure 98 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 27320
+"m": 20200
 },
 {
 "id": "s51cb2c9c7d",
 "n": "Aysgarth – River Ure 99 km",
 "why": "geen pad zichtbaar op het terrein",
-"m": 34760
+"m": 34880
 },
 {
-"id": "sd98bc853f1",
-"n": "Hawes – Malham Tarn 106 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 36960
+"id": "s650212c507",
+"n": "Hawes – Horton Gill 18 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2113
+},
+{
+"id": "s27a7c6d709",
+"n": "Arncliffe – River Skirfare 40 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2024
+},
+{
+"id": "s648ac8d916",
+"n": "Oughtershaw – Oughtershaw Beck 67 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2990
+},
+{
+"id": "s46884ce7d7",
+"n": "Askrigg – River Ure 85 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3685
 }
 ]
 },
