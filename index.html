@@ -605,6 +605,12 @@ Object.assign(window.I18N,{
 "Zag je bij Strava een foutmelding met \"Limit of connected athletes exceeded\"? Dan zijn alle testplaatsen bij Strava bezet. Aan jouw kant is er niets mis.":["Tu as vu chez Strava une erreur « Limit of connected athletes exceeded » ? Alors toutes les places de test chez Strava sont prises. Rien ne cloche de ton côté.", "Did Strava show an error saying \"Limit of connected athletes exceeded\"? Then all test places at Strava are taken. Nothing is wrong on your side.", "Hat Strava einen Fehler mit \"Limit of connected athletes exceeded\" gezeigt? Dann sind alle Testplätze bei Strava belegt. Bei dir ist alles in Ordnung."],
 "Je runs blijven gewoon in Skovra staan. Wil je er toch een op Strava? Bewaar bij je run het GPX-bestand en upload het op strava.com.":["Tes sorties restent dans Skovra. Tu en veux quand même une sur Strava ? Enregistre le fichier GPX de ta sortie et importe-le sur strava.com.", "Your runs stay in Skovra. Still want one on Strava? Save the GPX file from your run and upload it at strava.com.", "Deine Läufe bleiben in Skovra. Möchtest du trotzdem einen auf Strava? Speichere die GPX-Datei deines Laufs und lade sie auf strava.com hoch."],
 "Maak een account of log in, dan kan je je run op Strava zetten. Je run blijft bewaard.":["Crée un compte ou connecte-toi pour mettre ta sortie sur Strava. Ta sortie reste enregistrée.","Create an account or log in to put your run on Strava. Your run stays saved.","Erstelle ein Konto oder melde dich an, um deinen Lauf auf Strava zu stellen. Dein Lauf bleibt gespeichert."],
+"Iets fout of onduidelijk? Jonah leest alles zelf":["Un bug ou un doute ? Jonah lit tout lui-même", "Something wrong or unclear? Jonah reads everything", "Etwas falsch oder unklar? Jonah liest alles selbst"],
+"Wat deed je, en wat ging er mis? We sturen je appversie en soort toestel mee. Jonah leest alles zelf.":["Que faisais-tu, et qu'est-ce qui a mal tourné ? On joint la version de l'app et le type d'appareil. Jonah lit tout lui-même.", "What were you doing, and what went wrong? We include your app version and type of device. Jonah reads everything.", "Was hast du gemacht, und was ging schief? Wir senden App-Version und Gerätetyp mit. Jonah liest alles selbst."],
+"Wat ging er mis?":["Que s'est-il passé ?", "What went wrong?", "Was ging schief?"],
+"Schrijf eerst wat er misging":["Écris d'abord ce qui n'a pas marché", "First write what went wrong", "Schreib zuerst, was schiefging"],
+"Bedankt! Je melding is verstuurd.":["Merci ! Ton message est envoyé.", "Thanks! Your report has been sent.", "Danke! Deine Meldung ist gesendet."],
+"Je stuurde vandaag al veel berichten. Morgen kan het weer.":["Tu as déjà envoyé beaucoup de messages aujourd'hui. Réessaie demain.", "You already sent many messages today. Try again tomorrow.", "Du hast heute schon viele Nachrichten gesendet. Morgen geht es wieder."],
 "＋ regio":["＋ région","＋ region","＋ Region"],
 "Je route komt al terug bij je start":["Ton parcours revient déjà au départ","Your route already returns to your start","Deine Route führt schon zum Start zurück"],
 "Tik op de kaart om je lus daarlangs te leiden":["Touche la carte pour y faire passer ta boucle","Tap the map to route your loop through that point","Tippe auf die Karte, um deine Runde dort entlangzuführen"],
@@ -2803,7 +2809,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="174";
+const APPV="175";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -5807,15 +5813,18 @@ function evSheet(){if(!sbUser){toast("Log in om meldingen te zien");return}const
      if(r){sh.remove();location.hash="route-"+r.id}else if(e.actor&&P[e.actor]&&e.kind!=="idea"){sh.remove();runnerSheet(e.actor)}else if(e.summary)toast(e.summary.slice(0,180))});
    if(founder&&sb.rpc)Promise.resolve(sb.rpc("owner_stats")).then(({data})=>{const x=$("evst");if(x&&data)x.textContent=`${data.accounts} ${data.accounts===1?"account":"accounts"} · ${data.new7} nieuw deze week · ${data.active7} ${data.active7===1?"actieve loper":"actieve lopers"} deze week · ${data.ideas7} ${data.ideas7===1?"idee":"ideeën"}`}).catch(()=>{})};
   sh.onclick=e=>{if(e.target===sh)sh.remove()};store.set("ev.seen",Date.now());const d=$("evdot");if(d)d.hidden=true;draw();evLoad().then(()=>{if(sh.isConnected)draw()})}
-function ideaSheet(){const sh=document.createElement("div");sh.className="sheet on";sh.id="idsheet";document.body.appendChild(sh);
-  sh.innerHTML=`<form class="rsum" style="display:grid;gap:10px"><div class="row"><h2 style="margin:0">💡 Idee of suggestie</h2><button type="button" class="pill" data-x>Sluiten</button></div>
-   <p class="sample" style="margin:0">Wat kan Skovra beter? Een route, een knop, iets dat je mist. Jonah leest alles zelf.</p>
-   <textarea class="inp" id="idt" rows="5" maxlength="2000" placeholder="Jouw idee…" aria-label="Jouw idee" style="min-height:120px"></textarea>
+// Zolang er getest wordt staat "Probleem melden" bovenaan het profiel. Test voorbij? Zet TESTFASE op false.
+const TESTFASE=true,meldCard=()=>TESTFASE?`<button type="button" class="suphelp" data-go="meld" style="margin:0 0 12px"><span>🐞</span><span><b>Probleem melden</b><small>Iets fout of onduidelijk? Jonah leest alles zelf</small></span></button>`:"";
+const meldInfo=()=>{const u=navigator.userAgent,v=(u.match(/OS (\d+[_\d]*) like Mac/)||u.match(/Android ([\d.]+)/)||[])[1]||"";return`v${APPV}, ${IOSAPP?"iPhone-app":NATIVE?"Android-app":"website"}, ${/iPhone|iPad/.test(u)?"iOS":/Android/.test(u)?"Android":"computer"} ${v.replace(/_/g,".")}, ${innerWidth}x${innerHeight}`.replace(/ ,/g,",")};
+function ideaSheet(pb){const sh=document.createElement("div");sh.className="sheet on";sh.id="idsheet";document.body.appendChild(sh);
+  sh.innerHTML=`<form class="rsum" style="display:grid;gap:10px"><div class="row"><h2 style="margin:0">${pb?"Probleem melden":"💡 Idee of suggestie"}</h2><button type="button" class="pill" data-x>Sluiten</button></div>
+   <p class="sample" style="margin:0">${pb?"Wat deed je, en wat ging er mis? We sturen je appversie en soort toestel mee. Jonah leest alles zelf.":"Wat kan Skovra beter? Een route, een knop, iets dat je mist. Jonah leest alles zelf."}</p>
+   <textarea class="inp" id="idt" rows="5" maxlength="2000" placeholder="${pb?"Wat ging er mis?":"Jouw idee…"}" aria-label="${pb?"Wat ging er mis?":"Jouw idee"}" style="min-height:120px"></textarea>
    <button class="btn p" style="margin:0">Verstuur</button></form>`;
   sh.querySelector("[data-x]").onclick=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)sh.remove()};
-  sh.querySelector("form").onsubmit=async e=>{e.preventDefault();const t=$("idt").value.trim();if(t.length<3){toast("Schrijf eerst je idee");return}const b=sh.querySelector(".btn.p");b.disabled=true;
-    try{await sbInit();const {error}=await sb.from("ideas").insert({text:t,lang:window.LANG||"nl",user_id:sbUser?sbUser.id:null});if(error)throw error;sh.remove();toast("Bedankt! Je idee is verstuurd.")}
-    catch(err){b.disabled=false;toast(/te veel/.test(String(err&&err.message))?"Je stuurde vandaag al veel ideeën. Morgen kan het weer.":"Versturen lukte niet. Probeer straks opnieuw.")}}}
+  sh.querySelector("form").onsubmit=async e=>{e.preventDefault();let t=$("idt").value.trim();if(t.length<3){toast(pb?"Schrijf eerst wat er misging":"Schrijf eerst je idee");return}if(pb)t=`[Probleem] ${t.slice(0,1850)}\n(${meldInfo()})`;const b=sh.querySelector(".btn.p");b.disabled=true;
+    try{await sbInit();const {error}=await sb.from("ideas").insert({text:t,lang:window.LANG||"nl",user_id:sbUser?sbUser.id:null});if(error)throw error;sh.remove();toast(pb?"Bedankt! Je melding is verstuurd.":"Bedankt! Je idee is verstuurd.")}
+    catch(err){b.disabled=false;toast(/te veel/.test(String(err&&err.message))?pb?"Je stuurde vandaag al veel berichten. Morgen kan het weer.":"Je stuurde vandaag al veel ideeën. Morgen kan het weer.":"Versturen lukte niet. Probeer straks opnieuw.")}}}
 // Jonah 21/12: "als ik ergens op druk ga ik ernaar": lopersprofiel en volgerslijsten
 // Jonah: "ik wil het zien zoals ik mijn profiel zie": volledige pagina met dezelfde opbouw als je eigen profiel; enkel wat de loper laat zien
 // volledige pagina naar rechts wegschuiven; de pagina eronder staat er al
@@ -5934,7 +5943,7 @@ async function loadReports(){try{const q=await db.collection("reports").get();al
 async function doneReport(u,i){try{const s=await db.doc("reports/"+u).get();const items=[...(s.data()?.items||[])];if(items[i])items[i]={...items[i],done:true};await db.doc("reports/"+u).set({items});loadReports()}catch{toast("Afhandelen lukte niet")}}
 async function renderRunners(){
   const el=$("runv");
-  if(SB_ON){try{await sbInit()}catch{el.innerHTML=`<p class="empty">Accounts zijn nu niet bereikbaar. Probeer later opnieuw.</p>`;return}await sbRender(el);if(!sbUser||!sbProf)recList(el);el.insertAdjacentHTML("beforeend",`<button type="button" class="suphelp" id="suphelp"><span>💬</span><span><b>Hulp nodig?</b><small>Chat met de Skovra-assistent, meteen antwoord</small></span>${store.get("sup.unread",0)?'<i id="supdot"></i>':""}</button>${sbUser&&sbProf?`<button type="button" class="suphelp" data-go="idea" style="margin-top:8px"><span>💡</span><span><b>Idee of suggestie?</b><small>Zeg wat beter kan, Jonah leest alles zelf</small></span></button>`:""}<p class="sample" style="text-align:center;opacity:.5;margin-top:18px">Skovra versie ${APPV}</p>`);$("suphelp").onclick=()=>supportSheet();return}
+  if(SB_ON){try{await sbInit()}catch{el.innerHTML=`<p class="empty">Accounts zijn nu niet bereikbaar. Probeer later opnieuw.</p>`;return}await sbRender(el);if(!el.querySelector("[data-go=meld]"))el.insertAdjacentHTML("afterbegin",meldCard());if(!sbUser||!sbProf)recList(el);el.insertAdjacentHTML("beforeend",`<button type="button" class="suphelp" id="suphelp"><span>💬</span><span><b>Hulp nodig?</b><small>Chat met de Skovra-assistent, meteen antwoord</small></span>${store.get("sup.unread",0)?'<i id="supdot"></i>':""}</button>${sbUser&&sbProf?`<button type="button" class="suphelp" data-go="idea" style="margin-top:8px"><span>💡</span><span><b>Idee of suggestie?</b><small>Zeg wat beter kan, Jonah leest alles zelf</small></span></button>`:""}<p class="sample" style="text-align:center;opacity:.5;margin-top:18px">Skovra versie ${APPV}</p>`);$("suphelp").onclick=()=>supportSheet();return}
   if(!db){el.innerHTML=`<p class="empty">Lopers volgen komt in een volgende versie, met eigen accounts.</p>`;recList(el);return}
   const ids=Object.keys(runners),ps=usr?.profiles?await usr.profiles(ids).catch(()=>({})):{};
   const nm=id=>id===me?"Jij":(ps?.[id]?.name||"Loper");
@@ -6450,7 +6459,7 @@ const GO={
   edit:a=>{if(!curPr)return;profEdit(curPr);setTimeout(()=>{const f=$(a);if(f){f.focus();f.scrollIntoView({block:"center"})}},120)},
   fols:a=>folSheet(a),
   events:()=>evSheet(),
-  idea:()=>ideaSheet(),
+  idea:()=>ideaSheet(),meld:()=>ideaSheet(1),
   runner:a=>runnerSheet(a),
   ptab:a=>{profTab=a;const el=$("runv");if(el)profRender(el)},
   acts:()=>{const s=$("asheet");if(s)s.classList.add("on");else{profTab="act";profRender($("runv"));$("asheet")?.classList.add("on")}},
