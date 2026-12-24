@@ -219,3 +219,9 @@ async function offRuim(|offline route of gebied wissen maakt echt plaats
 async function setAvatar(|profielfoto wordt echt in je profiel bewaard
 signOut({scope:"local"})|afmelden werkt ook zonder bereik
 function fotoWeg(|gewiste foto's en runs verdwijnen ook van de server
+fotoMee|foto's van tijdens de run komen mee in je account
+trail.reserve|opslag vol: runs wijken uit naar IndexedDB, kleine gegevens kunnen altijd nog
+vanMij|gedeeld toestel: enkel je eigen runs
+raceWacht|wedstrijd opent ook zonder bereik en maar een keer
+async ruim(){|opslag vol: oude runs verhuizen, routes en instellingen kunnen altijd bewaard worden
+function recVol(|telefoon helemaal vol: duidelijke melding met uitweg

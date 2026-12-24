@@ -621,6 +621,18 @@ Object.assign(window.I18N,{
 "Nog geen plek ontvangen.":["Aucune position reçue pour l'instant.", "No position received yet.", "Noch keine Position erhalten."],
 "De hoogte van deze route is nog niet bekend. Probeer zo opnieuw.":["Le dénivelé de ce parcours n'est pas encore connu. Réessaie bientôt.", "The elevation of this route is not known yet. Try again in a moment.", "Die Höhenmeter dieser Route sind noch nicht bekannt. Versuche es gleich noch einmal."],"# km gevonden. De hoogte staat niet in het bestand en volgt zodra er internet is.":["# km trouvés. Le dénivelé n'est pas dans le fichier et suivra dès qu'il y a internet.", "# km found. The file has no elevation; it follows once there is internet.", "# km gefunden. Die Höhe fehlt in der Datei und folgt, sobald es Internet gibt."],
 "Deze link is verlopen of al gebruikt. Vraag een nieuwe via Wachtwoord vergeten, of log in.":["Ce lien a expiré ou a déjà servi. Demandes-en un nouveau via Mot de passe oublié, ou connecte-toi.","This link has expired or was already used. Request a new one via Forgot password, or log in.","Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere über Passwort vergessen einen neuen an oder melde dich an."],
+"Geen bereik. Je run is bewaard. Zet hem op Strava zodra je internet hebt.":["Pas de réseau. Ta sortie est enregistrée. Mets-la sur Strava dès que tu as internet.","No signal. Your run is saved. Put it on Strava once you're online.","Kein Empfang. Dein Lauf ist gespeichert. Lade ihn auf Strava hoch, sobald du Internet hast."],
+"Strava is nu niet bereikbaar. Je run is bewaard. Probeer straks opnieuw.":["Strava est injoignable pour le moment. Ta sortie est enregistrée. Réessaie plus tard.","Strava can't be reached right now. Your run is saved. Try again later.","Strava ist gerade nicht erreichbar. Dein Lauf ist gespeichert. Versuche es später erneut."],
+"Onderweg vonden we geen plek om zeker water bij te vullen. Neem genoeg mee.":["Nous n'avons trouvé aucun endroit sûr pour remplir ta gourde en route. Prends assez d'eau.","We found no reliable place to refill water on the way. Bring enough.","Wir haben unterwegs keine sichere Stelle zum Nachfüllen gefunden. Nimm genug Wasser mit."],
+"Nog niet gemeld: je bent afgemeld. Log in en meld je veilig terug, of bel je noodcontact.":["Pas encore signalé : tu es déconnecté. Connecte-toi et signale ton retour, ou appelle ton contact d'urgence.","Not reported yet: you're logged out. Log in and report back safe, or call your emergency contact.","Noch nicht gemeldet: Du bist abgemeldet. Melde dich an und gib deine Rückkehr an, oder ruf deinen Notfallkontakt an."],
+"1 run op dit toestel hoort bij een ander account.":["1 sortie sur cet appareil appartient à un autre compte.","1 run on this device belongs to another account.","1 Lauf auf diesem Gerät gehört zu einem anderen Konto."],
+"# runs op dit toestel horen bij een ander account.":["# sorties sur cet appareil appartiennent à un autre compte.","# runs on this device belong to another account.","# Läufe auf diesem Gerät gehören zu einem anderen Konto."],
+"Log daarmee in om ze te zien.":["Connecte-toi avec ce compte pour les voir.","Log in with that account to see them.","Melde dich damit an, um sie zu sehen."],
+"Je telefoon is vol":["Ton téléphone est plein", "Your phone is full", "Dein Handy ist voll"],
+"Deze run is nog niet bewaard. Sluit Skovra niet. Maak plaats op je telefoon en probeer opnieuw, of bewaar de run als bestand.":["Cette sortie n'est pas encore enregistrée. Ne ferme pas Skovra. Libère de l'espace sur ton téléphone et réessaie, ou enregistre la sortie comme fichier.", "This run isn't saved yet. Don't close Skovra. Free up space on your phone and try again, or save the run as a file.", "Dieser Lauf ist noch nicht gespeichert. Schließe Skovra nicht. Schaffe Platz auf deinem Handy und versuche es erneut, oder speichere den Lauf als Datei."],
+"Opnieuw bewaren":["Enregistrer à nouveau", "Save again", "Erneut speichern"],
+"Bewaar als bestand":["Enregistrer comme fichier", "Save as file", "Als Datei speichern"],
+"Je run is bewaard":["Ta sortie est enregistrée", "Your run is saved", "Dein Lauf ist gespeichert"],
 "＋ regio":["＋ région","＋ region","＋ Region"],
 "Je route komt al terug bij je start":["Ton parcours revient déjà au départ","Your route already returns to your start","Deine Route führt schon zum Start zurück"],
 "Tik op de kaart om je lus daarlangs te leiden":["Touche la carte pour y faire passer ta boucle","Tap the map to route your loop through that point","Tippe auf die Karte, um deine Runde dort entlangzuführen"],
@@ -2453,7 +2465,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const OUDE_APP=["sentetrail.com", "sentetrail.be"]; // merk:vast
 const DOMAIN_LIVE=true,NEWAPP="https://app.skovra.app/",PROD=location.origin+"/"===NEWAPP||OUDE_APP.some(d=>location.hostname===d||location.hostname.endsWith("."+d)),APPURL=NEWAPP;
 const NAAM="Skovra",BESTAND=NAAM.toLowerCase();
-const store={get(k,d){try{return JSON.parse(localStorage.getItem("trail."+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("trail."+k,JSON.stringify(v));return true}catch{return false}}};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("trail."+k))??d}catch{return d}},set(k,v){const t=JSON.stringify(v),z=()=>{try{localStorage.setItem("trail."+k,t);return true}catch{return false}};if(z())return true;
+  /* opslag vol: runs wijken uit naar IndexedDB (zie recs), maar kleine dingen zoals "veilig terug" en je instellingen moeten altijd nog kunnen */if(/^(sente\.recs|rec\.live)$/.test(k)||!localStorage.getItem("trail.reserve"))return false;localStorage.removeItem("trail.reserve");return z()}};
+// een beetje plaats vrijhouden voor als de opslag vol loopt
+try{if(!localStorage.getItem("trail.reserve"))localStorage.setItem("trail.reserve","x".repeat(6e4))}catch{}
 // ---------- verhuis naar het eigen domein: je gegevens gaan mee ----------
 // Opslag hoort bij een domein. Op het oude adres pakken we je instellingen, bewaarde routes en opnames in (gzip, in de #-hash,
 // die nooit naar een server gaat) en openen we het nieuwe adres. Daar zetten we ze terug, zonder iets te overschrijven.
@@ -2702,7 +2717,7 @@ function sugEnsureText(q){const t=normS(q);if(t.length<3)return;SUGIDX.forEach(x
 // wedstrijdparcoursen (±900 KB) pas laden als je ze nodig hebt: anders te veel geheugen op toestellen met 2 GB (androidtest)
 // iPhone-app (Jonah 24/12): een parcours van een organisator pas tonen als die toestemming gaf. Zet dan zijn naam (race.org of race.ev
 // uit wedstrijden.json) in RACEJA. De kalender (naam, datum, link) blijft overal; web en Android blijven zoals ze zijn.
-let RACEP=null;const raceLoad=()=>RACEP||(RACEP=raceDicht()&&!RACEJA.length?Promise.resolve():sugAdd("wedstrijden","wedstrijden.json"));
+let RACEP=null;const raceLoad=()=>RACEP||(RACEP=raceDicht()&&!RACEJA.length?Promise.resolve():sugAdd("wedstrijden","wedstrijden.json").finally(()=>{if(!SUGL.wedstrijden)RACEP=null/* niet gelukt: een volgende keer opnieuw proberen */}));
 async function sugLoad(){await sugAdd("ardennen","sug.json");setTimeout(sugStatus,600);setTimeout(chkLoad,1200);
   const ix=await sugFetch("sug/index.json");if(Array.isArray(ix)){SUGIDX=ix;try{map&&clusterize()}catch{}try{renderCountries();renderList()}catch{}}
   const ml=store.get("map.last",null);if(ml&&ml[2]>=8)sugEnsure(ml[0],ml[1]);else if(!gpsPos){/* nog geen locatie: de drie dichtste streken in het land van het toestel */const z=tzPt(),D=x=>{const[w,s,e,n]=x.b;return hav(z,[Math.max(s,Math.min(n,z[0])),Math.max(w,Math.min(e,z[1]))])};if(z)SUGIDX.filter(x=>x.kc&&x.b).sort((a,b)=>D(a)-D(b)).slice(0,3).forEach(x=>sugAdd(x.id,"sug/"+x.id+".json"))}
@@ -2848,7 +2863,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="182";
+const APPV="183";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -3645,7 +3660,7 @@ async function supExport(){if(!sbUser){toast("Log eerst in om je gegevens te dow
   try{const j=await supCall({action:"export"});if(!j.ok)throw 0;const{data:vol}=await sb.from("run_tracks_full").select("run_id,track");const f=new File([JSON.stringify({...j.data,runs_volledig_spoor:vol||[],loopprofiel:store.get("pace",{}),runs_voor_tempo:[...store.get("pace.runs",[]),...store.get("pace.flat",[])],runs_op_dit_toestel:ACTS},null,2)],BESTAND+"-mijn-gegevens.json",{type:"application/json"});
     const u=await sendFile(f,f.name,"application/json");if(u==="fail")throw 0;if(u!=="cancel")toast("Je gegevens staan klaar")}
   catch{toast("Downloaden lukte niet. Probeer opnieuw.")}}
-function wisLokaal(){const weg=/^trail\.(sente\.recs|sente\.strava|rec\.|favs(\.|$)|mine$|plan\.draft|nav\.cur|sb\.|prof\.|ec\.|safe\.|reviews$|reports$|pace|health\.|hr\.|ev\.|sup\.|blk$|chk\.|lv$|comm$|strava\.|sos\.q|uit$|swh\.|promo\.|trial\.)/;recs._a=[];recs._x=null;Object.keys(localStorage).forEach(k=>{if(weg.test(k)&&!/^trail\.(ev\.off)$/.test(k))localStorage.removeItem(k)})}
+function wisLokaal(){const weg=/^trail\.(sente\.recs|sente\.strava|rec\.|favs(\.|$)|mine$|plan\.draft|nav\.cur|sb\.|prof\.|ec\.|safe\.|reviews$|reports$|pace|health\.|hr\.|ev\.|sup\.|blk$|chk\.|lv$|comm$|strava\.|sos\.q|uit$|swh\.|promo\.|trial\.)/;recs._a=[];recs._x=null;recs._n.clear();Object.keys(localStorage).forEach(k=>{if(weg.test(k)&&!/^trail\.(ev\.off)$/.test(k))localStorage.removeItem(k)})}
 function supDelete(){if(!sbUser){needAcc("Log eerst in om je account te verwijderen");return}
   if(safe){/* je contacten volgen je nog: eerst veilig terug melden */safeAsk();return}
   const sh=document.createElement("div");sh.className="sheet on";document.body.appendChild(sh);const close=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)close()};
@@ -3682,7 +3697,7 @@ async function safeStart(){const r=rec&&rec.route&&R.find(x=>x.id===rec.route);c
   sh.querySelector("#sfc").onclick=close;const se=sh.querySelector("#sfec");if(se)se.onclick=()=>{close();ecSheet()};
   sh.querySelector("form").onsubmit=async e=>{e.preventDefault();if(!sbUser){toast("Log in (Profiel) om Veilig onderweg te gebruiken");return}
     const eb=pick($("sfb").value);if(!eb||bezig)return;/* twee keer tikken gaf twee tochten, en van de eerste kwam je nooit "veilig terug" */bezig=1;const go=sh.querySelector("#sfgo");go.disabled=true;
-    const nm=(sbProf&&sbProf.name)||"Je contact";let {error}=await sb.from("safety_trips").insert({user_id:sbUser.id,token:tok,runner_name:nm,route_id:r?r.id:null,route_name:r?r.n:"een trailrun",expected_back:eb.toISOString(),last_lat:gpsPos?gpsPos[0]:rec?.fix?.[0]??null,last_lon:gpsPos?gpsPos[1]:rec?.fix?.[1]??null,last_seen:gpsPos||rec?.fix?new Date().toISOString():null}).then(x=>x,e=>({error:e}));bezig=0;go.disabled=false;
+    const nm=(sbProf&&sbProf.name)||"Je contact",plek=sosPos();let {error}=await sb.from("safety_trips").insert({user_id:sbUser.id,token:tok,runner_name:nm,route_id:r?r.id:null,route_name:r?r.n:"een trailrun",expected_back:eb.toISOString(),last_lat:plek?plek.la:null,last_lon:plek?plek.lo:null,/* het uur van die plek zelf, niet "nu": ze kan van uren geleden zijn */last_seen:plek?new Date(Math.min(plek.t,Date.now())).toISOString():null}).then(x=>x,e=>({error:e}));bezig=0;go.disabled=false;
     /* zelfde tocht nog eens: het eerste antwoord kwam niet aan, maar de server had ze al */if(error&&error.code==="23505"&&los)error=(await sb.from("safety_trips").update({expected_back:eb.toISOString()}).eq("token",tok)).error;
     if(error){if(!error.code){los=1;new MutationObserver((m,o)=>{if(!sh.isConnected){o.disconnect();wees()}}).observe(document.body,{childList:true})}toast(errNl(error));return}
     safe={tok,eb:+eb,last:0};store.set("safe.cur",safe);close();recUI();
@@ -3719,7 +3734,7 @@ const UIT={busy:null,get:()=>store.get("uit",[]),set:L=>store.set("uit",L),
   async now(rows){if(!UIT.add(rows))return false;const ids=rows.map(x=>x.id);await Promise.race([UIT.send().then(()=>UIT.has(ids)?UIT.send():0),new Promise(r=>setTimeout(r,8000))]);return!UIT.has(ids)}};
 addEventListener("online",()=>setTimeout(()=>UIT.send(),1500));document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(()=>UIT.send(),1500)});setInterval(()=>{if(UIT.get().length&&navigator.onLine)UIT.send()},45e3);
 const uitId=k=>k+Date.now()+Math.random().toString(36).slice(2,6);
-async function safeEnd(ok){if(!safe)return;const tok=safe.tok;safe=null;store.set("safe.cur",null);UIT.set(UIT.get().filter(x=>x.id!=="later"+tok));
+async function safeEnd(ok){if(!safe)return;if(ok&&!recOwn()){/* zonder account komt de melding nooit aan: dat zeggen, en de tocht laten staan */toast("Nog niet gemeld: je bent afgemeld. Log in en meld je veilig terug, of bel je noodcontact.");return}const tok=safe.tok;safe=null;store.set("safe.cur",null);UIT.set(UIT.get().filter(x=>x.id!=="later"+tok));
   const gelukt=await UIT.now([{id:"veilig"+tok,t:"safety_trips",o:"update",d:{status:"veilig"},m:{token:tok},ok:"Veilig terug gemeld ✓"}]);if(!ok)return;if(gelukt){toast("Veilig terug gemeld ✓");return}
   /* niet doen alsof: zonder bereik krijgen je contacten straks een bericht dat je te laat bent */
   const sh=document.createElement("div");sh.className="sheet on";sh.id="sfnet";sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0">Nog niet gemeld: geen bereik</h2><p class="sample" style="margin:0">Skovra meldt je veilig terug zodra er bereik is. Laat de app open. Ben je later terug dan afgesproken, bel of sms dan je noodcontact.</p><button class="btn p" style="margin:0">Oké</button></div>`;document.body.appendChild(sh);sh.onclick=e=>{if(e.target===sh||e.target.closest("button"))sh.remove()}}
@@ -3728,7 +3743,7 @@ function safeCheck(){if(!safe)return;const late=Date.now()>safe.eb;const b=$("rs
 async function followView(tok){const el=document.createElement("div");el.className="sheet on";el.style.alignItems="stretch";el.innerHTML=`<div class="rsum" style="max-width:640px;margin:auto;border-radius:22px"><h2 style="margin:0">Skovra · Veilig onderweg</h2><p class="sample" id="fvt">Laden…</p><div id="fvm" style="height:300px;border-radius:14px;overflow:hidden"></div><a class="btn s" href="./" style="text-align:center;text-decoration:none">Open Skovra</a></div>`;document.body.appendChild(el);
   /* blijft vers zolang de pagina open staat: wie meekijkt moet een nieuwe plek of een SOS zien zonder te herladen */
   let m=null,mk=null,was="";const vraag=async()=>{const res=await fetch(SB_URL+"/functions/v1/safety",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},body:JSON.stringify({action:"view",token:tok})}),j=await res.json(),hm=dagHm;
-    if(!el.isConnected)return;if(!j.ok){$("fvt").textContent=j.error||"Niet gevonden";return}const t=j.trip;was=`<b>${esc(t.runner_name||"Je contact")}</b> loopt ${esc(t.route_name||"een trailrun")}.<br>${t.sos&&Math.abs(new Date(t.expected_back)-new Date(t.started_at))<6e4?"":`<span>Vertrokken:</span> <span translate="no">${esc(hm(t.started_at))}</span> · <span>Verwacht terug:</span> <span translate="no">${esc(hm(t.expected_back))}</span><br>`}${t.sos&&!t.sos.ended?`<b style="color:#e5484d">SOS · <span translate="no">${esc(hm(t.sos.at))}</span></b> <span>${t.sos.kind==="val"?"De telefoon merkte een val en kreeg geen reactie.":"Er is hulp gevraagd."}</span> <span>Bel eerst zelf. Geen antwoord? Bel 112.</span>`:t.status==="veilig"?`<b style="color:#3fb950">✓ Veilig terug gemeld.</b>`:t.late||t.status==="alarm"?`<b style="color:#e5484d">Nog niet terug gemeld en later dan verwacht.</b> Probeer te bellen. Geen antwoord en ongerust? Bel 112.`:"Onderweg."}${t.last_lat!=null&&t.last_seen?`<br><small><span>Laatst bekende plek:</span> <span translate="no">${esc(hm(t.last_seen))}</span></small>`:`<br><small>Nog geen plek ontvangen.</small>`}`;
+    if(!el.isConnected)return;if(!j.ok){$("fvt").textContent=j.error||"Niet gevonden";return}const t=j.trip;was=`${t.runner_name?`<b translate="no">${esc(t.runner_name)}</b>`:"<b>Je contact</b>"}${t.route_name&&t.route_name!=="een trailrun"?` · <span translate="no">${esc(t.route_name)}</span>`:""}<br>${t.sos&&Math.abs(new Date(t.expected_back)-new Date(t.started_at))<6e4?"":`<span>Vertrokken:</span> <span translate="no">${esc(hm(t.started_at))}</span> · <span>Verwacht terug:</span> <span translate="no">${esc(hm(t.expected_back))}</span><br>`}${t.sos&&!t.sos.ended?`<b style="color:#e5484d">SOS · <span translate="no">${esc(hm(t.sos.at))}</span></b> <span>${t.sos.kind==="val"?"De telefoon merkte een val en kreeg geen reactie.":"Er is hulp gevraagd."}</span> <span>Bel eerst zelf. Geen antwoord? Bel 112.</span>`:t.status==="veilig"?`<b style="color:#3fb950">✓ Veilig terug gemeld.</b>`:t.late||t.status==="alarm"?`<b style="color:#e5484d">Nog niet terug gemeld en later dan verwacht.</b> Probeer te bellen. Geen antwoord en ongerust? Bel 112.`:"Onderweg."}${t.last_lat!=null&&t.last_seen?`<br><small><span>Laatst bekende plek:</span> <span translate="no">${esc(hm(t.last_seen))}</span></small>`:`<br><small>Nog geen plek ontvangen.</small>`}`;
     $("fvt").innerHTML=was;const ll=t.last_lat!=null?[t.last_lat,t.last_lon]:null;
     if(!m){m=L.map("fvm",{zoomControl:true,attributionControl:false});topo(m);const r=t.route_id&&R.find(x=>x.id===t.route_id);let b=null;if(r)b=L.polyline(r.trk.map(p=>[p[0],p[1]]),{color:"#E8743B",weight:4}).addTo(m).getBounds();if(ll){if(b)b.extend(ll);else m.setView(ll,14)}if(b)m.fitBounds(b.pad(.1));else if(!ll)m.setView([48.5,9],4.5)}
     if(ll){if(mk)mk.setLatLng(ll);else{mk=L.circleMarker(ll,{radius:9,color:"#fff",weight:3,fillColor:"#4ea3ff",fillOpacity:1}).addTo(m)}if(!m.getBounds().contains(ll))m.panTo(ll)}};
@@ -4066,7 +4081,7 @@ function crowd(r,d){
 window.__crowdTest=(id,d,dt)=>{const r=R.find(x=>x.id===id);return crowdAt(crowdBase(r,d),new Date(dt),false)};
 
 // ---------- opnemen (scherm aan) + Strava + GPX ----------
-function recList(el){const a=recs.all().filter(x=>!x.draft||x.dist>50);el.insertAdjacentHTML("beforeend",`<div class="sec"><div class="row" style="margin-bottom:10px;flex-wrap:wrap"><h2 style="margin:0;min-width:0">Mijn opnames</h2><a class="pill" href="#opnemen" style="text-decoration:none;flex:none">● Nieuwe opname</a></div>${a.length?a.map(x=>`<button class="wrow" data-rec="${x.id}" style="width:100%;text-align:left;background:var(--card);border:0;color:inherit;border-radius:14px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px"><span><b>${esc(x.name)}</b><br><small class="sample" style="margin:0">${nf(x.dist/1000,1)} km · ${fmtT(runMov(x))} · ${runUp(x)} hm</small></span><span>${x.strava?"✓ Strava":"›"}</span></button>`).join(""):`<p class="sample">Nog geen opnames. Tik op de oranje knop onderaan.</p>`}</div>`);
+function recList(el){const a=recs.all().filter(x=>(!x.draft||x.dist>50)&&recs.vanMij(x));el.insertAdjacentHTML("beforeend",`<div class="sec"><div class="row" style="margin-bottom:10px;flex-wrap:wrap"><h2 style="margin:0;min-width:0">Mijn opnames</h2><a class="pill" href="#opnemen" style="text-decoration:none;flex:none">● Nieuwe opname</a></div>${a.length?a.map(x=>`<button class="wrow" data-rec="${x.id}" style="width:100%;text-align:left;background:var(--card);border:0;color:inherit;border-radius:14px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px"><span><b>${esc(x.name)}</b><br><small class="sample" style="margin:0">${nf(x.dist/1000,1)} km · ${fmtT(runMov(x))} · ${runUp(x)} hm</small></span><span>${x.strava?"✓ Strava":"›"}</span></button>`).join(""):`<p class="sample">Nog geen opnames. Tik op de oranje knop onderaan.</p>`}</div>`);
   el.querySelectorAll("[data-rec]").forEach(b=>b.onclick=()=>recSheet(b.dataset.rec))}
 const STRAVA_CLIENT_ID="309720"; // vullen zodra de Strava API-app bestaat
 let rec=null,rmap=null;
@@ -4077,25 +4092,36 @@ const PTK=[1e6,1e6,10,.01];
 function ptsEnc(P){let o="";const v=[0,0,0,0],T=P.length?P[0][3]||0:0;for(const p of P)for(let k=0;k<4;k++){let x;if(k===2)x=p[2]==null?-99999:Math.round(p[2]*10);else if(k===3)x=Math.round(((p[3]||T)-T)*.01);else x=Math.round(p[k]*1e6);
     let d=x-v[k];v[k]=x;d=d<0?-2*d-1:2*d;while(d>=32){o+=String.fromCharCode(95+d%32);d=Math.floor(d/32)}o+=String.fromCharCode(63+d)}return o}
 function ptsDec(z,T){const o=[],v=[0,0,0,0];let i=0;while(i<z.length){for(let k=0;k<4;k++){let c,m=1,r=0;do{c=z.charCodeAt(i++)-63;r+=(c%32)*m;m*=32}while(c>=32);v[k]+=r%2?-(r+1)/2:r/2}o.push([v[0]/1e6,v[1]/1e6,v[2]===-99999?null:v[2]/10,T?T+v[3]*100:0])}return o}
+// klaar = de runs die naar IndexedDB uitweken zijn ingelezen (of na 5 s: dan niet langer wachten)
+let recsKlaar;{let ok;recsKlaar=new Promise(r=>{ok=r;setTimeout(r,5000)});recsKlaar.ok=ok}
+// Nergens nog plaats, ook niet in IndexedDB: de run bestaat enkel nog zolang de app open is. Dat duidelijk zeggen, met een uitweg.
+function recVol(x){if($("recvol"))return;const sh=document.createElement("div");sh.className="sheet on";sh.id="recvol";sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0">Je telefoon is vol</h2><p class="sample" style="margin:0">Deze run is nog niet bewaard. Sluit Skovra niet. Maak plaats op je telefoon en probeer opnieuw, of bewaar de run als bestand.</p>
+    <button class="btn p" data-a="weer" style="margin:0">Opnieuw bewaren</button><button class="btn s" data-a="gpx" style="margin:0">Bewaar als bestand</button><button class="pill" data-a="x" style="width:100%">Sluiten</button></div>`;document.body.appendChild(sh);
+  sh.onclick=e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(!a)return;if(a==="gpx"){saveFile(new Blob([gpxOf(x)],{type:"application/gpx+xml"}),fileNm(x.name,BESTAND)+".gpx","application/gpx+xml");return}sh.remove();if(a==="weer"){recs.put(recs.get(x.id)||x);setTimeout(()=>{if(!$("recvol"))toast("Je run is bewaard")},700)}}}
 const noDate=n=>String(n||"").replace(/ · \d{1,2}[./-]\d{1,2}[./-]\d{4}$/,"");
-const recs={weg:new Set(),_r:null,_a:[],_l:null,_x:null,
+// Past een run er niet meer bij, dan gaat hij naar IndexedDB (veel ruimer) en telt hij hier gewoon mee via _n. Er gaat dus nooit een run weg om plaats te maken.
+const recs={weg:new Set(),_r:null,_a:[],_l:null,_x:null,_n:new Map(),
   un(x){if(x&&x.z!=null){x.pts=ptsDec(x.z,x.zt);delete x.z;delete x.zt}if(x&&x.name)x.name=noDate(x.name);return x},
   pk(x){const P=x.pts;if(!P||!P.length||P.some(p=>p.length>4))return x;const {pts,...o}=x;return{...o,z:ptsEnc(P),zt:P[0][3]||0}},
-  all(){const r=localStorage.getItem("trail.sente.recs"),l=localStorage.getItem("trail.rec.live");
+  all(){const r=localStorage.getItem("trail.sente.recs"),l=localStorage.getItem("trail.rec.live"),N=this._n;
     if(r!==this._r){try{this._a=(JSON.parse(r)||[]).map(this.un)}catch{this._a=[]}this._r=r}if(l!==this._l){try{this._x=this.un(JSON.parse(l))}catch{this._x=null}this._l=l}
-    const a=this._a.slice();if(this._x&&!a.some(y=>y.id===this._x.id&&!y.draft))return[this._x,...a.filter(y=>y.id!==this._x.id)];return a},
-  save(a){const A=a.map(x=>this.pk(x)),off=store.get("offline",[]),set=()=>{if(!store.set("sente.recs",A))return false;this._a=a;this._r=localStorage.getItem("trail.sente.recs");return true},
-      free=()=>{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i),m=/^(?:trail\.)?(?:osm3|srf2|oh2|WX)\.(.*)$/.exec(k);if(m&&!off.includes(m[1]))localStorage.removeItem(k)}};
-    if(set())return true;free();if(set())return true;
-    // nog vol: enkel runs die al in je account staan, de oudste eerst, verliezen hun kopie op dit toestel
-    for(let i=A.length-1;i>0;i--)if(A[i].cloud){A.splice(i,1);a.splice(i,1);if(set()){toast("Toestel is vol. Je oudste runs staan nog in je account.");return true}}
-    toast("Toestel is vol: deze run kon niet bewaard worden. Wis een offline kaart of een oude run.");return false},
+    let a=this._a.slice();if(this._x&&!a.some(y=>y.id===this._x.id&&!y.draft))a=[this._x,...a.filter(y=>y.id!==this._x.id)];
+    return N.size?[...a.filter(y=>!N.has(y.id)),...N.values()].sort((p,q)=>(q.t0||0)-(p.t0||0)):a},
+  save(a){const A=a.map(x=>this.pk(x)),off=store.get("offline",[]),set=()=>{if(!store.set("sente.recs",A))return false;this._a=a;this._r=localStorage.getItem("trail.sente.recs");return true};
+    if(set())return true;/* eerst kaartgegevens weg die Skovra opnieuw kan ophalen */for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i),m=/^(?:trail\.)?(?:osm3|srf2|oh2|WX)\.(.*)$/.exec(k);if(m&&!off.includes(m[1]))localStorage.removeItem(k)}return set()},
+  nood(x){this._n.set(x.id,x);const live=()=>{if(this._n.get(x.id)===x&&this._x&&this._x.id===x.id)localStorage.removeItem("trail.rec.live")};
+    ADB.set("rec:"+x.id,this.pk(x)).then(live,()=>{if(!x.draft){recVol(x);return}if(Date.now()-(this._t||0)>3e5){this._t=Date.now();toast("Toestel is vol: deze run kon niet bewaard worden. Wis een offline kaart of een oude run.")}});return true},
+  uit(id){if(this._n.delete(id))ADB.weg("rec:"+id).catch(()=>{})},
+  async laad(){const L=await ADB.reeks("rec:");for(const z of L||[]){const x=this.un(z);if(!x||this.weg.has(x.id)||this._n.has(x.id))continue;const y=this.get(x.id);if(y&&(y.upd||0)>(x.upd||0)){ADB.weg("rec:"+x.id).catch(()=>{});continue}this._n.set(x.id,x)}return this._n.size},
+  /* opslag vol: de oudste runs verhuizen naar IndexedDB tot er weer plaats is voor routes, instellingen en meldingen. Eerst daar bewaard, dan pas hier weg */
+  async ruim(){if(this._b||localStorage.getItem("trail.reserve"))return;this._b=1;try{for(;;){try{localStorage.setItem("trail.reserve","x".repeat(6e4));return}catch{}this.all();const x=this._a[this._a.length-1];if(!x)return;const k=JSON.stringify(x);await ADB.set("rec:"+x.id,this.pk(x));this.all();const nu=this._a.find(y=>y.id===x.id);
+      if(!nu||JSON.stringify(nu)!==k){/* intussen gewist of gewijzigd: niet de oude versie laten staan */if(!this._n.has(x.id))await ADB.weg("rec:"+x.id);if(nu)return;continue}
+      this._n.set(x.id,nu);if(!this.save(this._a.filter(y=>y.id!==x.id)))return}}catch{}finally{this._b=0}},
   put(x){this.all();const L=this._x,old=L&&L.id!==x.id&&L.dist>50?{...L,draft:false}:null;
-    if(x.draft){if(old)this.save([old,...this._a.filter(y=>y.id!==old.id)]);if(store.set("rec.live",this.pk(x)))return true;/* vol: wat er al van deze run bewaard was gaat pas weg als de nieuwe versie echt staat */const was=localStorage.getItem("trail.rec.live");localStorage.removeItem("trail.rec.live");if(this.save([x,...this._a.filter(y=>y.id!==x.id)]))return true;try{localStorage.setItem("trail.rec.live",was)}catch{}return false}
-    const a=[x,...this._a.filter(y=>y.id!==x.id)].sort((p,q)=>(q.t0||0)-(p.t0||0));
-    while(a.length>200){const i=a.map(y=>!!y.cloud).lastIndexOf(true);if(i<0)break;a.splice(i,1)}
-    const ok=this.save(a);if(ok&&L&&L.id===x.id)localStorage.removeItem("trail.rec.live");paceDirty();return ok},
-  del(id){this.weg.add(id);this.all();if(this._x&&this._x.id===id)localStorage.removeItem("trail.rec.live");if(this._a.some(y=>y.id===id))this.save(this._a.filter(y=>y.id!==id));paceDirty()},
+    if(x.draft){if(old&&!this._n.has(old.id)&&!this.save([old,...this._a.filter(y=>y.id!==old.id)]))this.nood(old);if(store.set("rec.live",this.pk(x))){this.uit(x.id);return true}return this.nood(x)}
+    const ok=this.save([x,...this._a.filter(y=>y.id!==x.id)].sort((p,q)=>(q.t0||0)-(p.t0||0)));if(ok){this.uit(x.id);if(L&&L.id===x.id)localStorage.removeItem("trail.rec.live")}else this.nood(x);paceDirty();return true},
+  del(id){this.weg.add(id);this.all();this.uit(id);if(this._x&&this._x.id===id)localStorage.removeItem("trail.rec.live");if(this._a.some(y=>y.id===id))this.save(this._a.filter(y=>y.id!==id));paceDirty()},
+  /* op een gedeeld toestel zie je enkel je eigen runs, en die van vóór er een account was */vanMij(x){const u=recOwn();return!u||!x.ow||x.ow===u},
   get(id){return this.all().find(y=>y.id===id)}};
 const fmtT=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${String(m).padStart(2,"0")}:${String(x).padStart(2,"0")}`:`${m}:${String(x).padStart(2,"0")}`};
 function recOpen(routeId){
@@ -4137,7 +4163,8 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)return;recA
 window.__recPos=q=>recPos(q);
 if(location.hostname==="localhost")window.__beep=()=>beep(),window.__run={open:id=>recSheet(id),fav:(i,o)=>setFav(i,o),runnerSheet,homeCut,homeFix,homeEnds,shareRec,cloud:async(x,q,u)=>{const o=[sb,sbUser,sbLoad];sb=q;sbUser=u;sbLoad=Promise.resolve(q);try{await recCloud(x)}finally{[sb,sbUser,sbLoad]=o}},vidNoGps,get nav(){return nav},get rec(){return rec},recs,ptsEnc,ptsDec,R:()=>R};
 // Eén gps-punt bij een run. Na een pauze (gap) telt de sprong naar het nieuwe punt niet mee als afstand of klim.
-function trkAdd(o,c,t){const p=[+c.latitude.toFixed(6),+c.longitude.toFixed(6),c.altitude!=null?Math.round(c.altitude*10)/10:null,t],last=o.pts[o.pts.length-1];
+function trkAdd(o,c,t){/* de klok van het toestel ging terug: het vorige punt ligt in de toekomst. Dan schuiven de nieuwe punten mee op, zodat je spoor in de juiste volgorde blijft */{const n=Date.now(),l=o.pts[o.pts.length-1];if(Math.abs(t-n)<6e4){if(l&&l[3]-n-(o.off||0)>6e4)o.off=l[3]+1000-t;if(o.off)t+=o.off}}
+  const p=[+c.latitude.toFixed(6),+c.longitude.toFixed(6),c.altitude!=null?Math.round(c.altitude*10)/10:null,t],last=o.pts[o.pts.length-1];
   /* punten komen soms te laat of gebundeld binnen: nooit terug in de tijd. Het startpunt kreeg de klok van het toestel, die kan wat voorlopen op de gps */
   if(last&&t<=last[3]&&last[3]-t<6e4){if(o.pts.length>1)return null;last[3]=t-1000}
   /* hoe slechter de gps, hoe verder je echt weg moet zijn: anders telt het trillen van je stip in bos of bij stilstaan mee als gelopen meters */
@@ -4166,7 +4193,7 @@ function idleAsk(o,since,fast){if(o.asked||document.getElementById("idle"))retur
 // alles na dit moment weglaten (stilstaan of de rit naar huis)
 function trkCut(o,t){while(o.pts.length>2&&o.pts[o.pts.length-1][3]>t){const b=o.pts.pop(),a=o.pts[o.pts.length-1];o.dist=Math.max(0,o.dist-hav(a,b))}
   if(o.moving!=null&&o.lastT){o.moving=Math.max(0,recTime()-(Date.now()-t)/1000);o.lastT=null;o.state="pause"}}
-function recPos(q){const c=q.coords,ll=[c.latitude,c.longitude],t=q.timestamp||Date.now();if(!rec)return;rec.deny=0;rec.posT=Date.now();if(rec.state==="run"){const g=rec.g=rec.g||{n:0,uit:0,stil:0,laat:0};g.n++;if(document.hidden)g.uit++;if(g.t)g.stil=Math.max(g.stil,t-g.t);g.t=t;g.laat=Math.max(g.laat,Date.now()-t)}if(c.accuracy<=35)rec.okT=Date.now();if(c.accuracy<=35)rec.fix=[+ll[0].toFixed(6),+ll[1].toFixed(6),c.altitude!=null?Math.round(c.altitude*10)/10:null,t];
+function recPos(q){const c=q.coords,ll=[c.latitude,c.longitude],t=q.timestamp||Date.now();if(!rec)return;rec.deny=0;rec.posT=Date.now();recTime();/* houdt ook met het scherm uit in het oog of de klok verspringt */if(rec.state==="run"){const g=rec.g=rec.g||{n:0,uit:0,stil:0,laat:0};g.n++;if(document.hidden)g.uit++;if(g.t)g.stil=Math.max(g.stil,t-g.t);g.t=t;g.laat=Math.max(g.laat,Date.now()-t)}if(c.accuracy<=35)rec.okT=Date.now();if(c.accuracy<=35)rec.fix=[+ll[0].toFixed(6),+ll[1].toFixed(6),c.altitude!=null?Math.round(c.altitude*10)/10:null,t];
   $("racc").textContent=Math.round(c.accuracy)+" m";$("rgps").className="gpsq "+(c.accuracy<=10?"q3":c.accuracy<=25?"q2":"q1");if(c.altitude!=null)$("ralt").textContent=Math.round(c.altitude);
   /* scherm uit: de kaart niet bijwerken, dat laadt kaarttegels en kost batterij */rec.pos=ll;rec.ruw={la:ll[0],lo:ll[1],alt:c.altitude??null,acc:c.accuracy,t};if(document.hidden)rec.stil=1;else{
   const hd=c.heading!=null&&!isNaN(c.heading)&&c.speed>0.5?c.heading:rec.hd;rec.hd=hd;
@@ -4187,7 +4214,8 @@ function recRoute(ll){const r=rec&&rec.route&&R.find(x=>x.id===rec.route),box=$(
   $("rnext").textContent=bd>0.1?"⚠ "+Math.round(bd*1000)+" m naast de route":"nog "+Math.round(up)+" hm";$("rnext").style.color=bd>0.1?"#ffb38a":"";
   if(!r._svg){const al=r.trk.map(p=>p[2]??0),mn=Math.min(...al),mx=Math.max(...al)||1,st=Math.max(1,Math.floor(r.trk.length/300));let d="M0 50";for(let i=0;i<r.trk.length;i+=st)d+=` L${(km[i]/tot*600).toFixed(1)} ${(48-(al[i]-mn)/(mx-mn||1)*42).toFixed(1)}`;d+=" L600 50Z";r._svg=d}
   const x=(km[bi]/tot*600).toFixed(1);$("rprof").innerHTML=`<path d="${r._svg}" fill="rgba(244,239,230,.18)"/><rect x="0" y="0" width="${x}" height="50" fill="rgba(232,116,59,.25)"/><line x1="${x}" x2="${x}" y1="0" y2="50" stroke="#E8743B" stroke-width="3"/>`}
-function recTime(){return rec?rec.moving+(rec.state==="run"&&rec.lastT?(Date.now()-rec.lastT)/1000:0):0}
+function recTime(){/* springt de klok van het toestel terug (automatisch gelijkgezet), dan loopt je tijd gewoon door */if(rec){const n=Date.now(),p=performance.now();if(rec.lastT&&rec.kn&&n<rec.kn-1500)rec.lastT-=rec.kn-n+Math.max(0,p-rec.kp);rec.kn=n;rec.kp=p}
+  return rec?rec.moving+(rec.state==="run"&&rec.lastT?(Date.now()-rec.lastT)/1000:0):0}
 function recUI(){if(!rec)return;const st=rec.state,tm=recTime();
   $("rdist").textContent=nf(rec.dist,2);$("rtime").textContent=fmtT(tm);$("rup").textContent=Math.round(rec.up);
   $("rpace").textContent=rec.dist>.05?fmtT(tm/rec.dist):"–";
@@ -4222,7 +4250,7 @@ function recResumeCheck(){if(rec&&rec.state!=="idle"||nav)return;
     <button class="btn p" data-a="go" style="margin:0">${d.nav?"Verder navigeren":"Verder opnemen"}</button><button class="btn s" data-a="keep" style="margin:0">Bewaar zoals ze is</button><button class="pill" data-a="later" style="width:100%">Later</button></div>`;document.body.appendChild(sh);
   sh.onclick=e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(e.target!==sh&&!a)return;sh.remove();
     if(a==="go"&&d.nav&&d.route){location.hash="nav-"+d.route}else if(a==="go"){/* na herladen op het opnamescherm staat er al een lege opname klaar: die maakt plaats */recIdleOff();window.__resumeRec=d;const h="#opnemen"+(d.route?"-"+d.route:"");if(location.hash===h)recOpen(d.route||null);else location.hash=h}else if(a==="keep"){d.draft=false;recs.put(d);recSheet(d.id)}else store.set("rec.skip",d.id)}}
-setTimeout(recResumeCheck,2500);
+setTimeout(()=>recsKlaar.then(recResumeCheck),2500);/* pas als ook de runs uit IndexedDB er zijn */
 // opnamescherm open maar nog niet gestart: weggaan zet de gps weer uit (die liep anders gewoon door, in de store-app zelfs op de achtergrond)
 function recIdleOff(){if(!rec||rec.state!=="idle")return;recGpsOff();rec=null;if(rmap){const m=rmap;rmap=null;safeRemove(m)}}
 function recEnd(keep){if(!rec)return;recGpsOff();if(!keep)recs.del(rec.id);rec=null;if(rmap){const m=rmap;rmap=null;safeRemove(m)}location.hash="lopers"}
@@ -4245,12 +4273,12 @@ function placeOnTrack(x,ex,file){if(ex.la!=null&&isFinite(ex.la))return{la:+ex.l
   let bi=0,bd=1e18;P.forEach((p,i)=>{const d=Math.abs((p[3]||0)-t);if(d<bd){bd=d;bi=i}});return{la:P[bi][0],lo:P[bi][1],t,src:bd<15*6e4?"tijd":"schatting"}}
 async function addPhotos(id,files){const x=recs.get(id);if(!x)return;x.photos=x.photos||[];let n=0;toast("Foto's verwerken…");
   for(const f of files){if(x.photos.length>=20){toast("Maximaal 20 foto's per opname");break}
-    if(f.type.startsWith("video/")){await addVideo(x,f,n);n++;continue}
+    if(f.type.startsWith("video/")){if(await addVideo(x,f,n))n++;continue}
     try{const ex=exifOf(await f.slice(0,262144).arrayBuffer()),pos=placeOnTrack(x,ex,f);const th=(await shrink(f,240)).toDataURL("image/jpeg",.7);let u=null;
       if(sbUser){await sbInit();const big=await new Promise(r=>shrink(f,1600).then(c=>c.toBlob(r,"image/jpeg",.82))),path=`${sbUser.id}/${id}/${Date.now()}${n}.jpg`;
         const up=await sb.storage.from("photos").upload(path,big,{contentType:"image/jpeg",cacheControl:"31536000"});if(!up.error)u=sb.storage.from("photos").getPublicUrl(path).data.publicUrl;else toast(errNl(up.error))}
       x.photos.push({u,th,path:u?`${sbUser.id}/${id}/`:null,...pos});n++}catch(e){toast("Een foto kon niet geopend worden")}}
-  if(rec&&rec.id===id)rec.photos=x.photos;/* het laden duurt: intussen kan de run een andere naam kregen hebben of gewist zijn */const nu=recs.get(id);if(!nu)return;nu.photos=x.photos;recs.put(nu);if($("rsheet").dataset.id===id)recPhotosUI(nu);photoCloud(nu);toast(n===1?"Foto toegevoegd":n+" foto's toegevoegd")}
+  if(rec&&rec.id===id)rec.photos=x.photos;/* het laden duurt: intussen kan de run een andere naam kregen hebben of gewist zijn */if(!n)return;const nu=recs.get(id);if(!nu){fotoWeg(x.photos);return}nu.photos=x.photos;recs.put(nu);if($("rsheet").dataset.id===id)recPhotosUI(nu);photoCloud(nu);toast(n===1?"Foto toegevoegd":n+" foto's toegevoegd")}
 async function photoCloud(x){if(!sbUser)return;try{await sbInit();await sb.from("runs").update({photos:(x.photos||[]).filter(p=>p.u).map(({u,la,lo,t,src,v,dur})=>({u,...(la!=null&&nearHome([la,lo],x.pts)?{}:{la,lo}),t,src,v,dur}))}).eq("user_id",sbUser.id).eq("started_at",new Date(x.t0).toISOString())}catch{}}
 let phMap=null;
 function recPhotosUI(x){const el=$("rphotos");if(!el)return;const P=x.photos||[];
@@ -4283,7 +4311,7 @@ async function addVideo(x,f,n){const {th,dur}=await vidThumb(f);if(dur>61){toast
   const ext=f.type==="video/quicktime"?"mov":"mp4",path=`${sbUser.id}/${x.id}/${Date.now()}${n}.${ext}`;
   const up=await sb.storage.from("photos").upload(path,await vidNoGps(f),{contentType:f.type||"video/mp4",cacheControl:"31536000"});
   if(up.error){toast(errNl(up.error));return}
-  x.photos.push({u:sb.storage.from("photos").getPublicUrl(path).data.publicUrl,th,v:1,dur:Math.round(dur),...pos})}
+  x.photos.push({u:sb.storage.from("photos").getPublicUrl(path).data.publicUrl,th,v:1,dur:Math.round(dur),...pos});return true}
 
 addEventListener("touchstart",()=>{window.__tch=1},{capture:true,passive:true});["touchend","touchcancel"].forEach(k=>addEventListener(k,e=>{if(!e.touches||!e.touches.length)window.__tch=0},{capture:true,passive:true}));
 function recSheet(id){/* deze opname loopt nog: naar het opnamescherm. Het overzicht sluiten zou ze stilletjes stoppen */if(rec&&rec.id===id&&rec.state!=="idle"&&!rec.done){goTab("opnemen");return}if(nav&&nav.rc&&nav.rc.id===id&&nav.mode==="run"&&!nav.finished){goTab("nav-"+nav.r.id);return}
@@ -4323,8 +4351,10 @@ async function homeFix(){const M=sbData.myRuns||[],loc=recs.all(),D=new Map(loc.
   const need=M.filter(y=>y.distance_m&&!y.strava_api&&!y.full&&!D.has(Date.parse(y.started_at||0))).map(y=>String(y.id)).slice(0,60);if(!need.length)return;
   const{data}=await sb.from("run_tracks_full").select("run_id,track").in("run_id",need);(data||[]).forEach(f=>{const y=M.find(y=>String(y.id)===f.run_id);if(y){y.track=f.track;y.full=1}})}
 const cloudBusy=new Set();
-async function recCloud(x){if(cloudBusy.has(x.t0))return;cloudBusy.add(x.t0);const uid=sbUser.id;try{await sbInit();/* kwam het antwoord van een vorige poging niet aan, dan staat de run er misschien al: nooit een tweede keer */if(x.cu||x.tr){const q=await sb.from("runs").select("id").eq("user_id",uid).eq("started_at",new Date(x.t0).toISOString()).limit(1);if(q.error)throw q.error;if(q.data&&q.data[0]){x.cloud=2;delete x.cu;recs.put(x);await homeFull(x,q.data[0].id);return}}
-  if(!x.tr&&recs.get(x.id)){x.tr=1;recs.put(x)}const {data,error}=await sb.from("runs").insert({user_id:sbUser.id,route_id:x.route,title:x.name,distance_m:x.dist,duration_s:runMov(x),elev_gain_m:runUp(x),started_at:new Date(x.t0).toISOString(),track:homeTrk(x.pts),ran_on:/* de dag waar jij was, niet die van Greenwich */new Date(x.t0-new Date(x.t0).getTimezoneOffset()*6e4).toISOString().slice(0,10)}).select("id").single();if(!error){if(recs.weg.has(x.id)){/* intussen zelf gewist: dan ook online weg */await sb.from("runs").delete().eq("id",data.id);return}x.cloud=2;delete x.cu;recs.put(x);await homeFull(x,data.id)}else throw error}catch{if(!x.cloud&&x.cu!==uid&&recs.get(x.id)){x.cu=uid;recs.put(x)}}finally{cloudBusy.delete(x.t0)}}
+// foto's die je tijdens de run toevoegde: toen stond de run nog niet in je account, dus nu pas erbij zetten
+const fotoMee=x=>(x.photos||[]).some(p=>p.u)?photoCloud(x):0;
+async function recCloud(x){if(cloudBusy.has(x.t0))return;cloudBusy.add(x.t0);const uid=sbUser.id;try{await sbInit();/* kwam het antwoord van een vorige poging niet aan, dan staat de run er misschien al: nooit een tweede keer */if(x.cu||x.tr){const q=await sb.from("runs").select("id").eq("user_id",uid).eq("started_at",new Date(x.t0).toISOString()).limit(1);if(q.error)throw q.error;if(q.data&&q.data[0]){x.cloud=2;delete x.cu;recs.put(x);await fotoMee(x);await homeFull(x,q.data[0].id);return}}
+  if(!x.tr&&recs.get(x.id)){x.tr=1;recs.put(x)}const {data,error}=await sb.from("runs").insert({user_id:sbUser.id,route_id:x.route,title:x.name,distance_m:x.dist,duration_s:runMov(x),elev_gain_m:runUp(x),started_at:new Date(x.t0).toISOString(),track:homeTrk(x.pts),ran_on:/* de dag waar jij was, niet die van Greenwich */new Date(x.t0-new Date(x.t0).getTimezoneOffset()*6e4).toISOString().slice(0,10)}).select("id").single();if(!error){if(recs.weg.has(x.id)){/* intussen zelf gewist: dan ook online weg */await sb.from("runs").delete().eq("id",data.id);return}x.cloud=2;delete x.cu;recs.put(x);await fotoMee(x);await homeFull(x,data.id)}else throw error}catch{if(!x.cloud&&x.cu!==uid&&recs.get(x.id)){x.cu=uid;recs.put(x)}}finally{cloudBusy.delete(x.t0)}}
 // van wie is een run: het account dat ingelogd is, of het laatst gekende (zonder bereik weet de app na herstarten nog niet dat je ingelogd bent)
 const recOwn=()=>sbUser?.id||store.get("sb.last",null);
 // opgenomen zonder bereik: zodra er weer internet is alsnog in je account (enkel runs van dit account, nooit dubbel)
@@ -4337,12 +4367,13 @@ addEventListener("online",()=>setTimeout(()=>{if(sbUser){sbRefresh();ecLoad()}},
 // Regel: enkel tonen wat echt gemeten is. Geen tijden in het spoor = geen tempo, geen hartslag gemeten = geen hartslagblok.
 // Punt = [lat, lon, hoogte, tijd in ms, hartslag, cadans, vermogen]. Runs uit bestanden staan enkel op dit toestel (IndexedDB "sente").
 let ACTS=[];
-const ADB={p:null,open(){return this.p=this.p||new Promise((ok,no)=>{const q=indexedDB.open("sente",1);q.onupgradeneeded=()=>{q.result.createObjectStore("meta",{keyPath:"id"});q.result.createObjectStore("pts")};q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})},
-  async run(st,mode,f){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction(st,mode),r=f(t);t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error)})},
+const ADB={p:null,open(){return this.p=this.p||new Promise((ok,no)=>{const q=indexedDB.open("sente",1);q.onupgradeneeded=()=>{q.result.createObjectStore("meta",{keyPath:"id"});q.result.createObjectStore("pts")};q.onsuccess=()=>{const d=q.result;d.onclose=d.onversionchange=()=>{this.p=null;try{d.close()}catch{}};ok(d)};q.onerror=()=>no(q.error)}).catch(e=>{this.p=null;throw e})},
+  /* een iPhone verbreekt de opslag soms op de achtergrond: dan één keer opnieuw openen */async run(st,mode,f){let d=await this.open(),t;try{t=d.transaction(st,mode)}catch{this.p=null;d=await this.open();t=d.transaction(st,mode)}return new Promise((ok,no)=>{const r=f(t);t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error)})},
   all(){return this.run(["meta"],"readonly",t=>t.objectStore("meta").getAll())},pts(id){return this.run(["pts"],"readonly",t=>t.objectStore("pts").get(id))},
-  put(m,p){return this.run(["meta","pts"],"readwrite",t=>{t.objectStore("meta").put(m);if(p){t.objectStore("pts").put(p,m.id);t.objectStore("pts").delete("sf:"+m.id)}})},set(k,v){return this.run(["pts"],"readwrite",t=>{t.objectStore("pts").put(v,k)})},
+  put(m,p){return this.run(["meta","pts"],"readwrite",t=>{t.objectStore("meta").put(m);if(p){t.objectStore("pts").put(p,m.id);t.objectStore("pts").delete("sf:"+m.id)}})},weg(k){return this.run(["pts"],"readwrite",t=>t.objectStore("pts").delete(k))},reeks(k){return this.run(["pts"],"readonly",t=>t.objectStore("pts").getAll(IDBKeyRange.bound(k,k+"\uffff")))},set(k,v){return this.run(["pts"],"readwrite",t=>{t.objectStore("pts").put(v,k)})},
   del(id){return this.run(["meta","pts"],"readwrite",t=>{t.objectStore("meta").delete(id);t.objectStore("pts").delete(id);t.objectStore("pts").delete("sf:"+id)})},wipe(){return this.run(["meta","pts"],"readwrite",t=>{t.objectStore("meta").clear();t.objectStore("pts").clear()})}};
 const actsNew=()=>{paceDirty();known=null;const e=$("runv");if(e&&sbUser&&location.hash==="#lopers"&&!document.querySelector(".sheet.on"))profRender(e)};
+recs.laad().then(n=>{if(n)actsNew()}).catch(()=>{}).then(()=>{recsKlaar.ok();recs.ruim()});setInterval(()=>recs.ruim(),6e4);
 setTimeout(async()=>{try{ACTS=(await ADB.all())||[];if(ACTS.length)actsNew()}catch{}},50);
 // zelfde run? (opname in Skovra én bestand van je horloge): start binnen 5 minuten en ongeveer even lang
 const actSame=(x,t,km)=>Math.abs(x.t0-t)<3e5&&Math.abs(x.dist/1000-km)<Math.max(.5,km*.15);
@@ -4563,12 +4594,13 @@ function stravaAcc(){/* het blad van je run lag anders over het formulier */$("r
 async function stravaUpload(id){const x=recs.get(id);if(!x)return;
   if(!STRAVA_CLIENT_ID){toast("De Strava-koppeling wordt nu ingesteld. Download intussen de GPX en importeer die in Strava.");return}
   if(!sbUser){stravaAcc();return}
-  await sbInit();const {data:link}=await sb.from("strava_tokens").select("athlete_id").maybeSingle();
+  if(!navigator.onLine){toast("Geen bereik. Je run is bewaard. Zet hem op Strava zodra je internet hebt.");return}
+  await sbInit();const {data:link,error:le}=await sb.from("strava_tokens").select("athlete_id").maybeSingle();if(le){toast("Strava is nu niet bereikbaar. Je run is bewaard. Probeer straks opnieuw.");return}
   if(!link){await stravaGo({pending:{id,desc:recDesc(x)}});return}
-  $("rstrava").textContent="Uploaden…";$("rstrava").disabled=true;
+  const hier=()=>$("rsheet").dataset.id===id;/* intussen kan je al een andere run bekijken */if(hier())$("rstrava").textContent="Uploaden…";if(hier())$("rstrava").disabled=true;
   const {data,error}=await sb.functions.invoke("strava",{body:{action:"upload",gpx:gpxOf(x),name:x.name,description:recDesc(x)}});
-  if(error||data?.error){$("rstrava").textContent="Upload naar Strava";$("rstrava").disabled=false;toast("Upload lukte niet: "+(data?.error||"probeer later opnieuw"));return}
-  x.strava=data.activity_id||true;recs.put(x);$("rstrava").textContent="✓ Op Strava";vosSet(x.strava);toast("Staat op Strava")}
+  if(error||data?.error){if(hier()){$("rstrava").textContent="Upload naar Strava";$("rstrava").disabled=false}toast("Upload lukte niet: "+(data?.error||"probeer later opnieuw"));return}
+  x.strava=data.activity_id||true;recs.put(x);if(hier()){$("rstrava").textContent="✓ Op Strava";vosSet(x.strava)}toast("Staat op Strava")}
 // Strava Brand Guidelines: link terug naar de activiteit, met de vaste tekst "View on Strava"
 if(location.hostname==="localhost")window.__pace={pace,tmin,pInv,pRaw,movSec,paceAdd,paceSet,paceSheet,paceOnb,paceNudge,vo10,parseGpxFull,parseFit,store,recs,dirty:paceDirty};
 if(location.hostname==="localhost")window.__trk0=()=>(R.find(x=>x.trk.length>200)||R[0]).trk;
@@ -5085,7 +5117,7 @@ function planSave(){const t=planTrack();if(t.length<2||plan.d<.2){if(!plan)try{p
   const m={id:"p"+Date.now(),n:nm,w:near||"Eigen route",c:"Eigen routes",d:+plan.d.toFixed(1),e:plan.up,ev:plan.el?3:undefined,date:today(),np:planNoPath()||undefined,surf:Object.keys(sf).length?sf:undefined,trk:t.map((q,i)=>[+q[0].toFixed(6),+q[1].toFixed(6),plan.z[i]!=null?Math.round(plan.z[i]):0])};
   // dezelfde route staat er al (eerst naar je horloge gestuurd, daarna Bewaar): geen tweede keer bewaren
   const zk=x=>{const T=x.trk||[],n=T.length;return[x.d,n,...[0,n>>1,n>>2,n-1].map(i=>T[i]&&T[i][0]+"_"+T[i][1])].join()},er=mine.find(x=>/^p\d/.test(x.id)&&zk(x)===zk(m));if(er)return er;
-  mine=[...mine,m];if(!store.set("mine",mine)){toast("Kon niet bewaren op dit toestel");return null}
+  mine=[...mine,m];if(!store.set("mine",mine)){/* ook hier weer weg: anders zei een tweede poging "bewaard" */mine=mine.filter(x=>x!==m);recs.ruim();toast("Kon niet bewaren op dit toestel");return null}
   build();renderCountries();renderList();
   // Jonah: lus heette "bij Boom" terwijl ze in Reet start: echte plaatsnaam van het startpunt opzoeken en de naam bijwerken
   placeOf(st[0],st[1]).then(pl=>{if(!pl||!pl.place)return;const x=mine.find(q=>q.id===m.id);if(!x||x.n!==nm)return;x.n=`${nm.startsWith("Nieuwe lus")?"Lus":"Mijn route"} bij ${pl.place}`;x.w=pl.place+(pl.country?", "+(CTRY_NL[pl.country]||pl.country):"");store.set("mine",mine);build();renderList();if(location.hash==="#route-"+m.id)renderDetail(m.id)}).catch(()=>{});
@@ -5113,10 +5145,10 @@ const KC=.00025;let known=null,knownLayer=null;
 function kAdd(K,t){for(let i=0;i<t.length;i++){const a=t[i],b=t[i+1]||a,n=Math.max(1,Math.ceil(hav(a,b)/.02));for(let k=0;k<n;k++){const la=a[0]+(b[0]-a[0])*k/n,lo=a[1]+(b[1]-a[1])*k/n;K.add(Math.round(la/KC)+"_"+Math.round(lo/KC/1.5))}}}
 const kHit=(K,la,lo)=>{const a=Math.round(la/KC),b=Math.round(lo/KC/1.5);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(K.has((a+i)+"_"+(b+j)))return true;return false};
 // Ontdekmodus als haak: hoeveel van deze run was nieuw voor jou (t.o.v. je eigen eerdere opnames)
-function runNew(pts,id,t0){const K=new Set();recs.all().forEach(y=>{if(y.id!==id&&(y.t0||0)<t0&&y.pts&&y.pts.length>1)kAdd(K,y.pts)});ACTS.forEach(y=>{if(y.t0<t0-3e5)kAdd(K,y.trk)});
+function runNew(pts,id,t0){const K=new Set();recs.all().forEach(y=>{if(y.id!==id&&recs.vanMij(y)&&(y.t0||0)<t0&&y.pts&&y.pts.length>1)kAdd(K,y.pts)});ACTS.forEach(y=>{if(y.t0<t0-3e5)kAdd(K,y.trk)});
   let n=0,tot=0;const m=[true];for(let i=1;i<pts.length;i++){const d=hav(pts[i-1],pts[i]);tot+=d;const nw=!kHit(K,pts[i][0],pts[i][1]);m.push(nw);if(nw)n+=d}
   return{p:tot?n/tot:1,km:n,m,first:!K.size}}
-let own=null;function ownTracks(){const o=[];try{myActs().forEach(a=>{if(a.pts&&a.pts.length>1)o.push(a.pts)})}catch{}recs.all().forEach(x=>{if(x.pts&&x.pts.length>1&&!o.includes(x.pts))o.push(x.pts)});ACTS.forEach(x=>{if(x.trk)o.push(x.trk)});if(sbProf&&sbProf.founder)ROUTES.forEach(r=>o.push(r.trk));return o}
+let own=null;function ownTracks(){const o=[];try{myActs().forEach(a=>{if(a.pts&&a.pts.length>1)o.push(a.pts)})}catch{}recs.all().forEach(x=>{if(recs.vanMij(x)&&x.pts&&x.pts.length>1&&!o.includes(x.pts))o.push(x.pts)});ACTS.forEach(x=>{if(x.trk)o.push(x.trk)});if(sbProf&&sbProf.founder)ROUTES.forEach(r=>o.push(r.trk));return o}
 function knownFor(st,km){own=new Set();known=new Set();const q=Math.max(8,km*.6);ownTracks().forEach(t=>{if(hav(t[0],st)<q+60)kAdd(own,t)});R.forEach(r=>{if(hav(r.trk[0],st)<q+r.d*.6)kAdd(known,r.trk)});own.forEach(k=>known.add(k))}
 function knownSet(){return known||(known=new Set())}
 const ownShare=t=>{let n=0,tot=0;for(let i=1;i<t.length;i++){const d=hav(t[i-1],t[i]);tot+=d;if(!kHit(own,t[i][0],t[i][1]))n+=d}return tot?n/tot:1};
@@ -5394,7 +5426,8 @@ function inApp(url,title){const sh=document.createElement("div");sh.className="s
 window.inApp=inApp;
 const raceKey=s=>normS(String(s||"").replace(/\b(by utmb|hoka|la sportiva|the north face|ultra trail|trail|run|100)\b/gi," ")).split(" ").filter(w=>w.length>3);
 function raceCourses(r){const k=raceKey(r.n),C=R.filter(x=>x.race&&(hav(x.trk[0],[r.la,r.lo])<40||hav(x.trk[x.trk.length-1],[r.la,r.lo])<40)),ev=x=>normS(x.race.ev||"");let L=k.length?C.filter(x=>k.every(w=>ev(x).includes(w))):[];if(!L.length)L=C.filter(x=>k.some(w=>ev(x).includes(w))||hav(x.trk[0],[r.la,r.lo])<3);return L.sort((a,b)=>b.d-a.d)}
-function raceSheet(i){const r=RACES[i];if(!r)return;if(!RACEP){raceLoad().then(()=>raceSheet(i),()=>raceSheet(i));return}const crs=raceCourses(r),near=R.filter(x=>!x.mine&&!x.race&&hav(x.trk[0],[r.la,r.lo])<20).sort((a,b)=>hav(a.trk[0],[r.la,r.lo])-hav(b.trk[0],[r.la,r.lo])).slice(0,4);
+let raceWacht=0;
+function raceSheet(i,klaar){const r=RACES[i];if(!r)return;if(!klaar){if(raceWacht)return;raceWacht=1;/* zonder bereik niet blijven wachten: dan opent de wedstrijd zonder parcoursen */Promise.race([raceLoad(),new Promise(ok=>setTimeout(ok,2500))]).catch(()=>{}).then(()=>{raceWacht=0;raceSheet(i,1)});return}const crs=raceCourses(r),near=R.filter(x=>!x.mine&&!x.race&&hav(x.trk[0],[r.la,r.lo])<20).sort((a,b)=>hav(a.trk[0],[r.la,r.lo])-hav(b.trk[0],[r.la,r.lo])).slice(0,4);
   const days=Math.round((new Date(r.d)-new Date(new Date().toDateString()))/864e5);
   const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum">
     <div style="display:flex;gap:12px;align-items:center"><span class="rd" style="flex:none;width:58px;height:58px;border-radius:14px;background:var(--acc);color:#fff;display:grid;place-items:center;text-align:center;line-height:1.1;font-size:12px"><b style="font-size:22px;display:block">${new Date(r.d).getDate()}</b>${new Date(r.d).toLocaleDateString(window.DLC||"nl-BE",{month:"short"})}</span>
@@ -5426,14 +5459,14 @@ function poiOnRoute(r,pois){
   // dorpen met veel cafés samenvoegen tot één bevoorradingspunt
   const res=[];for(const q of out){const prev=res.findLast?.(x=>x.k===q.k&&(q.k==="food"||q.k==="shop")&&Math.abs(x.km-q.km)<.6);if(prev){prev.n=(prev.n||1)+1;if(!prev.name&&q.name)prev.name=q.name;continue}res.push(q)}
   return res}
-function waterGaps(r,poi){const tot=r.km[r.km.length-1],w=poi.filter(q=>q.k==="water"||q.k==="spring"||q.k==="food"||q.k==="shop").map(q=>q.km);
+function waterGaps(r,poi){const tot=r.km[r.km.length-1],/* van een bron is niet zeker of het water drinkbaar is: daar mag je niet op rekenen */w=poi.filter(q=>q.k==="water"||q.k==="food"||q.k==="shop").map(q=>q.km);
   const pts=[0,...w,tot];let g=0,a=0;for(let i=1;i<pts.length;i++)if(pts[i]-pts[i-1]>g){g=pts[i]-pts[i-1];a=pts[i-1]}return{g,a}}
 function showWater(r,poi){
   const el=$("water");if(!el)return;
   const wat=poi.filter(q=>q.k==="water"||q.k==="spring").length,food=poi.filter(q=>q.k==="food"||q.k==="shop").length,{g,a}=waterGaps(r,poi);
   const ml=Math.round(Math.min(2.5,Math.max(.5,g/10*.75))*10)/10;
   el.innerHTML=`<div class="wsum"><div><b>${wat}</b><small>${wat===1?"waterpunt":"waterpunten"}</small></div><div><b>${food}</b><small>bevoorrading</small></div><div><b>${nf(g)}</b><small>km langste stuk zonder</small></div></div>
-   <p class="wtip">${g>8?`Langste stuk zonder water of bevoorrading: km ${nf(a)} tot ${nf(a+g)}. Neem minstens ${nf(ml,1)} liter mee.`:"Onderweg kun je vaak bijvullen. Neem toch een kleine fles mee."}</p>
+   <p class="wtip">${g>8?`Langste stuk zonder water of bevoorrading: km ${nf(a)} tot ${nf(a+g)}. Neem minstens ${nf(ml,1)} liter mee.`:g>=r.km[r.km.length-1]-.01?"Onderweg vonden we geen plek om zeker water bij te vullen. Neem genoeg mee.":"Onderweg kun je vaak bijvullen. Neem toch een kleine fles mee."}</p>
    ${poi.length?`<div class="wlist">${poi.map((q,i)=>`<a class="wrow" href="javascript:void 0" data-pi="${i}"><i style="background:${POIK[q.k][1]}">${POIK[q.k][2]}</i><span><b>${esc(q.name||POIK[q.k][0])}${q.n>1?` <small>${q.n>4?`en ${q.n-1} andere zaken`:`+${q.n-1} meer`}</small>`:""}</b><small>${q.name?`<span>${POIK[q.k][0]}</span>`:""}${q.k==="spring"?`<span>${q.name?", ":""}drinkbaarheid niet zeker</span>`:""}<span>${(q.name||q.k==="spring"?" · ":"")+(q.off>40?`${q.off} m van de route`:"op de route")}</span><span class="ohs" data-oh="${i}"></span></small></span><em>km ${nf(q.km)}</em></a>`).join("")}</div>`:`<p class="sample" style="margin:0">Geen waterpunten of winkels langs de route gevonden.</p>`}
    <p class="sample">Tik op een punt voor openingsuren en wanneer je er passeert.</p>`;
   let OH;const open=i=>poiSheet(r,poi[i],OH?OH[poi[i].lat+","+poi[i].lon]??null:undefined);
@@ -5625,7 +5658,7 @@ function onPos(pt,c,t=Date.now()){
   upd();
 }
 function upd(){
-  const n=nav;if(!n)return;const r=n.r,i=n.i||0,km=n.finished?r.d:Math.min(n.k||0,r.d),el=n.t0?(Date.now()-n.t0)/1000:0;
+  const n=nav;if(!n)return;const r=n.r,i=n.i||0,km=n.finished?r.d:Math.min(n.k||0,r.d),el=n.t0?Math.max(0,Date.now()-n.t0)/1000:0;
   let up=0;for(let k=i;k<n.p.length-1&&!n.finished;k++)up+=Math.max(0,n.p[k+1]-n.p[k]);
   $("ndone").textContent=nf(km);$("nleft").textContent=nf(Math.max(0,r.d-km));$("nup").textContent=Math.round(up*(r.e/(climbTot(n.p)||1)));
   $("nprog").style.width=(km/r.d*100)+"%";$("ntime").textContent=`${Math.floor(el/3600)?Math.floor(el/3600)+":":""}${String(Math.floor(el/60)%60).padStart(Math.floor(el/3600)?2:1,"0")}:${String(Math.floor(el%60)).padStart(2,"0")}`;
@@ -5816,7 +5849,7 @@ async function stravaHook(){if(store.get("strava.hook",0)>Date.now()-864e5)retur
 // Jonah: korte opnames en runs zonder route waren niet aan te tikken. Eén vangnet voor alle lijsten: elk kaartje met data-rec/data-rt/data-cr opent iets, ook als de lijst opnieuw getekend werd
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cr],.rcard[data-rec],.rcard[data-rt]");if(!b||b.onclick)return;
   if(b.dataset.cr){$("asheet")?.classList.remove("on");runSheet(b.dataset.cr)}else if(b.dataset.rec){$("asheet")?.classList.remove("on");recSheet(b.dataset.rec)}else if(b.dataset.rt){$("asheet")?.classList.remove("on");location.hash="route-"+b.dataset.rt}});
-function myActs(){const loc=recs.all().filter(x=>x.dist>0||!x.draft).map(x=>({id:x.id,n:x.name,t:x.t0,km:x.dist/1000,up:runUp(x),dur:runMov(x),pts:x.pts,strava:x.strava,local:1,ph:x.photos}));
+function myActs(){const loc=recs.all().filter(x=>(x.dist>0||!x.draft)&&recs.vanMij(x)).map(x=>({id:x.id,n:x.name,t:x.t0,km:x.dist/1000,up:runUp(x),dur:runMov(x),pts:x.pts,strava:x.strava,local:1,ph:x.photos}));
   const ids=new Set(loc.map(x=>x.t));const cl=(sbData.myRuns||[]).filter(x=>x.distance_m&&!ids.has(Date.parse(x.started_at||0))).map(x=>({id:"c"+x.id,n:noDate(x.title)||"Run",t:Date.parse(x.started_at||x.ran_on),km:x.distance_m/1000,up:x.elev_gain_m||0,dur:x.duration_s||0,ph:x.photos,pts:x.track||(R.find(y=>y.id===x.route_id)||{}).trk,route:x.track?null:x.route_id,strava:x.strava_id||false,sapi:!!x.strava_api}));
   const rt=(sbData.myRuns||[]).filter(x=>!x.distance_m&&x.route_id).map(x=>{const r=R.find(y=>y.id===x.route_id);return r&&{id:"r"+x.id,n:r.n,t:Date.parse(x.ran_on),km:r.d,up:r.e,dur:0,pts:r.trk,route:r.id}}).filter(Boolean);
   // runs uit bestanden: dezelfde run staat maar één keer in de lijst, met de gemeten cijfers uit het bestand
@@ -6089,6 +6122,7 @@ async function loadReports(){try{const q=await db.collection("reports").get();al
 async function doneReport(u,i){try{const s=await db.doc("reports/"+u).get();const items=[...(s.data()?.items||[])];if(items[i])items[i]={...items[i],done:true};await db.doc("reports/"+u).set({items});loadReports()}catch{toast("Afhandelen lukte niet")}}
 // Vaste kaartjes boven en onder het profiel. Ook na het wisselen tussen Jij en Lopers, want dan wordt alles opnieuw getekend
 function profRand(el){if(!el.querySelector("[data-go=meld]"))el.insertAdjacentHTML("afterbegin",meldCard());if(el.querySelector("#suphelp"))return;
+  {const k=recs.all().filter(x=>!recs.vanMij(x)).length;if(k)el.insertAdjacentHTML("beforeend",`<p class="sample" id="anderac">${k===1?"1 run op dit toestel hoort bij een ander account.":k+" runs op dit toestel horen bij een ander account."} <span>Log daarmee in om ze te zien.</span></p>`)}
   el.insertAdjacentHTML("beforeend",`<button type="button" class="suphelp" id="suphelp"><span>💬</span><span><b>Hulp nodig?</b><small>Chat met de Skovra-assistent, meteen antwoord</small></span>${store.get("sup.unread",0)?'<i id="supdot"></i>':""}</button>${sbUser&&sbProf?`<button type="button" class="suphelp" data-go="idea" style="margin-top:8px"><span>💡</span><span><b>Idee of suggestie?</b><small>Zeg wat beter kan, Jonah leest alles zelf</small></span></button>`:""}<p class="sample" style="text-align:center;opacity:.5;margin-top:18px">Skovra versie ${APPV}</p>`);$("suphelp").onclick=()=>supportSheet()}
 async function renderRunners(){
   const el=$("runv");
@@ -6150,7 +6184,7 @@ function shProj(D,f){const W=1080,H=f==="sq"?1080:1920,ov=f==="ov";const T=D.trk
   const box=f==="sq"?[120,170,W-240,560]:ov?[120,260,W-240,900]:[110,300,W-220,880],[bx,by,bw,bh]=box,s=Math.min(bw/(Mx-mx||1e-6),bh/(My-my||1e-6)),ox=bx+(bw-(Mx-mx)*s)/2,oy=by+(bh-(My-my)*s)/2;
   return{W,H,T,c,xs,ys,mx,My,s,ox,oy}}
 // Echte reliëfkaart onder de deelkaart: hoogtedata (zelfde bron als de 3D-kaart) als schaduwreliëf + hoogtelijnen in Skovra-kleuren
-const BGC={};
+const BGC={};// hoogstens drie beelden bijhouden: elk neemt 8 MB, en een iPhone heeft daar weinig plaats voor
 async function shBg(D,f){if(f==="ov"||!D||!D.trk||D.trk.length<2)return null;const key=f+"|"+D.n+"|"+D.trk.length+"|"+D.d;if(key in BGC)return BGC[key];
   const P=shProj(D,f),q=2,w=P.W/q|0,h=P.H/q|0,lon=X=>(P.mx+(X-P.ox)/P.s)/P.c,lat=Y=>P.My-(Y-P.oy)/P.s;
   const tx=(lo,z)=>(lo+180)/360*2**z,ty=(la,z)=>{la=Math.max(-84,Math.min(84,la));const r=la*Math.PI/180;return(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*2**z};
@@ -6158,7 +6192,7 @@ async function shBg(D,f){if(f==="ov"||!D||!D.trk||D.trk.length<2)return null;con
   for(;;){x0=Math.floor(tx(lo0,z));x1=Math.floor(tx(lo1,z));y0=Math.floor(ty(la1,z));y1=Math.floor(ty(la0,z));if((x1-x0+1)*(y1-y0+1)<=20||z<=2)break;z--}
   const tiles={},ac=new AbortController(),to=setTimeout(()=>ac.abort(),7000),N=2**z;
   try{const jobs=[];for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++)jobs.push(fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${(x%N+N)%N}/${y}.png`,{signal:ac.signal}).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b)).then(bm=>{const c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(bm,0,0);tiles[x+"_"+y]=g.getImageData(0,0,256,256).data}));
-    await Promise.all(jobs)}catch{clearTimeout(to);return BGC[key]=null}clearTimeout(to);
+    await Promise.all(jobs)}catch{clearTimeout(to);return null}clearTimeout(to);
   const E=new Float32Array(w*h);let lo=1e9,hi=-1e9;
   for(let j=0;j<h;j++){const fy=ty(lat((j+.5)*q),z),iy=Math.floor(fy),py=Math.min(255,(fy-iy)*256|0);for(let i=0;i<w;i++){const fx=tx(lon((i+.5)*q),z),ix=Math.floor(fx),d=tiles[ix+"_"+iy];let e=0;if(d){const o=(py*256+Math.min(255,(fx-ix)*256|0))*4;e=d[o]*256+d[o+1]+d[o+2]/256-32768}E[j*w+i]=e;if(e<lo)lo=e;if(e>hi)hi=e}}
   const mpp=q*111320/P.s,rg=Math.max(1,hi-lo),iv=[5,10,20,25,50,100,200,250,500].find(v=>rg/v<=14)||1000,ex=Math.max(1,Math.min(4,60/(rg/(w*mpp)*1000+1)));
@@ -6169,7 +6203,7 @@ async function shBg(D,f){if(f==="ov"||!D||!D.trk||D.trk.length<2)return null;con
     const ln=Math.floor(E[k]/iv)!==Math.floor(r/iv)||Math.floor(E[k]/iv)!==Math.floor(dn/iv),v=.25+hs*.75;
     o[k*4]=10+v*30+t*8+(ln?13:0);o[k*4+1]=20+v*48+t*10+(ln?14:0);o[k*4+2]=15+v*34+t*6+(ln?11:0);o[k*4+3]=255}
   g.putImageData(im,0,0);const big=document.createElement("canvas");big.width=P.W;big.height=P.H;const G=big.getContext("2d");G.imageSmoothingEnabled=true;G.imageSmoothingQuality="high";G.drawImage(c,0,0,P.W,P.H);
-  return BGC[key]=big}
+  const oud=Object.keys(BGC);if(oud.length>2)delete BGC[oud[0]];return BGC[key]=big}
 function shDraw(D,f,bg){const W=1080,H=f==="sq"?1080:1920,ov=f==="ov",cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d"),tt=x=>window.tr?tr(x):x;
   if(!ov&&bg){g.drawImage(bg,0,0);const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"rgba(18,21,19,.75)");gr.addColorStop(f==="sq"?.16:.12,"rgba(18,21,19,0)");gr.addColorStop(f==="sq"?.6:.56,"rgba(18,21,19,.05)");gr.addColorStop(f==="sq"?.74:.68,"rgba(18,21,19,.9)");gr.addColorStop(1,"rgba(18,21,19,.97)");g.fillStyle=gr;g.fillRect(0,0,W,H)}
   else if(!ov){const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#1F3A2E");gr.addColorStop(1,"#121513");g.fillStyle=gr;g.fillRect(0,0,W,H);
@@ -6200,10 +6234,13 @@ function shDraw(D,f,bg){const W=1080,H=f==="sq"?1080:1920,ov=f==="ov",cv=documen
   g.fillStyle=ov?"#fff":"#b9b3a6";g.font="600 40px Inter,sans-serif";g.fillText(tt(D.run?"Gelopen met Skovra":"Gevonden op Skovra"),90,yy+206);ns();
   if(!ov&&!bg){const p=T.map(t=>t[2]).filter(v=>v!=null);if(p.length>2){const lo=Math.min(...p),hi=Math.max(...p);g.fillStyle="rgba(232,116,59,.35)";g.beginPath();g.moveTo(0,H);p.forEach((v,i)=>g.lineTo(i/(p.length-1)*W,H-30-(v-lo)/((hi-lo)||1)*140));g.lineTo(W,H);g.fill()}}
   return cv}
-async function shRender(){try{await document.fonts.ready}catch{}const D=SH.d,f=SH.f;let cv=shDraw(D,f);$("shimg").src=cv.toDataURL("image/png");
-  const bg=await shBg(D,f);if(SH.d!==D||SH.f!==f)return;if(bg)cv=shDraw(D,f,bg);$("shprev").classList.toggle("ov",SH.f==="ov");$("shprev").classList.toggle("sq",SH.f==="sq");
-  $("shimg").src=cv.toDataURL("image/png");SH.blob=await new Promise(ok=>cv.toBlob(ok,"image/png"));
-  document.querySelectorAll("#sharesheet [data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===SH.f))}
+async function shRender(){const D=SH.d,f=SH.f,nu=()=>SH.d===D&&SH.f===f;
+  // het beeld van een vorige run of vorm mag nooit meer vertrekken: eerst leeg, dan meteen een versie zonder reliëf, en daarna de mooiste
+  SH.blob=null;$("shgo").disabled=$("shsave").disabled=true;$("shimg").removeAttribute("src");
+  $("shprev").classList.toggle("ov",f==="ov");$("shprev").classList.toggle("sq",f==="sq");document.querySelectorAll("#sharesheet [data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));
+  const zet=async cv=>{const b=await new Promise(ok=>cv.toBlob(ok,"image/png"));if(!nu()||!b)return;SH.blob=b;$("shimg").src=cv.toDataURL("image/png");$("shgo").disabled=$("shsave").disabled=false};
+  try{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,3000))])}catch{}if(!nu())return;await zet(shDraw(D,f));
+  const bg=await shBg(D,f);if(bg&&nu())await zet(shDraw(D,f,bg))}
 const tr2=x=>window.tr?tr(x):x;
 async function openShareD(D){if(!D){toast("Te kort om te delen zonder je startplaats te tonen");return}SH.d=D;SH.f=store.get("share.f","story");
   $("shtxt").value=D.run?`${D.n}: ${nf(D.d)} km · ${tr2(D.e+" hm")}${D.time?" · "+D.time:""}.`+(D.nw!=null&&!D.first&&D.nw>=.05?" "+tr2(`${Math.round(D.nw*100)}% nieuw pad voor mij.`):"")+" "+tr2("Gelopen met Skovra")+" 🌲 #trailrunning #skovra "+D.url:`${tr2(D.n)}: ${tr2(`${nf(D.d)} km en ${D.e} hoogtemeters bij`)} ${tr2(D.w)}. ${tr2("Gevonden op Skovra")} 🌲 #trailrunning #skovra ${D.url}`;
