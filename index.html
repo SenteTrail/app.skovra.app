@@ -635,6 +635,8 @@ Object.assign(window.I18N,{
 "Je run is bewaard":["Ta sortie est enregistrée", "Your run is saved", "Dein Lauf ist gespeichert"],
 "Je hebt hier een run opgenomen, dus deze route blijft bij je gelopen routes.":["Tu as enregistré une sortie ici, ce parcours reste donc dans tes parcours courus.", "You recorded a run here, so this route stays in your completed routes.", "Du hast hier einen Lauf aufgezeichnet, deshalb bleibt diese Route bei deinen gelaufenen Routen."],
 "Weghalen lukte niet. Probeer opnieuw.":["Échec du retrait. Réessaie.", "Couldn't remove it. Try again.", "Entfernen hat nicht geklappt. Versuche es erneut."],
+"Deze route staat enkel op dit toestel. Bewaar de GPX als je hem ook ergens anders wil hebben.":["Ce parcours se trouve uniquement sur cet appareil. Enregistre le GPX si tu le veux aussi ailleurs.","This route is only on this device. Save the GPX if you also want it elsewhere.","Diese Route ist nur auf diesem Gerät. Speichere die GPX-Datei, wenn du sie auch woanders haben willst."],
+"Je gelopen routes zijn standaard alleen zichtbaar voor je volgers. Je live locatie wordt enkel gedeeld als jij Veilig onderweg of SOS gebruikt.":["Tes parcours courus ne sont visibles que par tes abonnés. Ta position en direct n'est partagée que si tu utilises « En sécurité » ou SOS.","Your runs are only visible to your followers by default. Your live location is only shared when you use Safe on the trail or SOS.","Deine gelaufenen Routen sind standardmäßig nur für Follower sichtbar. Dein Live-Standort wird nur geteilt, wenn du „Sicher unterwegs“ oder SOS nutzt."],
 "＋ regio":["＋ région","＋ region","＋ Region"],
 "Je route komt al terug bij je start":["Ton parcours revient déjà au départ","Your route already returns to your start","Deine Route führt schon zum Start zurück"],
 "Tik op de kaart om je lus daarlangs te leiden":["Touche la carte pour y faire passer ta boucle","Tap the map to route your loop through that point","Tippe auf die Karte, um deine Runde dort entlangzuführen"],
@@ -2865,7 +2867,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="184";
+const APPV="185";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -3015,7 +3017,7 @@ function clusterize(){
       hit=L.polyline(ll,{color:"#000",weight:22,opacity:0}),st=L.circleMarker(ll[0],{radius:5,color:"#fff",weight:2,fillColor:"#E8743B",fillOpacity:1});
     [hit,st].forEach(x=>x.on("click",e=>{L.DomEvent.stopPropagation(e);select(r.id,true)}));lines[id]=[halo,ln,hit,st];lnew=true}
   for(const id in lines){if(!need.has(id)){lines[id].forEach(x=>x.remove());delete lines[id];continue}lines[id].forEach((x,k)=>{const show=k===3?(!low||T.has(id)):T.has(id),has=map.hasLayer(x);if(show&&!has)x.addTo(map);if(!show&&has)x.remove()})}
-  if(lnew){lnew=false;styleLines()}
+  /* ook als er geen nieuwe lijn bij kwam: een route die opnieuw in beeld komt, hield anders haar oude kleur (twee keer dezelfde kleur naast elkaar) */{const k=[...T].sort().join();if(lnew||k!==lnKey){lnew=false;lnKey=k;styleLines()}}
   if(clLayer){clLayer.remove();clLayer=null}
   if(!low)return;
   if(clFocus&&map.getZoom()<9)clFocus=null;const cl=[];for(const r of filtered()){if(clFocus&&clFocus.has(r.id))continue;const pt=map.latLngToLayerPoint([r.trk[0][0],r.trk[0][1]]);let c=cl.find(c=>Math.hypot(c.x-pt.x,c.y-pt.y)<70);
@@ -3040,7 +3042,7 @@ function select(id,scroll){
     if(!map.getBounds().contains(b)||fr<.55||fr>1.05)map.flyToBounds(b,{paddingTopLeft:[36,170],paddingBottomRight:[80,300],maxZoom:16,duration:.7})}
   const el=document.querySelector(`[data-cid="${CSS.escape(id)}"]`);el?.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
 }
-let carKey="";
+let carKey="",lnKey="";
 function renderCarousel(){
   if(!map)return;trkColors(trackIds());const b=map.getBounds();
   let V=filtered().filter(r=>r.trk.some((p,i)=>i%6==0&&b.contains([p[0],p[1]])));
@@ -3437,7 +3439,7 @@ function renderDetail(id){
    ${sbProf&&sbProf.founder?`<details class="dsec" data-k="beheer"><summary><h2>Beheer (alleen jij)</h2></summary>${r.sugid&&sbProf&&sbProf.founder?`<div class="sec" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn s" style="margin:0" onclick="__sugSet('${esc(r.id)}','${r.sug?"gecheckt":"suggestie"}')">${r.sug?"✓ Markeer als gecheckt":"↩ Terug naar suggestie"}</button><button class="btn s" style="margin:0" onclick="__sugSet('${esc(r.id)}','verborgen')">Verberg route</button></div>`:""}${sbProf&&sbProf.founder?`<div class="sec"><button class="btn s" style="margin:0;width:100%" data-go="rlabel:${esc(r.id)}">🏷️ Club- of makerlabel</button></div>`:""}</details>`:""}
    ${r.mine&&String(r.id).startsWith("g")?`<div class="sec"><button class="btn p" id="pubr" style="width:100%">🌍 Deel als publieke trailroute</button></div>`:""}${r.comm&&sbUser&&r.by===sbUser.id?`<div class="sec"><button class="btn s" id="unpub" style="width:100%">Haal uit de publieke routes</button></div>`:""}
    ${r.comm&&r.by&&r.by!==sbUser?.id?`<div class="sec"><button class="btn s" data-go="mod:${esc(r.by)}:${esc(r.id)}" style="width:100%">Meld deze route of loper</button></div>`:""}
-   ${r.mine?`<div class="sec"><button class="btn s" id="del" style="width:100%">Verwijder deze route</button></div>`:""}
+   ${r.mine?`<div class="sec"><p class="sample" style="margin:0 0 8px">Deze route staat enkel op dit toestel. Bewaar de GPX als je hem ook ergens anders wil hebben.</p><button class="btn s" id="del" style="width:100%">Verwijder deze route</button></div>`:""}
   </div>
   <div class="sticky"><div class="wrap"><button class="btn p" id="nav"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 5 20l7-4 7 4Z"/></svg>Start navigatie</button></div></div>`;
   scrollTo(0,0);
@@ -3659,9 +3661,10 @@ function supInbox(list){const sh=document.createElement("div");sh.className="she
     sh.querySelectorAll("[data-dn]").forEach(b=>b.onclick=async()=>{const id=+b.dataset.dn;try{await supCall({action:"ticket_done",ticket:id});done(id)}catch{toast("Lukte niet")}})};
   draw()}
 async function supExport(){if(!sbUser){toast("Log eerst in om je gegevens te downloaden");location.hash="lopers";return}toast("Je gegevens verzamelen…");
-  try{const j=await supCall({action:"export"});if(!j.ok)throw 0;const{data:vol}=await sb.from("run_tracks_full").select("run_id,track");const f=new File([JSON.stringify({...j.data,runs_volledig_spoor:vol||[],loopprofiel:store.get("pace",{}),runs_voor_tempo:[...store.get("pace.runs",[]),...store.get("pace.flat",[])],runs_op_dit_toestel:ACTS},null,2)],BESTAND+"-mijn-gegevens.json",{type:"application/json"});
+  try{const j=await supCall({action:"export"});if(!j.ok)throw 0;const{data:vol}=await sb.from("run_tracks_full").select("run_id,track");const f=new File([JSON.stringify({...j.data,runs_volledig_spoor:vol||[],loopprofiel:store.get("pace",{}),runs_voor_tempo:[...store.get("pace.runs",[]),...store.get("pace.flat",[])],runs_op_dit_toestel:ACTS,/* ook wat enkel op dit toestel staat: wie zijn account wist, raakt dat hierna kwijt */opnames_op_dit_toestel:recs.all().filter(x=>recs.vanMij(x)),eigen_routes:mine,bewaard:favs,reviews:myRev},null,2)],BESTAND+"-mijn-gegevens.json",{type:"application/json"});
     const u=await sendFile(f,f.name,"application/json");if(u==="fail")throw 0;if(u!=="cancel")toast("Je gegevens staan klaar")}
   catch{toast("Downloaden lukte niet. Probeer opnieuw.")}}
+if(location.hostname==="localhost")window.__exp=()=>supExport();
 function wisLokaal(){const weg=/^trail\.(sente\.recs|sente\.strava|rec\.|favs(\.|$)|mine$|plan\.draft|nav\.cur|sb\.|prof\.|ec\.|safe\.|reviews$|reports$|pace|health\.|hr\.|ev\.|sup\.|blk$|chk\.|lv$|comm$|strava\.|sos\.q|uit$|swh\.|promo\.|trial\.)/;recs._a=[];recs._x=null;recs._n.clear();Object.keys(localStorage).forEach(k=>{if(weg.test(k)&&!/^trail\.(ev\.off)$/.test(k))localStorage.removeItem(k)})}
 function supDelete(){if(!sbUser){needAcc("Log eerst in om je account te verwijderen");return}
   if(safe){/* je contacten volgen je nog: eerst veilig terug melden */safeAsk();return}
@@ -5817,7 +5820,7 @@ async function sbRender(el){
       <label>Wachtwoord<input class="inp" id="sbp" type="password" required minlength="8" autocomplete="${mode==="in"?"current-password":"new-password"}" placeholder="${mode==="in"?"":"minstens 8 tekens"}"></label>`}
       ${mode!=="in"?`<label class="chk"><input type="checkbox" id="sb16" required> Ik ben 16 jaar of ouder</label>`:""}
       <button class="btn p">${mode==="in"?"Inloggen":mode==="finish"?"Account afmaken":"Account maken"}</button>
-      ${mode==="in"?`<button type="button" class="linkb" id="sbforgot">Wachtwoord vergeten?</button>`:`<p class="sample" style="margin:0">Je gelopen routes zijn standaard alleen zichtbaar voor wie je volgt. Je live locatie wordt nooit gedeeld.</p>`}</form>`;
+      ${mode==="in"?`<button type="button" class="linkb" id="sbforgot">Wachtwoord vergeten?</button>`:`<p class="sample" style="margin:0">Je gelopen routes zijn standaard alleen zichtbaar voor je volgers. Je live locatie wordt enkel gedeeld als jij Veilig onderweg of SOS gebruikt.</p>`}</form>`;
     el.querySelectorAll("[data-o]").forEach(x=>x.onclick=async()=>{const pr=x.dataset.o,lbl={google:"Google",apple:"Apple",facebook:"Facebook"}[pr];
       if(!OAUTH_ON.includes(pr)){toast(`Inloggen met ${lbl} komt er heel binnenkort. Gebruik voorlopig e-mail.`);return}
       const {error}=await oauthGo(pr,{redirectTo:location.origin+location.pathname});if(error)toast("Inloggen met "+lbl+" lukte niet")});
@@ -5947,7 +5950,7 @@ function profRender(el){
   }
   el.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{profTab=b.dataset.pt;profRender(el)});stravaRij();profRand(el);
   $("pedit").onclick=()=>profEdit(pr);$("pwup")?.addEventListener("click",watchImportSheet);
-  $("sbout")?.addEventListener("click",async()=>{/* afgemeld kan je je niet meer veilig terug melden, dan krijgen je contacten vals alarm */if(safe){safeAsk();return}await sbUit();sbUser=null;store.set("sb.last",null);ecCache=null;store.set("ec.cache",null);store.set("prof.extra",{});EVS=[];sbProf=null;myRunner=null;renderRunners()});
+  $("sbout")?.addEventListener("click",async()=>{/* afgemeld kan je je niet meer veilig terug melden, dan krijgen je contacten vals alarm */if(safe){safeAsk();return}await sbUit();sbUser=null;store.set("sb.last",null);/* de chat met de assistent hoort bij dit account: niet tonen aan wie hierna inlogt */SUP.conv=null;store.set("sup.conv",null);SUP.anon=rndTok().slice(0,32);store.set("sup.anon",SUP.anon);store.set("sup.unread",0);ecCache=null;store.set("ec.cache",null);store.set("prof.extra",{});EVS=[];sbProf=null;myRunner=null;renderRunners()});
 }
 if(location.hostname==="localhost")window.__profTest=(u,p,d,rc)=>{sbUser=u;sbProf=p;sbData=d;sb={from:()=>({}),functions:{invoke:async()=>({})}};rc&&recs.put(rc);profRender($("runv"))};
 const avOf=(p,me)=>p&&(p.avatar_url||(me&&sbUser&&!p.avatar_off?(sbUser.user_metadata?.avatar_url||sbUser.user_metadata?.picture):null))||null;

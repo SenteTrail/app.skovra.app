@@ -227,3 +227,4 @@ async ruim(){|opslag vol: oude runs verhuizen, routes en instellingen kunnen alt
 function recVol(|telefoon helemaal vol: duidelijke melding met uitweg
 .is("distance_m",null)|"Gelopen" uitzetten wist nooit een opgenomen run
 naamUit=(|nieuwe naam van een run gaat ook naar je account
+opnames_op_dit_toestel|gegevens downloaden bevat ook wat enkel op dit toestel staat

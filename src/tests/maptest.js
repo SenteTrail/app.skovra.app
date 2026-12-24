@@ -25,7 +25,7 @@ const MINSTYLE=JSON.stringify({version:8,sources:{},layers:[{id:'bg',type:'backg
        cr=(a,u)=>{a=C(a);const nx=Math.max(u.left,Math.min(a.x,u.right)),ny=Math.max(u.top,Math.min(a.y,u.bottom));return Math.hypot(a.x-nx,a.y-ny)<a.r-2};let bo=0,uo=0;
      for(let i=0;i<live.length;i++){for(let j=i+1;j<live.length;j++)if(cc(live[i],live[j]))bo++;{const h=U.find(u=>cr(live[i],u));if(h){uo++;window.__uo=[live[i].left,live[i].top,h.left,h.top,h.width,h.height].map(Math.round)}}}
      const sbr=document.querySelector('.topbar .sbar')?.getBoundingClientRect(),eb=live.filter(r=>r.left<-1||r.right>innerWidth+1||(sbr&&sbr.width&&r.top<sbr.top-1)).length;const lc=__t78.lc();return{eb,t:t.n,d:t.drawn,bo,uo,nb:live.length,same:lc.length>=2&&new Set(lc).size<lc.length,lc}});
-   let r=await chk();for(let k=0;k<2&&(r.bo||r.uo);k++){await w(1500);r=await chk()}// alleen blijvende overlap telt (niet midden in een animatie)
+   let r=await chk();for(let k=0;k<2&&(r.bo||r.uo||r.eb||r.same);k++){await w(1500);r=await chk()}// alleen een blijvende fout telt (niet midden in een animatie of terwijl routes nog laden)
    maxSeen=Math.max(maxSeen,r.t);
    if(r.t>MAXT)bad.push(`${mode} ${la.toFixed(2)},${lo.toFixed(2)} z${z}: ${r.t} sporen tegelijk`);
    if(r.same)bad.push(`${mode} ${la.toFixed(2)},${lo.toFixed(2)} z${z}: ${r.lc.length} routes met dezelfde kleur (${r.lc.join(' ')})`);
