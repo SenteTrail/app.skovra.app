@@ -1,4 +1,4 @@
-const V="sente-v172";
+const V="sente-v173";
 const SHELL=["./","index.html","manifest.webmanifest","icon-192.png","sb.js","osm.json","sug-ids.json","apple-touch-icon.png","https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js","https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=="sente-tiles"&&k!=="sente-base"&&k!=="sente-vt"&&k!=="sente-ml1").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

@@ -197,3 +197,4 @@ o.rej={p,n:|verkeerde startplek: na acht kloppende punten gaat de run verder
 function planGaps(){|planner: punt naast het pad met eerlijke stippellijn, start blijft exact
 pmap.on("dblclick"|planner: dubbel tikken is inzoomen, geen punt
 function dFew(|planner: eerlijke melding als er geen pad is, zonder wachten op de server
+function ptoolsLbl(){|woorden naast de tekenknoppen in de taal van de app
