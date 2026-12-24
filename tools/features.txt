@@ -203,3 +203,6 @@ const TESTFASE=|Probleem melden bovenaan het profiel tijdens de testfase
 #svol{|Strava-venster in de store-app toont enkel de uitkomst, geen inlogscherm
 function stravaRij(){|Connect with Strava op het profiel zolang je niet gekoppeld bent, weg te vegen
 function profRand(el){|Probleem melden en hulp blijven op het profiel na wisselen Jij/Lopers
+q._o===o&&!q._f|na een lange rust verder lopen: de vraag Loop je nog verdwijnt, geen kilometers kwijt
+const recOwn=()=>|runs zonder bereik komen vanzelf een keer in het juiste account
+okRuns|eigen runs apart opgehaald, geen dubbele runs
