@@ -10,7 +10,7 @@ for l in open(os.path.join(ROOT,'tools/features.txt')):
 av=re.search(r'const APPV="(\d+)"',h);sw=re.search(r'sente-v(\d+)',open(os.path.join(ROOT,'sw.js')).read())
 if not av or not sw or av.group(1)!=sw.group(1):bad.append(f'APPV {av and av.group(1)} en sw.js {sw and sw.group(1)} verschillen')
 mn=int(open(os.path.join(ROOT,'tools/min_routes.txt')).read().strip())
-n=h.count('"trk":[[');
+n=h.count('"trk":[[')+h.count('"p6":"');
 if n<mn:bad.append(f'te weinig routes: {n} < {mn}')
 # Sente-suggesties (sug.json) mogen niet krimpen zonder akkoord van Jonah
 sp=os.path.join(ROOT,'sug.json');sm=os.path.join(ROOT,'tools/min_sug.txt')

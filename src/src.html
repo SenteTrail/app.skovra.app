@@ -12,7 +12,9 @@ if(navigator.standalone||matchMedia("(display-mode: standalone)").matches)docume
 <meta name="claude:search" content="Sente is een donkere mobiele trailrun-app met een grote topografische kaart met reliëf en hoogtelijnen als startscherm. Je ontdekt routes op de kaart of in een lijst met filters, opent een route met interactief hoogteprofiel, bekijkt een demo van navigatie onderweg, bewaart routes, volgt andere lopers en deelt routes als story-afbeelding. Lijkt op Strava of Komoot voor trailrunners.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<!-- lettertypes mogen het scherm nooit tegenhouden: antwoordt Google niet, dan start de app met het lettertype van het toestel -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:dark;--bg:#121513;--bg2:#171b18;--card:#1d221f;--card2:#262c28;--line:#313833;--ink:#F4EFE6;--mute:#b9b3a6;--acc:#E8743B;--acc2:#e8743b;--cream:#f4efe6;--brand:#1f3a2e;--moss:#4F6B45;--good:#3ddc84;--warn:#ffb020;--bad:#ff4d4d;
 --sb:env(safe-area-inset-bottom);--st:env(safe-area-inset-top)}
@@ -1020,7 +1022,7 @@ const unkOf=r=>r.sugid&&r.meta&&r.meta.unk>.3?r.meta.unk:0;
 function mk(m,isMine){
   const trk=m.trk,cum=[0];for(let i=1;i<trk.length;i++)cum.push(cum[i-1]+hav(trk[i-1],trk[i]));
   const k=m.d/(cum[cum.length-1]||1);
-  return {id:m.id,n:String(m.n).replace(/(\d+(?:[.,]\d+)?) km$/,()=>(m.d<10?String(Math.round(m.d*10)/10).replace(".",","):Math.round(m.d))+" km"),w:m.w,c:m.c||"Eigen routes",d:m.d,e:m.e,date:m.date,trk,surf:m.surf,mine:isMine,np:m.np||0,/* korte routes: 900 m tussen start en einde is dan geen lus */loop:hav(trk[0],trk[trk.length-1])<Math.min(1,Math.max(.15,m.d*.12)),l:level(m.d,m.e),km:cum.map(x=>x*k)};
+  return {id:m.id,n:String(m.n).replace(/(\d+(?:[.,]\d+)?) km$/,()=>(m.d<10?String(Math.round(m.d*10)/10).replace(".",","):Math.round(m.d))+" km"),w:m.w,c:m.c||"Eigen routes",d:m.d,e:m.e,date:m.date,trk,surf:m.surf,mine:isMine,np:m.np||0,nd:m.nd||0,/* korte routes: 900 m tussen start en einde is dan geen lus */loop:hav(trk[0],trk[trk.length-1])<Math.min(1,Math.max(.15,m.d*.12)),l:level(m.d,m.e),km:cum.map(x=>x*k)};
 }
 function build(){R=[...ROUTES.map(m=>mk(m,false)),...commRoutes(),...sugRoutes(),...mine.map(m=>mk(m,true))]}
 // ---------- Sente-suggesties: automatisch berekende offroad-lussen uit OpenStreetMap (nog niet gecheckt) ----------
@@ -1163,7 +1165,8 @@ function sugSafety(r){const m=r.meta||{},s=m.safe||{},hi=m.hi||[];const kmf=k=>`
    ${(m.cl||[]).length?`<div><dt>Seizoensgebonden toegang</dt><dd>${m.cl.map(c=>`<span translate="no">${esc(c.naam)}</span> (${nf(c.km)} km): <span translate="no">${clMon(c.open[0])} – ${clMon(c.open[1])}</span>. <span>Buiten het seizoen en bij slecht weer gesloten.</span>`).join("<br>")}</dd></div>`:""}
    ${(s.warn||[]).length?`<div class="lg"><dt>Let op</dt><dd class="wl">${s.warn.map(w=>[w[0],warnTxt(w[1])]).sort((a,b)=>(+a[0]||1e9)-(+b[0]||1e9)).map(w=>`<p>${+w[0]>0?`<span translate="no">${kmf(w[0])}:</span> `:""}<span>${(/^Afsluiting volgens OpenStreetMap:/.test(w[1]||"")?`<span>Afsluiting volgens OpenStreetMap</span>: <span${/conditional|@/.test(w[1])?' translate="no"':""}>${esc(String(w[1]).replace(/^Afsluiting volgens OpenStreetMap:\s*/,"").replace(/^(access|foot):conditional=no\s*@\s*/,"").replace(/^\((.*)\)$/,"$1"))}</span>`:"")||esc(String(w[1]||"").replace(/^Steile afdalingen \(>\s*(\d+)%\):\s*(\d+)x/i,(_,p,n)=>`${n} steile ${n==="1"?"afdaling":"afdalingen"} (meer dan ${p}%)`))}</span></p>`).join("")}</dd></div>`:""}
   </dl></div>`}
-setTimeout(sugLoad,900);window.__sugSet=sugSet;
+// zwak bereik: eerst het kaartprogramma binnenhalen (anders blijft het logo seconden langer staan), dan pas de routes uit de streek; hooguit 5 s wachten
+setTimeout(()=>{(mlLoading?Promise.race([mlLoading.catch(()=>{}),new Promise(r=>setTimeout(r,5000))]):Promise.resolve()).then(sugLoad)},900);window.__sugSet=sugSet;
 build();
 
 // ---------- kleine routevorm ----------
@@ -1268,7 +1271,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="179";
+const APPV="180";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -1829,7 +1832,7 @@ function renderDetail(id){
    <details class="dsec" data-k="prak"><summary><h2>Start, parking en noodnummers</h2></summary><dl class="info">
      <div><dt>Startpunt</dt><dd><a href="javascript:void 0" onclick="window.__fly&&__fly(${sl},${sn})" style="color:var(--acc)">${esc((r.w||"").split(",")[0]||"Startpunt")} · <span>toon op kaart ›</span></a></dd></div>
      <div><dt>Parking</dt><dd id="park" class="todo">Zoeken…</dd></div>
-     ${r.race?"":`<div><dt>Laatst gelopen</dt><dd>${r.sugid?"Nog niet gelopen door Sente":String(r.id).startsWith("p")&&!ranIt(r.id)?"Nog niet gelopen":fdate(r.date)}</dd></div>`}
+     ${r.race?"":`<div><dt>Laatst gelopen</dt><dd>${r.sugid?"Nog niet gelopen door Sente":(String(r.id).startsWith("p")||r.nd)&&!ranIt(r.id)?"Nog niet gelopen":fdate(r.date)}</dd></div>`}
      <div><dt>Gemaakt door</dt><dd>${r.race?`<span translate="no">${esc(r.race.ev||"")}</span> · <span>officieel parcours</span>`:r.sug?"Sente-suggestie, nog niet gecheckt":r.comm?`${r.by&&sbUser&&r.by===sbUser.id?"Jij":esc(((sbData.profiles||[]).find(p=>p.id===r.by)||{}).name||"Een Sente-loper")} · ${Math.round((r.off||0)*100)}% offroad, gecontroleerd`:r.mine?"Jij (GPX of planner)":"Jonah, oprichter van Sente · zelf gelopen en verkend"}</dd></div></dl><h3>Noodnummers</h3><div id="sosn" class="sosn"></div><p class="sample" style="margin-top:8px">Bel bij nood en geef je locatie.</p><button class="btn sosk" data-go="sos" style="width:100%;margin-top:4px">SOS en mijn plek</button></details>
    ${sbProf&&sbProf.founder?`<details class="dsec" data-k="beheer"><summary><h2>Beheer (alleen jij)</h2></summary>${r.sugid&&sbProf&&sbProf.founder?`<div class="sec" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn s" style="margin:0" onclick="__sugSet('${esc(r.id)}','${r.sug?"gecheckt":"suggestie"}')">${r.sug?"✓ Markeer als gecheckt":"↩ Terug naar suggestie"}</button><button class="btn s" style="margin:0" onclick="__sugSet('${esc(r.id)}','verborgen')">Verberg route</button></div>`:""}${sbProf&&sbProf.founder?`<div class="sec"><button class="btn s" style="margin:0;width:100%" data-go="rlabel:${esc(r.id)}">🏷️ Club- of makerlabel</button></div>`:""}</details>`:""}
    ${r.mine&&String(r.id).startsWith("g")?`<div class="sec"><button class="btn p" id="pubr" style="width:100%">🌍 Deel als publieke trailroute</button></div>`:""}${r.comm&&sbUser&&r.by===sbUser.id?`<div class="sec"><button class="btn s" id="unpub" style="width:100%">Haal uit de publieke routes</button></div>`:""}
@@ -2604,7 +2607,7 @@ function recUI(){if(!rec)return;const st=rec.state,tm=recTime();
   on("rgo",()=>{/* START staat onder de opnameknop: een dubbeltik daar mag geen opname starten */if(Date.now()-recTap<400)return;/* locatie geweigerd: geen klok laten lopen zonder spoor, wel tonen hoe je ze aanzet */if(rec.deny&&!rec.fix){locHelp(1);recAgain();return}rec.state="run";rec.t0=Date.now();rec.lastT=Date.now();if(rec.fix&&Date.now()-(rec.okT||0)<3e4){rec.pts.push([...rec.fix.slice(0,3),Date.now()]);rec.line.addLatLng([rec.fix[0],rec.fix[1]])}wakeRec();beep();recUI()});
   on("rpause",()=>{rec.moving=recTime();rec.state="pause";rec.lastT=null;recUI();recSave(true)});
   on("rres",()=>{recWatch();rec.state="run";rec.done=0;rec.gap=rec.pts.length>0;rec.anc=rec.fast=rec.lastFix=null;rec.asked=0;rec.lastT=Date.now();wakeRec();recUI()});
-  const stopFn=(()=>{if(rec.state==="run")rec.moving=recTime();rec.state="pause";rec.lastT=null;if(rec.fix&&!rec.gap&&(rec.pts.length<2||rec.fix[3]>rec.pts[rec.pts.length-1][3]&&hav(rec.fix,rec.pts[rec.pts.length-1])<.05))rec.pts.push([...rec.fix.slice(0,3),Math.max(rec.fix[3],rec.pts.length?rec.pts[rec.pts.length-1][3]:0)]);if(rec.pts.length<2){/* er is nog geen spoor: niet vastzitten in een opname zonder uitweg */if(confirm(tr2("Er is nog geen gps-spoor. Deze opname weggooien?"))){recEnd(false);return}toast("Nog geen gps-signaal. Opname staat op pauze.");recUI();return}rec.done=1;recSave(false);recGpsOff();recSheet(rec.id);if(safe)setTimeout(safeAsk,600);{const pts=rec.pts.slice();setTimeout(()=>checkAsk(runMatch(pts),"opname"),900)}});
+  const stopFn=(()=>{if(rec.state==="run")rec.moving=recTime();rec.state="pause";rec.lastT=null;if(rec.fix&&!rec.gap&&(rec.pts.length<2||rec.fix[3]>rec.pts[rec.pts.length-1][3]&&hav(rec.fix,rec.pts[rec.pts.length-1])<.05))rec.pts.push([...rec.fix.slice(0,3),Math.max(rec.fix[3],rec.pts.length?rec.pts[rec.pts.length-1][3]:0)]);if(rec.pts.length<2){/* er is nog geen spoor: niet vastzitten in een opname zonder uitweg */if(confirm(tr2("Er is nog geen gps-spoor. Deze opname weggooien?"))){recEnd(false);return}toast("Nog geen gps-signaal. Opname staat op pauze.");recUI();return}rec.done=1;recSave(false);recGpsOff();recSheet(rec.id);if(safe)setTimeout(safeAsk,1300);{const pts=rec.pts.slice();setTimeout(()=>checkAsk(runMatch(pts),"opname"),900)}});
   rec.stopNow=stopFn;const sb2=$("rstop");if(sb2){let tm;const down=e=>{e.preventDefault();sb2.classList.add("hold");tm=setTimeout(()=>{sb2.classList.remove("hold");try{navigator.vibrate?.(60)}catch{}stopFn()},800)},up=e=>{clearTimeout(tm);if(e.type==="pointerup"&&sb2.classList.contains("hold"))toast("Hou de stopknop even ingedrukt om te stoppen");sb2.classList.remove("hold")};sb2.addEventListener("pointerdown",down);sb2.addEventListener("pointerup",up);sb2.addEventListener("pointerleave",up);sb2.addEventListener("pointercancel",up)}}
 function confirmLite(){toast("Te kort om te bewaren. Opname gestopt.");return true}
 async function wakeRec(){try{rec.wl=await navigator.wakeLock?.request("screen")}catch{}}
@@ -2726,7 +2729,8 @@ async function homeFix(){const M=sbData.myRuns||[],loc=recs.all(),D=new Map(loc.
   const need=M.filter(y=>y.distance_m&&!y.strava_api&&!y.full&&!D.has(Date.parse(y.started_at||0))).map(y=>String(y.id)).slice(0,60);if(!need.length)return;
   const{data}=await sb.from("run_tracks_full").select("run_id,track").in("run_id",need);(data||[]).forEach(f=>{const y=M.find(y=>String(y.id)===f.run_id);if(y){y.track=f.track;y.full=1}})}
 const cloudBusy=new Set();
-async function recCloud(x){if(cloudBusy.has(x.t0))return;cloudBusy.add(x.t0);const uid=sbUser.id;try{await sbInit();const {data,error}=await sb.from("runs").insert({user_id:sbUser.id,route_id:x.route,title:x.name,distance_m:x.dist,duration_s:runMov(x),elev_gain_m:runUp(x),started_at:new Date(x.t0).toISOString(),track:homeTrk(x.pts),ran_on:new Date(x.t0).toISOString().slice(0,10)}).select("id").single();if(!error){if(recs.weg.has(x.id)){/* intussen zelf gewist: dan ook online weg */await sb.from("runs").delete().eq("id",data.id);return}x.cloud=2;delete x.cu;recs.put(x);await homeFull(x,data.id)}else throw error}catch{if(!x.cloud&&x.cu!==uid&&recs.get(x.id)){x.cu=uid;recs.put(x)}}finally{cloudBusy.delete(x.t0)}}
+async function recCloud(x){if(cloudBusy.has(x.t0))return;cloudBusy.add(x.t0);const uid=sbUser.id;try{await sbInit();/* kwam het antwoord van een vorige poging niet aan, dan staat de run er misschien al: nooit een tweede keer */if(x.cu||x.tr){const q=await sb.from("runs").select("id").eq("user_id",uid).eq("started_at",new Date(x.t0).toISOString()).limit(1);if(q.error)throw q.error;if(q.data&&q.data[0]){x.cloud=2;delete x.cu;recs.put(x);await homeFull(x,q.data[0].id);return}}
+  if(!x.tr&&recs.get(x.id)){x.tr=1;recs.put(x)}const {data,error}=await sb.from("runs").insert({user_id:sbUser.id,route_id:x.route,title:x.name,distance_m:x.dist,duration_s:runMov(x),elev_gain_m:runUp(x),started_at:new Date(x.t0).toISOString(),track:homeTrk(x.pts),ran_on:/* de dag waar jij was, niet die van Greenwich */new Date(x.t0-new Date(x.t0).getTimezoneOffset()*6e4).toISOString().slice(0,10)}).select("id").single();if(!error){if(recs.weg.has(x.id)){/* intussen zelf gewist: dan ook online weg */await sb.from("runs").delete().eq("id",data.id);return}x.cloud=2;delete x.cu;recs.put(x);await homeFull(x,data.id)}else throw error}catch{if(!x.cloud&&x.cu!==uid&&recs.get(x.id)){x.cu=uid;recs.put(x)}}finally{cloudBusy.delete(x.t0)}}
 // van wie is een run: het account dat ingelogd is, of het laatst gekende (zonder bereik weet de app na herstarten nog niet dat je ingelogd bent)
 const recOwn=()=>sbUser?.id||store.get("sb.last",null);
 // opgenomen zonder bereik: zodra er weer internet is alsnog in je account (enkel runs van dit account, nooit dubbel)
@@ -3034,7 +3038,7 @@ const hasTrk=x=>!!x&&!!x.pts&&x.pts.length>1&&x.dist>=50;
 $("rgpx").onclick=()=>{const x=recs.get($("rsheet").dataset.id)||RSX;if(!x)return;if(!hasTrk(x)){toast("Deze run heeft geen gps-spoor om te bewaren.");return}saveFile(new Blob([gpxOf(x)],{type:"application/gpx+xml"}),fileNm(x.name,BESTAND)+".gpx","application/gpx+xml")};
 $("rdel").onclick=async()=>{const id=$("rsheet").dataset.id,x=recs.get(id);if(!confirm("Deze run definitief wissen?"))return;
   try{if(!x&&/^c/.test(id)){const {error}=await sb.from("runs").delete().eq("id",id.slice(1));if(error)throw error;sbData.myRuns=sbData.myRuns.filter(y=>"c"+y.id!==id)}
-    else if(x){if(x.cloud&&sbUser){const t=new Date(x.t0).toISOString(),{error}=await sb.from("runs").delete().eq("user_id",sbUser.id).eq("started_at",t);if(error)throw error;sbData.myRuns=sbData.myRuns.filter(y=>Date.parse(y.started_at||0)!==x.t0)}recs.del(id)}
+    else if(x){if(x.cloud&&sbUser){const t=new Date(x.t0).toISOString(),{error}=await sb.from("runs").delete().eq("user_id",sbUser.id).eq("started_at",t);if(error)throw error;sbData.myRuns=sbData.myRuns.filter(y=>Date.parse(y.started_at||0)!==x.t0)}/* misschien toch online geraakt terwijl het antwoord wegviel */else if(x.tr&&sbUser)await sb.from("runs").delete().eq("user_id",sbUser.id).eq("started_at",new Date(x.t0).toISOString()).then(()=>{},()=>{});recs.del(id)}
     else{await ADB.del(id);ACTS=ACTS.filter(y=>y.id!==id)}}catch{toast("Wissen lukte niet. Probeer opnieuw.");return}
   $("rsheet").classList.remove("on");rsSeq++;if(recLive())recEnd(false);toast("Run gewist");actsNew()};
 setTimeout(stravaCallback,0); // na alle let-declaraties (sbLoad e.a.)
@@ -3583,7 +3587,7 @@ async function commLoad(){if(!SB_ON)return;try{await sbInit();const {data,error}
   build();renderCountries();renderList();if(map)drawRoutes()}catch{}}
 setTimeout(commLoad,1500);
 // Eerder bewaarde plannerroutes kregen te veel hoogtemeters: één keer opnieuw berekenen
-async function mineEle(){if(!navigator.onLine)return;let n=0;for(const m of mine.filter(m=>/^p\d/.test(m.id)&&!(m.ev>=3)&&m.trk&&m.trk.length>1).slice(0,25)){const t=m.trk.map(q=>q.slice());const el=await demSet(t);if(!el)continue;const E=eleCalc(t,...el);m.trk=t.map((q,i)=>[q[0],q[1],Math.round(E.z[i])]);m.e=E.up;m.ev=3;n++}
+async function mineEle(){if(!navigator.onLine)return;let n=0;for(const m of mine.filter(m=>(/^p\d/.test(m.id)||m.nz)&&!(m.ev>=3)&&m.trk&&m.trk.length>1).slice(0,25)){const t=m.trk.map(q=>q.slice());const el=await demSet(t);if(!el)continue;const E=eleCalc(t,...el);m.trk=t.map((q,i)=>[q[0],q[1],Math.round(E.z[i])]);m.e=E.up;m.ev=3;delete m.nz;n++}
   if(n){store.set("mine",mine);build();renderCountries();renderList();const id=location.hash.replace(/^#route-/,"");if(/^#route-p\d/.test(location.hash)&&mine.some(m=>m.id===id))renderDetail(id)}}
 setTimeout(()=>mineEle().catch(()=>{}),5000);
 // Hoeveel van het spoor is echt offroad? OpenStreetMap-wegen vlak langs het spoor (Overpass), per punt de dichtste weg.
@@ -3621,8 +3625,9 @@ function pubSheet(pts,name,source){
     if(o.known<.5){btn.disabled=false;btn.textContent="Controleer en publiceer";res.innerHTML=`Te weinig van dit spoor ligt op bekende paden, dus Sente kan niet nagaan of het offroad is.`;return}
     if(o.off<.6){btn.disabled=false;btn.textContent="Toch opnieuw controleren";res.innerHTML=`<b style="color:#e5484d">${pct}% offroad</b>. Voor publieke routes vraagt Sente minstens 60% paden en bosweg, zodat alles echt trail is. Je route blijft wel bewaard voor jezelf.`;return}
     btn.textContent="Publiceren…";
-    const step=Math.max(1,Math.ceil(t.length/700)),tr=t.filter((_,i)=>i%step===0||i===t.length-1).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5),Math.round(p[2]||0)]);
-    let km=0;for(let i=1;i<tr.length;i++)km+=hav(tr[i-1],tr[i]);const up=eleCalc(t,EL_REC).up;
+    const el=await zVul(t);if(!el){btn.disabled=false;btn.textContent="Controleer en publiceer";res.textContent="De hoogte van deze route is nog niet bekend. Probeer zo opnieuw.";return}
+    const tr=trkKeep(t).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5),Math.round(p[2]||0)]);
+    let km=0;for(let i=1;i<tr.length;i++)km+=hav(tr[i-1],tr[i]);const up=eleCalc(t,...[].concat(el)).up;
     try{await sbInit();const {data,error}=await sb.from("community_routes").insert({user_id:sbUser.id,name:f.n.value.trim(),place:f.w.value.trim(),country:f.c.value,track:tr,distance_km:+km.toFixed(1),elev_m:Math.round(up),offroad:+o.off.toFixed(2),source}).select("id").single();
       if(error)throw error;close();toast(`Gepubliceerd: ${pct}% offroad. Bedankt!`);await commLoad();build();renderCountries();renderList();location.hash="route-u"+data.id}
     catch(err){btn.disabled=false;btn.textContent="Controleer en publiceer";res.textContent="Publiceren lukte niet: "+(err.message||err)}}}
@@ -3991,7 +3996,10 @@ function sbInit(){if(sbLoad)return sbLoad;sbLoad=new Promise((ok,no)=>{const sc=
     sb.auth.onAuthStateChange((ev,ses)=>{const u=ses?.user||null;const changed=(u?.id||null)!==(sbUser?.id||null);sbUser=u;if(changed)sbAfterLogin()});ok(sb)};sc.onerror=no;document.head.appendChild(sc)});return sbLoad}
 async function sbAfterLogin(){
   if(!sbUser){sbProf=null;if(location.hash==="#lopers")renderRunners();return}
-  const uid=sbUser.id;store.set("sb.last",uid);let {data,error:pErr}=await sb.from("profiles").select("*").eq("id",uid).maybeSingle();
+  const uid=sbUser.id;store.set("sb.last",uid);
+  // traag of hangend net: wie al ingelogd was ziet meteen zijn laatst gekende profiel, niet het formulier "Nieuw account"
+  if(!sbProf){const c=store.get("sb.prof."+uid,null);if(c){sbProf=c;if(location.hash==="#lopers")renderRunners()}}
+  let {data,error:pErr}=await maxWait(sb.from("profiles").select("*").eq("id",uid).maybeSingle(),8000).catch(()=>({data:null,error:{message:"timeout"}}));if(sbUser?.id!==uid)return;
   // geen verbinding: het laatst gekende profiel tonen, niet doen alsof het account nog niet af is
   if(pErr&&!data){sbProf=store.get("sb.prof."+uid,null);if(!sbProf)sbProf={id:uid,name:sbUser.user_metadata?.name||"Trailrunner",tmp:1};if(location.hash==="#lopers"||location.hash==="")renderRunners();clearTimeout(sbAfterLogin.t);sbAfterLogin.t=setTimeout(()=>{if(sbUser&&sbUser.id===uid)sbAfterLogin()},navigator.onLine?15000:60000);return}
   const pend=store.get("sb.pending",null);
@@ -4169,7 +4177,7 @@ function profRender(el){
   }
   el.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{profTab=b.dataset.pt;profRender(el)});stravaRij();profRand(el);
   $("pedit").onclick=()=>profEdit(pr);$("pwup")?.addEventListener("click",watchImportSheet);
-  $("sbout")?.addEventListener("click",async()=>{await sb.auth.signOut();sbUser=null;store.set("sb.last",null);ecCache=null;store.set("ec.cache",null);sbProf=null;myRunner=null;renderRunners()});
+  $("sbout")?.addEventListener("click",async()=>{/* afgemeld kan je je niet meer veilig terug melden, dan krijgen je contacten vals alarm */if(safe){safeAsk();return}await sb.auth.signOut();sbUser=null;store.set("sb.last",null);ecCache=null;store.set("ec.cache",null);sbProf=null;myRunner=null;renderRunners()});
 }
 if(location.hostname==="localhost")window.__profTest=(u,p,d,rc)=>{sbUser=u;sbProf=p;sbData=d;sb={from:()=>({}),functions:{invoke:async()=>({})}};rc&&recs.put(rc);profRender($("runv"))};
 const avOf=(p,me)=>p&&(p.avatar_url||(me&&sbUser&&!p.avatar_off?(sbUser.user_metadata?.avatar_url||sbUser.user_metadata?.picture):null))||null;
@@ -4474,7 +4482,7 @@ $("shtxt").onfocus=()=>$("shtxt").select();
 
 // ---------- Horloge-routes: GPX/FIT van Garmin, Suunto, Coros, Polar… in bulk, door de Sente-trailfilter, goedgekeurd = op de kaart ----------
 function parseFit(buf,full){const v=new DataView(buf);if(buf.byteLength<14)return null;const hs=v.getUint8(0);
-  if(String.fromCharCode(v.getUint8(8),v.getUint8(9),v.getUint8(10),v.getUint8(11))!==".FIT")return null;
+  if(String.fromCharCode(v.getUint8(8),v.getUint8(9),v.getUint8(10),v.getUint8(11))!==".FIT"||buf.byteLength<hs+v.getUint32(4,true))return null;
   const end=Math.min(buf.byteLength,hs+v.getUint32(4,true)),defs={},pts=[];let o=hs,sport=null,name="",t0=null,timer=0,ses={},sub=null;
   const rd=(o,sz,bt,le)=>{const b=bt&31;if(b===7){let t="";for(let i=0;i<sz;i++){const c=v.getUint8(o+i);if(!c)break;t+=String.fromCharCode(c)}return t}
     if(sz===1)return b===1?v.getInt8(o):v.getUint8(o);if(sz===2)return b===3?v.getInt16(o,le):v.getUint16(o,le);if(sz===4)return b===5?v.getInt32(o,le):b===8?v.getFloat32(o,le):v.getUint32(o,le);return null};
@@ -4488,7 +4496,7 @@ function parseFit(buf,full){const v=new DataView(buf);if(buf.byteLength<14)retur
       let ds=0;if(h&32){const nd=v.getUint8(o++);for(let i=0;i<nd;i++){ds+=v.getUint8(o+1);o+=3}}defs[lt]={g,le,f,ds};continue}
     const d=defs[lt];if(!d)break;o=msg(d,o)}}catch(e){}
   return{pts,sport,sub,name,timer,...(full?{dist:ses.dist?ses.dist/100:0,up:ses.up,dn:ses.dn,kcal:ses.kcal}:{}),date:t0?new Date((t0+631065600)*1000).toISOString().slice(0,10):""}}
-function parseGpxFull(txt,full){const doc=new DOMParser().parseFromString(txt,"application/xml");
+function parseGpxFull(txt,full){if(gpxHalf(txt))return null;const doc=new DOMParser().parseFromString(txt,"application/xml");
   const pts=[...doc.querySelectorAll("trkpt,rtept")].map(p=>[+p.getAttribute("lat"),+p.getAttribute("lon"),+(p.querySelector("ele")?.textContent||0),Date.parse(p.querySelector("time")?.textContent||"")||0]).filter(p=>isFinite(p[0])&&isFinite(p[1]));
   if(full){const N=[...doc.querySelectorAll("trkpt,rtept")];if(N.length===pts.length)N.forEach((p,i)=>{const v=k=>+(p.getElementsByTagNameNS("*",k)[0]?.textContent||0)||0,c=v("cad");if(!p.querySelector("ele"))pts[i][2]=null;pts[i].push(v("hr"),c&&c<120?c*2:c,v("power"))})}
   return{pts,type:(doc.querySelector("trk>type")?.textContent||"").toLowerCase(),name:doc.querySelector("trk>name,metadata>name")?.textContent||"",date:(doc.querySelector("trkpt time,metadata time")?.textContent||"").slice(0,10)}}
@@ -4514,13 +4522,14 @@ async function watchCheck(f){const nm=f.name.toLowerCase();let x;
   let t=x.pts;t=homeEnds(t);
   let km=0;for(let i=1;i<t.length;i++)km+=hav(t[i-1],t[i]);
   if(km<3)return{ok:0,why:"Korter dan 3 km (na de thuiszone van 500 m)"};
-  const step=Math.max(1,Math.ceil(t.length/700)),tr=t.filter((_,i)=>i%step===0||i===t.length-1).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5),Math.round(p[2]||0)]);
+  const el=await zVul(t);if(!el)return{ok:0,why:"Controle lukte nu niet, probeer later opnieuw",retry:1};
+  const tr=trkKeep(t).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5),Math.round(p[2]||0)]);
   const rm=runMatch(tr);const dup=rm?.r||R.find(r=>hav(r.trk[0],tr[0])<.3&&Math.abs(r.d-km)/km<.1);if(dup){(window.__pendChk=window.__pendChk||[]).push(rm||{r:dup,f:.8});return{ok:0,why:"Staat al in Sente ("+dup.n+"): we vragen zo hoe het erbij lag"}}
   const rt=retrace(tr);if(rt>.25)return{ok:0,why:`Te veel heen en terug op hetzelfde stuk (${Math.round(rt*100)}%)`};
   let o;try{o=await offroadShare(tr)}catch{return{ok:0,why:"Controle lukte nu niet, probeer later opnieuw",retry:1}}
   if(o.known<.5)return{ok:0,why:"Te weinig bekende paden om te controleren"};
   if(o.off<.6)return{ok:0,why:`${Math.round(o.off*100)}% offroad, Sente vraagt minstens 60%`};
-  const up=eleCalc(t,EL_REC).up;
+  const up=eleCalc(t,...[].concat(el)).up;
   const pl=await placeOf(tr[0][0],tr[0][1]),place=(pl.place||"Trail").slice(0,60);
   return{ok:1,row:{name:`${place}${pl.area&&pl.area!==place?" – "+pl.area:""} ${Math.round(km)} km`.slice(0,80),place,country:(CTRY_NL[pl.country]||pl.country||"Ander land").slice(0,40),track:tr,distance_km:+km.toFixed(1),elev_m:Math.round(up),offroad:+o.off.toFixed(2),source:"gpx"},pct:Math.round(o.off*100)}}
 function watchImportSheet(){
@@ -4672,23 +4681,34 @@ document.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest
 /*SWIPE*/
 // ---------- GPX toevoegen ----------
 let parsed=null;
-function parseGpx(txt){
+// Spoor lichter maken zonder bochten te verliezen: een punt mag pas weg als de lijn daardoor nergens meer dan enkele meters verschuift.
+// Vroeger bleven er 120 punten over (of elk zoveelste punt): op een lange route sneed de lijn dan bochten af en klopte de navigatie niet.
+function trkKeep(P,max=1500){if(P.length<3)return P.slice();const c=Math.cos(P[0][0]*Math.PI/180)*111320,X=P.map(p=>[p[1]*c,p[0]*110570]);
+  for(let tol=3;;tol*=1.6){const on=new Uint8Array(P.length);on[0]=on[P.length-1]=1;const S=[[0,P.length-1]];
+    while(S.length){const[a,b]=S.pop();if(b-a<2)continue;const[ax,ay]=X[a],dx=X[b][0]-ax,dy=X[b][1]-ay,L=dx*dx+dy*dy;let m=-1,k=0;for(let i=a+1;i<b;i++){const t=L?Math.max(0,Math.min(1,((X[i][0]-ax)*dx+(X[i][1]-ay)*dy)/L)):0,d=Math.hypot(ax+t*dx-X[i][0],ay+t*dy-X[i][1]);if(d>m){m=d;k=i}}
+      /* ook op een recht stuk om de 60 m een punt, voor hoogte en plaats */if(m>tol){on[k]=1;S.push([a,k],[k,b])}else if(L>3600){let q=a;for(let i=a+1;i<b;i++)if(Math.hypot(X[i][0]-X[q][0],X[i][1]-X[q][1])>=60*tol/3){on[i]=1;q=i}}}
+    const o=P.filter((_,i)=>on[i]);if(o.length<=max||tol>60)return o}}
+// geen hoogte in het bestand: die van het terrein nemen. false = onbekend (geen bereik)
+async function zVul(t){if(t.filter(p=>p[2]).length>t.length*.5)return EL_REC;try{return await demSet(t)}catch{return false}}
+// afgebroken download: het eerste stuk is leesbaar, maar de route of run zou halverwege stoppen zonder dat je het weet
+const gpxHalf=t=>!/<\/gpx>\s*$/i.test(String(t).slice(-400).replace(/<!--[^]*?-->/g,""));
+async function parseGpx(txt){if(gpxHalf(txt))return null;
   const doc=new DOMParser().parseFromString(txt,"application/xml");
   const pts=[...doc.querySelectorAll("trkpt,rtept")].map(p=>[+p.getAttribute("lat"),+p.getAttribute("lon"),+(p.querySelector("ele")?.textContent||0)]).filter(p=>isFinite(p[0])&&isFinite(p[1]));
   if(pts.length<10)return null;
-  let d=0;const cum=[0];for(let i=1;i<pts.length;i++){d+=hav(pts[i-1],pts[i]);cum.push(d)}
-  const up=eleCalc(pts,EL_REC).up;
-  const N=120,trk=[];let j=0;for(let i=0;i<N;i++){const t=d*i/(N-1);while(j<cum.length-1&&cum[j]<t)j++;const p=pts[j];trk.push([+p[0].toFixed(5),+p[1].toFixed(5),Math.round(p[2])])}
-  return {trk,d:+d.toFixed(1),e:Math.round(up),name:doc.querySelector("trk>name,metadata>name")?.textContent||"",date:(doc.querySelector("trkpt time,metadata time")?.textContent||"").slice(0,10)};
+  let d=0;for(let i=1;i<pts.length;i++)d+=hav(pts[i-1],pts[i]);if(d<.2)return null;
+  const el=await zVul(pts),up=el?eleCalc(pts,...[].concat(el)).up:0;
+  const trk=trkKeep(pts).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5),Math.round(p[2])]);
+  return {trk,nz:!el,d:+d.toFixed(1),e:Math.round(up),name:doc.querySelector("trk>name,metadata>name")?.textContent||"",date:(doc.querySelector("trkpt time,metadata time")?.textContent||"").slice(0,10)};
 }
 $("addb").onclick=()=>$("addsheet").classList.add("on");
 $("addx").onclick=()=>$("addc").click();$("addf").addEventListener("reset",()=>{$("gpxn").textContent="Kies een GPX-bestand"});$("addc").onclick=()=>$("addsheet").classList.remove("on");$("addw").onclick=()=>{$("addsheet").classList.remove("on");watchImportSheet()};
-$("gpx").onchange=async()=>{const f=$("gpx").files[0];parsed=null;$("gpxn").textContent=f?f.name:"Kies een GPX-bestand";if(!f)return;try{parsed=parseGpx(await f.text())}catch{parsed=null}
+$("gpx").onchange=async()=>{const f=$("gpx").files[0];parsed=null;$("gpxn").textContent=f?f.name:"Kies een GPX-bestand";if(!f)return;try{const q=await parseGpx(await f.text());if($("gpx").files[0]!==f)return;parsed=q}catch{parsed=null}
   if(!parsed){$("ainfo").textContent="Dit bestand kon ik niet lezen. Kies een GPX met een gelopen spoor.";return}
-  if(!$("an").value)$("an").value=parsed.name;$("ainfo").textContent=`${nf(parsed.d)} km en ${parsed.e} hoogtemeters gevonden.`};
+  if(!$("an").value)$("an").value=parsed.name;$("ainfo").textContent=parsed.nz?`${nf(parsed.d)} km gevonden. De hoogte staat niet in het bestand en volgt zodra er internet is.`:`${nf(parsed.d)} km en ${parsed.e} hoogtemeters gevonden.`};
 $("addf").onsubmit=e=>{e.preventDefault();if(!parsed){toast("Kies eerst een GPX-bestand");return}
-  const m={id:"g"+Date.now(),n:$("an").value.trim()||"Nieuwe route",w:$("aw").value.trim()||"Plaats nog in te vullen",c:"Eigen routes",d:parsed.d,e:parsed.e,date:parsed.date||today(),trk:parsed.trk};
-  mine=[...mine,m];if(!store.set("mine",mine))toast("Kon niet bewaren op dit toestel");
+  const m={id:"g"+Date.now(),n:$("an").value.trim()||"Nieuwe route",w:$("aw").value.trim()||"Plaats nog in te vullen",c:"Eigen routes",d:parsed.d,e:parsed.e,date:parsed.date||today(),nd:parsed.date?undefined:1,nz:parsed.nz?1:undefined,trk:parsed.trk};
+  mine=[...mine,m];if(!store.set("mine",mine)){/* niet doen alsof: na herstarten zou de route weg zijn */mine=mine.filter(x=>x!==m);toast("Kon niet bewaren op dit toestel");return}
   build();renderCountries();renderList();$("addsheet").classList.remove("on");$("addf").reset();$("ainfo").textContent="";parsed=null;location.hash="route-"+m.id};
 
 // ---------- filtersheet: verplaatst de selects tijdelijk ----------

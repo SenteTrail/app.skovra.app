@@ -1,4 +1,4 @@
-const V="sente-v179";
+const V="sente-v180";
 const SHELL=["./","index.html","manifest.webmanifest","icon-192.png","sb.js","osm.json","sug-ids.json","apple-touch-icon.png","https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js","https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=="sente-tiles"&&k!=="sente-base"&&k!=="sente-vt"&&k!=="sente-ml1").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -24,5 +24,5 @@ self.addEventListener("fetch",e=>{
   const stat=tiles||/cdnjs\.cloudflare\.com|fonts\.(googleapis|gstatic)\.com/.test(u.host)||/\.(png|webmanifest)$|osm\.json$|sb\.js$|\/ml\/.+\.(js|css)$/.test(u.pathname);
   if(stat){e.respondWith(caches.open(tiles?"sente-tiles":V).then(async c=>{const hit=await c.match(e.request);if(hit)return hit;const res=await fetch(e.request);if(res.ok||res.type==="opaque")c.put(e.request,res.clone());return res}));return}
   if(e.request.mode==="navigate"||u.pathname.endsWith("/")||u.pathname.endsWith(".html")){
-    e.respondWith(caches.match(e.request).then(h=>h||caches.match("index.html")).then(hit=>late(fetch(e.request,{cache:"no-store"}).then(res=>{const cp=res.clone();if(res.ok)caches.open(V).then(c=>c.put(e.request,cp));return res}),hit,4000)));}
+    e.respondWith(caches.match(e.request).then(h=>h||caches.match("index.html")).then(hit=>late(fetch(e.request,{cache:"no-store"}).then(res=>{const cp=res.clone();if(res.ok)caches.open(V).then(c=>c.put(e.request,cp));return res}),hit,1500)));} // zwak bereik: na 1,5 s de bewaarde app tonen (was 4 s zwart scherm bij elke start); de nieuwe versie komt via de update-check
 });

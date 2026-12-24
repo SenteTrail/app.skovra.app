@@ -4,6 +4,26 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0,os.path.join(ROOT,'src'));import merk
 def af(t):return merk.woordmerk(merk.zet(t)).replace('/*OUDE_DOMEINEN*/[]',json.dumps(merk.C['oude_domeinen']))  # naam en adressen uit src/merk.json
 s=open(os.path.join(ROOT,'src/src.html')).read();d=open(os.path.join(ROOT,'src/routes.js')).read()
+# Sporen van de vaste routes compact meesturen (zelfde cijfers, 5x kleiner): op zwakke 4G scheelt dat seconden bij elke start.
+# Elk punt [lat,lon,hoogte] wordt het verschil met het vorige punt (lat/lon op 6 decimalen, hoogte in hele meters), als tekst zoals bij sug.json.
+def pak(d):
+    i=d.index('const ROUTES=')+13;j=d.index('\n',i);A=json.loads(d[i:j].rstrip(';'))
+    def enc(t):
+        o=[];pv=[0,0,0]
+        for q in t:
+            v=[round(q[0]*1e6),round(q[1]*1e6),q[2]]
+            assert len(q)==3 and q[2]==int(q[2]) and abs(v[0]-q[0]*1e6)<1e-3 and abs(v[1]-q[1]*1e6)<1e-3,'spoor past niet in het compacte formaat'
+            for k in range(3):
+                x=int(v[k])-pv[k];x=~(x<<1) if x<0 else x<<1
+                while x>=32:o.append(chr((32|(x&31))+63));x>>=5
+                o.append(chr(x+63))
+            pv=[int(v[0]),int(v[1]),int(v[2])]
+        return ''.join(o)
+    for r in A:r['p6']=enc(r.pop('trk'))
+    js=json.dumps(A,ensure_ascii=False,separators=(',',':'))
+    dec='(r=>{const s=r.p6,o=[],v=[0,0,0];let i=0;while(i<s.length){for(let k=0;k<3;k++){let b,h=0,x=0;do{b=s.charCodeAt(i++)-63;x+=(b&31)*2**h;h+=5}while(b>=32);v[k]+=x%2?-(x+1)/2:x/2}o.push([v[0]/1e6,v[1]/1e6,v[2]])}r.trk=o;delete r.p6;return r})'
+    return d[:i]+js+'.map('+dec+');'+d[j:]
+d=pak(d)
 out=s.replace('/*ROUTES*/',d).replace('/*I18N*/',open(os.path.join(ROOT,'src/i18n.js')).read()).replace('/*PAD*/',open(os.path.join(ROOT,'src/pad.js')).read()).replace('/*PARTNER*/',open(os.path.join(ROOT,'src/partner.js')).read()).replace('/*SOS*/',open(os.path.join(ROOT,'src/sos.js')).read()).replace('/*SWIPE*/',open(os.path.join(ROOT,'src/swipe.js')).read()).replace('/*STORE*/',open(os.path.join(ROOT,'src/store.js')).read())
 if '--test' in sys.argv:
     open(os.path.join(ROOT,'test.html'),'w').write(af(out).replace('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css','lf/leaflet.css').replace('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js','lf/leaflet.js'))
