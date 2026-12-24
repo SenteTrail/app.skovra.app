@@ -633,6 +633,8 @@ Object.assign(window.I18N,{
 "Opnieuw bewaren":["Enregistrer à nouveau", "Save again", "Erneut speichern"],
 "Bewaar als bestand":["Enregistrer comme fichier", "Save as file", "Als Datei speichern"],
 "Je run is bewaard":["Ta sortie est enregistrée", "Your run is saved", "Dein Lauf ist gespeichert"],
+"Je hebt hier een run opgenomen, dus deze route blijft bij je gelopen routes.":["Tu as enregistré une sortie ici, ce parcours reste donc dans tes parcours courus.", "You recorded a run here, so this route stays in your completed routes.", "Du hast hier einen Lauf aufgezeichnet, deshalb bleibt diese Route bei deinen gelaufenen Routen."],
+"Weghalen lukte niet. Probeer opnieuw.":["Échec du retrait. Réessaie.", "Couldn't remove it. Try again.", "Entfernen hat nicht geklappt. Versuche es erneut."],
 "＋ regio":["＋ région","＋ region","＋ Region"],
 "Je route komt al terug bij je start":["Ton parcours revient déjà au départ","Your route already returns to your start","Deine Route führt schon zum Start zurück"],
 "Tik op de kaart om je lus daarlangs te leiden":["Touche la carte pour y faire passer ta boucle","Tap the map to route your loop through that point","Tippe auf die Karte, um deine Runde dort entlangzuführen"],
@@ -2863,7 +2865,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="183";
+const APPV="184";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -3469,7 +3471,7 @@ function renderDetail(id){
   $("rf").onsubmit=e=>{e.preventDefault();if(!star){toast("Kies eerst een aantal sterren");return}
     (myRev[r.id]=myRev[r.id]||[]).unshift(["Jij",star,$("rt").value.trim()||"Geen tekst",new Date().toLocaleDateString(window.DLC||"nl-BE")]);store.set("reviews",myRev);renderDetail(id);toast("Review bewaard")};
   if($("pubr"))$("pubr").onclick=()=>pubSheet(r.trk,r.n,"gpx");
-  if($("unpub"))$("unpub").onclick=async()=>{if(!$("unpub").dataset.ok){$("unpub").dataset.ok=1;$("unpub").textContent="Tik nog eens om te bevestigen";return}try{await sb.from("community_routes").delete().eq("id",r.cid);commSet(COMM.filter(x=>x.id!==r.cid));store.set("offline.m."+r.id,null);build();renderCountries();renderList();if(map)drawRoutes();location.hash="";toast("Route is niet meer publiek")}catch{toast("Lukte niet, probeer opnieuw")}};
+  if($("unpub"))$("unpub").onclick=async()=>{if(!$("unpub").dataset.ok){$("unpub").dataset.ok=1;$("unpub").textContent="Tik nog eens om te bevestigen";return}try{const{data,error}=await sb.from("community_routes").delete().eq("id",r.cid).select("id");/* zonder antwoord van de server staat je route nog online: niet zeggen dat ze weg is */if(error||!(data||[]).length)throw 0;commSet(COMM.filter(x=>x.id!==r.cid));store.set("offline.m."+r.id,null);build();renderCountries();renderList();if(map)drawRoutes();location.hash="";toast("Route is niet meer publiek")}catch{toast("Lukte niet, probeer opnieuw")}};
   if(r.mine)$("del").onclick=()=>{if($("del").dataset.ok){mine=mine.filter(m=>m.id!==r.id);store.set("mine",mine);build();renderCountries();renderList();location.hash="";toast("Route verwijderd")}else{$("del").dataset.ok=1;$("del").textContent="Tik nog eens om te verwijderen"}};
   star=0;
 }
@@ -3541,7 +3543,7 @@ async function statusShow(r){const el=$("rstat");if(!el)return;const a=(await st
   const fresh=(a||[]).filter(x=>Date.now()-Date.parse(x.created_at)<30*864e5);
   el.innerHTML=(fresh.length?`<div class="stl">${fresh.slice(0,6).map(x=>{const K=STK[x.kind];return`<div class="sti"><i style="background:${K[2]}">${K[0]}</i><span><b>${K[1]}${x.km!=null?` · km ${nf(+x.km)}`:""}</b><small>${ago(x.created_at)}${x.note?" · "+esc(x.note):""}</small></span>${sbUser&&x.user_id===sbUser.id?`<button class="pill" data-sdel="${x.id}">✕</button>`:x.user_id?`<button class="pill" data-go="mod:${x.user_id}:${r.id}" aria-label="Melden of blokkeren">⋯</button>`:""}</div>`}).join("")}</div>`:`<p class="sample" style="margin:0 0 8px">${a===null?"Status nu niet bereikbaar.":"Nog geen meldingen de laatste 30 dagen. Liep je hier onlangs? Laat het weten."}</p>`)+
    `<button class="btn s" id="stnew" style="width:100%">Meld de staat van het pad</button>`;
-  {const nb=el.querySelector("#stnew");if(nb)nb.onclick=()=>statusSheet(r)}el.querySelectorAll("[data-sdel]").forEach(b=>b.onclick=async()=>{await sb.from("route_status").delete().eq("id",+b.dataset.sdel);stAll=null;statusShow(r)})}
+  {const nb=el.querySelector("#stnew");if(nb)nb.onclick=()=>statusSheet(r)}el.querySelectorAll("[data-sdel]").forEach(b=>b.onclick=async()=>{b.disabled=true;const{error}=await sb.from("route_status").delete().eq("id",+b.dataset.sdel);if(error){b.disabled=false;toast("Weghalen lukte niet. Probeer opnieuw.");return}stAll=null;statusShow(r)})}
 function statusSheet(r){if(!sbUser){toast("Log in (Profiel) om de staat van het pad te melden");return}
   let kind=null;const sh=document.createElement("div");sh.className="sheet on";
   sh.innerHTML=`<form class="rsum"><div class="row"><h2 style="margin:0">Staat van het pad</h2><button type="button" class="pill" id="stc">Sluiten</button></div>
@@ -4653,7 +4655,9 @@ $("rroutego").onclick=()=>{const id=$("rroutego").dataset.rt;$("rclose").click()
 const rnFit=()=>{const f=$("rname");f.style.height="auto";f.style.height=f.scrollHeight+2+"px"};
 $("rname").oninput=()=>{const f=$("rname");if(/\n/.test(f.value))f.value=f.value.replace(/\s*\n\s*/g," ");rnFit()};
 $("rname").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("rname").blur()}};
-$("rname").onchange=()=>{const id=$("rsheet").dataset.id,x=recs.get(id),nm=$("rname").value.trim(),m=ACTS.find(y=>y.id===id);if(!nm)return;if(x){x.name=nm;recs.put(x)}else if(m){m.n=nm;ADB.put(m).catch(()=>{})}else if(/^c/.test(id)&&sbUser){const q=(sbData.myRuns||[]).find(y=>"c"+y.id===id);if(q)q.title=nm;sb.from("runs").update({title:nm}).eq("id",id.slice(1)).then(r=>r.error&&toast("Naam bewaren lukte niet"))}};
+// nieuwe naam ook in je account, zodra er bereik is
+const naamUit=(t,nm)=>UIT.now([{id:"naam"+t,t:"runs",o:"update",d:{title:nm},m:{started_at:t,user_id:sbUser.id}}]);
+$("rname").onchange=()=>{const id=$("rsheet").dataset.id,x=recs.get(id),nm=$("rname").value.trim(),m=ACTS.find(y=>y.id===id);if(!nm)return;if(x){x.name=nm;recs.put(x);if(x.cloud&&sbUser)naamUit(new Date(x.t0).toISOString(),nm)}else if(m){m.n=nm;ADB.put(m).catch(()=>{})}else if(/^c/.test(id)&&sbUser){const q=(sbData.myRuns||[]).find(y=>"c"+y.id===id);if(q)q.title=nm;if(q)naamUit(new Date(q.started_at).toISOString(),nm)}};
 $("rtag").onchange=()=>store.set("sente.stravatag",$("rtag").checked);
 $("rstrava").onclick=()=>stravaUpload($("rsheet").dataset.id);$("rcws").onclick=()=>stravaUpload($("rsheet").dataset.id);
 $("rpub").onclick=()=>{const x=recs.get($("rsheet").dataset.id);if(!x||!x.pts||x.pts.length<10){toast("Deze opname heeft te weinig gps-punten");return}pubSheet(x.pts,x.name,"sente")};
@@ -6107,7 +6111,9 @@ async function saveRunner(patch){
 }
 async function markRan(id){
   if(SB_ON){if(!sbUser||!sbProf){needAcc("Met een account houden we bij welke routes je liep.");return}
-    const has=ranIt(id);const r=has?await sb.from("runs").delete().eq("user_id",sbUser.id).eq("route_id",id):await sb.from("runs").insert({user_id:sbUser.id,route_id:id});
+    const has=ranIt(id);
+    /* enkel je eigen vinkje mag weg. Vroeger wiste dit ook elke opgenomen run op deze route uit je account */if(has&&((sbData.myRuns||[]).some(x=>x.route_id===id&&x.distance_m)||recs.all().some(x=>x.route===id&&!x.draft&&recs.vanMij(x)))){toast("Je hebt hier een run opgenomen, dus deze route blijft bij je gelopen routes.");return}
+    const r=has?await sb.from("runs").delete().eq("user_id",sbUser.id).eq("route_id",id).is("distance_m",null):await sb.from("runs").insert({user_id:sbUser.id,route_id:id});
     if(r.error){toast("Opslaan lukte niet");return}await sbRefresh();toast(has?"Weggehaald uit je gelopen routes":"Toegevoegd aan je gelopen routes");dset($("ran"),ranIt(id)?"✓":"＋",ranIt(id)?"Gelopen":"Gelopen?");return}
   const has=ranIt(id),ran=(myRunner?.ran||[]).filter(x=>x.r!==id);if(!has)ran.unshift({r:id,d:today()});
   if(await saveRunner({ran:ran.slice(0,60)})){toast(has?"Weggehaald uit je gelopen routes":"Toegevoegd aan je gelopen routes");dset($("ran"),ranIt(id)?"✓":"＋",ranIt(id)?"Gelopen":"Gelopen?")}

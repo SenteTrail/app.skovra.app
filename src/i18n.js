@@ -628,6 +628,8 @@ Object.assign(window.I18N,{
 "Opnieuw bewaren":["Enregistrer à nouveau", "Save again", "Erneut speichern"],
 "Bewaar als bestand":["Enregistrer comme fichier", "Save as file", "Als Datei speichern"],
 "Je run is bewaard":["Ta sortie est enregistrée", "Your run is saved", "Dein Lauf ist gespeichert"],
+"Je hebt hier een run opgenomen, dus deze route blijft bij je gelopen routes.":["Tu as enregistré une sortie ici, ce parcours reste donc dans tes parcours courus.", "You recorded a run here, so this route stays in your completed routes.", "Du hast hier einen Lauf aufgezeichnet, deshalb bleibt diese Route bei deinen gelaufenen Routen."],
+"Weghalen lukte niet. Probeer opnieuw.":["Échec du retrait. Réessaie.", "Couldn't remove it. Try again.", "Entfernen hat nicht geklappt. Versuche es erneut."],
 "＋ regio":["＋ région","＋ region","＋ Region"],
 "Je route komt al terug bij je start":["Ton parcours revient déjà au départ","Your route already returns to your start","Deine Route führt schon zum Start zurück"],
 "Tik op de kaart om je lus daarlangs te leiden":["Touche la carte pour y faire passer ta boucle","Tap the map to route your loop through that point","Tippe auf die Karte, um deine Runde dort entlangzuführen"],

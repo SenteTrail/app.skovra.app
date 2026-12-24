@@ -225,3 +225,5 @@ vanMij|gedeeld toestel: enkel je eigen runs
 raceWacht|wedstrijd opent ook zonder bereik en maar een keer
 async ruim(){|opslag vol: oude runs verhuizen, routes en instellingen kunnen altijd bewaard worden
 function recVol(|telefoon helemaal vol: duidelijke melding met uitweg
+.is("distance_m",null)|"Gelopen" uitzetten wist nooit een opgenomen run
+naamUit=(|nieuwe naam van een run gaat ook naar je account
