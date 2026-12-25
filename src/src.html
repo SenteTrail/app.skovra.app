@@ -1355,7 +1355,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="212";
+const APPV="213";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -3843,6 +3843,10 @@ function runNew(pts,id,t0){const K=new Set();recs.all().forEach(y=>{if(y.id!==id
   return{p:tot?n/tot:1,km:n,m,first:!K.size}}
 let own=null;function ownTracks(){const o=[];try{myActs().forEach(a=>{if(a.pts&&a.pts.length>1)o.push(a.pts)})}catch{}recs.all().forEach(x=>{if(recs.vanMij(x)&&x.pts&&x.pts.length>1&&!o.includes(x.pts))o.push(x.pts)});ACTS.forEach(x=>{if(x.trk)o.push(x.trk)});if(sbProf&&sbProf.founder)ROUTES.forEach(r=>o.push(r.trk));return o}
 function knownFor(st,km){own=new Set();known=new Set();const q=Math.max(8,km*.6);ownTracks().forEach(t=>{if(hav(t[0],st)<q+60)kAdd(own,t)});R.forEach(r=>{if(hav(r.trk[0],st)<q+r.d*.6)kAdd(known,r.trk)});own.forEach(k=>known.add(k))}
+// dezelfde vakjes als getallen voor de lussenzoeker (oudNet in pad.js), enkel wat binnen bereik van de lus ligt
+function ownCells(st,km){const S=new Set();if(own&&own.size){const a=Math.round(st[0]/KC),b=Math.round(st[1]/KC/1.5),na=Math.ceil(km*.6/110.57/KC),nb=Math.ceil(km*.6/(111.32*Math.cos(st[0]*Math.PI/180))/KC/1.5);own.forEach(k=>{const i=k.indexOf("_"),x=+k.slice(0,i),y=+k.slice(i+1);if(Math.abs(x-a)<=na&&Math.abs(y-b)<=nb)S.add(x*2e6+y)})}return S}
+// welk deel van een lus is onverhard pad dat je nog niet liep: nieuw asfalt is geen ontdekking
+const nieuwPad=t=>{let n=0,T=0;for(let i=1;i<t.length;i++){const d=hav(t[i-1],t[i]);T+=d;if(t[i][3]!=="verhard"&&t[i][3]!=="onb"&&!kHit(own,t[i][0],t[i][1]))n+=d}return T?n/T:0};
 function knownSet(){return known||(known=new Set())}
 const ownShare=t=>{let n=0,tot=0;for(let i=1;i<t.length;i++){const d=hav(t[i-1],t[i]);tot+=d;if(!kHit(own,t[i][0],t[i][1]))n+=d}return tot?n/tot:1};
 const isKnown=(la,lo)=>{const K=knownSet(),a=Math.round(la/KC),b=Math.round(lo/KC/1.5);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(K.has((a+i)+"_"+(b+j)))return true;return false};
@@ -3949,26 +3953,27 @@ async function genLoops(){disc.op=0;
   res.forEach(x=>{const f=loopFix(x.pts,st);x.pts=f.pts;x.ga=f.ga;x.gb=f.gb;if(f.cut>0)x.spur=f.cut;legSurf(x);let d=0;for(let i=1;i<x.pts.length;i++)d+=hav(x.pts[i-1],x.pts[i]);x.d=d});
   // lussen van het toestel hebben nog geen hoogte: die ophalen vóór het rangschikken (hooguit 2,5 s wachten)
   if(own1)await Promise.race([Promise.all(res.map(async x=>{x.el=await demSet(x.pts)})),new Promise(r=>setTimeout(r,2500))]);if(old())return;
-  // Trail telt het zwaarst, dan de afstand (vanaf 3% ernaast kost het), dan pas nieuw en hoogtemeters
-  res.forEach(x=>{const d=x.d,up=x.el?eleCalc(x.pts,...x.el).up:eleCalc(x.pts).up;x.up=up;x.me=own&&own.size?ownShare(x.pts):null;x.unp=1-x.paved;x.rt=retrace(x.pts);x.score=x.unp*1.1+(x.me==null?0:x.me*.12)-x.rt*.9-Math.max(0,Math.abs(d-D)/D-.03)*2.5-(x.pts.some(q=>q[2]!=null)?Math.min(1,Math.abs(up/Math.max(d,1)-hmT)/40)*(hmP==="mix"?.12:.4):0)});
+  // Trail telt het zwaarst, vlak daarna onverhard pad dat nieuw is voor jou (Jonah, 25/12: daar onderscheiden we ons), dan de afstand (vanaf 3% ernaast kost het) en hoogtemeters
+  res.forEach(x=>{const d=x.d,up=x.el?eleCalc(x.pts,...x.el).up:eleCalc(x.pts).up;x.up=up;x.me=own&&own.size?ownShare(x.pts):null;x.unp=1-x.paved;x.nu=x.me==null?0:nieuwPad(x.pts);x.rt=retrace(x.pts);x.score=x.unp*1.1+x.nu*.8-x.rt*.9-Math.max(0,Math.abs(d-D)/D-.03)*2.5-(x.pts.some(q=>q[2]!=null)?Math.min(1,Math.abs(up/Math.max(d,1)-hmT)/40)*(hmP==="mix"?.12:.4):0)});
+  /* nieuw mag wat trail kosten, maar niet veel (zelfde regel als in pad.js) */if(own&&own.size){const um=Math.max(0,...res.filter(x=>Math.abs(x.d-D)/D<=.05&&x.rt<.12).map(x=>x.unp));res.forEach(x=>x.score-=Math.max(0,um-.18-x.unp)*1.5)}
   const by=(a,b)=>b.score-a.score,near=t=>res.filter(x=>Math.abs(x.d-D)/D<=t&&x.rt<.3).sort(by),cells=x=>{if(!x.cs){x.cs=new Set();kAdd(x.cs,x.pts)}return x.cs};
   // drie echt verschillende lussen: wat voor meer dan 60% over dezelfde paden loopt, is geen keuze
   const same=(x,y)=>{let n=0;cells(x).forEach(k=>{if(cells(y).has(k))n++});return n/Math.max(1,Math.min(cells(x).size,cells(y).size))>.6},O=[],put=x=>{if(x&&O.length<3&&!O.includes(x)&&!O.some(y=>same(x,y)))O.push(x)};
   const P1=near(.05).length?near(.05):near(.1);put(P1[0]);
   // naast de lus met de meeste trail ook de nieuwste, zolang die niet veel meer asfalt heeft
-  if(O[0]&&O[0].me!=null)put(P1.filter(x=>x.me>O[0].me+.1&&x.unp>=O[0].unp-.2&&!same(x,O[0])).sort((a,b)=>b.me-a.me||by(a,b))[0]);
+  if(O[0]&&O[0].me!=null)put(P1.filter(x=>x.nu>O[0].nu&&x.me>O[0].me+.05&&x.unp>=O[0].unp-.2&&!same(x,O[0])).sort((a,b)=>b.nu-a.nu||by(a,b))[0]);
   for(const x of[...P1,...near(.1),...near(.2)])put(x);
   if(!O.length)for(const x of res.slice().sort((a,b)=>Math.abs(a.d-D)-Math.abs(b.d-D)))put(x);
-  O.sort((a,b)=>Math.round(b.unp*100)-Math.round(a.unp*100)||by(a,b));disc.far=O.length&&O.every(x=>Math.abs(x.d-D)/D>.2)?D:0;
+  /* liep je hier al, dan staat de beste mengeling van trail en nieuw vooraan */if(O[0]&&O[0].me!=null)O.sort(by);else O.sort((a,b)=>Math.round(b.unp*100)-Math.round(a.unp*100)||by(a,b));disc.far=O.length&&O.every(x=>Math.abs(x.d-D)/D>.2)?D:0;
   // Getoonde lussen krijgen dezelfde terreinhoogte als de routepagina, zodat overal hetzelfde getal staat
   await Promise.all(O.map(async x=>{if(x.el||(x.el=await demSet(x.pts)))x.up=eleCalc(x.pts,...x.el).up}));if(old())return;done();
   // nauwelijks paden: geen "lus" van 1 km tonen als je er 5 vroeg, wel zeggen wat er aan de hand is en waar het wel kan
   if(O.every(x=>x.d<D*.5)){disc.far=0;dFew(D);
     if(own1)padStart(st,D,-.12,sig,old).catch(()=>{});return}
-  disc.opts=O;disc.tip=null;planTime("lus",own1?"toestel":"server",performance.now()-tG);
+  disc.opts=O;disc.tip=null;disc.oud=0;planTime("lus",own1?"toestel":"server",performance.now()-tG);
   optCards();pickOpt(0);if(!own1)return;
   // daarna rustig: soort bospad en moeilijkheid van de routeserver, en een betere start als hier weinig onverhard ligt
-  if(O[0]&&O[0].unp<.5)padStart(st,D,O[0].unp,sig,old).catch(()=>{});
+  if(O[0]&&O[0].unp<.5)padStart(st,D,O[0].unp,sig,old).catch(()=>{});else if(O[0]&&O[0].me!=null&&Math.max(...O.map(x=>x.me))<.5){/* hier liep je al bijna alles: eerlijk zeggen, en zoeken waar het wel kan */disc.oud=D;planNoteDraw();padStart(st,D,Math.max(...O.map(x=>x.nu)),sig,old,1).catch(()=>{})}
   for(const x of O){if(old())return;const ok=await padRefine(x,sig).catch(()=>false);x.poog=1;if(disc.opts===O&&O.indexOf(x)===disc.cur&&plan.mode==="disc"&&plan.legs[0])plan.legs[0].poog=1;if(old()||disc.opts!==O)return;if(ok){x.unp=1-x.paved;x.up=eleCalc(x.pts,...(x.el||[])).up;optCards();const i=O.indexOf(x);if(i===disc.cur)pickOpt(i,1)}}}
 // hoogte nog niet gekend (geen verbinding met de hoogtekaart)? Dan geen "0 hm" tonen
 const hmTx=x=>x.pts.some(q=>q[2]!=null)?` · ${x.up} hm`:"";
@@ -3979,14 +3984,15 @@ function optCards(){["poprev","ponext"].forEach(k=>$(k).style.visibility=disc.op
 // tegels laden waar de trails liggen en er lussen op zoeken
 async function padLoops(st,D,sig,old,LS){if(!REMOTE)return null;const n=Math.max(12,Math.min(80,Math.round(D*1.9)));let K=[],bad=0;const s=[st[0],st[1]];
   while(K.length<n){const w=await padAsk("grow",[K,s,D,Math.min(12,n-K.length)],sig);if(old())return null;if(!w||!w.length)break;const ok=await padLoad(w);if(old())return null;if(!ok)bad+=w.filter(k=>!padHas.has(k)).length;K.push(...w);/* offline telt enkel wat er op het toestel staat, zolang dat rond de start is */if(navigator.onLine?bad>Math.max(2,K.length*.15):!padHas.has(padXY(...s).map(Math.floor).join("_"))||K.length-bad<3)return null;dLoad("Paden rond je start zoeken…",.05+.45*K.length/n,LS)}
-  dLoad("Lussen vergelijken op trail…",.6,LS);disc.keys=K;const r=await padAsk("loops",[K,s,D,{ms:2500,top:9}],sig);if(!r)return null;/* alles geladen en toch niets: hier liggen echt geen paden, de routeserver kan dat ook niet oplossen */if(!r.L.length){if(!bad)disc.none=r.no?"pad":"lus";return null}return r.L.map(padLeg)}
+  dLoad("Lussen vergelijken op trail…",.6,LS);disc.keys=K;const r=await padAsk("loops",[K,s,D,{ms:2500,n:260,top:12,own:ownCells(st,D)}],sig);if(!r)return null;/* alles geladen en toch niets: hier liggen echt geen paden, de routeserver kan dat ook niet oplossen */if(!r.L.length){if(!bad)disc.none=r.no?"pad":"lus";return null}return r.L.map(padLeg)}
 // Weinig onverhard rond je start: in de geladen paden echt nagaan of het vanaf een andere plek beter kan, en die aanbieden
-async function padStart(st,D,u0,sig,old){const S=await padAsk("starts",[disc.keys,[st[0],st[1]],Math.min(6,Math.max(2,D*.3))],sig);let best=null;for(const c of S||[]){if(old())return;const r=await padAsk("loops",[disc.keys,c.ll,D,{ms:900,n:30,top:3}],sig),x=r&&r.L.find(q=>Math.abs(q.d-D)/D<.08);if(x&&x.u>=u0+.12&&(!best||x.u>best.u))best={ll:c.ll,r:c.r,u:x.u}}
+// nieuw = 1: niet zoeken naar meer onverhard maar naar meer onverhard pad dat nieuw is voor jou
+async function padStart(st,D,u0,sig,old,nieuw){const oc=nieuw?ownCells(st,D+12):null,S=await padAsk("starts",[disc.keys,[st[0],st[1]],Math.min(6,Math.max(2,D*.3)),oc],sig);let best=null;for(const c of S||[]){if(old())return;const r=await padAsk("loops",[disc.keys,c.ll,D,{ms:900,n:nieuw?80:30,top:3,own:oc}],sig),x=r&&r.L.find(q=>Math.abs(q.d-D)/D<.08),w=x&&(nieuw?x.u>=.55?x.nu:0:x.u);if(x&&w>=u0+.12&&(!best||w>best.w))best={ll:c.ll,r:c.r,u:x.u,w,nw:nieuw?x.nw:null}}
   if(!best||old())return;const pl=await placeOf(best.ll[0],best.ll[1]).catch(()=>null);if(old())return;disc.tip={...best,nm:pl&&pl.place||""};planNoteDraw()}
 function planNoteDraw(){const T=disc.tip,nt=[],x=disc.opts[disc.cur]||(T?{unp:1}:null),pn=$("pnote"),G=x&&Math.max(x.ga||0,x.gb||0)||0,gp=`Tussen je startpunt en het eerste pad ligt ${G} m zonder pad (grijze stippellijn). Dat stuk is geen pad.`;if(!x||!pn)return;/* het belangrijkste eerst: een paar meter tot het pad mag onderaan */if(G>=40)nt.push(gp);if(disc.offl)nt.push("Je bent offline. Deze lussen gebruiken enkel de kaart die op je toestel staat.");if(disc.far)nt.push(`Een lus van ${disc.far} km lukt hier niet. Dit zijn de dichtstbijzijnde afstanden.`);
-  if(x.rt>=.25)nt.push(`Er zijn hier weinig paden: ongeveer ${Math.min(100,Math.round(x.rt*200))}% van deze route loop je heen en terug.`);if(x.unp<.5&&!T)nt.push("Meer dan de helft van deze lus is verhard.");if(G&&G<40)nt.push(gp);/* elke zin apart, zo vindt de vertaling ze terug */pn.innerHTML=nt.map(q=>`<span>${q}</span>`).join(" ");
+  if(x.rt>=.25)nt.push(`Er zijn hier weinig paden: ongeveer ${Math.min(100,Math.round(x.rt*200))}% van deze route loop je heen en terug.`);if(disc.oud&&disc.opts.length)nt.push("Rond deze start liep je al bijna alle paden. Veel meer nieuw vonden we op deze afstand niet.");if(x.unp<.5&&!T)nt.push("Meer dan de helft van deze lus is verhard.");if(G&&G<40)nt.push(gp);/* elke zin apart, zo vindt de vertaling ze terug */pn.innerHTML=nt.map(q=>`<span>${q}</span>`).join(" ");
   const W=discWeg();if(W){const b=document.createElement("button");b.className="pbest";b.id="pweg";b.innerHTML=`<b>Je staat nu ${W<1?Math.round(W*100)*10+" m":nf(W)+" km"} van deze start</b><small>Tik om de lus te laten beginnen waar je nu staat</small>`;b.onclick=discMe;pn.prepend(b)}
-  if(T){const b=document.createElement("button");b.className="pbest";b.innerHTML=`<b>Meer trail ${nf(T.r,1)} km verderop</b><small>${T.nm?`<span translate="no">${esc(T.nm)}</span> · `:""}<span>ongeveer ${Math.round(T.u*100)}% onverhard</span></small>`;b.onclick=()=>discStart(T.ll,T.nm||"Punt met meer trail");pn.appendChild(b)}pn.hidden=!nt.length&&!T&&!W}
+  if(T){const b=document.createElement("button");b.className="pbest";b.innerHTML=`<b>${T.nw!=null?"Meer nieuw pad":"Meer trail"} ${nf(T.r,1)} km verderop</b><small>${T.nm?`<span translate="no">${esc(T.nm)}</span> · `:""}<span>ongeveer ${Math.round((T.nw!=null?T.nw:T.u)*100)}% ${T.nw!=null?"nieuw voor jou":"onverhard"}</span></small>`;b.onclick=()=>discStart(T.ll,T.nm||(T.nw!=null?"Punt met meer nieuw pad":"Punt met meer trail"));pn.appendChild(b)}pn.hidden=!nt.length&&!T&&!W}
 function pickOpt(i,keep){const x=disc.opts[i];if(!x||plan.mode!=="disc")return;$("v-plan").classList.add("has");disc.cur=i;{$("phead").innerHTML=`<span class="pdots">${disc.opts.map((_,k)=>k===i?"●":"○").join("")}</span><span class="plx">Lus ${i+1} van ${disc.opts.length}</span><span class="pls"><span>${nf(x.d)} km${hmTx(x)} · ${tspan(x.d,x.up)}</span>${x.me!=null?`<b class="pnw"><i class="psep"> · </i>✦ ${Math.round(x.me*100)}% nieuw</b>`:""}</span>`}$("dopts").querySelectorAll("[data-o]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.o===i));
   plan.mk.forEach(m=>pmap.removeLayer(m));plan.mk=[];plan.wp=[x.pts[0]];const n=x.pts.length;plan.gaps=[...(x.ga?[[x.pts[0],x.pts[1]]]:[]),...(x.gb?[[x.pts[n-2],x.pts[n-1]]]:[])];plan.legs=[{pts:x.pts,surf:x.surf,surf2:x.surf2,sc:x.sc,el:x.el,loc:x.loc,poog:x.poog,gk:legOk(x)}];planDraw();
   $("pst").textContent=`${Math.round(x.unp*100)}% onverhard`+planTimeTxt();planNoteDraw();if(!keep)loopFit()}

@@ -308,3 +308,5 @@ function rsBlad(|runpagina: bladen Alle cijfers en Run aanpassen
 function hrPast(|hartslag uit een horlogebestand op tijd aan een opname hangen
 dal:climbs(r,-1)|afdalingen even duidelijk als klimmen (navigatie en routepagina)
 function lusStop(|run starten terwijl de planner lussen zoekt
+function oudNet(|planner: nieuw onverhard pad weegt mee tijdens het zoeken naar lussen
+own:ownCells(st,D)|planner: je eigen runs gaan mee naar de lussenzoeker

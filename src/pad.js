@@ -75,7 +75,7 @@ function padCore(){
     if(o)o.m=best*g.M;return o}
   const plen=(g,P)=>{let l=0;for(let i=1;i<P.length;i++)l+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return l*g.M};
   // A*: goedkoopste weg tussen twee punten op het net. used = stukken die al in de lus zitten (die kosten extra)
-  function path(g,A,B,cost,used){const cm=(i)=>cost[g.E[i].t]*(g.weg.has(i)?40:1)*(used&&(used.has(i)||used.c.has(g.E[i].z))?3:1),half=(s,b)=>{const e=g.E[s.k];return b?[s.q,...e.p.slice(s.z)]:[s.q,...e.p.slice(0,s.z).reverse()]};
+  function path(g,A,B,cost,used){const cm=(i)=>cost[g.E[i].t]*(used&&used.nw&&g.oud?1+used.nw*g.oud[i]:1)*(g.weg.has(i)?40:1)*(used&&(used.has(i)||used.c.has(g.E[i].z))?3:1),half=(s,b)=>{const e=g.E[s.k];return b?[s.q,...e.p.slice(s.z)]:[s.q,...e.p.slice(0,s.z).reverse()]};
     if(A.k===B.k){const e=g.E[A.k],on=s=>plen(g,half(s,0)),f=on(A)<=on(B),P=A.z===B.z?[A.q,B.q]:f?[A.q,...e.p.slice(A.z,B.z),B.q]:[A.q,...e.p.slice(B.z,A.z).reverse(),B.q];return{seg:[[A.k,P]],c:plen(g,P)*cm(A.k)}}
     const s=++g.n,H=[],{dist,prev,st,cl,NX,NY,adj,E}=g,mn=Math.min(...cost);
     const push=(f,v)=>{let i=H.length;H.push(null);while(i){const p=(i-1)>>1;if(H[p][0]<=f)break;H[i]=H[p];i=p}H[i]=[f,v]},pop=()=>{const r=H[0],x=H.pop();if(H.length){let i=0;for(;;){let c=2*i+1;if(c>=H.length)break;if(c+1<H.length&&H[c+1][0]<H[c][0])c++;if(H[c][0]>=x[0])break;H[i]=H[c];i=c}H[i]=x}return r};
@@ -95,37 +95,48 @@ function padCore(){
     for(const f of[1,.6,.3]){const r=path(g,A,B,COST.map(c=>c**f));if(r&&cut(g,r.seg).l<=min*1.3+30)return{...out(g,r.seg),len:cut(g,r.seg).l}}
     return{...out(g,sh.seg),len:min}}
   // ---- lussen: trail eerst ----
+  // Al gelopen (Jonah, 25/12: "hij valt toch terug op grotendeels dezelfde wegen"): own = de vakjes van je eigen runs, zelfde vakjes als kAdd/kHit in de app,
+  // sleutel = breedtevak*2e6+lengtevak. g.oud = per stuk van het net welk deel je al liep (0 tot 1).
+  const KV=.00025;function oudNet(g,own){g.oud=null;if(!own||!own.size)return;const O=g.oud=new Float32Array(g.E.length),st=15/g.M,hit=(x,y)=>{const a=Math.round(la(y)/KV),b=Math.round(lo(x)/KV/1.5);for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)if(own.has((a+i)*2e6+b+j))return 1;return 0};
+    g.E.forEach((e,k)=>{let n=0,h=0;for(let i=1;i<e.p.length;i++){const a=e.p[i-1],b=e.p[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]),m=Math.max(1,Math.round(d/st));for(let j=0;j<m;j++){const w=d/m;n+=w;if(hit(a[0]+(b[0]-a[0])*(j+.5)/m,a[1]+(b[1]-a[1])*(j+.5)/m))h+=w}}O[k]=n?h/n:0})}
+  // een via-punt halverwege een zijpad geeft een stukje heen en terug: dat gaat eruit, ook rond de start van de lus blijft alles aan elkaar
+  function snoei(g,seg){const S=[];for(const x of seg){const y=S[S.length-1];if(y&&y[0]===x[0]){const A=y[1],B=x[1],q=B[0],z=A[A.length-1];if(q[0]===z[0]&&q[1]===z[1]&&A.length>1&&B.length>1){const e=g.E[x[0]],op=p=>{let l=0;for(let i=1;i<e.p.length;i++){const a=e.p[i-1],b=e.p[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]),f=d?((p[0]-a[0])*(b[0]-a[0])+(p[1]-a[1])*(b[1]-a[1]))/(d*d):0;if(f>=-1e-6&&f<=1+1e-6&&Math.hypot(a[0]+(b[0]-a[0])*f-p[0],a[1]+(b[1]-a[1])*f-p[1])<.01)return l+d*f;l+=d}return l},a=op(A[0]),m=op(z),b=op(B[B.length-1]);
+          if((m-a)*(b-m)<0){/* keert om op hetzelfde stuk: enkel het verschil blijft over */S.pop();if(Math.abs(a-b)>.01){const P=e.p,L=[A[0]],lo=Math.min(a,b),hi=Math.max(a,b),M=[];let l=0;for(let i=0;i<P.length;i++){if(i)l+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);if(l>lo+.01&&l<hi-.01)M.push(P[i])}if(a>b)M.reverse();L.push(...M,B[B.length-1]);S.push([x[0],L,x[2]])}continue}}}S.push(x)}return S}
   let rs=1;const rnd=()=>(rs=rs*16807%2147483647)/2147483647;
   // trailkaart: hoeveel km onverhard pad ligt er in elk vak van ongeveer 220 m, en welke stukken horen daarbij
-  function dens(g){if(g.den)return g.den;const S=Math.round(220/g.M),m=new Map();g.E.forEach((e,i)=>{if(!UNP[e.t]||g.comp[e.a]!==g.main)return;const q=e.p[e.p.length>>1],k=Math.floor(q[0]/S)*1e6+Math.floor(q[1]/S),c=m.get(k)||m.set(k,{l:0,s:0,e:[]}).get(k);c.l+=e.l;c.e.push(i)});
+  function dens(g){if(g.den)return g.den;const S=Math.round(220/g.M),m=new Map();g.E.forEach((e,i)=>{if(!UNP[e.t]||g.comp[e.a]!==g.main)return;const q=e.p[e.p.length>>1],k=Math.floor(q[0]/S)*1e6+Math.floor(q[1]/S),c=m.get(k)||m.set(k,{l:0,s:0,e:[]}).get(k);const f=g.oud?1-.85*g.oud[i]:1;c.l+=e.l*f;c.km=(c.km||0)+e.l;c.e.push(i)});
     m.forEach((c,k)=>{for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const b=m.get(k+i*1e6+j);if(b)c.s+=b.l*(i||j?.35:1)}});return g.den={S,m}}
-  function loopOf(g,V,cost){const used=new Map(),seg=[];used.c=new Set();let l=0,u=0,big=0,dup=0;for(let i=0;i<V.length;i++){const r=path(g,V[i],V[(i+1)%V.length],cost,used);if(!r)return null;const E1=[];
-      for(const s of r.seg){const d=plen(g,s[1]),c=COST[g.E[s[0]].t];l+=d;if(UNP[g.E[s[0]].t])u+=d;if(c>=12)big+=d;if(used.has(s[0])||used.c.has(g.E[s[0]].z))dup+=d;E1.push(s[0]);seg.push(s)}E1.forEach(k=>{used.set(k,1);const e=g.E[k];if(Math.hypot(e.x-V[0].q[0],e.y-V[0].q[1])*g.M>250)for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)used.c.add(g.zk(e.x+a*g.Z*.7,e.y+b*g.Z*.7))})}
-    return{seg,V,l:l/1000,u:l?u/l:0,rt:l?dup/l:0,big:l?big/l:0,used}}
+  function loopOf(g,V,cost,nw=0){const used=new Map(),alle=[];used.c=new Set();used.nw=nw;const merk=k=>{used.set(k,1);const e=g.E[k];if(Math.hypot(e.x-V[0].q[0],e.y-V[0].q[1])*g.M>250)for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)used.c.add(g.zk(e.x+a*g.Z*.7,e.y+b*g.Z*.7))};
+    for(let i=0;i<V.length;i++){const r=path(g,V[i],V[(i+1)%V.length],cost,used);if(!r)return null;for(const s of r.seg){s[2]=i;alle.push(s)}r.seg.forEach(s=>merk(s[0]))}
+    const seg=snoei(g,alle);let l=0,u=0,big=0,dup=0,nu=0,n=0,leg=-1,E1=[];used.clear();used.c.clear();
+    for(const s of seg){if(s[2]!==leg){E1.forEach(merk);E1=[];leg=s[2]}const d=plen(g,s[1]),t=g.E[s[0]].t,f=g.oud?1-g.oud[s[0]]:0;l+=d;n+=d*f;if(UNP[t]){u+=d;nu+=d*f}if(COST[t]>=12)big+=d;if(used.has(s[0])||used.c.has(g.E[s[0]].z))dup+=d;E1.push(s[0])}E1.forEach(merk);
+    return{seg,V,l:l/1000,u:l?u/l:0,rt:l?dup/l:0,big:l?big/l:0,nu:l?nu/l:0,nw:l?n/l:0,used}}
   // o.tick: tussendoor even plaats maken voor andere vragen (tekenen gaat altijd voor)
-  async function loops(keys,st,D,o={}){const g=net(keys);rs=o.seed||Math.floor(Math.random()*1e9)+1;const s=snap(g,st,600);if(!s)return{L:[],km:0,no:1};g.main=g.comp[g.E[s.k].a];g.den=null;
+  async function loops(keys,st,D,o={}){const g=net(keys);rs=o.seed||Math.floor(Math.random()*1e9)+1;const s=snap(g,st,600);if(!s)return{L:[],km:0,no:1};g.main=g.comp[g.E[s.k].a];g.den=null;oudNet(g,o.own);
     const den=dens(g),X=s.q[0],Y=s.q[1],hub=[];den.m.forEach((c,k)=>{const x=(Math.floor(k/1e6)+.5)*den.S,y=(k%1e6+.5)*den.S,r=Math.hypot(x-X,y-Y)*g.M/1000;if(r>.3&&r<D*.38)hub.push({c,x,y,r})});
-    const km=hub.reduce((a,h)=>a+h.c.l,0)/1000;if(hub.length<3)return{L:[],km};
+    const km=hub.reduce((a,h)=>a+h.c.km,0)/1000;if(hub.length<3)return{L:[],km};
     let T=0;const cum=hub.map(h=>T+=Math.min(1200,h.c.s)**1.5),draw=()=>{const r=rnd()*T;let a=0,b=cum.length-1;while(a<b){const m=(a+b)>>1;cum[m]<r?a=m+1:b=m}return hub[a]};
     const pin=h=>{let i=h.c.e[Math.floor(rnd()*h.c.e.length)];for(let t=0;t<5&&g.weg.has(i);t++)i=h.c.e[Math.floor(rnd()*h.c.e.length)];const e=g.E[i],z=Math.max(1,e.p.length>>1),a=e.p[z-1],b=e.p[z];return{k:i,z,q:[(a[0]+b[0])/2,(a[1]+b[1])/2],h}};
     const ds=(a,b)=>Math.hypot(a.q[0]-b.q[0],a.q[1]-b.q[1])*g.M/1000,cost=COST.map(c=>c**.85),NV=D>45?6:D>25?5:4;
     // via-punten in volgorde rond hun midden, zodat de lus niet over zichzelf kruist
     const order=v=>{const A=[s,...v],cx=A.reduce((t,q)=>t+q.q[0],0)/A.length,cy=A.reduce((t,q)=>t+q.q[1],0)/A.length;A.sort((a,b)=>Math.atan2(a.q[1]-cy,a.q[0]-cx)-Math.atan2(b.q[1]-cy,b.q[0]-cx));const i=A.indexOf(s);return[...A.slice(i),...A.slice(0,i)]};
     const air=V=>V.reduce((t,q,i)=>t+ds(q,V[(i+1)%V.length]),0);
-    const score=x=>x.u*1.1-x.rt*1.1-x.big*.5-Math.max(0,Math.abs(x.l-D)/D-.02)*2,done=[];let kk=1.5;const ks=[];
+    const WN=g.oud?.8:0,WK=g.oud?1.5:0,score=x=>x.u*1.1+x.nu*WN-x.rt*1.1-x.big*.5-Math.max(0,Math.abs(x.l-D)/D-.02)*2,done=[];let kk=1.5;const ks=[];
+    // nieuw mag wat trail kosten, maar niet veel: meer dan 18 procentpunt minder onverhard dan de beste lus op afstand telt zwaar af
+    let um=0;const sc=x=>x.s-(g.oud?Math.max(0,um-.18-x.u)*1.5:0);
     const t0=Date.now(),lim=o.ms||2500,N=o.n||70;
-    let tk=Date.now();const go=async v=>{if(o.tick&&Date.now()-tk>50){if(await o.tick()===false)throw 0;tk=Date.now()}if(!v)return null;const V=order(v),x=loopOf(g,V,cost);if(!x)return null;ks.push(x.l/air(V));kk=ks.slice().sort((a,b)=>a-b)[ks.length>>1];x.s=score(x);done.push(x);return x};
+    let tk=Date.now();const go=async v=>{if(o.tick&&Date.now()-tk>50){if(await o.tick()===false)throw 0;tk=Date.now()}if(!v)return null;const V=order(v),x=loopOf(g,V,cost,WK*[1,.5,1,0][done.length%4]);if(!x)return null;ks.push(x.l/air(V));kk=ks.slice().sort((a,b)=>a-b)[ks.length>>1];x.s=score(x);if(Math.abs(x.l-D)/D<=.05&&x.rt<.12)um=Math.max(um,x.u);done.push(x);return x};
     const fresh=()=>{let b=null,bs=9;for(let t=0;t<40;t++){const nv=NV-Math.floor(rnd()*3)||1,v=[pin(draw())];let c=0;while(v.length<Math.max(2,nv)&&c++<20){const q=pin(draw());if(v.every(z=>ds(z,q)>D*.05))v.push(q)}const e=Math.abs(air(order(v))*kk-D)/D;if(e<bs){bs=e;b=v}if(e<.06)break}return b};
     for(let i=0;i<N*.5&&Date.now()-t0<lim*.55;i++)await go(fresh());
     // de beste lussen verfijnen: telkens één punt verleggen
-    for(let i=0;i<N&&Date.now()-t0<lim&&done.length;i++){const P=done.slice().sort((a,b)=>b.s-a.s).slice(0,8),x=P[i%P.length],v=x.V.filter(q=>q!==s),j=Math.floor(rnd()*v.length),w=v.slice();
+    for(let i=0;i<N&&Date.now()-t0<lim&&done.length;i++){const P=done.slice().sort((a,b)=>sc(b)-sc(a)).slice(0,8),x=P[i%P.length],v=x.V.filter(q=>q!==s),j=Math.floor(rnd()*v.length),w=v.slice();
       if(x.l>D*1.05&&v.length>2&&rnd()<.3)w.splice(j,1);else{let q=null,bb=9;for(let t=0;t<12;t++){const c=pin(draw()),y=v.slice();y[j]=c;const e=Math.abs(air(order(y))*x.l/air(x.V)-D)/D+(rnd()*.05);if(e<bb){bb=e;q=c}}w[j]=q}await go(w)}
     // echt verschillende lussen teruggeven
     const R=[],same=(a,b)=>{let l=0;a.used.forEach((_,k)=>{if(b.used.has(k))l+=g.E[k].l});return l/1000/Math.min(a.l,b.l)};
-    for(const x of done.sort((a,b)=>b.s-a.s))if(R.length<(o.top||12)&&!R.some(y=>same(x,y)>.6))R.push(x);
-    return{L:R.map(x=>({...out(g,x.seg),d:x.l,u:x.u,rt:x.rt})),km,n:done.length,ms:Date.now()-t0}}
+    for(const x of done.sort((a,b)=>sc(b)-sc(a)))if(R.length<(o.top||12)&&!R.some(y=>same(x,y)>.6))R.push(x);
+    return{L:R.map(x=>({...out(g,x.seg),d:x.l,u:x.u,rt:x.rt,nu:x.nu,nw:x.nw})),km,n:done.length,ms:Date.now()-t0}}
   // beste startplaats in de buurt: een kruispunt met veel trail errond, op een weg waar je kan komen
-  function starts(keys,st,max){const g=net(keys),s=snap(g,st,600);if(!s)return[];g.main=g.comp[g.E[s.k].a];g.den=null;const den=dens(g),R=[];
+  function starts(keys,st,max,own){const g=net(keys),s=snap(g,st,600);if(!s)return[];g.main=g.comp[g.E[s.k].a];g.den=null;oudNet(g,own);const den=dens(g),R=[];
     [...den.m].map(([k,c])=>{let t=0;for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){const b=den.m.get(k+i*1e6+j);if(b)t+=b.l}return{x:(Math.floor(k/1e6)+.5)*den.S,y:(k%1e6+.5)*den.S,t}}).sort((a,b)=>b.t-a.t).forEach(h=>{const r=Math.hypot(h.x-s.q[0],h.y-s.q[1])*g.M/1000;if(r<.8||r>max||R.length>=3||R.some(q=>Math.hypot(h.x-q.x,h.y-q.y)*g.M<1500))return;R.push({...h,r})});
     return R.map(h=>{let b=null,bd=1e9;g.E.forEach(e=>{if(g.comp[e.a]!==g.main||COST[e.t]<7||COST[e.t]>12)return;const q=e.p[0],d=Math.hypot(q[0]-h.x,q[1]-h.y);if(d<bd){bd=d;b=q}});return b?{ll:[+la(b[1]).toFixed(5),+lo(b[0]).toFixed(5)],r:h.r,t:h.t/1000}:null}).filter(Boolean)}
   // welke tegels nog laden: vertrek rond de start en groei naar waar de meeste trail ligt

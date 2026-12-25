@@ -1,4 +1,4 @@
-const V="sente-v212";
+const V="sente-v213";
 const SHELL=["./","index.html","manifest.webmanifest","icon-192.png","sb.js","osm.json","sug-ids.json","apple-touch-icon.png","https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js","https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css","https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"];
 // Bijwerken bij zwak bereik: lukt een bestand niet, dan gaat het vorige mee. De app zelf moet vers binnen zijn, anders blijft de vorige versie gewoon staan:
 // een half opgehaalde versie wiste anders de goede, en dan ging de app zonder bereik niet meer open.
