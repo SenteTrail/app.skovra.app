@@ -1026,12 +1026,13 @@ if(!store.get("lv.fix",0)){if(store.get("me.lvl",null)===0&&JSON.stringify(store
 let favs=store.get("favs",[]),myRev=store.get("reviews",{}),lvSel=store.get("lv",[]),mine=store.get("mine",[]),reports=store.get("reports",[]);
 let R=[];
 // Onzekere cijfers niet als feit tonen (Jonah: "beter niet tonen dan fout"). eu = twee terreinmodellen verschillen duidelijk, unk = deel zonder gekende ondergrond.
-const hmT=r=>(r.meta&&r.meta.eu?"±":"")+r.e;
+const hmT=r=>r.nz?"–":(r.meta&&r.meta.eu?"±":"")+r.e;
 const unkOf=r=>r.sugid&&r.meta&&r.meta.unk>.3?r.meta.unk:0;
+const alpL=(a,l)=>a&&a.g>=5?3:a&&a.g===4?Math.max(l,2):l;
 function mk(m,isMine){
   const trk=m.trk,cum=[0];for(let i=1;i<trk.length;i++)cum.push(cum[i-1]+hav(trk[i-1],trk[i]));
   const k=m.d/(cum[cum.length-1]||1);
-  return {id:m.id,n:String(m.n).replace(/(\d+(?:[.,]\d+)?) km$/,()=>(m.d<10?String(Math.round(m.d*10)/10).replace(".",","):Math.round(m.d))+" km"),w:m.w,c:m.c||"Eigen routes",d:m.d,e:m.e,date:m.date,trk,surf:m.surf,mine:isMine,np:m.np||0,nd:m.nd||0,/* korte routes: 900 m tussen start en einde is dan geen lus */loop:hav(trk[0],trk[trk.length-1])<Math.min(1,Math.max(.15,m.d*.12)),l:level(m.d,m.e),km:cum.map(x=>x*k)};
+  return {id:m.id,n:String(m.n).replace(/(\d+(?:[.,]\d+)?) km$/,()=>(m.d<10?String(Math.round(m.d*10)/10).replace(".",","):Math.round(m.d))+" km"),w:m.w,c:m.c||"Eigen routes",d:m.d,e:m.e,date:m.date,trk,surf:m.surf,mine:isMine,nz:m.nz?1:0,np:m.np||0,nd:m.nd||0,/* korte routes: 900 m tussen start en einde is dan geen lus */loop:hav(trk[0],trk[trk.length-1])<Math.min(1,Math.max(.15,m.d*.12)),alp:m.alp||null,l:alpL(m.alp,level(m.d,m.e)),km:cum.map(x=>x*k)};
 }
 function build(){R=[...ROUTES.map(m=>mk(m,false)),...commRoutes(),...sugRoutes(),...mine.map(m=>mk(m,true))]}
 // ---------- Sente-suggesties: automatisch berekende offroad-lussen uit OpenStreetMap (nog niet gecheckt) ----------
@@ -1044,6 +1045,12 @@ function sugDec(p){const o=[],v=[0,0,0];let i=0;while(i<p.length){for(let k=0;k<
 // Jonah: "volledig en juist informeren, niet verbergen": gesloten routes en alpiene paden blijven zichtbaar, met duidelijke uitleg
 const SACX={4:"T4 alpien: wegspoor soms onduidelijk, af en toe handen nodig, blootgestelde stukken. Alleen voor ervaren bergwandelaars, vast ter been en zonder hoogtevrees.",5:"T5 moeilijk alpien: klauterwerk met handen, steile blootgestelde stukken, soms sneeuwvelden. Lopen is hier meestal niet mogelijk.",6:"T6 zeer moeilijk alpien: klimwerk, vaak zonder pad, gletsjers of kabels. Afgeraden: lopen is hier wellicht niet mogelijk, volledig op eigen risico."};
 const alpG=r=>{const a=r&&(r.alp||(r.meta&&r.meta.alp));return a?+a.g||0:-1};
+// Bergpadgraad van een eigen, geplande of gedeelde route: uit de paden zelf (km per SAC-graad). Zonder dit kreeg enkel een Sente-suggestie de waarschuwing T4 tot T6
+function sacAlp(s,min){const km={};let g=0;for(const k of[4,5,6]){const v=+(s&&s[k])||0;if(v>=min){km[k]=+v.toFixed(2);g=k}}return g?{g,km}:null}
+const sacLegs=L=>{const s={};(L||[]).forEach(l=>(l.surf2||[]).forEach(x=>s[x[2]]=(s[x[2]]||0)+x[3]));return sacAlp(s,.02)};
+// op de routepagina: de graden uit de kaart van nu; 100 m of meer, zodat een kruisend pad niet meetelt
+function alpLive(r,D){const a=D&&D.sac&&sacAlp(D.sac.s,.1);if(!a||a.g<=alpG(r))return;r.alp={...(r.alp||{}),...a};r.l=alpL(a,r.l);const m=r.mine&&mine.find(x=>x.id===r.id);if(m){m.alp=r.alp;store.set("mine",mine)}
+  if(location.hash==="#route-"+r.id){const b=$("alpb"),x=$("alpx");if(b)b.innerHTML=alpBadge(r);if(x)x.innerHTML=alpInfo(r)}}
 const alpX=r=>{const m=(r&&r.meta)||r||{},a=m.alp||{};return{vf:+a.vf||0,glac:+m.glac||0}};
 // jachtsluitingen (Wallonië, SPW/DNF): enkel komende dagen
 // de datum waar jij bent: toISOString geeft die van Greenwich, en die loopt 's nachts een dag achter
@@ -1181,7 +1188,7 @@ function kmList(A,d,vol){const G=new Map();A.slice().sort((a,b)=>(+a[0]||0)-(+b[
 const warnTxt=t=>String(t||"").replace(/trittvastheid/g,"vaste tred").replace(/trittvast/g,"vast ter been").replace(/(\d)\.(\d+) km/g,(_,a,b)=>nf(+(a+"."+b))+" km");
 if(location.hostname==="localhost")window.__kmList=kmList;
 function sugSafety(r){const m=r.meta||{},s=m.safe||{},hi=m.hi||[];const kmf=k=>`km ${nf(+k||0)}`;
-  return alpInfo(r)+`<div class="sec"><h2>${r.sug?"Sente-suggestie":r.lop?"Gecheckt door lopers":"Gecheckt door Sente"}</h2><div class="info" style="padding:12px 14px"><p style="margin:0 0 6px">${r.sug?"<b>Nog niet gecheckt.</b> ":""} ${unkOf(r)?`Sente berekende deze lus. Ondergrond voor ${Math.round(unkOf(r)*100)}% van de route niet bekend. `:`<span>Sente berekende deze lus:</span> <span>${Math.round((m.off||0)*100)}% onverhard</span>, <span>${Math.round((m.single||0)*100)}% smalle paden</span>, <span>${Math.round((m.forest||0)*100)}% bos</span>${hi.map(h=>`, <span>${esc(h)}</span>`).join("")}. `}${r.sug?"Loop je hem? Meld hoe het pad erbij ligt, dan wordt hij gecheckt.":""}</p><p class="sample" style="margin:0"><span>Start:</span> <span>${esc((m.start&&m.start.kind)||"Startpunt")}</span>${m.start&&m.start.name?` <span translate="no">${esc(m.start.name)}</span>`:""}.</p></div></div>
+  return `<div class="sec"><h2>${r.sug?"Sente-suggestie":r.lop?"Gecheckt door lopers":"Gecheckt door Sente"}</h2><div class="info" style="padding:12px 14px"><p style="margin:0 0 6px">${r.sug?"<b>Nog niet gecheckt.</b> ":""} ${unkOf(r)?`Sente berekende deze lus. Ondergrond voor ${Math.round(unkOf(r)*100)}% van de route niet bekend. `:`<span>Sente berekende deze lus:</span> <span>${Math.round((m.off||0)*100)}% onverhard</span>, <span>${Math.round((m.single||0)*100)}% smalle paden</span>, <span>${Math.round((m.forest||0)*100)}% bos</span>${hi.map(h=>`, <span>${esc(h)}</span>`).join("")}. `}${r.sug?"Loop je hem? Meld hoe het pad erbij ligt, dan wordt hij gecheckt.":""}</p><p class="sample" style="margin:0"><span>Start:</span> <span>${esc((m.start&&m.start.kind)||"Startpunt")}</span>${m.start&&m.start.name?` <span translate="no">${esc(m.start.name)}</span>`:""}.</p></div></div>
   <div class="sec"><h2>Veiligheid</h2><dl class="info">
    <div><dt>Verste punt van een verharde weg</dt><dd>${s.maxroad!=null?(s.maxroad>=1000?nf(s.maxroad/1000)+" km":Math.round(s.maxroad/10)*10+" m"):"onbekend"}</dd></div>
    <div><dt>Uitstapmogelijkheden</dt><dd>${s.exits?`${s.exits} ${s.exits===1?"weg":"wegen"} gekruist onderweg`:"geen: de lus blijft op paden, keer terug langs dezelfde weg"}</dd></div>
@@ -1300,7 +1307,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="189";
+const APPV="190";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -1845,17 +1852,18 @@ function profSvg(r){
 addEventListener("scroll",()=>document.body.classList.toggle("scd",scrollY>6),{passive:true});
 function renderDetail(id){
   const r=R.find(x=>x.id===id);if(!r){routeWait(id,()=>renderDetail(id));return}
+  try{alpLive(r,JSON.parse(localStorage.getItem("srf2."+r.id)||"null"))}catch{}
   const fav=favs.includes(r.id),V=revs(r),[sl,sn]=r.trk[0],p=r.trk.map(x=>x[2]),cls=climbs(r);
   $("v-detail").innerHTML=`<div class="dhero"><div id="dmap"></div><div class="dgrad"></div>
    <div class="dtop"><button id="bk" aria-label="Terug"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
    ${rcPager(r)}<span style="display:flex;gap:8px"><button id="shr" aria-label="Deel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg></button><button class="fav" id="fv" aria-pressed="${fav}" aria-label="Bewaar route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button></span></div></div>
   <div class="wrap dhead">
-   <span data-go="lvl:${r.l}">${lvl(r)}</span> ${srcTag(r)}${alpBadge(r)}<h1>${esc(dispN(r))}</h1><div class="where" style="font-size:15px" data-go="onmap:${r.id}">${esc(r.w)} ›</div>
-   <div class="big"><div data-go="scroll:dmap"><b>${nf(r.d)}</b><small>km</small></div><div data-go="scroll:prof"><b>${hmT(r)}</b><small>hm</small></div><div data-go="pace"><b>${tspan(r.d,r.e)}</b><small data-tl>${tlab()}</small></div><div data-go="hi"><b>${Math.round(Math.max(...p))}</b><small>hoogste punt</small></div></div>
+   <span data-go="lvl:${r.l}">${lvl(r)}</span> ${srcTag(r)}<span id="alpb">${alpBadge(r)}</span><h1>${esc(dispN(r))}</h1><div class="where" style="font-size:15px" data-go="onmap:${r.id}">${esc(r.w)} ›</div>
+   <div class="big"><div data-go="scroll:dmap"><b>${nf(r.d)}</b><small>km</small></div><div data-go="scroll:prof"><b>${hmT(r)}</b><small>hm</small></div><div data-go="pace"><b>${tspan(r.d,r.e)}</b><small data-tl>${tlab()}</small></div><div data-go="hi"><b>${r.nz?"–":Math.round(Math.max(...p))}</b><small>hoogste punt</small></div></div>
    ${r.np>=30?`<p class="alpw cl">Let op: <b>${r.np<1000?Math.round(r.np/10)*10+" m":nf(r.np/1000)+" km"}</b> van deze route is een rechte lijn, geen bekend pad. Kijk ter plaatse of je er door kan.</p>`:""}
    <div class="dacts"><button class="dact" id="watch">⌚<span>Horloge</span></button><button class="dact" id="offl2">${isOff(r.id)?"✓":"⬇"}<span>${isOff(r.id)?"Offline":"Offline"}</span></button><a class="dact" href="#opnemen-${r.id}">●<span>Opnemen</span></a><button class="dact" id="ran">${ranIt(r.id)?"✓":"＋"}<span>${ranIt(r.id)?"Gelopen":"Gelopen?"}</span></button></div>${paceNudge()/* onder de knoppen: op een kleine iPhone duwde deze vraag Horloge/Offline/Opnemen uit beeld */}
-   ${r.race?raceInfo(r):""}${r.sugid?sugSafety(r):""}<div class="sec" id="stnu" style="margin-top:8px" hidden></div><div class="sec" id="alrt" style="margin-top:8px"></div>
-   <div class="sec"><h2>Hoogteprofiel</h2><div class="prof" id="prof"><div class="ptip" id="ptip">Schuif over het profiel</div>${profSvg(r)}</div>
+   ${r.race?raceInfo(r):""}<div id="alpx">${alpInfo(r)}</div>${r.sugid?sugSafety(r):""}<div class="sec" id="stnu" style="margin-top:8px" hidden></div><div class="sec" id="alrt" style="margin-top:8px"></div>
+   <div class="sec"><h2>Hoogteprofiel</h2>${r.nz?`<p class="sample" style="margin:0">De hoogte van deze route is nog niet bekend. Ze volgt zodra er internet is.</p>`:""}<div class="prof" id="prof"${r.nz?" hidden":""}><div class="ptip" id="ptip">Schuif over het profiel</div>${profSvg(r)}</div>
      ${cls.length?`<div class="climbs">${cls.map((c,i)=>`<button type="button" class="climb" data-go="klim:${i}" aria-pressed="false"><span>Klim ${i+1} · km ${nf(c.a)} tot ${nf(c.b)}</span><span><b>+${Math.round(c.up)} m</b> · ${nf(c.g,0)}%</span></button>`).join("")}</div>`:""}</div>
    <div class="sec"><h2>Ondergrond</h2><div id="surf" class="info" style="padding:12px 14px"><p class="sample" style="margin:0">Ondergrond laden…</p></div></div>
    <details class="dsec" data-k="onder"><summary><h2>Onderweg</h2></summary><h3>Water en bevoorrading</h3><div id="water"><p class="sample" style="margin:0">Waterpunten en bevoorrading zoeken…</p></div><h3>Let op onderweg</h3><div id="warn" class="gear"><p class="sample" style="margin:0">Laden…</p></div></details>
@@ -1973,7 +1981,7 @@ let stAll=null;
 const maxWait=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),ms))]);
 async function statusLoad(id){try{await maxWait(sbInit(),4000);let q=sb.from("route_status").select("*").order("created_at",{ascending:false}).limit(id?30:300);if(id)q=q.eq("route_id",id);const {data,error}=await maxWait(q,4000);if(error)return null;return data}catch{return null}}
 async function statusAll(){if(!stAll)stAll=statusLoad(null).then(a=>{if(!a)setTimeout(()=>stAll=null,30000);const m={};(a||[]).forEach(x=>{if(Date.now()-Date.parse(x.created_at)<21*864e5)(m[x.route_id]=m[x.route_id]||[]).push(x)});return m});return stAll}
-function statusBadge(list){if(!list||!list.length)return"";const top=list.find(x=>["afgesloten","overstroomd","gevaarlijk","jacht"].includes(x.kind))||list[0];const K=STK[top.kind];return`<span class="stb" style="background:${K[2]}">${K[0]} ${K[1]} · ${ago(top.created_at)}</span>`}
+function statusBadge(list){if(!list||!list.length)return"";/* zoals op de routepagina: een nieuwere melding "goed" heft de oude op */const gi=list.findIndex(x=>x.kind==="goed"),top=list.slice(0,gi<0?undefined:gi).find(x=>["afgesloten","overstroomd","gevaarlijk","jacht"].includes(x.kind))||list[0];const K=STK[top.kind];return`<span class="stb" style="background:${K[2]}">${K[0]} ${K[1]} · ${ago(top.created_at)}</span>`}
 async function statusShow(r){const el=$("rstat");if(!el)return;const a=(await statusLoad(r.id))?.filter(x=>!BLK?.has(x.user_id))??null;if(location.hash!=="#route-"+r.id)return;
   const fresh=(a||[]).filter(x=>Date.now()-Date.parse(x.created_at)<30*864e5);
   /* dicht, onder water of gevaarlijk hoort bovenaan, niet enkel in het dichtgeklapte stuk onderaan. Meldde iemand daarna dat het weer goed is, dan vervalt het. */
@@ -1991,9 +1999,9 @@ function statusSheet(r){if(!sbUser){toast("Log in (Profiel) om de staat van het 
   document.body.appendChild(sh);const close=()=>sh.remove();sh.querySelector("#stc").onclick=close;sh.onclick=e=>{if(e.target===sh)close()};
   sh.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{kind=b.dataset.k;sh.querySelectorAll("[data-k]").forEach(x=>x.setAttribute("aria-pressed",x===b));sh.querySelector("#sts").disabled=false});
   const kr=sh.querySelector("#stkmr");kr.oninput=()=>{sh.querySelector("#stkm").textContent=+kr.value<0?"hele route":"km "+nf(kr.value/10)};
-  sh.querySelector("form").onsubmit=async e=>{e.preventDefault();if(!kind)return;const km=+kr.value<0?null:+kr.value/10;
+  sh.querySelector("form").onsubmit=async e=>{e.preventDefault();const go=sh.querySelector("#sts");if(!kind||go.disabled)return;go.disabled=true;const km=+kr.value<0?null:+kr.value/10;
     const {error}=await sb.from("route_status").insert({route_id:r.id,user_id:sbUser.id,kind,km,note:sh.querySelector("#stn").value.trim()||null});
-    if(error){toast(errNl(error));return}close();stAll=null;toast("Bedankt! Andere lopers zien dit nu.");statusShow(r)}}
+    if(error){go.disabled=false;toast(errNl(error));return}close();stAll=null;toast("Bedankt! Andere lopers zien dit nu.");statusShow(r)}}
 
 // ---------- zon ----------
 // Zonsopgang en -ondergang op een plek en dag (benadering, op een paar minuten na juist). {nacht:1} = de zon komt niet op, {dag:1} = ze gaat niet onder.
@@ -2264,7 +2272,7 @@ const ST=[["aarde","Aarde","#a0703c"],["gras","Gras","#5fbf5a"],["rots","Rots en
 const SACN=["","T1 · wandelpad","T2 · bergpad","T3 · veeleisend bergpad","T4 · alpiene route","T5 · moeilijk alpien","T6 · zeer moeilijk alpien"];
 const SACC=["","#3ddc84","#f2c94c","#f2994a","#e5484d","#b23ad6","#6b1fa0"];
 function wayInfo(t){
-  const h=t.highway||"",s=(t.surface||"").toLowerCase(),tt=t.tracktype||"",sac={hiking:1,mountain_hiking:2,demanding_mountain_hiking:3,alpine_hiking:4,demanding_alpine_hiking:5,difficult_alpine_hiking:6}[t.sac_scale]||0;
+  const h=t.highway||"",s=(t.surface||"").toLowerCase(),tt=t.tracktype||"",sac={hiking:1,mountain_hiking:2,demanding_mountain_hiking:3,alpine_hiking:4,demanding_alpine_hiking:5,difficult_alpine_hiking:6}[t.sac_scale]||(h==="via_ferrata"?6:0);
   const paved=wayCls(t)==="verhard"&&(!!s||tt==="grade1");
   let w="onb";
   if(/^(path|bridleway|steps)$/.test(h)||(h==="footway"&&s&&!paved))w=(sac>=2||/^(bad|horrible|no)$/.test(t.trail_visibility||"")||/rock|stone|roots|mud/.test(s)||(+t.width&&+t.width<1)||/^[1-9]/.test(t["mtb:scale"]||""))?"single":"pad";
@@ -2330,7 +2338,7 @@ const srfNope=()=>document.querySelectorAll("#surf .sample").forEach(e=>{if(/lad
 async function enrich(r,again){
   const show=d=>{if(location.hash!=="#route-"+r.id)return;
     const tot=Object.values(d.s).reduce((a,b)=>a+b,0)||1,known=tot-(d.s.onb||0),trail=unpOf(r)!=null?unpOf(r):known>.05?((d.s.single||0)+(d.s.bos||0)+(d.s.grind||0))/known:null;
-    {const D0=srfFromOld(d);srfShow(r,D0,trail);srfLoad(r).then(D=>srfShow(r,D,trail)).catch(()=>{if(location.hash==="#route-"+r.id)srfNope()})}
+    {const D0=srfFromOld(d);srfShow(r,D0,trail);srfLoad(r).then(D=>{alpLive(r,D);srfShow(r,D,trail)}).catch(()=>{if(location.hash==="#route-"+r.id)srfNope()})}
     const pk=d.park;$("park").className="";
     $("park").innerHTML=pk?`<a style="color:var(--acc)" href="javascript:void 0" id="pkgo">${esc(pk.name||"Parking")}, <span>${pk.dist<1000?pk.dist+" m":nf(pk.dist/1000)+" km"} van start</span></a><br><a class="sample" style="font-size:12px" href="${/Android/i.test(navigator.userAgent)?`geo:${pk.lat},${pk.lon}?q=${pk.lat},${pk.lon}`:`https://maps.apple.com/?daddr=${pk.lat},${pk.lon}`}" target="_blank" rel="noopener">Rijroute in je Kaarten-app</a>`:"Geen parking op de kaart binnen 800 m";
     if($("pkgo"))$("pkgo").onclick=()=>__fly(pk.lat,pk.lon);
@@ -3407,6 +3415,7 @@ function planDraw(){const p=plan,t=planTrack();legSweep();$("pundo").disabled=!(
   const sf={};p.legs.forEach(l=>l.surf.forEach(([c,km])=>sf[c]=(sf[c]||0)+km));const st=Object.values(sf).reduce((a,b)=>a+b,0);
   $("psurf").innerHTML=st?SURF.filter(x=>sf[x[0]]).map(x=>`<i title="${x[1]}" style="width:${sf[x[0]]/st*100}%;background:${x[2]}"></i>`).join(""):"";
   const tr=st-(sf.onb||0)>.05?((sf.single||0)+(sf.bos||0)+(sf.grind||0))/(st-(sf.onb||0)):null;$("ptrail").textContent=tr==null?"–":`${Math.round(tr*100)}% onverhard`;
+  {const A=sacLegs(p.legs),g=A?A.g:0;if(g>(p.sacg||0))toast(`Let op: deze route bevat een alpien bergpad (T${g}). Tik op de ondergrond voor uitleg.`);p.sacg=planBusy()?Math.max(g,p.sacg||0):g}
   p.sf=sf;if(p.mode==="draw"){clearTimeout(p.kt);p.kt=setTimeout(planKeep,400)}nameDodge();["psave","pnav","pwatch"].forEach(k=>$(k).disabled=false)}
 function planKeep(){const p=plan;if(!p||p.mode!=="draw")return;if(p.wp.length<2){store.set("plan.draft",null);return}if(planBusy())return;
   store.set("plan.draft",{t:Date.now(),wp:p.wp.map(q=>[q[0],q[1]]),legs:p.legs.map(l=>({pts:l.pts,surf:l.surf,surf2:l.surf2,sc:l.sc,el:l.el,off:l.off,paved:l.paved}))})}
@@ -3440,11 +3449,11 @@ function planSave(){const t=planTrack();if(t.length<2||plan.d<.2){if(!plan)try{p
   const st=t[0],tw=TOWNS.map(([n,lo,la])=>[n,hav(st,[la,lo])]).sort((a,b)=>a[1]-b[1])[0],near=tw&&tw[1]<25?tw[0]:"";
   const nm=`${plan.mode==="disc"?"Nieuwe lus":"Mijn route"}${near?" bij "+near:""} ${nf(plan.d,1)} km`;
   const sf={};plan.legs.forEach(l=>(l.surf||[]).forEach(([c,km])=>sf[c]=+((sf[c]||0)+km).toFixed(3)));
-  const m={id:"p"+Date.now(),n:nm,w:near||"Eigen route",c:"Eigen routes",d:+plan.d.toFixed(1),e:plan.up,ev:plan.el?3:undefined,date:today(),np:planNoPath()||undefined,surf:Object.keys(sf).length?sf:undefined,trk:t.map((q,i)=>[+q[0].toFixed(6),+q[1].toFixed(6),plan.z[i]!=null?Math.round(plan.z[i]):0])};
+  const m={id:"p"+Date.now(),n:nm,w:near||"Eigen route",c:"Eigen routes",d:+plan.d.toFixed(1),e:plan.up,ev:plan.el&&!plan.legs.some(l=>l.off)?3:undefined,date:today(),np:planNoPath()||undefined,alp:sacLegs(plan.legs)||undefined,surf:Object.keys(sf).length?sf:undefined,nz:t.some((q,i)=>plan.z[i]!=null)?undefined:1,trk:zGat(t.map((q,i)=>[q[0],q[1],plan.z[i]])).map(q=>[+q[0].toFixed(6),+q[1].toFixed(6),Math.round(q[2]||0)])};
   // dezelfde route staat er al (eerst naar je horloge gestuurd, daarna Bewaar): geen tweede keer bewaren
   const zk=x=>{const T=x.trk||[],n=T.length;return[x.d,n,...[0,n>>1,n>>2,n-1].map(i=>T[i]&&T[i][0]+"_"+T[i][1])].join()},er=mine.find(x=>/^p\d/.test(x.id)&&zk(x)===zk(m));if(er)return er;
   mine=[...mine,m];if(!store.set("mine",mine)){/* ook hier weer weg: anders zei een tweede poging "bewaard" */mine=mine.filter(x=>x!==m);recs.ruim();toast("Kon niet bewaren op dit toestel");return null}
-  build();renderCountries();renderList();
+  build();renderCountries();renderList();if(!m.ev)setTimeout(()=>mineEle().catch(()=>{}),1500);
   // Jonah: lus heette "bij Boom" terwijl ze in Reet start: echte plaatsnaam van het startpunt opzoeken en de naam bijwerken
   placeOf(st[0],st[1]).then(pl=>{if(!pl||!pl.place)return;const x=mine.find(q=>q.id===m.id);if(!x||x.n!==nm)return;x.n=`${nm.startsWith("Nieuwe lus")?"Lus":"Mijn route"} bij ${pl.place}`;x.w=pl.place+(pl.country?", "+(CTRY_NL[pl.country]||pl.country):"");store.set("mine",mine);build();renderList();if(location.hash==="#route-"+m.id)renderDetail(m.id)}).catch(()=>{});
   return m}
@@ -3456,8 +3465,8 @@ async function mineFix(){if(!navigator.onLine)return;let ch=0;
   if(ch){store.set("mine",mine);build();renderList()}}
 setTimeout(()=>mineFix().catch(()=>{}),5000);
 $("psave").onclick=async()=>{if(!await planReady($("psave")))return;const m=planSave();if(!m)return;store.set("plan.draft",null);planReset();toast("Route bewaard bij Bewaard");location.hash="route-"+m.id};
-$("pnav").onclick=async()=>{if(!await planReady($("pnav")))return;const m=planSave();if(!m)return;planReset();try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch{}location.hash="nav-"+m.id};
-$("pwatch").onclick=async()=>{if(!await planReady($("pwatch")))return;const m=planSave();if(!m)return;const r=R.find(x=>x.id===m.id);if(r)watchSheet(r);toast("Route bewaard, nu naar je horloge")};
+$("pnav").onclick=async()=>{if(!await planReady($("pnav")))return;const m=planSave();if(!m)return;planReset();try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch{}const r=R.find(x=>x.id===m.id);if(r&&alpG(r)>=6){/* eerst de waarschuwing, zoals op de routepagina */location.hash="route-"+m.id;setTimeout(()=>riskGate(r,()=>location.hash="nav-"+m.id),400);return}location.hash="nav-"+m.id};
+$("pwatch").onclick=async()=>{if(!await planReady($("pwatch")))return;const m=planSave();if(!m)return;const r=R.find(x=>x.id===m.id);if(r)riskGate(r,()=>watchSheet(r));toast("Route bewaard, nu naar je horloge")};
 document.querySelectorAll("[data-hm]").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.hm===store.get("plan.hm","mix"));b.onclick=()=>{store.set("plan.hm",b.dataset.hm);document.querySelectorAll("[data-hm]").forEach(x=>x.setAttribute("aria-pressed",x===b));if(disc.start){disc.seed=0;genLoops()}}});
 // Startplaats zoeken (Photon, OpenStreetMap-data); resultaat = meteen start
 let pqT;$("pq").oninput=()=>{clearTimeout(pqT);const q=$("pq").value.trim();if(q.length<3){$("pqr").hidden=true;return}
@@ -3677,8 +3686,8 @@ let commOk=0;async function commLoad(){if(!SB_ON)return;try{await sbInit();const
 setTimeout(commLoad,1500);
 // Eerder bewaarde plannerroutes kregen te veel hoogtemeters: één keer opnieuw berekenen
 async function mineEle(){if(!navigator.onLine)return;let n=0;for(const m of mine.filter(m=>(/^p\d/.test(m.id)||m.nz)&&!(m.ev>=3)&&m.trk&&m.trk.length>1).slice(0,25)){const t=m.trk.map(q=>q.slice());const el=await demSet(t);if(!el)continue;const E=eleCalc(t,...el);m.trk=t.map((q,i)=>[q[0],q[1],Math.round(E.z[i])]);m.e=E.up;m.ev=3;delete m.nz;n++}
-  if(n){store.set("mine",mine);build();renderCountries();renderList();const id=location.hash.replace(/^#route-/,"");if(/^#route-p\d/.test(location.hash)&&mine.some(m=>m.id===id))renderDetail(id)}}
-setTimeout(()=>mineEle().catch(()=>{}),5000);
+  if(n){store.set("mine",mine);build();renderCountries();renderList();const id=location.hash.replace(/^#route-/,"");if(/^#route-[pg]\d/.test(location.hash)&&mine.some(m=>m.id===id))renderDetail(id)}}
+setTimeout(()=>mineEle().catch(()=>{}),5000);addEventListener("online",()=>setTimeout(()=>mineEle().catch(()=>{}),4000));
 // Hoeveel van het spoor is echt offroad? OpenStreetMap-wegen vlak langs het spoor (Overpass), per punt de dichtste weg.
 async function offroadShare(trk){let acc=0;const S=[trk[0]];for(let i=1;i<trk.length;i++){acc+=hav(trk[i-1],trk[i]);if(acc>=.08){S.push(trk[i]);acc=0}}
   const smp=S.filter((_,i)=>i%Math.ceil(S.length/220)===0),line=smp.map(p=>p[0].toFixed(5)+","+p[1].toFixed(5)).join(",");
@@ -4799,8 +4808,11 @@ function trkKeep(P,max=1500){if(P.length<3)return P.slice();const c=Math.cos(P[0
     while(S.length){const[a,b]=S.pop();if(b-a<2)continue;const[ax,ay]=X[a],dx=X[b][0]-ax,dy=X[b][1]-ay,L=dx*dx+dy*dy;let m=-1,k=0;for(let i=a+1;i<b;i++){const t=L?Math.max(0,Math.min(1,((X[i][0]-ax)*dx+(X[i][1]-ay)*dy)/L)):0,d=Math.hypot(ax+t*dx-X[i][0],ay+t*dy-X[i][1]);if(d>m){m=d;k=i}}
       /* ook op een recht stuk om de 60 m een punt, voor hoogte en plaats */if(m>tol){on[k]=1;S.push([a,k],[k,b])}else if(L>3600){let q=a;for(let i=a+1;i<b;i++)if(Math.hypot(X[i][0]-X[q][0],X[i][1]-X[q][1])>=60*tol/3){on[i]=1;q=i}}}
     const o=P.filter((_,i)=>on[i]);if(o.length<=max||tol>60)return o}}
+// Punten zonder hoogte tussen punten die er wel een hebben (0 of leeg, terwijl het ernaast 800 m is): anders krijgt de route een ravijn dat niet bestaat
+function zGat(t){const ok=p=>p[2]!=null&&isFinite(p[2])&&p[2]!==0;for(let i=0;i<t.length;i++){if(ok(t[i]))continue;let j=i;while(j<t.length&&!ok(t[j]))j++;const a=i?t[i-1][2]:null,b=j<t.length?t[j][2]:null;
+  if(a!=null||b!=null){const A=a??b,B=b??a,leeg=t[i][2]==null||!isFinite(t[i][2]);if(leeg||Math.max(Math.abs(A),Math.abs(B))>20)for(let k=i;k<j;k++)t[k][2]=A+(B-A)*(k-i+1)/(j-i+1)}i=j}return t}
 // geen hoogte in het bestand: die van het terrein nemen. false = onbekend (geen bereik)
-async function zVul(t){if(t.filter(p=>p[2]).length>t.length*.5)return EL_REC;try{return await demSet(t)}catch{return false}}
+async function zVul(t){if(t.filter(p=>p[2]).length>t.length*.5){zGat(t);return EL_REC}try{return await demSet(t)}catch{return false}}
 // afgebroken download: het eerste stuk is leesbaar, maar de route of run zou halverwege stoppen zonder dat je het weet
 const gpxHalf=t=>!/<\/gpx>\s*$/i.test(String(t).slice(-400).replace(/<!--[^]*?-->/g,""));
 async function parseGpx(txt){if(gpxHalf(txt))return null;
