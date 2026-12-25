@@ -239,3 +239,6 @@ Deze route laden lukt nu niet|zwak net: niet zeggen dat een route weg is, wel op
 function zGat(t)|geen ravijn tot 0 m waar de hoogte ontbreekt
 function sacAlp(s,min)|T4 tot T6 ook op eigen, geplande en gedeelde routes
 function wegMag(t)|verboden en private wegen ook op eigen en gedeelde routes
+const sacOnb=r=>|bergroute met onbekende moeilijkheid: dat zeggen en laten bevestigen
+function ergNu(L)|gesloten pad blijft bovenaan na een algemene melding goed
+Weer enkel nagekeken aan de start|onbekende hoogte toont nooit geen waarschuwingen
