@@ -30,7 +30,7 @@ const nf = (n, d = 1) => Number(n).toLocaleString(t.locale, { maximumFractionDig
 const hav = (a, b) => { const r = Math.PI / 180, x = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
 const place = r => r.w.split(",")[0];
 const cn = c => t.country(c);
-const rn = n => t.rname(n); // beschrijvend deel van de routenaam vertaald
+const rn = n => { const r = ROUTES.find(r => r.nn && r.n === n); return r ? r.nn.join({ nl: " en ", fr: " et ", en: " and ", de: " und " }[t.htmlLang.slice(0, 2)] || " & ") : t.rname(n) }; // beschrijvend deel van de routenaam vertaald
 const dateL = d => { const [y, m, dd] = d.split("-"); return `${+dd}${L === "de" ? "." : ""} ${t.months[+m - 1]} ${y}`; };
 const pre = l => l === "nl" ? "" : l + "/"; // map van een taal
 const up = file => "../".repeat(file.split("/").length - 1); // van een bestand terug naar de root van de site
@@ -169,7 +169,7 @@ const TOTAL = ROUTES.length + SUG.length;
 const sugKm = SUG.length ? [Math.round(Math.min(...SUG.map(r => r.d))), Math.round(Math.max(...SUG.map(r => r.d)))] : [0, 0];
 const sugOff = SUG.length ? Math.round(SUG.reduce((a, r) => a + (r.off || 0), 0) / SUG.length * 100) : 0;
 const upcoming = RACES.filter(r => r.d >= TODAY).sort((a, b) => a.d.localeCompare(b.d));
-const pickFirst = re => ROUTES.find(r => re.test(r.n));
+const pickFirst = re => ROUTES.find(r => re.test(r.oud || r.n));
 const featured = [/^Bohinj – Triglav/, /^La Roche – Ourthelus 21/, /^Passo Falzarego/, /^La Bresse – Hohneck/, /^Aywaille – Ninglinspo/, /^Artenara/].map(pickFirst).filter(Boolean);
 const hero = pickFirst(/^Bohinj – Triglav/);
 const raceRow = r => `<a class="race" href="${esc(r.u)}" rel="noopener"><time datetime="${r.d}">${dateL(r.d)}</time><div><b>${esc(r.n)}</b><span>${esc(t.raceW(r.w))} · ${esc(t.raceK(r.k))}</span></div>${/UTMB/.test(r.n + " " + r.k) ? "<em>UTMB World Series</em>" : "<span></span>"}</a>`;

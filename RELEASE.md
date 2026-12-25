@@ -31,6 +31,12 @@ Jonah wil nooit meer dat een update iets weghaalt dat eerder gebouwd is.
 - Helemaal weg? Zet `TESTFASE` in `src/src.html` op false. Een nieuwe app mag niet zonder het onderdeel `sente-beeld` naar de App Store zolang `TESTFASE` aan staat.
 - Beelden komen pas aan als `src/supabase/supabase-meldbeeld.sql` gedraaid is. Tot dan vertrekt de tekst en wacht het beeld op de telefoon.
 
+## Routenamen
+- Een route heet naar plekken die erop liggen (`src/naam.js`, gebruikt door de app en door `tools/routes-gen/eu/namen.sh`). Afstand, plaats en type horen niet in de naam.
+- Namen van suggesties en vaste routes staan in `tools/routes-gen/eu/namen.json`; `python3 src/build.py` zet ze in `sug.json` en `sug/`. Nieuwe routes: `tools/routes-gen/eu/namen.sh` (zit in `daily.sh`).
+- Merge-conflict in `sug.json` of `sug/`? Neem de versie met de nieuwste routes en draai `python3 src/build.py`: die zet de namen er opnieuw in.
+- Een naam die een loper zelf typte, wordt nooit aangepast. Test: `node src/tests/routenaamtest.js http://localhost:8777/test.html`.
+
 ## Website
 - `tools/release.sh` bouwt bij elke release ook `site/` opnieuw uit de app-data (routes, wedstrijden, aantallen): `node site/tools/prep.js && node site/tools/build.js`.
 - Voegt een release iets toe dat gebruikers zien? Pas dan ook de tekst of het functie-overzicht op de homepage aan (site/tools/build.js), en de schermafbeeldingen als de app er anders uitziet.

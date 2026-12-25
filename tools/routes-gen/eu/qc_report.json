@@ -109,6 +109,168 @@
 "n": "Profondeville – Meuse 51 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2086
+},
+{
+"id": "see75b8a3fe",
+"n": "Bouillon – Semois 11 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "sd6d754154e",
+"n": "Olloy-sur-Viroin – Viroin 15 km",
+"why": "verboden voor voetgangers",
+"m": 60
+},
+{
+"id": "s5e1a994dfe",
+"n": "Vielsalm – Salm 22 km",
+"why": "verboden voor voetgangers",
+"m": 200
+},
+{
+"id": "se89364708a",
+"n": "Petit-Han – Ourthe 22 km",
+"why": "verboden voor voetgangers",
+"m": 3940
+},
+{
+"id": "s3faa8ea1ed",
+"n": "Malmedy – Pouhon 25 km",
+"why": "verboden voor voetgangers",
+"m": 4640
+},
+{
+"id": "s92015f8485",
+"n": "Küchelscheid – Belgenbach 30 km",
+"why": "verboden voor voetgangers",
+"m": 160
+},
+{
+"id": "se8782ae7da",
+"n": "Fauvillers – Rulles 39 km",
+"why": "verboden voor voetgangers",
+"m": 2100
+},
+{
+"id": "s4b1432fb72",
+"n": "Houyet – Lesse 50 km",
+"why": "verboden voor voetgangers",
+"m": 280
+},
+{
+"id": "sc7f55d11be",
+"n": "Bertrix – Semois 53 km",
+"why": "verboden voor voetgangers",
+"m": 1500
+},
+{
+"id": "sc9fb8cd464",
+"n": "Straimont – Semois 59 km",
+"why": "verboden voor voetgangers",
+"m": 1240
+},
+{
+"id": "s83cc7683ce",
+"n": "Gedinne – Semois 91 km",
+"why": "verboden voor voetgangers",
+"m": 80
+},
+{
+"id": "s05f9c90da4",
+"n": "Straimont – Semois 96 km",
+"why": "verboden voor voetgangers",
+"m": 1340
+},
+{
+"id": "sa30d7f78e1",
+"n": "Mormont – Salm 99 km",
+"why": "verboden voor voetgangers",
+"m": 1980
+},
+{
+"id": "s6d18965ad1",
+"n": "Graide-Station – Semois 101 km",
+"why": "verboden voor voetgangers",
+"m": 560
+},
+{
+"id": "sdaa2bd4b5d",
+"n": "Limbourg – Rau de Bayehon 101 km",
+"why": "verboden voor voetgangers",
+"m": 2440
+},
+{
+"id": "s057a4d02e8",
+"n": "Gedinne – Houille 104 km",
+"why": "verboden voor voetgangers",
+"m": 2960
+},
+{
+"id": "s2cf40a19b7",
+"n": "Houffalize – Ourthe orientale 73 km",
+"why": "verboden voor voetgangers",
+"m": 800
+},
+{
+"id": "sac8e0191db",
+"n": "Rochehaut – Semois 10 km",
+"why": "verboden voor voetgangers",
+"m": 80
+},
+{
+"id": "s60b9e673cc",
+"n": "Olloy-sur-Viroin – Viroin 13 km",
+"why": "verboden voor voetgangers",
+"m": 60
+},
+{
+"id": "s6781a8bad2",
+"n": "Rochehaut – Semois 14 km",
+"why": "verboden voor voetgangers",
+"m": 80
+},
+{
+"id": "s3856facea2",
+"n": "Esch-sur-Alzette – Kälbaach 28 km",
+"why": "verboden voor voetgangers",
+"m": 100
+},
+{
+"id": "s53654e884b",
+"n": "Vielsalm – Salm 31 km",
+"why": "verboden voor voetgangers",
+"m": 440
+},
+{
+"id": "s649343801f",
+"n": "Vielsalm – Salm 38 km",
+"why": "verboden voor voetgangers",
+"m": 1060
+},
+{
+"id": "s59674b618e",
+"n": "Bridel – Mamer 42 km",
+"why": "verboden voor voetgangers",
+"m": 720
+},
+{
+"id": "s686301e963",
+"n": "Pepinster – Hoëgne 60 km",
+"why": "verboden voor voetgangers",
+"m": 1240
+},
+{
+"id": "s92adee4776",
+"n": "Pepinster – Hoëgne 60 km (2)",
+"why": "verboden voor voetgangers",
+"m": 3660
+},
+{
+"id": "s9d7de8b68e",
+"n": "Redu – Houille 103 km",
+"why": "verboden voor voetgangers",
+"m": 1600
 }
 ]
 },
@@ -388,6 +550,54 @@
 "n": "Jungholz – Vils 25 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3216
+},
+{
+"id": "s409973164c",
+"n": "Tannheim – Vils 21 km",
+"why": "verboden voor voetgangers",
+"m": 60
+},
+{
+"id": "sc776c6018a",
+"n": "Tannheim – Älpelebach 26 km",
+"why": "verboden voor voetgangers",
+"m": 120
+},
+{
+"id": "se3f748c1c3",
+"n": "Balderschwang – Bolgenach 45 km",
+"why": "verboden voor voetgangers",
+"m": 500
+},
+{
+"id": "sc548361857",
+"n": "Immenstadt im Allgäu – Großer Alpsee 73 km",
+"why": "verboden voor voetgangers",
+"m": 560
+},
+{
+"id": "s37c0970dc9",
+"n": "Oberstaufen – Häderichbächle 74 km",
+"why": "verboden voor voetgangers",
+"m": 120
+},
+{
+"id": "sd3c2bd8f86",
+"n": "Steibis – Iller 94 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "s5e72d646c3",
+"n": "Balderschwang – Agathazeller Bach 97 km",
+"why": "verboden voor voetgangers",
+"m": 100
+},
+{
+"id": "s871197c86a",
+"n": "Röfleuten – Ostrach 101 km",
+"why": "verboden voor voetgangers",
+"m": 880
 }
 ]
 },
@@ -417,6 +627,78 @@
 "n": "Phalsbourg – Zorn 54 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2521
+},
+{
+"id": "s40cca8da43",
+"n": "La Petite-Pierre – bossen 9 km",
+"why": "verboden voor voetgangers",
+"m": 140
+},
+{
+"id": "s1dc2e9620d",
+"n": "Phalsbourg – Zinsel du Sud 23 km",
+"why": "verboden voor voetgangers",
+"m": 60
+},
+{
+"id": "s21f44ecf6a",
+"n": "Saverne – Stutzbach 23 km",
+"why": "verboden voor voetgangers",
+"m": 60
+},
+{
+"id": "s41a1d34480",
+"n": "Petersbach – Donnenbach 27 km",
+"why": "verboden voor voetgangers",
+"m": 140
+},
+{
+"id": "s5e46ae04b8",
+"n": "Erckartswiller – Donnenbach 31 km",
+"why": "verboden voor voetgangers",
+"m": 120
+},
+{
+"id": "sda0577b202",
+"n": "Petersbach – Donnenbach 40 km",
+"why": "verboden voor voetgangers",
+"m": 140
+},
+{
+"id": "s32af210a09",
+"n": "Sparsbach – Moder 43 km",
+"why": "verboden voor voetgangers",
+"m": 140
+},
+{
+"id": "sd550538c36",
+"n": "Puberg – Donnenbach 59 km",
+"why": "verboden voor voetgangers",
+"m": 140
+},
+{
+"id": "s4a2b42339e",
+"n": "Montbronn – Muehlgraben 75 km",
+"why": "verboden voor voetgangers",
+"m": 400
+},
+{
+"id": "s81c244f5e7",
+"n": "Soucht – Rothbach 77 km",
+"why": "verboden voor voetgangers",
+"m": 240
+},
+{
+"id": "scb43a653fa",
+"n": "Thal-Marmoutier – Moder 98 km",
+"why": "verboden voor voetgangers",
+"m": 100
+},
+{
+"id": "s69e652a5c6",
+"n": "Ingwiller – Zinsel du Nord 101 km",
+"why": "verboden voor voetgangers",
+"m": 140
 }
 ]
 },
@@ -518,6 +800,42 @@
 "n": "Matringes – Foron 57 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2731
+},
+{
+"id": "sd738bcddc0",
+"n": "Étrembières – bossen 12 km",
+"why": "pad enkel voor mountainbikes",
+"m": 1300
+},
+{
+"id": "s349fa1dcc6",
+"n": "La Cluiseraz – Borne 39 km",
+"why": "verboden voor voetgangers",
+"m": 100
+},
+{
+"id": "sd4a6ee95bb",
+"n": "Megève – Arve 73 km",
+"why": "verboden voor voetgangers",
+"m": 560
+},
+{
+"id": "s0a2acb68c0",
+"n": "Sallanches – Bon Nant 102 km",
+"why": "verboden voor voetgangers",
+"m": 280
+},
+{
+"id": "s7967f24124",
+"n": "Marnaz – Arve 80 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "s51a9515418",
+"n": "Manigod – Petit Foron 101 km",
+"why": "verboden voor voetgangers",
+"m": 40
 }
 ]
 },
@@ -601,6 +919,24 @@
 "n": "Pila – Torrent d'Urtier 91 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3802
+},
+{
+"id": "se53ae8de0b",
+"n": "Laiché – Torrente Clavalité 31 km",
+"why": "verboden voor voetgangers",
+"m": 2100
+},
+{
+"id": "s7cd235fb90",
+"n": "Sylvenoire – Grand Eyvia 83 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "sa4fcfe7d80",
+"n": "Vetan Villette – Dora di Rhêmes 105 km",
+"why": "verboden voor voetgangers",
+"m": 40
 }
 ]
 },
@@ -672,6 +1008,12 @@
 "n": "Gallicano – Rio Usceto 52 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2364
+},
+{
+"id": "s2d991b89f3",
+"n": "Vagli Sopra – Fosso Tassetora 53 km",
+"why": "verboden voor voetgangers",
+"m": 340
 }
 ]
 },
@@ -729,43 +1071,19 @@
 ]
 },
 "auvergne-vulkanen": {
-"checked": 112,
+"checked": 137,
 "removed": [
 {
-"id": "s9d81ce819a",
-"n": "Orcines – bossen 9 km",
+"id": "s9c1941cf94",
+"n": "Orcines – Valettes 16 km",
 "why": "militair terrein",
-"m": 256
+"m": 269
 },
 {
-"id": "sc39a450064",
-"n": "Orcines – bossen 10 km",
-"why": "militair terrein",
-"m": 258
-},
-{
-"id": "sd8af216263",
-"n": "Orcines – bossen 13 km",
-"why": "militair terrein",
-"m": 258
-},
-{
-"id": "s11ef7a2b74",
-"n": "Orcines – bossen 17 km",
-"why": "militair terrein",
-"m": 258
-},
-{
-"id": "s24462f47b0",
-"n": "Orcival – Sioulot 50 km",
+"id": "sffc0502a46",
+"n": "Besse-et-Saint-Anastaise – Couze Pavin 106 km",
 "why": "lang stuk asfalt aan één stuk",
-"m": 2124
-},
-{
-"id": "s9789f0e054",
-"n": "Orcival – Sioulot 96 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 4009
+"m": 4263
 }
 ]
 },
@@ -795,6 +1113,36 @@
 "n": "Beaufort – Doron 54 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2665
+},
+{
+"id": "s18be096089",
+"n": "Les Saisies – Nant du Chozal 20 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "s41497aea76",
+"n": "La Gittaz – Torrent de Poncellamont 101 km",
+"why": "verboden voor voetgangers",
+"m": 2920
+},
+{
+"id": "sc4c2330169",
+"n": "La Gittaz – Doron 103 km",
+"why": "verboden voor voetgangers",
+"m": 220
+},
+{
+"id": "s200c8f5674",
+"n": "Villard-sur-Doron – Doron 93 km",
+"why": "verboden voor voetgangers",
+"m": 440
+},
+{
+"id": "s968f4c26bd",
+"n": "La Bâthie – Lacs de la Tempête 108 km",
+"why": "verboden voor voetgangers",
+"m": 2880
 }
 ]
 },
@@ -836,6 +1184,30 @@
 "n": "Marktschellenberg – Berchtesgadener Ache 32 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2857
+},
+{
+"id": "s1128fc0954",
+"n": "Ramsau bei Berchtesgaden – Ramsauer Ache 22 km",
+"why": "verboden voor voetgangers",
+"m": 100
+},
+{
+"id": "s2ad5132344",
+"n": "Berchtesgaden – Berchtesgadener Ache 21 km",
+"why": "verboden voor voetgangers",
+"m": 220
+},
+{
+"id": "s04d322a316",
+"n": "Berchtesgaden – Königsseer Ache 59 km",
+"why": "verboden voor voetgangers",
+"m": 220
+},
+{
+"id": "s5d769ff110",
+"n": "Ramsau bei Berchtesgaden – Königssee 73 km",
+"why": "verboden voor voetgangers",
+"m": 40
 }
 ]
 },
@@ -901,6 +1273,30 @@
 "n": "Blomsterdalen – Øvredalselva 98 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 5210
+},
+{
+"id": "s605617bc0d",
+"n": "Indre Arna – Øvre Jordalsvatnet 57 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "sfa8db0ccf9",
+"n": "Breiviken – Orrtuvatnet 59 km",
+"why": "verboden voor voetgangers",
+"m": 60
+},
+{
+"id": "sc5dd7d53e4",
+"n": "Kaland – Osavatnet 78 km",
+"why": "verboden voor voetgangers",
+"m": 60
+},
+{
+"id": "s0ff0325a1d",
+"n": "Hausdal – Gullfjellet 108 km",
+"why": "verboden voor voetgangers",
+"m": 600
 }
 ]
 },
@@ -1086,6 +1482,96 @@
 "n": "Brienzwiler – Reichenbach 59 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3630
+},
+{
+"id": "s4b7e5b476a",
+"n": "Meiringen – Reichenbach 25 km",
+"why": "verboden voor voetgangers",
+"m": 940
+},
+{
+"id": "s85881f54e2",
+"n": "Leissigen – Suld 25 km",
+"why": "verboden voor voetgangers",
+"m": 60
+},
+{
+"id": "s1e45cc2d29",
+"n": "Adelboden – Engstlige 44 km",
+"why": "verboden voor voetgangers",
+"m": 80
+},
+{
+"id": "s35c07bb8b1",
+"n": "Lauterbrunnen – Thunersee 73 km",
+"why": "verboden voor voetgangers",
+"m": 1080
+},
+{
+"id": "scbcca88fe3",
+"n": "Lütschental – Thunersee 74 km",
+"why": "verboden voor voetgangers",
+"m": 120
+},
+{
+"id": "s2e6538b9af",
+"n": "Wilderswil – Sefinen-Lütschine 74 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "s70c0261281",
+"n": "Wilderswil – Thunersee 76 km",
+"why": "verboden voor voetgangers",
+"m": 160
+},
+{
+"id": "s097741a1db",
+"n": "Merligen – Thunersee 79 km",
+"why": "verboden voor voetgangers",
+"m": 160
+},
+{
+"id": "s6ad327c9df",
+"n": "Merligen – Thunersee 99 km",
+"why": "verboden voor voetgangers",
+"m": 140
+},
+{
+"id": "se55b501165",
+"n": "Oberried am Brienzersee – Brienzersee 102 km",
+"why": "verboden voor voetgangers",
+"m": 120
+},
+{
+"id": "s1fe510d4e6",
+"n": "Wimmis – Thunersee 109 km",
+"why": "verboden voor voetgangers",
+"m": 140
+},
+{
+"id": "sc47230a1e8",
+"n": "Niederstocken – Thunersee 102 km",
+"why": "verboden voor voetgangers",
+"m": 100
+},
+{
+"id": "sd283eae27d",
+"n": "Reichenbach im Kandertal – Thunersee 106 km",
+"why": "verboden voor voetgangers",
+"m": 120
+},
+{
+"id": "s4ab2cb1fa3",
+"n": "Erlenbach im Simmental – Alpbach 34 km",
+"why": "verboden voor voetgangers",
+"m": 260
+},
+{
+"id": "s34aae16b3c",
+"n": "Kiental – Thunersee 110 km",
+"why": "verboden voor voetgangers",
+"m": 140
 }
 ]
 },
@@ -1192,6 +1678,24 @@
 "n": "Pont-Croix – Goyen 58 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3129
+},
+{
+"id": "s8a7d240025",
+"n": "Manoir du Cranou – bossen 9 km",
+"why": "verboden voor voetgangers",
+"m": 160
+},
+{
+"id": "s0147e31881",
+"n": "Morgat – Var-Roz 20 km",
+"why": "verboden voor voetgangers",
+"m": 340
+},
+{
+"id": "s853f26f700",
+"n": "Châteaulin – Aulne 91 km",
+"why": "verboden voor voetgangers",
+"m": 2200
 }
 ]
 },
@@ -1346,6 +1850,42 @@
 "n": "Saint-Frézal-de-Ventalon – Mimente 90 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 4511
+},
+{
+"id": "sf3fae637ef",
+"n": "L'Espérou – Bonheur 10 km",
+"why": "verboden voor voetgangers",
+"m": 820
+},
+{
+"id": "se3af097281",
+"n": "Vebron – Tarnon 42 km",
+"why": "verboden voor voetgangers",
+"m": 760
+},
+{
+"id": "saf335f36a7",
+"n": "Arphy – Hérault 50 km",
+"why": "verboden voor voetgangers",
+"m": 780
+},
+{
+"id": "s31c8bac733",
+"n": "Le Vigan – Arre 73 km",
+"why": "verboden voor voetgangers",
+"m": 540
+},
+{
+"id": "s9efd0834c4",
+"n": "Salagosse – Arre 94 km",
+"why": "verboden voor voetgangers",
+"m": 1140
+},
+{
+"id": "s1e7ecd32c4",
+"n": "Valleraugue – Arre 98 km",
+"why": "verboden voor voetgangers",
+"m": 540
 }
 ]
 },
@@ -1459,59 +1999,107 @@
 "n": "Saint-Gervais-les-Bains – Arve 44 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2213
+},
+{
+"id": "s57fcba7fd1",
+"n": "Servoz – Bon Nant 38 km",
+"why": "verboden voor voetgangers",
+"m": 1300
+},
+{
+"id": "sce4b4bb64e",
+"n": "Le Crozat – Bon Nant 41 km",
+"why": "verboden voor voetgangers",
+"m": 580
+},
+{
+"id": "s354018c854",
+"n": "Le Béné – Gron 52 km",
+"why": "verboden voor voetgangers",
+"m": 460
+},
+{
+"id": "sb756aab41c",
+"n": "Châlets de Frénalay – Giffre 80 km",
+"why": "verboden voor voetgangers",
+"m": 1700
+},
+{
+"id": "sdc1e6a2b0d",
+"n": "Magland – Arve 91 km",
+"why": "verboden voor voetgangers",
+"m": 1360
+},
+{
+"id": "scf63b8f3f4",
+"n": "La Giettaz-en-Aravis – Arve 92 km",
+"why": "verboden voor voetgangers",
+"m": 560
+},
+{
+"id": "s6f095f2bbb",
+"n": "Saint-Gervais-les-Bains – Arve 96 km",
+"why": "verboden voor voetgangers",
+"m": 1420
+},
+{
+"id": "sf5716573cb",
+"n": "Le Leutaz – Arve 97 km",
+"why": "verboden voor voetgangers",
+"m": 1320
+},
+{
+"id": "s4cc18b74e7",
+"n": "Cordon – Torrent de Sales 98 km",
+"why": "verboden voor voetgangers",
+"m": 1880
+},
+{
+"id": "sddaa6f27df",
+"n": "Trient – Clévieux 99 km",
+"why": "verboden voor voetgangers",
+"m": 1700
 }
 ]
 },
 "cinque-terre-ligurie": {
-"checked": 31,
+"checked": 38,
 "removed": [
 {
-"id": "s20a26f6a49",
-"n": "Lerici – Canale dei Sardi 13 km",
+"id": "s0461b86fce",
+"n": "Biassa – bossen 12 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 3260
+},
+{
+"id": "sd0a402723a",
+"n": "Calice al Cornoviglio – Canale di Coppigliolo 19 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11020
+},
+{
+"id": "s9291f8170c",
+"n": "Pianesia – bossen 20 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 6900
+},
+{
+"id": "se86ecc728c",
+"n": "Maissana – Lagorara 33 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 2380
+},
+{
+"id": "s30580a2f14",
+"n": "Framura – Torrente Deiva 67 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2846
+},
+{
+"id": "s8f9efa29f4",
+"n": "Levanto – Torrente Ghiararo 12 km",
 "why": "minder dan 70% onverhard",
-"m": 68
-},
-{
-"id": "s8bf1daa1cd",
-"n": "Maissana – Lagorara 28 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 1960
-},
-{
-"id": "s9befdc1761",
-"n": "Bargone – Lago del Bocco di Bargone (prosciugato) 39 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 1800
-},
-{
-"id": "saf4c56a6eb",
-"n": "Suvero – Canale di Suvero 40 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 21820
-},
-{
-"id": "s2b27e14a23",
-"n": "Suvero – Canale di Suvero 30 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 2237
-},
-{
-"id": "sf3caf5de96",
-"n": "Casarza Ligure – Torrente Petronio 44 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 2937
-},
-{
-"id": "sfa520c5444",
-"n": "Framura – Torrente Deiva 70 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 2931
-},
-{
-"id": "s9bf3929e93",
-"n": "Framura – Torrente Ghiararo 39 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 2355
+"m": 69
 }
 ]
 },
@@ -1625,6 +2213,24 @@
 "n": "Malgrate – Lago di Como 99 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 4973
+},
+{
+"id": "sf48cc5ab14",
+"n": "Introbio – Torrente Troggia 26 km",
+"why": "pad enkel voor mountainbikes",
+"m": 420
+},
+{
+"id": "s9717ace7f8",
+"n": "Verceia – Torrente Ratti 38 km",
+"why": "verboden voor voetgangers",
+"m": 1880
+},
+{
+"id": "sd594e7b93f",
+"n": "Canzo – Lago di Como 39 km",
+"why": "verboden voor voetgangers",
+"m": 500
 }
 ]
 },
@@ -1743,6 +2349,96 @@
 "n": "Cencenighe Agordino – Torrente Corpassa 43 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2454
+},
+{
+"id": "sb99e467c86",
+"n": "Mazzin – Rio di San Nicolò 40 km",
+"why": "pad enkel voor mountainbikes",
+"m": 420
+},
+{
+"id": "s377d6ab6a7",
+"n": "Schalders – Vahrner See 41 km",
+"why": "verboden voor voetgangers",
+"m": 540
+},
+{
+"id": "s797d00416b",
+"n": "Cencenighe Agordino – Lago di Alleghe 75 km",
+"why": "verboden voor voetgangers",
+"m": 1100
+},
+{
+"id": "s8c00dbfd7b",
+"n": "Lengstein – Eisack 97 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "sdf84540443",
+"n": "Predazzo – Torrente Travignolo 98 km",
+"why": "verboden voor voetgangers",
+"m": 800
+},
+{
+"id": "sf48fd079f6",
+"n": "Socol – Torrente Boite 38 km",
+"why": "verboden voor voetgangers",
+"m": 1900
+},
+{
+"id": "s894b0d5301",
+"n": "Santa Fosca – Lago Pian del Conte 74 km",
+"why": "verboden voor voetgangers",
+"m": 1860
+},
+{
+"id": "s28cb0565e9",
+"n": "Socol – Lago del Sorapíss 81 km",
+"why": "verboden voor voetgangers",
+"m": 1840
+},
+{
+"id": "sc8a2f81198",
+"n": "Giralba – Rienz 100 km",
+"why": "verboden voor voetgangers",
+"m": 520
+},
+{
+"id": "scf063a2035",
+"n": "Penìa – Lago di Fedaia 27 km",
+"why": "pad enkel voor mountainbikes",
+"m": 420
+},
+{
+"id": "s3d37c6b1ab",
+"n": "La Ila – Gran Ega 45 km (2)",
+"why": "verboden voor voetgangers",
+"m": 1680
+},
+{
+"id": "s383ec84729",
+"n": "Urtijëi – Ruf de Frea 59 km",
+"why": "verboden voor voetgangers",
+"m": 1500
+},
+{
+"id": "sde1f1c0385",
+"n": "Seis am Schlern – Ruf De Udai 75 km",
+"why": "verboden voor voetgangers",
+"m": 80
+},
+{
+"id": "sd83a6d13ac",
+"n": "Canale d'Agordo – Torrente Biois 75 km",
+"why": "verboden voor voetgangers",
+"m": 640
+},
+{
+"id": "s17e7a20e0f",
+"n": "Moena – Lago Juribrutto 101 km",
+"why": "verboden voor voetgangers",
+"m": 80
 }
 ]
 },
@@ -1766,6 +2462,12 @@
 "n": "Podgora – Crno Jezero 53 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3761
+},
+{
+"id": "s0708f997c1",
+"n": "Pašina voda – Suvi potok 42 km",
+"why": "verboden voor voetgangers",
+"m": 320
 }
 ]
 },
@@ -1855,6 +2557,36 @@
 "n": "Puy-Saint-Vincent – Onde 53 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2290
+},
+{
+"id": "sf8bd0749c8",
+"n": "Montgenèvre – Torrent de la Ruine 10 km",
+"why": "verboden voor voetgangers",
+"m": 1960
+},
+{
+"id": "s9c2182e65a",
+"n": "Puy-Saint-Vincent – Alberts 12 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "s8fd8b3ffe1",
+"n": "Val-des-Prés – Durance 30 km",
+"why": "verboden voor voetgangers",
+"m": 1920
+},
+{
+"id": "sc42b1f261e",
+"n": "Bardonecchia – Vallée Étroite 96 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "s771c49b573",
+"n": "Puy-Saint-Pierre – Guisane 102 km",
+"why": "verboden voor voetgangers",
+"m": 40
 }
 ]
 },
@@ -1932,6 +2664,78 @@
 "n": "Raeren – Perlenbachtalsperre 108 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 4734
+},
+{
+"id": "s6a96d45563",
+"n": "Blumenthal – Olef 8 km",
+"why": "verboden voor voetgangers",
+"m": 460
+},
+{
+"id": "sb7c391eb66",
+"n": "Schuld – Ahr 28 km",
+"why": "verboden voor voetgangers",
+"m": 180
+},
+{
+"id": "s2235c051da",
+"n": "Kall – Urft 41 km",
+"why": "verboden voor voetgangers",
+"m": 240
+},
+{
+"id": "sc260b707b8",
+"n": "Vossenack – Weißer Wehebach 45 km",
+"why": "verboden voor voetgangers",
+"m": 200
+},
+{
+"id": "sbc0649567b",
+"n": "Zweifall – Rur 76 km",
+"why": "verboden voor voetgangers",
+"m": 1600
+},
+{
+"id": "sbdbf502a90",
+"n": "Roetgen – Inde 77 km",
+"why": "verboden voor voetgangers",
+"m": 2140
+},
+{
+"id": "s184c6362bf",
+"n": "Lutzerath – Ueßbach 79 km",
+"why": "verboden voor voetgangers",
+"m": 120
+},
+{
+"id": "se897b9bef2",
+"n": "Hahn – Hürtgenbach 98 km",
+"why": "verboden voor voetgangers",
+"m": 180
+},
+{
+"id": "s8f52604ecf",
+"n": "Hahn – Spießsiefen 102 km",
+"why": "verboden voor voetgangers",
+"m": 700
+},
+{
+"id": "s24d90467da",
+"n": "Hauset – Göhl 23 km",
+"why": "verboden voor voetgangers",
+"m": 60
+},
+{
+"id": "s7dcfa4bccc",
+"n": "Neef – Ueßbach 81 km",
+"why": "verboden voor voetgangers",
+"m": 140
+},
+{
+"id": "sc04465fc6f",
+"n": "Lutzerath – Ueßbach 100 km",
+"why": "verboden voor voetgangers",
+"m": 120
 }
 ]
 },
@@ -1955,6 +2759,12 @@
 "n": "Plaun da Lej – Aua da Sett 49 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 6080
+},
+{
+"id": "scea8f8abba",
+"n": "La Rösa – Lago Bianco 40 km",
+"why": "verboden voor voetgangers",
+"m": 1180
 }
 ]
 },
@@ -2025,6 +2835,24 @@
 "n": "Darvault – Lunain 52 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2855
+},
+{
+"id": "sd8eb1e55bd",
+"n": "Macherin – bossen 11 km",
+"why": "verboden voor voetgangers",
+"m": 680
+},
+{
+"id": "s1c93e68a82",
+"n": "Recloses – bossen 12 km",
+"why": "verboden voor voetgangers",
+"m": 860
+},
+{
+"id": "s08d5c7e8c0",
+"n": "Champcueil – École 97 km",
+"why": "verboden voor voetgangers",
+"m": 720
 }
 ]
 },
@@ -2048,6 +2876,12 @@
 "n": "Ebermannstadt – Leinleiter 28 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3050
+},
+{
+"id": "s64822c343e",
+"n": "Ebermannstadt – Wiesent 55 km",
+"why": "verboden voor voetgangers",
+"m": 180
 }
 ]
 },
@@ -2179,6 +3013,66 @@
 "n": "Pregasina – Rio Giumella 57 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2844
+},
+{
+"id": "s2d794d3394",
+"n": "Mori – Rio Gresta 33 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "s84d1eb09cf",
+"n": "Fiavé – Lago di Garda 98 km",
+"why": "verboden voor voetgangers",
+"m": 140
+},
+{
+"id": "s90ff9c063e",
+"n": "Padergnone – Lago di Toblino 24 km",
+"why": "verboden voor voetgangers",
+"m": 640
+},
+{
+"id": "s646a348c5a",
+"n": "Torbole – Lago di Garda 104 km",
+"why": "verboden voor voetgangers",
+"m": 360
+},
+{
+"id": "s9656c94aa9",
+"n": "Calavino – Sarca 40 km",
+"why": "verboden voor voetgangers",
+"m": 180
+},
+{
+"id": "s3552aa11ab",
+"n": "Ronzo-Chienis – Torrente Ir 43 km",
+"why": "verboden voor voetgangers",
+"m": 160
+},
+{
+"id": "s115d43ab11",
+"n": "Cavedine – Sarca 63 km",
+"why": "verboden voor voetgangers",
+"m": 180
+},
+{
+"id": "scdb01f7800",
+"n": "Sarche – Sarca 71 km",
+"why": "verboden voor voetgangers",
+"m": 200
+},
+{
+"id": "s9b049b7f81",
+"n": "Lenzumo – Lago di Garda 81 km",
+"why": "verboden voor voetgangers",
+"m": 380
+},
+{
+"id": "s63a72b66bd",
+"n": "Torbole – Lago di Garda 106 km",
+"why": "verboden voor voetgangers",
+"m": 40
 }
 ]
 },
@@ -2315,6 +3209,18 @@
 "n": "Novis – Jonte 72 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2968
+},
+{
+"id": "sd12236f03e",
+"n": "Fraissinet-de-Fourques – Fraissinet 30 km",
+"why": "verboden voor voetgangers",
+"m": 700
+},
+{
+"id": "s901fe84c69",
+"n": "Nivoliers – Tarnon 51 km",
+"why": "verboden voor voetgangers",
+"m": 760
 }
 ]
 },
@@ -2374,6 +3280,30 @@
 "n": "Ingenio – Barranco del Tabuco 27 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3668
+},
+{
+"id": "s0b7b51cd3f",
+"n": "Los Caserones de Fataga – Barranco de Tirajana 78 km",
+"why": "verboden voor voetgangers",
+"m": 560
+},
+{
+"id": "sfeea53f6f9",
+"n": "Los Caserones de Fataga – Presa de Fataga 79 km",
+"why": "verboden voor voetgangers",
+"m": 620
+},
+{
+"id": "sd56f3594a0",
+"n": "Cruz de Tejeda – Barranco de los Cernícalos 80 km",
+"why": "verboden voor voetgangers",
+"m": 260
+},
+{
+"id": "s30b156c6ea",
+"n": "Ingenio – Barranco de Guayadeque 92 km",
+"why": "verboden voor voetgangers",
+"m": 40
 }
 ]
 },
@@ -2592,6 +3522,30 @@
 "n": "Sieber – Oder 52 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 4629
+},
+{
+"id": "s3ed388a781",
+"n": "Wernigerode – Holtemme 20 km",
+"why": "verboden voor voetgangers",
+"m": 120
+},
+{
+"id": "sc145a9a7ef",
+"n": "Lonau – Sieber 36 km",
+"why": "verboden voor voetgangers",
+"m": 700
+},
+{
+"id": "sea9a6a0cf4",
+"n": "Schulenberg – Okerstausee 42 km",
+"why": "verboden voor voetgangers",
+"m": 580
+},
+{
+"id": "scf37cfc0f2",
+"n": "Sankt Andreasberg – Sösestausee 78 km",
+"why": "verboden voor voetgangers",
+"m": 40
 }
 ]
 },
@@ -2693,73 +3647,18 @@
 "n": "Castanet-le-Haut – Orque 98 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 4360
+},
+{
+"id": "s7353f43564",
+"n": "Cambon-et-Salvergues – Rautély 81 km",
+"why": "verboden voor voetgangers",
+"m": 2300
 }
 ]
 },
 "hoge-tatra": {
-"checked": 21,
-"removed": [
-{
-"id": "sf54df4a681",
-"n": "Zakopane – Bystra 21 km",
-"why": "minder dan 70% onverhard",
-"m": 69
-},
-{
-"id": "sb802d7db61",
-"n": "Murzasichle – Sucha Woda Gąsienicowa 28 km",
-"why": "minder dan 70% onverhard",
-"m": 65
-},
-{
-"id": "s0cb2db1eac",
-"n": "Zakopane – Olczyski Potok 33 km",
-"why": "minder dan 70% onverhard",
-"m": 66
-},
-{
-"id": "s47a6f3f30e",
-"n": "Ždiar – Ždiarsky potok 16 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 5840
-},
-{
-"id": "s8b66cef909",
-"n": "Ždiar – Javorinka 58 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 9040
-},
-{
-"id": "s4898341cfe",
-"n": "Ždiar – Kežmarská Biela voda 70 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 12700
-},
-{
-"id": "scdc270b626",
-"n": "Małe Ciche – Sucha Woda Gąsienicowa 101 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 6460
-},
-{
-"id": "s550a4826ca",
-"n": "Zakopane – Lejowy Potok 39 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 3248
-},
-{
-"id": "s33a78d8702",
-"n": "Murzasichle – Sucha Woda Gąsienicowa 95 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 6165
-},
-{
-"id": "s51c5512ed0",
-"n": "Małe Ciche – Poroniec 70 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 3410
-}
-]
+"checked": 20,
+"removed": []
 },
 "hohe-tauern": {
 "checked": 20,
@@ -2934,6 +3833,12 @@
 "n": "Fusine in Valromana – Lago di Fusine inferiore 42 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2060
+},
+{
+"id": "s74a28171c3",
+"n": "Podkoren – Mala Pišnica 56 km",
+"why": "verboden voor voetgangers",
+"m": 40
 }
 ]
 },
@@ -3092,8 +3997,15 @@
 ]
 },
 "krkonose": {
-"checked": 61,
-"removed": []
+"checked": 70,
+"removed": [
+{
+"id": "s1782ecff26",
+"n": "Vítkovice – Svatopetrský potok 53 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2156
+}
+]
 },
 "la-gomera": {
 "checked": 20,
@@ -3119,6 +4031,12 @@
 "n": "San Pedro – Barranco Hondo de Nogales 49 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2455
+},
+{
+"id": "sb8085bb053",
+"n": "Llano Molino – Barranco Hondo de Nogales 54 km",
+"why": "verboden voor voetgangers",
+"m": 100
 }
 ]
 },
@@ -3190,6 +4108,12 @@
 "n": "Nether Wasdale – Wast Water 34 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3248
+},
+{
+"id": "s8b53cd57fb",
+"n": "Coniston – River Esk 78 km",
+"why": "verboden voor voetgangers",
+"m": 420
 }
 ]
 },
@@ -3278,6 +4202,54 @@
 "n": "Helmsange – Mamer 32 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2341
+},
+{
+"id": "s0bf4689302",
+"n": "Strassen – Mamer 13 km",
+"why": "verboden voor voetgangers",
+"m": 280
+},
+{
+"id": "s2b426b324e",
+"n": "Scheidgen – Lac d'Echternach 13 km",
+"why": "verboden voor voetgangers",
+"m": 300
+},
+{
+"id": "s1848c768a3",
+"n": "Rodange – bossen 16 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "s2c594af41d",
+"n": "Esch-sur-Alzette – bossen 19 km",
+"why": "verboden voor voetgangers",
+"m": 180
+},
+{
+"id": "s5ccac39ce4",
+"n": "Scheidgen – Aesbech 22 km",
+"why": "verboden voor voetgangers",
+"m": 60
+},
+{
+"id": "sc00e0a3229",
+"n": "Ernzen – Débech 27 km",
+"why": "verboden voor voetgangers",
+"m": 740
+},
+{
+"id": "s6dfa4a42eb",
+"n": "Hussigny-Godbrange – Côte Rouge 26 km",
+"why": "verboden voor voetgangers",
+"m": 160
+},
+{
+"id": "s845235c89e",
+"n": "Scheidgen – Aesbech 35 km",
+"why": "verboden voor voetgangers",
+"m": 60
 }
 ]
 },
@@ -3360,6 +4332,12 @@
 "n": "Ponta do Pargo – Levada Nova da Calheta 106 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 6249
+},
+{
+"id": "s00ae88e836",
+"n": "Ribeiro Frio – Ribeira da Fajã da Nogueira 41 km",
+"why": "verboden voor voetgangers",
+"m": 400
 }
 ]
 },
@@ -3389,6 +4367,30 @@
 "n": "Mancor de la Vall – Embassament de Cúber 49 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2015
+},
+{
+"id": "s285cb8a7ea",
+"n": "Deià – Torrent des Racó 32 km",
+"why": "verboden voor voetgangers",
+"m": 1140
+},
+{
+"id": "s43d0180ce9",
+"n": "Deià – Torrent de Raixa 52 km",
+"why": "verboden voor voetgangers",
+"m": 3600
+},
+{
+"id": "s9ce0e3d6c3",
+"n": "Deià – Torrent Major 16 km",
+"why": "verboden voor voetgangers",
+"m": 2520
+},
+{
+"id": "s0804d327f8",
+"n": "Deià – Torrent des Racó 43 km",
+"why": "verboden voor voetgangers",
+"m": 1360
 }
 ]
 },
@@ -3430,6 +4432,12 @@
 "n": "Cogolin – Préconil 102 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 7825
+},
+{
+"id": "se3bdbc4bde",
+"n": "Saint-Raphaël – Sigallon 40 km",
+"why": "verboden voor voetgangers",
+"m": 240
 }
 ]
 },
@@ -3525,6 +4533,42 @@
 "n": "Marie – Lac Petit 104 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 4969
+},
+{
+"id": "s1d09a2ebd8",
+"n": "Saint-Martin-Vésubie – Torrent de Rigons 29 km",
+"why": "verboden voor voetgangers",
+"m": 180
+},
+{
+"id": "s5f7f1a0e1c",
+"n": "Marie – Vallon d'Ullion 29 km",
+"why": "verboden voor voetgangers",
+"m": 180
+},
+{
+"id": "s17700b7026",
+"n": "La Bollène-Vésubie – Vésubie 56 km",
+"why": "verboden voor voetgangers",
+"m": 200
+},
+{
+"id": "se5a29e70a9",
+"n": "San Giacomo – Torrente Gesso della Barra 95 km",
+"why": "verboden voor voetgangers",
+"m": 1420
+},
+{
+"id": "se36439c1ea",
+"n": "Vernante – Torrente Valleggia 40 km",
+"why": "verboden voor voetgangers",
+"m": 980
+},
+{
+"id": "s1ae95d77db",
+"n": "Roubion – Tinée 58 km",
+"why": "verboden voor voetgangers",
+"m": 1580
 }
 ]
 },
@@ -3542,6 +4586,24 @@
 "n": "Bédoin – Nesque 72 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3946
+},
+{
+"id": "s2c5b92d4a0",
+"n": "Sault – Croc 43 km",
+"why": "verboden voor voetgangers",
+"m": 100
+},
+{
+"id": "s7d4a2d7caf",
+"n": "Sault – Croc 49 km",
+"why": "verboden voor voetgangers",
+"m": 80
+},
+{
+"id": "se5c9faa28b",
+"n": "Montbrun-les-Bains – Toulourenc 76 km",
+"why": "verboden voor voetgangers",
+"m": 100
 }
 ]
 },
@@ -3595,6 +4657,12 @@
 "n": "Castelsantangelo sul Nera – Fosso del Balzo 103 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 25360
+},
+{
+"id": "s75f9024345",
+"n": "Castelsantangelo sul Nera – bergen 16 km",
+"why": "verboden voor voetgangers",
+"m": 40
 }
 ]
 },
@@ -3630,6 +4698,48 @@
 "n": "Bonmatí – Riu Ter 104 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 5242
+},
+{
+"id": "sdb4d664c24",
+"n": "Tagamanent – El Congost 68 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "s78b763bfcc",
+"n": "Besalú – Riu Fluvià 75 km",
+"why": "verboden voor voetgangers",
+"m": 300
+},
+{
+"id": "s82cfd36365",
+"n": "Amer – Pantà de Susqueda 76 km",
+"why": "verboden voor voetgangers",
+"m": 360
+},
+{
+"id": "sf61ad860ef",
+"n": "Osor – Pantà de Susqueda 107 km",
+"why": "verboden voor voetgangers",
+"m": 340
+},
+{
+"id": "sf810f849ad",
+"n": "Tavertet – Pantà de Sau 108 km",
+"why": "verboden voor voetgangers",
+"m": 800
+},
+{
+"id": "sa2aeea53ba",
+"n": "Seva – Tordera 94 km",
+"why": "verboden voor voetgangers",
+"m": 60
+},
+{
+"id": "s6c371b209c",
+"n": "Gualba – Tordera 99 km",
+"why": "verboden voor voetgangers",
+"m": 380
 }
 ]
 },
@@ -3671,6 +4781,24 @@
 "n": "Olesa de Montserrat – Torrent de Can Pi de la Serra 58 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3152
+},
+{
+"id": "s7405e25ad6",
+"n": "Navarcles – Riera de Calders 17 km",
+"why": "verboden voor voetgangers",
+"m": 340
+},
+{
+"id": "s4262f8ca57",
+"n": "Valldoreix – Torrent de Can Pi de la Serra 91 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "sde388ac4f6",
+"n": "Rajadell – Riera de Mura 101 km",
+"why": "verboden voor voetgangers",
+"m": 60
 }
 ]
 },
@@ -3794,359 +4922,359 @@
 "n": "Gistaín/Chistén – Rio Cinqueta 32 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2716
+},
+{
+"id": "s72300d895c",
+"n": "Gavarnie – Gave de Gavarnie 13 km",
+"why": "verboden voor voetgangers",
+"m": 320
 }
 ]
 },
 "oslomarka": {
-"checked": 80,
+"checked": 95,
 "removed": [
 {
-"id": "s35c87f06e2",
-"n": "Slattum – Aurevannsbekken 8 km",
+"id": "se4866add87",
+"n": "Sørbråten – Godtholsbekken 8 km",
 "why": "strikt natuurreservaat (geen toegang)",
-"m": 3314
+"m": 466
 },
 {
-"id": "s88b6dd4e53",
-"n": "Slattum – Breisjøen 11 km",
+"id": "seeea5222cb",
+"n": "Slattum – Steinbruvannsbekken 8 km",
 "why": "strikt natuurreservaat (geen toegang)",
-"m": 3402
+"m": 3746
 },
 {
-"id": "s066132a712",
-"n": "Bærums Verk – Lomma 14 km",
+"id": "sf8ed6684d1",
+"n": "Slattum – Langvassbekken 13 km",
 "why": "strikt natuurreservaat (geen toegang)",
-"m": 943
+"m": 690
 },
 {
-"id": "sbc1373e9b8",
-"n": "Rykkinn – Isielva 15 km",
+"id": "sb9019239ad",
+"n": "Bærums Verk – Lomma 13 km",
 "why": "strikt natuurreservaat (geen toegang)",
-"m": 2899
+"m": 962
 },
 {
-"id": "s073cca4094",
-"n": "Sørbråten – Skarselva 16 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 7284
-},
-{
-"id": "s839a3a31f4",
+"id": "sedc8ec2b11",
 "n": "Sørbråten – Movannsbekken 16 km",
 "why": "strikt natuurreservaat (geen toegang)",
-"m": 1019
+"m": 998
 },
 {
-"id": "sa1a14418cb",
-"n": "Sørbråten – Movannsbekken 16 km (2)",
+"id": "s98695ee8b8",
+"n": "Solemskogen – Alna 16 km",
 "why": "strikt natuurreservaat (geen toegang)",
-"m": 1212
+"m": 4860
 },
 {
-"id": "sce8bd29f3d",
-"n": "Rykkinn – Tandbergbekken 16 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 2287
-},
-{
-"id": "s2d17be1a24",
-"n": "Slattum – Alna 18 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 3428
-},
-{
-"id": "sc7704fd7b1",
-"n": "Bærums Verk – Bjønnmyrsbekken 18 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 652
-},
-{
-"id": "s7fc54b1de7",
-"n": "Lommedalen – Lomma 21 km (2)",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 595
-},
-{
-"id": "s31b201a47e",
-"n": "Lommedalen – Lomma 21 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 2782
-},
-{
-"id": "s7dfb77bc9a",
-"n": "Solemskogen – Breisjøen 21 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 1626
-},
-{
-"id": "s1be3e73dfe",
-"n": "Maridalen – Frysja 23 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 1236
-},
-{
-"id": "s992766e5c6",
-"n": "Slattum – Alna 26 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 3272
-},
-{
-"id": "sb8d6110f83",
-"n": "Løvstad – Hakadalselva 27 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 314
-},
-{
-"id": "s254e545206",
-"n": "Haslum – Hoslebekken 27 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 1535
-},
-{
-"id": "scf01aec5ce",
-"n": "Lommedalen – Isielva 28 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 1966
-},
-{
-"id": "scb204a2252",
-"n": "Haslum – Sandvikselva 29 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 2280
-},
-{
-"id": "s6ecbfbcd89",
-"n": "Lørenskog – Fossumbekken 29 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 1595
-},
-{
-"id": "sad037eee43",
-"n": "Slattum – Movannsbekken 30 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 1078
-},
-{
-"id": "se8b0b82480",
-"n": "Oslo – Maridalsvannet 33 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 1248
-},
-{
-"id": "s6a38234a70",
-"n": "Bærums Verk – Sandvikselva 33 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 3462
-},
-{
-"id": "sf616d54c5f",
-"n": "Lørenskog – Ellingsrudelva 33 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 2086
-},
-{
-"id": "se0f5666b6d",
-"n": "Haslum – Øverlandselva 34 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 2951
-},
-{
-"id": "s695051cfe0",
-"n": "Østerås – Øverlandselva 37 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 1267
-},
-{
-"id": "s294e89a248",
-"n": "Lørenskog – Ellingsrudelva 38 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 1517
-},
-{
-"id": "s3aa6b9271f",
-"n": "Sørbråten – Maridalsvannet 40 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 4574
-},
-{
-"id": "s4510afa714",
-"n": "Oslo – Risbekken 41 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 2371
-},
-{
-"id": "sd3a2dea1d2",
-"n": "Rykkinn – Isielva 42 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 4652
-},
-{
-"id": "s29fbb4cc7d",
-"n": "Lørenskog – Ellingsrudelva 44 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 1532
-},
-{
-"id": "sb6454d6c70",
-"n": "Sandvika – Sandvikselva 44 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 4227
-},
-{
-"id": "s58b51a781f",
-"n": "Lørenskog – Akerselva 45 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 2296
-},
-{
-"id": "sdf41a1a2de",
-"n": "Rotnes – Movannsbekken 45 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 2677
-},
-{
-"id": "s64c8dfaf47",
-"n": "Slattum – Movannsbekken 49 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 4901
-},
-{
-"id": "s912acb16c9",
-"n": "Maridalen – Frysja 49 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 4270
-},
-{
-"id": "sb37af11a04",
-"n": "Slattum – Maridalsvannet 50 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 5666
-},
-{
-"id": "s92964b9b2f",
-"n": "Lørenskog – Østensjøvannet 52 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 2332
-},
-{
-"id": "s0b97e2c9ba",
-"n": "Lørenskog – Ljanselva 52 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 1849
-},
-{
-"id": "s6011fe0f94",
-"n": "Oslo – Risbekken 53 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 2870
-},
-{
-"id": "se15a7b6bf1",
-"n": "Oslo – Maridalsvannet 58 km (2)",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 3848
-},
-{
-"id": "sc47180a6c1",
-"n": "Oslo – Maridalsvannet 58 km",
+"id": "s9626131b81",
+"n": "Sørbråten – Movannsbekken 20 km",
 "why": "strikt natuurreservaat (geen toegang)",
 "m": 520
 },
 {
-"id": "s83fdfb546c",
-"n": "Oslo – Østensjøvannet 60 km",
+"id": "s7322b79c5f",
+"n": "Lommedalen – Glitredammen 20 km",
 "why": "strikt natuurreservaat (geen toegang)",
-"m": 3156
+"m": 1393
 },
 {
-"id": "s1643c6780c",
-"n": "Rotnes – Maridalsvannet 66 km",
+"id": "s5cd792f7de",
+"n": "Rykkinn – Isielva 21 km",
 "why": "strikt natuurreservaat (geen toegang)",
-"m": 4968
+"m": 5511
 },
 {
-"id": "scbbddd4098",
-"n": "Løvstad – Hakadalselva 66 km",
+"id": "s3fc3818c7a",
+"n": "Solemskogen – Alungsjøen 21 km",
 "why": "strikt natuurreservaat (geen toegang)",
-"m": 4972
+"m": 460
 },
 {
-"id": "s4886effab1",
-"n": "Lørenskog – Østensjøvannet 67 km",
+"id": "s6df98f0c56",
+"n": "Slattum – Alungsjøen 22 km",
 "why": "strikt natuurreservaat (geen toegang)",
-"m": 6329
+"m": 4291
 },
 {
-"id": "s883c893482",
-"n": "Maridalen – Skjærsjøelva 74 km",
+"id": "s5472e05440",
+"n": "Maridalen – Frysja 22 km",
 "why": "strikt natuurreservaat (geen toegang)",
-"m": 4953
+"m": 1130
 },
 {
-"id": "s0f03fb68d3",
-"n": "Oslo – Alna 76 km",
+"id": "s8365e9898f",
+"n": "Bærums Verk – Bjønnmyrsbekken 22 km",
 "why": "strikt natuurreservaat (geen toegang)",
-"m": 1315
+"m": 1478
 },
 {
-"id": "s80af827c7f",
-"n": "Oslo – Østensjøvannet 81 km",
+"id": "sad4358997d",
+"n": "Bærums Verk – Lomma 22 km",
 "why": "strikt natuurreservaat (geen toegang)",
-"m": 3176
+"m": 825
 },
 {
-"id": "sbb62ff0b1b",
-"n": "Haslum – Fåd 94 km",
+"id": "s17fc989de5",
+"n": "Bærums Verk – Østernbekken 22 km",
 "why": "strikt natuurreservaat (geen toegang)",
-"m": 1163
+"m": 900
 },
 {
-"id": "s96ba683593",
-"n": "Rykkinn – Fåd 98 km",
+"id": "s614c8966d2",
+"n": "Rykkinn – Økribekken 24 km",
 "why": "strikt natuurreservaat (geen toegang)",
-"m": 1174
+"m": 2290
 },
 {
-"id": "s9c773ae2ed",
-"n": "Østerås – Østensjøvannet 98 km",
+"id": "s4be254e3ab",
+"n": "Slattum – Alna 25 km",
 "why": "strikt natuurreservaat (geen toegang)",
-"m": 1735
+"m": 3266
 },
 {
-"id": "s4875bae093",
-"n": "Lommedalen – Fåd 99 km",
+"id": "sd677e647a8",
+"n": "Rotnes – Ørfiskebekken 28 km",
 "why": "strikt natuurreservaat (geen toegang)",
-"m": 351
+"m": 295
 },
 {
-"id": "sfd8b1e8052",
-"n": "Åneby – Losbyelva 99 km",
+"id": "sda69832dce",
+"n": "Lommedalen – Lomma 31 km",
 "why": "strikt natuurreservaat (geen toegang)",
-"m": 3677
+"m": 2897
 },
 {
-"id": "s1ca5842263",
-"n": "Åneby – Losbyelva 100 km",
+"id": "s60cb3b26e8",
+"n": "Rykkinn – Langemyrsbekken 31 km",
 "why": "strikt natuurreservaat (geen toegang)",
-"m": 2766
+"m": 1313
 },
 {
-"id": "sf21915badf",
-"n": "Bekkestua – Fåd 101 km",
+"id": "sd501f78df2",
+"n": "Maridalen – Movannsbekken 32 km",
 "why": "strikt natuurreservaat (geen toegang)",
-"m": 3939
+"m": 1618
 },
 {
-"id": "se859417227",
-"n": "Lørenskog – Movannsbekken 102 km",
+"id": "s1ef84e848d",
+"n": "Oslo – Frysja 38 km",
 "why": "strikt natuurreservaat (geen toegang)",
-"m": 1797
+"m": 2878
 },
 {
-"id": "s526d52b454",
-"n": "Maridalen – Grytebekken 26 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 2410
+"id": "sea639980d1",
+"n": "Lommedalen – Øverlandselva 39 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1781
+},
+{
+"id": "sffce6e7527",
+"n": "Slattum – Fossumbekken 41 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 587
+},
+{
+"id": "sba46b9622d",
+"n": "Maridalen – Skjennungsbekken 42 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 813
+},
+{
+"id": "s226a0c0f4e",
+"n": "Bjørndalen – Ellingsrudelva 42 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1225
+},
+{
+"id": "s4cffd2bc25",
+"n": "Oslo – Østensjøvannet 43 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 140
+},
+{
+"id": "s5aef060b99",
+"n": "Slattum – Movannsbekken 44 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2040
+},
+{
+"id": "s559712c720",
+"n": "Lørenskog – Alna 44 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1183
+},
+{
+"id": "s2753a4f478",
+"n": "Sandvika – Fåd 45 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1949
+},
+{
+"id": "sc2e189e50d",
+"n": "Lørenskog – Akerselva 49 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 500
+},
+{
+"id": "s43e857faa6",
+"n": "Lommedalen – Sandvikselva 50 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 5377
+},
+{
+"id": "se32d1c07bd",
+"n": "Maridalen – Frysja 50 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 6277
+},
+{
+"id": "s8f7be5f66a",
+"n": "Sørbråten – Movannsbekken 54 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3046
+},
+{
+"id": "s3073e14ae5",
+"n": "Bjelkerud – Alna 54 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 703
+},
+{
+"id": "s96cea26162",
+"n": "Oslo – Alna 55 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 501
+},
+{
+"id": "sfd704532ea",
+"n": "Solemskogen – Frysja 55 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3285
+},
+{
+"id": "sa9ddea02d8",
+"n": "Lørenskog – Ellingsrudelva 56 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 507
+},
+{
+"id": "s6b6cfc9a02",
+"n": "Oslo – Ellingsrudelva 56 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 504
+},
+{
+"id": "s984e2ba385",
+"n": "Oslo – Alna 56 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 1541
+},
+{
+"id": "s9d7f2e7a2b",
+"n": "Oslo – Frysja 56 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2420
+},
+{
+"id": "sc9465a663c",
+"n": "Oslo – Østensjøvannet 57 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2243
+},
+{
+"id": "s657e3b04df",
+"n": "Slattum – Hakadalselva 68 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 4300
+},
+{
+"id": "s8e63d7d28a",
+"n": "Oslo – Østensjøvannet 73 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 4049
+},
+{
+"id": "sac4aab942d",
+"n": "Maridalen – Movannsbekken 75 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2973
+},
+{
+"id": "s77a46798a6",
+"n": "Oslo – Movannsbekken 75 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2884
+},
+{
+"id": "s8172831c7a",
+"n": "Lommedalen – Fåd 78 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2830
+},
+{
+"id": "s567f88fbce",
+"n": "Lørenskog – Østensjøvannet 79 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 5090
+},
+{
+"id": "s97c41a5c3a",
+"n": "Rotnes – Skjærsjøelva 80 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3676
+},
+{
+"id": "s548866c1f2",
+"n": "Østerås – Fåd 88 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 8034
+},
+{
+"id": "sac434cfc2a",
+"n": "Høvik – Fåd 93 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 4976
+},
+{
+"id": "sc99bdf23cc",
+"n": "Oslo – Fåd 93 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3492
+},
+{
+"id": "s7ebbf8da1f",
+"n": "Oslo – Losbyelva 103 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 3566
+},
+{
+"id": "s9f6e1a430f",
+"n": "Oslo – Fåd 103 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2502
+},
+{
+"id": "s480c71a3f9",
+"n": "Oslo – Fåd 105 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 12127
+},
+{
+"id": "s7c72605854",
+"n": "Haslum – Fåd 107 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 9153
+},
+{
+"id": "s720f3df26a",
+"n": "Haslum – Fåd 108 km",
+"why": "strikt natuurreservaat (geen toegang)",
+"m": 2297
 }
 ]
 },
@@ -4254,6 +5382,18 @@
 "n": "Souraïde – Nivelle 79 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3450
+},
+{
+"id": "s226b3d5c34",
+"n": "Etxalar – Tximista erreka 12 km",
+"why": "verboden voor voetgangers",
+"m": 100
+},
+{
+"id": "s292719c270",
+"n": "Elizondo – Baztan 28 km",
+"why": "verboden voor voetgangers",
+"m": 220
 }
 ]
 },
@@ -4294,6 +5434,12 @@
 "n": "Schopp – Moosalbe 98 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 29300
+},
+{
+"id": "s81880e9221",
+"n": "Weidenthal – Hochspeyerbach 25 km",
+"why": "verboden voor voetgangers",
+"m": 640
 }
 ]
 },
@@ -4508,6 +5654,12 @@
 "n": "Solčava – Lučka Bela 107 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 4877
+},
+{
+"id": "s1e1e3e958c",
+"n": "Mežica – Podritschnigbach 50 km",
+"why": "verboden voor voetgangers",
+"m": 160
 }
 ]
 },
@@ -4705,6 +5857,12 @@
 "n": "Bixessarri – Riu Madriu 102 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 5210
+},
+{
+"id": "s7690959f57",
+"n": "Viliella – Valira d'Orient 94 km",
+"why": "verboden voor voetgangers",
+"m": 160
 }
 ]
 },
@@ -4883,6 +6041,12 @@
 "n": "Boutx – Arriu de Varradòs 110 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 6922
+},
+{
+"id": "se06d537dc3",
+"n": "Gouaux-de-Larboust – Neste d'Oô 29 km",
+"why": "verboden voor voetgangers",
+"m": 1680
 }
 ]
 },
@@ -4894,6 +6058,24 @@
 "n": "Ristolas – Torrent de Combe Morelle 34 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2392
+},
+{
+"id": "s25578e8ad7",
+"n": "Pontechianale – Guil 110 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "s6829781baf",
+"n": "Saint-Véran – Guil 78 km",
+"why": "pad enkel voor mountainbikes",
+"m": 240
+},
+{
+"id": "s95ba69e6f2",
+"n": "Ristolas – Guil 23 km",
+"why": "pad enkel voor mountainbikes",
+"m": 220
 }
 ]
 },
@@ -5195,6 +6377,24 @@
 "n": "Pirna – Wesenitz 45 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3317
+},
+{
+"id": "s432f971a59",
+"n": "Vysoká Lípa – Kamenice 18 km",
+"why": "verboden voor voetgangers",
+"m": 760
+},
+{
+"id": "sf4717ba4c3",
+"n": "Hinterhermsdorf – Křinice 40 km",
+"why": "verboden voor voetgangers",
+"m": 660
+},
+{
+"id": "s7ada199659",
+"n": "Mikulášovice – Křinice 52 km",
+"why": "verboden voor voetgangers",
+"m": 920
 }
 ]
 },
@@ -5302,6 +6502,36 @@
 "n": "Strobl – Ischl 35 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3944
+},
+{
+"id": "s4b47331877",
+"n": "Weißenbach am Attersee – Attersee 12 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "s293b301251",
+"n": "Ebensee am Traunsee – Traun 16 km",
+"why": "verboden voor voetgangers",
+"m": 300
+},
+{
+"id": "saf439e9284",
+"n": "Mitterweißenbach – Traun 23 km",
+"why": "verboden voor voetgangers",
+"m": 140
+},
+{
+"id": "sea3145d1ec",
+"n": "Unterach am Attersee – Ischl 99 km",
+"why": "verboden voor voetgangers",
+"m": 60
+},
+{
+"id": "s5e5f91245c",
+"n": "Perneck – Traun 94 km",
+"why": "verboden voor voetgangers",
+"m": 60
 }
 ]
 },
@@ -5449,7 +6679,26 @@
 },
 "schotse-hooglanden": {
 "checked": 14,
-"removed": []
+"removed": [
+{
+"id": "s88f4b0c34a",
+"n": "Tomacharich – River Lundy 14 km",
+"why": "pad enkel voor mountainbikes",
+"m": 500
+},
+{
+"id": "sd8d01ad4e2",
+"n": "Tomacharich – Allt a' Mhuilinn 39 km",
+"why": "pad enkel voor mountainbikes",
+"m": 1560
+},
+{
+"id": "se3f8c5287e",
+"n": "Kinlochleven – Abhainn Rath 81 km",
+"why": "pad enkel voor mountainbikes",
+"m": 1520
+}
+]
 },
 "schwarzwald": {
 "checked": 100,
@@ -5489,6 +6738,90 @@
 "n": "Merzhausen – Brugga 79 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 6840
+},
+{
+"id": "s1f17a7a81b",
+"n": "Neustadt – Langenbach 17 km",
+"why": "verboden voor voetgangers",
+"m": 120
+},
+{
+"id": "s7267c67907",
+"n": "Schluchsee – bossen 18 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "sa0fbc7bd98",
+"n": "Glottertal – Taubenbach 32 km",
+"why": "verboden voor voetgangers",
+"m": 80
+},
+{
+"id": "sa02665742f",
+"n": "Gütenbach – Seebach 39 km",
+"why": "verboden voor voetgangers",
+"m": 120
+},
+{
+"id": "s38127024fb",
+"n": "Buchenbach – Dreisam 43 km",
+"why": "verboden voor voetgangers",
+"m": 60
+},
+{
+"id": "s8c6b347190",
+"n": "Buchenbach – Rotbach 74 km",
+"why": "verboden voor voetgangers",
+"m": 680
+},
+{
+"id": "s244d8ff8f9",
+"n": "Hofsgrund – Ravenna 80 km",
+"why": "verboden voor voetgangers",
+"m": 360
+},
+{
+"id": "s375547070a",
+"n": "Bärental – Rotbach 81 km",
+"why": "verboden voor voetgangers",
+"m": 880
+},
+{
+"id": "sd3a363bea9",
+"n": "Menzenschwand – Haslach 95 km",
+"why": "verboden voor voetgangers",
+"m": 1060
+},
+{
+"id": "sff50bb73df",
+"n": "St. Blasien – Schluchsee 98 km",
+"why": "verboden voor voetgangers",
+"m": 1480
+},
+{
+"id": "s4aac9c34eb",
+"n": "Neustadt – Schluchsee 99 km",
+"why": "verboden voor voetgangers",
+"m": 1400
+},
+{
+"id": "sbe184eb481",
+"n": "Neustadt – Schluchsee 101 km",
+"why": "verboden voor voetgangers",
+"m": 800
+},
+{
+"id": "s85cdfc7b04",
+"n": "St. Georgen im Schwarzwald – Gutach 104 km",
+"why": "verboden voor voetgangers",
+"m": 160
+},
+{
+"id": "sb21760b4c4",
+"n": "Furtwangen – Gutach 67 km",
+"why": "verboden voor voetgangers",
+"m": 80
 }
 ]
 },
@@ -5628,7 +6961,56 @@
 },
 "snowdonia": {
 "checked": 67,
-"removed": []
+"removed": [
+{
+"id": "s344a4108a6",
+"n": "Ganllwyd – Afon Mawddach 11 km",
+"why": "verboden voor voetgangers",
+"m": 940
+},
+{
+"id": "sae79ec5a85",
+"n": "Capel Curig – Afon Trawsnant 97 km",
+"why": "verboden voor voetgangers",
+"m": 220
+},
+{
+"id": "s8b4e5764fc",
+"n": "Nant Peris – Llyn Llydaw 30 km",
+"why": "verboden voor voetgangers",
+"m": 1020
+},
+{
+"id": "s0685e76015",
+"n": "Penmachno – Afon Machno 9 km",
+"why": "verboden voor voetgangers",
+"m": 840
+},
+{
+"id": "sf978ec4635",
+"n": "Beddgelert – Llyn y Gadair 26 km",
+"why": "verboden voor voetgangers",
+"m": 1040
+},
+{
+"id": "s812d6ffcd0",
+"n": "Capel Garmon – Afon Glasgwm 29 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "s20392a2868",
+"n": "Croesor – Blaen Nanmor 72 km",
+"why": "verboden voor voetgangers",
+"m": 840
+},
+{
+"id": "sfd2b65e76b",
+"n": "Maentwrog – Afon Gain 94 km",
+"why": "verboden voor voetgangers",
+"m": 200
+}
+]
 },
 "stubai-innsbruck": {
 "checked": 48,
@@ -5704,6 +7086,42 @@
 "n": "Aldrans – Axamer Bach 55 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2667
+},
+{
+"id": "s802af2e8e5",
+"n": "Lans – Melach 80 km",
+"why": "verboden voor voetgangers",
+"m": 560
+},
+{
+"id": "sd4c37e1165",
+"n": "Völs – Axamer Bach 90 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "s18762e3cb4",
+"n": "Obernberg am Brenner – Gschnitzbach 103 km",
+"why": "verboden voor voetgangers",
+"m": 80
+},
+{
+"id": "s4a84213558",
+"n": "Milders – Ruetz 107 km",
+"why": "verboden voor voetgangers",
+"m": 80
+},
+{
+"id": "s807903da73",
+"n": "St. Peter – Oberbergbach 102 km",
+"why": "verboden voor voetgangers",
+"m": 60
+},
+{
+"id": "sa6f975001e",
+"n": "Sellrain – Melach 102 km",
+"why": "verboden voor voetgangers",
+"m": 80
 }
 ]
 },
@@ -5829,6 +7247,54 @@
 "n": "Los Cristianos – Barranco de Las Galletas 79 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3753
+},
+{
+"id": "s1befaf7ea7",
+"n": "Jardina – Presa de Tahodio 21 km",
+"why": "verboden voor voetgangers",
+"m": 740
+},
+{
+"id": "s4416d437a5",
+"n": "La Vega – Barranco de Cuevas Negras 38 km",
+"why": "verboden voor voetgangers",
+"m": 140
+},
+{
+"id": "sd5eb9511d6",
+"n": "Los Cristianos – Barranco del Medio 80 km",
+"why": "verboden voor voetgangers",
+"m": 120
+},
+{
+"id": "s6abbf74118",
+"n": "Vilaflor de Chasna – Barranco el Tapado 102 km",
+"why": "verboden voor voetgangers",
+"m": 260
+},
+{
+"id": "sb45213dc66",
+"n": "Miraverde – Hoya de las Ortigas 93 km",
+"why": "verboden voor voetgangers",
+"m": 160
+},
+{
+"id": "sd10f1ef2d3",
+"n": "Los Realejos – Barranco Godínez 29 km",
+"why": "verboden voor voetgangers",
+"m": 940
+},
+{
+"id": "sffbed60353",
+"n": "El Cabezo – Barranco del Rey 94 km",
+"why": "verboden voor voetgangers",
+"m": 80
+},
+{
+"id": "s557207d1e3",
+"n": "Guía de Isora – Barranco Hondo 109 km",
+"why": "verboden voor voetgangers",
+"m": 4060
 }
 ]
 },
@@ -5876,6 +7342,30 @@
 "n": "Sonogno – Verzasca 50 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2600
+},
+{
+"id": "s26da57c0b7",
+"n": "Intragna – Melezza 31 km",
+"why": "verboden voor voetgangers",
+"m": 60
+},
+{
+"id": "sba00387b42",
+"n": "Ronco sopra Ascona – Melezza 54 km",
+"why": "verboden voor voetgangers",
+"m": 140
+},
+{
+"id": "se5a858bbfd",
+"n": "Magadino – Lago Maggiore 32 km",
+"why": "verboden voor voetgangers",
+"m": 620
+},
+{
+"id": "sb0b50ef4a7",
+"n": "Lavizzara – Riale Prato 97 km",
+"why": "verboden voor voetgangers",
+"m": 160
 }
 ]
 },
@@ -5989,6 +7479,48 @@
 "n": "Fritzens – Isar 97 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 4102
+},
+{
+"id": "s518add09d7",
+"n": "Absam – Isar 99 km",
+"why": "verboden voor voetgangers",
+"m": 820
+},
+{
+"id": "s10668ad2ee",
+"n": "Innsbruck – Voldertalbach 102 km",
+"why": "verboden voor voetgangers",
+"m": 1000
+},
+{
+"id": "s4b1d96973b",
+"n": "St. Peter – Oberbergbach 106 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "sdd68050992",
+"n": "Sistrans – Falkasanerbach 90 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "sa41e1c3b8e",
+"n": "Steinach am Brenner – Voldertalbach 103 km",
+"why": "verboden voor voetgangers",
+"m": 1060
+},
+{
+"id": "s7555d9922d",
+"n": "Mayrhofen – Zemmbach 107 km",
+"why": "verboden voor voetgangers",
+"m": 420
+},
+{
+"id": "s60e6f1e093",
+"n": "Rinn – Voldertalbach 40 km",
+"why": "verboden voor voetgangers",
+"m": 980
 }
 ]
 },
@@ -6016,61 +7548,74 @@
 ]
 },
 "utrechtse-heuvelrug": {
-"checked": 35,
+"checked": 43,
 "removed": [
 {
-"id": "s3fabe98abd",
-"n": "Doorn – bossen 14 km",
+"id": "sbf045c5b12",
+"n": "Doorn – bossen 11 km",
 "why": "militair terrein",
-"m": 299
+"m": 1104
 },
 {
-"id": "se36d45e182",
-"n": "Langbroek – Cothergrift 22 km",
-"why": "militair terrein",
-"m": 681
-},
-{
-"id": "safa9f4dbb7",
-"n": "Doorn – Nieuwe Maarnsche Beek 22 km",
-"why": "militair terrein",
-"m": 267
-},
-{
-"id": "sf14a9b9b49",
+"id": "sda7c414628",
 "n": "Maarn – bossen 22 km",
 "why": "militair terrein",
-"m": 492
+"m": 484
 },
 {
-"id": "s0366ea4bf8",
-"n": "Werkhoven – Kromme Rijn 33 km",
+"id": "s8464c55286",
+"n": "Huis ter Heide – Kromme Rijn 35 km",
 "why": "militair terrein",
-"m": 531
+"m": 737
 },
 {
-"id": "s649c74d6f5",
-"n": "Woudenberg – Nieuwe Maarnsche Beek 56 km",
+"id": "s60d4487754",
+"n": "Austerlitz – Vosheuvelbeek 53 km",
 "why": "militair terrein",
-"m": 3623
+"m": 3624
 },
 {
-"id": "s7ddf39b6e0",
-"n": "Langbroek – Heiligenbergerbeek 73 km",
+"id": "sade0d0fbc1",
+"n": "Woudenberg – Heigraaf Maarsbergen 56 km",
 "why": "militair terrein",
-"m": 9916
+"m": 8283
 },
 {
-"id": "scdc04d757c",
-"n": "Wijk bij Duurstede – Modderbeek 106 km",
+"id": "s872ae714ee",
+"n": "Driebergen-Rijsenburg – Vosheuvelbeek 70 km",
 "why": "militair terrein",
-"m": 3571
+"m": 4167
+},
+{
+"id": "s1e57621dce",
+"n": "Austerlitz – bossen 8 km",
+"why": "verboden voor voetgangers",
+"m": 40
 }
 ]
 },
 "vanoise": {
-"checked": 23,
-"removed": []
+"checked": 57,
+"removed": [
+{
+"id": "s8b45b8e41d",
+"n": "Le Suffet – Lac du Plan-du-Lac 49 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 16280
+},
+{
+"id": "s9c05fa75a1",
+"n": "Courchevel Moriond – Doron de Pralognan 43 km",
+"why": "verboden voor voetgangers",
+"m": 560
+},
+{
+"id": "s7cc7793740",
+"n": "Notre-Dame-du-Pré – Réclard 73 km",
+"why": "verboden voor voetgangers",
+"m": 40
+}
+]
 },
 "velebit-paklenica": {
 "checked": 13,
@@ -6205,6 +7750,66 @@
 "n": "Saint-Hilaire-du-Touvet – Guiers Vif 57 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2724
+},
+{
+"id": "s519355e711",
+"n": "Lans-en-Vercors – Furon 14 km (2)",
+"why": "pad enkel voor mountainbikes",
+"m": 480
+},
+{
+"id": "s01a9fe1bc3",
+"n": "Villard-de-Lans – Furon 80 km",
+"why": "verboden voor voetgangers",
+"m": 240
+},
+{
+"id": "sdfa68e1627",
+"n": "Fontanil-Cornillon – Fure 95 km",
+"why": "verboden voor voetgangers",
+"m": 100
+},
+{
+"id": "s0c347b20a6",
+"n": "Le Sappey-en-Chartreuse – Vence 17 km",
+"why": "verboden voor voetgangers",
+"m": 740
+},
+{
+"id": "s88c99d0bbe",
+"n": "Le Sappey-en-Chartreuse – Vence 22 km",
+"why": "verboden voor voetgangers",
+"m": 240
+},
+{
+"id": "s969ed80cb4",
+"n": "Saint-Nazaire-les-Eymes – Meunières 30 km",
+"why": "verboden voor voetgangers",
+"m": 260
+},
+{
+"id": "s94f5a2e684",
+"n": "Saint-Hilaire-du-Touvet – Meunières 32 km",
+"why": "verboden voor voetgangers",
+"m": 900
+},
+{
+"id": "s7b1feb94de",
+"n": "Sassenage – Furon 40 km",
+"why": "verboden voor voetgangers",
+"m": 240
+},
+{
+"id": "s55d6881aee",
+"n": "Voreppe – Voroize 80 km",
+"why": "verboden voor voetgangers",
+"m": 1260
+},
+{
+"id": "sd26e67e9af",
+"n": "Gières – Isère 101 km",
+"why": "verboden voor voetgangers",
+"m": 340
 }
 ]
 },
@@ -6300,6 +7905,12 @@
 "n": "Figanières – Lac de Méaulx 60 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3066
+},
+{
+"id": "s6f323c1c2a",
+"n": "Aiglun – Torrent du Bât de l'Anesse 10 km",
+"why": "verboden voor voetgangers",
+"m": 320
 }
 ]
 },
@@ -6311,6 +7922,36 @@
 "n": "Bassemberg – Giessen 45 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2009
+},
+{
+"id": "s135c6e024a",
+"n": "Le Tholy – Lac de Gérardmer 60 km",
+"why": "verboden voor voetgangers",
+"m": 160
+},
+{
+"id": "sc054bc7704",
+"n": "Saint-Blaise-la-Roche – Bruche 76 km",
+"why": "verboden voor voetgangers",
+"m": 120
+},
+{
+"id": "s6075f30767",
+"n": "Saint-Dié-des-Vosges – Fenarupt 100 km",
+"why": "verboden voor voetgangers",
+"m": 80
+},
+{
+"id": "s9676a79eec",
+"n": "Saint-Blaise-la-Roche – Hasel 102 km",
+"why": "verboden voor voetgangers",
+"m": 140
+},
+{
+"id": "s96113e912f",
+"n": "La Bresse – Lac de Gérardmer 73 km",
+"why": "verboden voor voetgangers",
+"m": 280
 }
 ]
 },
@@ -6345,6 +7986,30 @@
 "n": "Vercorin – Illbach 44 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2573
+},
+{
+"id": "s8b9a976b29",
+"n": "Saint-Luc – Torrent des Moulins 10 km",
+"why": "pad enkel voor mountainbikes",
+"m": 120
+},
+{
+"id": "s04a6ec774f",
+"n": "Grimentz – Gougra 20 km",
+"why": "pad enkel voor mountainbikes",
+"m": 980
+},
+{
+"id": "s5e987598db",
+"n": "Saint-Luc – Bisse de Ricard 55 km",
+"why": "verboden voor voetgangers",
+"m": 80
+},
+{
+"id": "se18c4d5086",
+"n": "Vernamiège – Illbach 79 km",
+"why": "verboden voor voetgangers",
+"m": 160
 }
 ]
 },
@@ -6428,6 +8093,108 @@
 "n": "Valkenburg – Geul 33 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2188
+},
+{
+"id": "s17b95bdaff",
+"n": "Molenhoek – bossen 10 km",
+"why": "verboden voor voetgangers",
+"m": 340
+},
+{
+"id": "saac97e2c8e",
+"n": "Vierhouten – Nunbeek 13 km",
+"why": "verboden voor voetgangers",
+"m": 1020
+},
+{
+"id": "se4ee003774",
+"n": "Ugchelen – Koningsbeek 30 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "sea9f5d8032",
+"n": "Ugchelen – Schoolbeek 46 km",
+"why": "verboden voor voetgangers",
+"m": 1880
+},
+{
+"id": "s6312caf251",
+"n": "Dieren – Beekhuizense Beek 80 km",
+"why": "verboden voor voetgangers",
+"m": 4480
+},
+{
+"id": "s9a7946b648",
+"n": "Eygelshoven – Merkelbekerbeek 42 km",
+"why": "verboden voor voetgangers",
+"m": 60
+},
+{
+"id": "s3bcc9dc3e9",
+"n": "Geleen – Sibbersloot 109 km",
+"why": "verboden voor voetgangers",
+"m": 160
+},
+{
+"id": "s427a4968f8",
+"n": "Nunspeet – bossen 7 km",
+"why": "verboden voor voetgangers",
+"m": 1000
+},
+{
+"id": "s79e05314d9",
+"n": "Vierhouten – Nunbeek 10 km",
+"why": "verboden voor voetgangers",
+"m": 600
+},
+{
+"id": "s9da5a76e63",
+"n": "Groesbeek – De Groesbeek 26 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "s8afd30347f",
+"n": "Beegden – Itterbeek 35 km",
+"why": "verboden voor voetgangers",
+"m": 240
+},
+{
+"id": "s9b6b6e478f",
+"n": "Dilsen – Bosbeek 39 km",
+"why": "verboden voor voetgangers",
+"m": 160
+},
+{
+"id": "sa128957c1a",
+"n": "Apeldoorn – Koningsbeek 41 km",
+"why": "verboden voor voetgangers",
+"m": 340
+},
+{
+"id": "sb274318a9c",
+"n": "Beegden – Tungelroysche Beek 54 km",
+"why": "verboden voor voetgangers",
+"m": 700
+},
+{
+"id": "sd903d67dfa",
+"n": "Hoenderloo – Beekhuizense Beek 73 km",
+"why": "verboden voor voetgangers",
+"m": 7020
+},
+{
+"id": "sd80ca88737",
+"n": "Velp – Rozendaalse Beek 75 km",
+"why": "verboden voor voetgangers",
+"m": 400
+},
+{
+"id": "sd5d2628cfa",
+"n": "Eygelshoven – Strabeek 94 km",
+"why": "verboden voor voetgangers",
+"m": 80
 }
 ]
 },
@@ -6508,6 +8275,24 @@
 "n": "Vålådalen – Vålån 59 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 51620
+},
+{
+"id": "sf0967d692e",
+"n": "Åre – Bräckebäcken 13 km",
+"why": "verboden voor voetgangers",
+"m": 300
+},
+{
+"id": "s2cff9c9bad",
+"n": "Åre – Ullån 13 km (2)",
+"why": "verboden voor voetgangers",
+"m": 2580
+},
+{
+"id": "s164ccb3a3f",
+"n": "Åre – Ullån 42 km",
+"why": "verboden voor voetgangers",
+"m": 100
 }
 ]
 },
@@ -6535,6 +8320,18 @@
 "n": "Carataunas – Río Chico 49 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2257
+},
+{
+"id": "s6aa936647c",
+"n": "Cáñar – Río Poqueira 48 km",
+"why": "verboden voor voetgangers",
+"m": 60
+},
+{
+"id": "s59f7eb3607",
+"n": "Busquístar – Río Guadalfeo 59 km",
+"why": "verboden voor voetgangers",
+"m": 60
 }
 ]
 },
@@ -6797,6 +8594,24 @@
 "n": "Surte – Surtesjön 59 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 6842
+},
+{
+"id": "se21de3bb08",
+"n": "Nödinge – Stora Kåsjön 106 km",
+"why": "verboden voor voetgangers",
+"m": 140
+},
+{
+"id": "see98d9baae",
+"n": "Surte – Surtesjön 73 km",
+"why": "verboden voor voetgangers",
+"m": 120
+},
+{
+"id": "s7e79746598",
+"n": "Enekullen – Hållsjön 103 km",
+"why": "verboden voor voetgangers",
+"m": 600
 }
 ]
 },
@@ -6872,6 +8687,12 @@
 "n": "Raudoja küla – Umbjärv 58 km",
 "why": "militair terrein",
 "m": 5202
+},
+{
+"id": "s22e57968e4",
+"n": "Loksa linn – Valgejõgi 9 km",
+"why": "verboden voor voetgangers",
+"m": 80
 }
 ]
 },
@@ -6907,6 +8728,12 @@
 "n": "Arrecife – Barranco de la Poceta 96 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 4099
+},
+{
+"id": "sb964e9cc55",
+"n": "Casas Del Islote – Barranco del Burro 60 km",
+"why": "verboden voor voetgangers",
+"m": 1420
 }
 ]
 },
@@ -7078,6 +8905,30 @@
 "n": "Myyras – Keravanjoki 77 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 4022
+},
+{
+"id": "s8afa3f5be4",
+"n": "Tuusula – Tuusulanjärvi 11 km",
+"why": "verboden voor voetgangers",
+"m": 140
+},
+{
+"id": "s53232fc877",
+"n": "Kerava – Tuusulanjärvi 15 km",
+"why": "verboden voor voetgangers",
+"m": 280
+},
+{
+"id": "s34c0c97d4f",
+"n": "Klaukkala – Luhtajoki 16 km",
+"why": "verboden voor voetgangers",
+"m": 180
+},
+{
+"id": "s5706a7696e",
+"n": "Vantaa – Glomsinjoki 95 km",
+"why": "verboden voor voetgangers",
+"m": 60
 }
 ]
 },
@@ -7117,6 +8968,18 @@
 "n": "Ylläsjärvi – Palovaaranoja 14 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2447
+},
+{
+"id": "sa4abc53682",
+"n": "Äkäslompolo – Tunturijärvi 22 km",
+"why": "verboden voor voetgangers",
+"m": 400
+},
+{
+"id": "s21a746d220",
+"n": "Ylläsjärvi – Kesänkijärvi 23 km",
+"why": "verboden voor voetgangers",
+"m": 380
 }
 ]
 },
@@ -7222,6 +9085,12 @@
 "n": "Arden – Madum Sø 42 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 5053
+},
+{
+"id": "s068d7caedd",
+"n": "Rebild – Lindenborg Å 16 km",
+"why": "pad enkel voor mountainbikes",
+"m": 100
 }
 ]
 },
@@ -7279,6 +9148,12 @@
 "n": "Sejs-Svejbæk – Gudenå 58 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2534
+},
+{
+"id": "sdf4dc29814",
+"n": "Funder Kirkeby – Gudenå 99 km",
+"why": "verboden voor voetgangers",
+"m": 80
 }
 ]
 },
@@ -7374,6 +9249,24 @@
 "n": "Birkerød – Gentofte Sø 57 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 4173
+},
+{
+"id": "s2e9fbbf098",
+"n": "Birkerød – Sjælsø 8 km",
+"why": "verboden voor voetgangers",
+"m": 80
+},
+{
+"id": "s3142a976af",
+"n": "Rudegård – Furesø 24 km",
+"why": "verboden voor voetgangers",
+"m": 360
+},
+{
+"id": "sd2def58d5f",
+"n": "Hässleholm – Hammarmölledammen 49 km",
+"why": "verboden voor voetgangers",
+"m": 1280
 }
 ]
 },
@@ -7491,6 +9384,24 @@
 "n": "Tyresö – Drevviken 52 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3168
+},
+{
+"id": "secb68c23c5",
+"n": "Nacka – Järlasjön 8 km",
+"why": "pad enkel voor mountainbikes",
+"m": 940
+},
+{
+"id": "sc3bb3b3eca",
+"n": "Nacka – Järlasjön 23 km",
+"why": "pad enkel voor mountainbikes",
+"m": 460
+},
+{
+"id": "s28a60cdfa5",
+"n": "Hästhagen – Järlasjön 57 km",
+"why": "pad enkel voor mountainbikes",
+"m": 120
 }
 ]
 },
@@ -7561,6 +9472,24 @@
 "n": "Almannadalur – Varmá 61 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3752
+},
+{
+"id": "sa03011a83f",
+"n": "Höfðar – Elliðavatn 26 km",
+"why": "verboden voor voetgangers",
+"m": 100
+},
+{
+"id": "s89a3746a40",
+"n": "Mosfellsdalur – Kaldakvísl 34 km",
+"why": "verboden voor voetgangers",
+"m": 180
+},
+{
+"id": "s74cd06ebe6",
+"n": "Hvörf – Elliðaár 74 km",
+"why": "verboden voor voetgangers",
+"m": 120
 }
 ]
 },
@@ -7594,6 +9523,18 @@
 "n": "Moitakuru – Luttojoki 30 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2462
+},
+{
+"id": "s71fbc3256b",
+"n": "Saariselkä – Tammukkaoja 9 km",
+"why": "verboden voor voetgangers",
+"m": 80
+},
+{
+"id": "se1084dba84",
+"n": "Saariselkä – Tammukkaoja 16 km",
+"why": "verboden voor voetgangers",
+"m": 100
 }
 ]
 },
@@ -7735,6 +9676,48 @@
 "n": "Terme di Valgrande – Lago di Santa Caterina 77 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 5566
+},
+{
+"id": "sedc683c81b",
+"n": "Kartitsch – Drau 107 km",
+"why": "verboden voor voetgangers",
+"m": 1120
+},
+{
+"id": "s0b2b27c96c",
+"n": "Giralba – Valle del Cadino di Longeres 40 km",
+"why": "verboden voor voetgangers",
+"m": 520
+},
+{
+"id": "s86b6a5accd",
+"n": "Giralba – bergen 55 km",
+"why": "verboden voor voetgangers",
+"m": 520
+},
+{
+"id": "sd55577969c",
+"n": "Lozzo di Cadore – Giralba 67 km",
+"why": "verboden voor voetgangers",
+"m": 520
+},
+{
+"id": "s71bb05f0b8",
+"n": "Sexten – Valle di Rimbianco 79 km",
+"why": "verboden voor voetgangers",
+"m": 520
+},
+{
+"id": "sfcfc1544e3",
+"n": "Misurina – Lago di Misurina 90 km",
+"why": "verboden voor voetgangers",
+"m": 520
+},
+{
+"id": "sc999a6063f",
+"n": "Schluderbach – Rienz 101 km",
+"why": "verboden voor voetgangers",
+"m": 1880
 }
 ]
 },
@@ -7758,6 +9741,12 @@
 "n": "Ischitella – Fosso dei Valloni 40 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3146
+},
+{
+"id": "sb0c8a8c891",
+"n": "Vico del Gargano – bossen 16 km",
+"why": "verboden voor voetgangers",
+"m": 200
 }
 ]
 },
@@ -7850,6 +9839,30 @@
 "n": "Obergurgl – Gurgler Ache 50 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 22200
+},
+{
+"id": "se5c7ea7a6f",
+"n": "Sölden – Rettenbach 13 km",
+"why": "verboden voor voetgangers",
+"m": 600
+},
+{
+"id": "s894d849880",
+"n": "Sölden – Ötztaler Ache 24 km",
+"why": "verboden voor voetgangers",
+"m": 120
+},
+{
+"id": "s3e4dfe2ba9",
+"n": "Plangeross – Ötztaler Ache 40 km",
+"why": "verboden voor voetgangers",
+"m": 80
+},
+{
+"id": "sc8a987266b",
+"n": "Sölden – Pitze 100 km",
+"why": "verboden voor voetgangers",
+"m": 140
 }
 ]
 },
@@ -8023,6 +10036,12 @@
 "n": "Spruga – Isorno 90 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3897
+},
+{
+"id": "sc0e40f1178",
+"n": "Domodossola – Rio dell'Inferno 23 km",
+"why": "verboden voor voetgangers",
+"m": 200
 }
 ]
 },
@@ -8212,6 +10231,48 @@
 "n": "Best – Dommel 98 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 4002
+},
+{
+"id": "s8c8bc5202a",
+"n": "Baarschot – Reusel 10 km",
+"why": "verboden voor voetgangers",
+"m": 200
+},
+{
+"id": "sfdb1bc1cb9",
+"n": "Hilvarenbeek – Reusel 31 km",
+"why": "verboden voor voetgangers",
+"m": 320
+},
+{
+"id": "se5912a76fc",
+"n": "Heukelom – Beerze 55 km",
+"why": "verboden voor voetgangers",
+"m": 120
+},
+{
+"id": "s64f23ad431",
+"n": "Tilburg – Zandleij 66 km",
+"why": "verboden voor voetgangers",
+"m": 120
+},
+{
+"id": "s771c9fe92d",
+"n": "Best – Reusel 82 km",
+"why": "verboden voor voetgangers",
+"m": 60
+},
+{
+"id": "s87942f9f76",
+"n": "Sint-Oedenrode – Reusel 106 km",
+"why": "verboden voor voetgangers",
+"m": 160
+},
+{
+"id": "sff81ab1b0c",
+"n": "Best – Reusel 97 km",
+"why": "verboden voor voetgangers",
+"m": 1080
 }
 ]
 },
@@ -8337,23 +10398,60 @@
 "n": "Smilde – Ruimsloot 41 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2011
+},
+{
+"id": "se937f86146",
+"n": "Assen – Ruimsloot 73 km",
+"why": "verboden voor voetgangers",
+"m": 300
+},
+{
+"id": "s55e019d6f7",
+"n": "Doldersum – De Tsjonger of De Kuunder 53 km",
+"why": "verboden voor voetgangers",
+"m": 360
+},
+{
+"id": "sdbde60e728",
+"n": "Assen – Ruimsloot 58 km",
+"why": "verboden voor voetgangers",
+"m": 560
+},
+{
+"id": "s803abb3668",
+"n": "Loon – Loonerdiep 95 km",
+"why": "verboden voor voetgangers",
+"m": 800
 }
 ]
 },
 "duinen-noord-holland": {
-"checked": 17,
+"checked": 28,
 "removed": [
 {
-"id": "s9a5d0220c0",
-"n": "Aerdenhout – Noordooster Kanaal 10 km",
-"why": "minder dan 70% onverhard",
-"m": 69
+"id": "sb5cec85a10",
+"n": "Egmond aan Zee – bossen 29 km",
+"why": "verboden voor voetgangers",
+"m": 560
+},
+{
+"id": "s5b6024bc55",
+"n": "Castricum – bossen 41 km",
+"why": "verboden voor voetgangers",
+"m": 40
 }
 ]
 },
 "groesbeek-mookerheide": {
 "checked": 10,
-"removed": []
+"removed": [
+{
+"id": "s3c93571ed8",
+"n": "Heilig Landstichting – bossen 11 km",
+"why": "verboden voor voetgangers",
+"m": 780
+}
+]
 },
 "hageland": {
 "checked": 29,
@@ -8363,77 +10461,59 @@
 "n": "Heikant – Demer 44 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 14280
+},
+{
+"id": "s06d3d4f1c5",
+"n": "Kaggevinne – Begijnebeek 34 km",
+"why": "verboden voor voetgangers",
+"m": 1520
+},
+{
+"id": "s5b0b32ba95",
+"n": "Schoonderbuken – Begijnebeek 38 km",
+"why": "verboden voor voetgangers",
+"m": 1500
+},
+{
+"id": "sc328b1e10b",
+"n": "Bekkevoort – Demer 51 km",
+"why": "verboden voor voetgangers",
+"m": 1400
 }
 ]
 },
 "hoge-kempen": {
-"checked": 35,
+"checked": 44,
 "removed": [
 {
-"id": "s7d01d238dc",
-"n": "Meeuwen – Abeek 11 km",
+"id": "s29950a0e25",
+"n": "Opglabbeek – Marebeek 73 km",
 "why": "militair terrein",
-"m": 2885
+"m": 1216
 },
 {
-"id": "s40866b342e",
-"n": "Meeuwen – Abeek 34 km",
+"id": "s2be1ed7a47",
+"n": "Neeroeteren – Dorpsbeek 93 km",
 "why": "militair terrein",
-"m": 7666
+"m": 924
 },
 {
-"id": "s2b855ae49b",
-"n": "As – Dorpsbeek 42 km",
-"why": "militair terrein",
-"m": 584
+"id": "sa45b4cf82a",
+"n": "Dilsen – bossen 14 km",
+"why": "verboden voor voetgangers",
+"m": 40
 },
 {
-"id": "s48b3e05682",
-"n": "Genk – Stiemerbeek 44 km",
-"why": "militair terrein",
-"m": 190
+"id": "sab9e2c1066",
+"n": "Dilsen – Bosbeek 44 km",
+"why": "verboden voor voetgangers",
+"m": 180
 },
 {
-"id": "s70d7c10469",
-"n": "Genk – Dorpsbeek 74 km",
-"why": "militair terrein",
-"m": 1156
-},
-{
-"id": "s28a687935f",
-"n": "Leut – Zanderbeek 94 km",
-"why": "militair terrein",
-"m": 2934
-},
-{
-"id": "sae3c073728",
-"n": "Zutendaal – Zuid-Willemsvaart 96 km",
-"why": "militair terrein",
-"m": 5844
-},
-{
-"id": "sb6734e699d",
-"n": "Neeroeteren – Dorpsbeek 99 km",
-"why": "militair terrein",
-"m": 945
-},
-{
-"id": "s0e932fc71b",
-"n": "Dilsen – Dorpsbeek 106 km",
-"why": "militair terrein",
-"m": 499
-},
-{
-"id": "s06f865315e",
-"n": "Geulle aan de Maas – Zusterkloosterbeek 108 km",
-"why": "militair terrein",
-"m": 4502
-},
-{
-"id": "s124186423f",
-"n": "Maasmechelen – bossen 14 km",
-"why": "minder dan 70% onverhard",
-"m": 69
+"id": "sfc7f0537dd",
+"n": "Genk – Stiemerbeek 45 km",
+"why": "verboden voor voetgangers",
+"m": 140
 }
 ]
 },
@@ -8463,6 +10543,24 @@
 "n": "Hestreux – Tiefenbach 99 km",
 "why": "militair terrein",
 "m": 2917
+},
+{
+"id": "saa6c523c08",
+"n": "Imgenbroich – Belgenbach 13 km",
+"why": "verboden voor voetgangers",
+"m": 160
+},
+{
+"id": "s2f421cf65c",
+"n": "Simmerath – Weser 70 km",
+"why": "verboden voor voetgangers",
+"m": 1800
+},
+{
+"id": "s76870c6e83",
+"n": "Ternell – Perlenbachtalsperre 91 km",
+"why": "verboden voor voetgangers",
+"m": 1540
 }
 ]
 },
@@ -8498,6 +10596,18 @@
 "n": "Roggel – Kanaal van Deurne 103 km",
 "why": "militair terrein",
 "m": 1560
+},
+{
+"id": "s4de5829525",
+"n": "Beegden – Lange Vlieter 10 km",
+"why": "verboden voor voetgangers",
+"m": 300
+},
+{
+"id": "sb0206d325b",
+"n": "Sint Odiliënberg – Roer 56 km",
+"why": "verboden voor voetgangers",
+"m": 980
 }
 ]
 },
@@ -8557,17 +10667,41 @@
 "n": "Retie – Kleine Beerze 102 km",
 "why": "militair terrein",
 "m": 5513
+},
+{
+"id": "se26ba230c7",
+"n": "Hapert – Aa of Goorloop 11 km",
+"why": "verboden voor voetgangers",
+"m": 260
+},
+{
+"id": "s94827585d3",
+"n": "Sint-Job-in-'t-Goor – Hofbeek 13 km",
+"why": "verboden voor voetgangers",
+"m": 1260
+},
+{
+"id": "sf078ec8acc",
+"n": "Bladel – Kleine Beerze 84 km",
+"why": "verboden voor voetgangers",
+"m": 3840
 }
 ]
 },
 "sallandse-heuvelrug": {
-"checked": 18,
+"checked": 29,
 "removed": [
 {
-"id": "s21ee4ae7e7",
-"n": "Rijssen – Midden Regge 10 km",
-"why": "minder dan 70% onverhard",
-"m": 68
+"id": "s6a2e0e6ca2",
+"n": "Nieuw Heeten – Noord-Zuid leiding 42 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2500
+},
+{
+"id": "se277d46ed4",
+"n": "Rijssen – Midden Regge 41 km",
+"why": "verboden voor voetgangers",
+"m": 40
 }
 ]
 },
@@ -8651,159 +10785,299 @@
 "n": "Soest – Pijnenburgergrift 27 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2016
+},
+{
+"id": "s60d54b6013",
+"n": "Austerlitz – bossen 11 km",
+"why": "verboden voor voetgangers",
+"m": 200
+},
+{
+"id": "sd7b6f27c37",
+"n": "Blaricum – Goyergracht 12 km",
+"why": "verboden voor voetgangers",
+"m": 240
+},
+{
+"id": "s31b32e0c2c",
+"n": "Bosch en Duin – bossen 13 km",
+"why": "verboden voor voetgangers",
+"m": 220
+},
+{
+"id": "sa61ac5a52b",
+"n": "Austerlitz – bossen 14 km",
+"why": "verboden voor voetgangers",
+"m": 160
+},
+{
+"id": "sf44d4c04f0",
+"n": "Hilversum – bossen 16 km",
+"why": "verboden voor voetgangers",
+"m": 120
+},
+{
+"id": "sd65074068b",
+"n": "Driebergen-Rijsenburg – Rijnwijkse Wetering 20 km",
+"why": "verboden voor voetgangers",
+"m": 680
+},
+{
+"id": "sb6d0b47b90",
+"n": "Hollandsche Rading – Gooise Vaart 32 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "s9d382bc4d5",
+"n": "Leersum – bossen 34 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "s3b226e10f2",
+"n": "Bosch en Duin – bossen 13 km (2)",
+"why": "verboden voor voetgangers",
+"m": 180
+},
+{
+"id": "sc51692170f",
+"n": "Austerlitz – Nieuwe Maarnsche Beek 32 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "s839d8e8de7",
+"n": "Soesterberg – Pijnenburgergrift 51 km",
+"why": "verboden voor voetgangers",
+"m": 3340
+},
+{
+"id": "sd7490dfe6d",
+"n": "Hollandsche Rading – Kromme Rijn 53 km",
+"why": "verboden voor voetgangers",
+"m": 2660
 }
 ]
 },
 "veluwe": {
-"checked": 103,
+"checked": 147,
 "removed": [
 {
-"id": "sa1da871e28",
-"n": "Ermelo – Staverdense Beek 16 km",
+"id": "sd824cd1ad2",
+"n": "Ede – bossen 8 km",
 "why": "militair terrein",
-"m": 3807
+"m": 3819
 },
 {
-"id": "s926995dbed",
-"n": "Ermelo – Leuvenumse Beek 17 km",
+"id": "sc037f4300c",
+"n": "Ede – bossen 13 km",
 "why": "militair terrein",
-"m": 1253
+"m": 1897
 },
 {
-"id": "s0373880502",
-"n": "Ermelo – Molenbeek 21 km",
+"id": "s8dc149d9d1",
+"n": "Ermelo – Sprengenbeek 21 km",
 "why": "militair terrein",
-"m": 3178
+"m": 3730
 },
 {
-"id": "sd8c8955ecf",
-"n": "Hulshorst – Hierdense Beek 22 km",
+"id": "s58bd26323e",
+"n": "Hierden – Hierdense Beek 23 km",
 "why": "militair terrein",
-"m": 1632
+"m": 1832
 },
 {
-"id": "sfad34c1984",
-"n": "Otterlo – Valkse beek 27 km",
+"id": "sbc3fa8f44e",
+"n": "Ermelo – Zijbeek Kasteel Staverden 25 km",
 "why": "militair terrein",
-"m": 3060
+"m": 4744
 },
 {
-"id": "s2a20f81101",
-"n": "Hulshorst – Hierdense Beek 31 km",
+"id": "sfac23e7d9f",
+"n": "Putten – bossen 26 km",
 "why": "militair terrein",
-"m": 6432
+"m": 1879
 },
 {
-"id": "se7445feb53",
-"n": "Putten – Zijbeek van het Speuld 32 km",
+"id": "sa26b3562d0",
+"n": "Wekerom – Grote Valkse beek 26 km",
 "why": "militair terrein",
-"m": 2680
+"m": 1990
 },
 {
-"id": "s7ccfd3ceab",
-"n": "Wekerom – Grote Valkse beek 33 km",
+"id": "s021af7d2b7",
+"n": "Garderen – bossen 27 km",
 "why": "militair terrein",
-"m": 1627
+"m": 231
 },
 {
-"id": "scb653d9f9a",
-"n": "Vierhouten – Molenbeek 34 km",
+"id": "sfc4e6da0aa",
+"n": "Ede – Molenbeek 30 km",
 "why": "militair terrein",
-"m": 3016
+"m": 3037
 },
 {
-"id": "seb472dafca",
-"n": "Elspeet – Hierdense Beek 39 km",
+"id": "s81abbe46f7",
+"n": "Ermelo – Molenbeek 33 km",
 "why": "militair terrein",
-"m": 2863
+"m": 3776
 },
 {
-"id": "s42ab7a2557",
-"n": "Wekerom – Grote Valkse beek 44 km",
+"id": "s9a3eaaa413",
+"n": "Otterlo – Valkse beek 33 km",
 "why": "militair terrein",
-"m": 3104
+"m": 2216
 },
 {
-"id": "s57f50400c0",
-"n": "Kootwijk – Leuvenumse Beek 55 km",
+"id": "sdf9963c5ef",
+"n": "Ede – bossen 34 km",
 "why": "militair terrein",
-"m": 2591
+"m": 5520
 },
 {
-"id": "s7384d225cc",
-"n": "Ede – Paradijsspreng 57 km",
+"id": "s0a06dc1e56",
+"n": "Ede – Oliemolenbeek 34 km",
 "why": "militair terrein",
-"m": 1119
+"m": 4419
 },
 {
-"id": "se93c9e2ddb",
-"n": "Putten – Leuvenumse Beek 75 km",
+"id": "sa2b23412b8",
+"n": "Otterlo – Molenbeek 41 km",
 "why": "militair terrein",
-"m": 1503
+"m": 1161
 },
 {
-"id": "s11d6a30a6f",
-"n": "Hoog Soeren – Sloot Kanaaldijk Zuid 94 km",
+"id": "s76ad11d6e4",
+"n": "Garderen – Zijbeek Kasteel Staverden 42 km",
 "why": "militair terrein",
-"m": 2788
+"m": 940
 },
 {
-"id": "s9886a949ed",
-"n": "Ede – Oliemolenbeek 94 km",
+"id": "sbc31a4718c",
+"n": "Ede – Beekdalse Wetering 46 km",
 "why": "militair terrein",
-"m": 1952
+"m": 2997
 },
 {
-"id": "saba4f50e14",
-"n": "Ede – Slijpbeek 96 km",
+"id": "saede84e434",
+"n": "Elspeet – Groevenbeek 53 km",
 "why": "militair terrein",
-"m": 10571
+"m": 728
 },
 {
-"id": "s233574bf7f",
-"n": "Apeldoorn – Koningsbeek 98 km",
+"id": "s3c0f59c4c9",
+"n": "Vierhouten – Hierdense Beek 55 km",
 "why": "militair terrein",
-"m": 1232
+"m": 3516
 },
 {
-"id": "sbd36d9c0f2",
-"n": "Ugchelen – Schoolbeek 101 km",
+"id": "sfc8e2fac4e",
+"n": "Hierden – Hierdense Beek 72 km",
 "why": "militair terrein",
-"m": 7522
+"m": 1768
 },
 {
-"id": "s64fd7b49f2",
-"n": "Deelen – Paradijsspreng 101 km",
+"id": "see34e20137",
+"n": "Hoog Soeren – Hierdense Beek 76 km",
 "why": "militair terrein",
-"m": 12052
+"m": 1012
 },
 {
-"id": "s298e7db3b2",
-"n": "Ede – Heelsumse Beek 103 km",
+"id": "s5f69dfe39a",
+"n": "Kootwijk – Hierdense Beek 78 km",
 "why": "militair terrein",
-"m": 1121
+"m": 1622
 },
 {
-"id": "s1148f7d8c7",
-"n": "Kootwijk – Hierdense Beek 107 km",
+"id": "sb19901f090",
+"n": "Epe – Hierdense Beek 81 km",
 "why": "militair terrein",
-"m": 2070
+"m": 2566
 },
 {
-"id": "scc76e47b8c",
-"n": "Hoog Soeren – Sloot Kanaaldijk Zuid 108 km",
+"id": "s53f43c6664",
+"n": "Lieren – Sloot Kanaaldijk Zuid 100 km",
 "why": "militair terrein",
-"m": 5013
+"m": 3977
+},
+{
+"id": "s7e80fe5e41",
+"n": "Ede – Heelsumse Beek 102 km",
+"why": "militair terrein",
+"m": 4538
+},
+{
+"id": "s1a4af1f9d5",
+"n": "Kootwijk – Sloot Kanaaldijk Zuid 103 km",
+"why": "militair terrein",
+"m": 2930
+},
+{
+"id": "s93a967493f",
+"n": "Lieren – Beek op de Paasberg 104 km",
+"why": "militair terrein",
+"m": 6185
+},
+{
+"id": "sc6dd46299c",
+"n": "Uddel – Winkewijert 105 km",
+"why": "militair terrein",
+"m": 1787
+},
+{
+"id": "s8940a56887",
+"n": "Apeldoorn – Sloot Kanaaldijk Zuid 106 km",
+"why": "militair terrein",
+"m": 2380
+},
+{
+"id": "s281fee826b",
+"n": "Hoenderloo – Slijpbeek 106 km",
+"why": "militair terrein",
+"m": 9960
+},
+{
+"id": "sde5edafbe2",
+"n": "Harskamp – Beek op de Paasberg 108 km",
+"why": "militair terrein",
+"m": 2339
+},
+{
+"id": "s065a6bf826",
+"n": "Uddel – Zijbeek van het Kroondomein 31 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2113
+},
+{
+"id": "sf32b2dc533",
+"n": "Wekerom – Heelsumse Beek 89 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 4251
 }
 ]
 },
 "vlaamse-ardennen": {
 "checked": 5,
-"removed": []
+"removed": [
+{
+"id": "s605681486b",
+"n": "Everbeek – Molenbeek 11 km",
+"why": "verboden voor voetgangers",
+"m": 160
+}
+]
 },
 "zonienwoud": {
-"checked": 9,
-"removed": []
+"checked": 15,
+"removed": [
+{
+"id": "sdc1f035201",
+"n": "Hoeilaart – Rood Kloosterbeek 13 km",
+"why": "verboden voor voetgangers",
+"m": 40
+}
+]
 },
 "zuid-limburg-voeren": {
 "checked": 81,
@@ -8867,6 +11141,42 @@
 "n": "Kunrade – Selzerbeek 53 km",
 "why": "minder dan 70% onverhard",
 "m": 69
+},
+{
+"id": "s9cf780574a",
+"n": "Plombières – Selzerbeek 28 km",
+"why": "verboden voor voetgangers",
+"m": 320
+},
+{
+"id": "s0c86b3875c",
+"n": "Wahlwiller – Geul 28 km",
+"why": "verboden voor voetgangers",
+"m": 180
+},
+{
+"id": "se86f7b9554",
+"n": "Sint-Martens-Voeren – Selzerbeek 74 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "sc9a88fe746",
+"n": "Valkenburg – Geul 91 km",
+"why": "verboden voor voetgangers",
+"m": 400
+},
+{
+"id": "s4bd5f45ce3",
+"n": "Klimmen – Selzerbeek 100 km",
+"why": "verboden voor voetgangers",
+"m": 400
+},
+{
+"id": "s8707d5898c",
+"n": "Gronsveld – Selzerbeek 105 km",
+"why": "verboden voor voetgangers",
+"m": 60
 }
 ]
 },
@@ -8890,6 +11200,24 @@
 "n": "Davos – Plessur 101 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 5679
+},
+{
+"id": "sf2b5520a8c",
+"n": "Davos – Landwasser 11 km",
+"why": "verboden voor voetgangers",
+"m": 220
+},
+{
+"id": "s9cac96608d",
+"n": "Davos – Davosersee 51 km",
+"why": "verboden voor voetgangers",
+"m": 960
+},
+{
+"id": "sb9d078de2a",
+"n": "Davos – Dischmabach 60 km",
+"why": "verboden voor voetgangers",
+"m": 780
 }
 ]
 },
@@ -8905,6 +11233,18 @@
 "n": "Schalkenbach – Ahr 58 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3256
+},
+{
+"id": "sca654b73b2",
+"n": "Binzenbach – Dennerbach 52 km",
+"why": "verboden voor voetgangers",
+"m": 220
+},
+{
+"id": "s3485c5c75d",
+"n": "Lantershofen – Ahr 96 km",
+"why": "verboden voor voetgangers",
+"m": 40
 }
 ]
 },
@@ -8913,49 +11253,19 @@
 "removed": []
 },
 "bayerischer-wald": {
-"checked": 50,
+"checked": 71,
 "removed": [
 {
-"id": "sf0045bf986",
-"n": "Srní – Vchynicko-Tetovský plavební kanál 56 km",
-"why": "militair terrein",
-"m": 1316
-},
-{
-"id": "s713f9a1d80",
-"n": "Waldhaus – Großer Regen 97 km",
-"why": "militair terrein",
-"m": 1397
-},
-{
-"id": "s4087fdb199",
-"n": "Kirchdorf im Wald – Schwarzer Regen 106 km",
-"why": "militair terrein",
-"m": 1760
-},
-{
-"id": "s4b320ece2a",
-"n": "Kirchdorf im Wald – Ebenaubach 23 km",
+"id": "sdf25c8faf0",
+"n": "Frauenau – Große Ohe 58 km",
 "why": "lang stuk asfalt aan één stuk",
-"m": 2023
+"m": 2838
 },
 {
-"id": "sf9e0212abf",
-"n": "Modrava – Vydra 24 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 3051
-},
-{
-"id": "s7c1de74b65",
-"n": "Guglöd – Reschbach 74 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 5410
-},
-{
-"id": "s5629c5eea4",
-"n": "Althütte – Großer Regen 104 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 6906
+"id": "s2d42d7268d",
+"n": "Sankt Oswald – Kleine Ohe 41 km",
+"why": "verboden voor voetgangers",
+"m": 40
 }
 ]
 },
@@ -9103,6 +11413,42 @@
 "n": "Oberweißenbrunn – Sinn 21 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 5860
+},
+{
+"id": "s3d3bdabedc",
+"n": "Wüstensachsen – Ulster 34 km",
+"why": "verboden voor voetgangers",
+"m": 400
+},
+{
+"id": "sf0d6df61a2",
+"n": "Frankenheim/Rhön – Leubach 55 km",
+"why": "verboden voor voetgangers",
+"m": 400
+},
+{
+"id": "s31d78359d8",
+"n": "Oberfladungen – Ulster 58 km",
+"why": "verboden voor voetgangers",
+"m": 140
+},
+{
+"id": "s230876eade",
+"n": "Wickers – Ulster 58 km",
+"why": "verboden voor voetgangers",
+"m": 540
+},
+{
+"id": "s69f44300b3",
+"n": "Oberelsbach – Els 101 km",
+"why": "verboden voor voetgangers",
+"m": 880
+},
+{
+"id": "s0c17ede4d0",
+"n": "Gersfeld (Rhön) – Fulda 102 km",
+"why": "verboden voor voetgangers",
+"m": 400
 }
 ]
 },
@@ -9168,12 +11514,31 @@
 "n": "Schönemark – Wiembecke 34 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2410
+},
+{
+"id": "s54e6b82835",
+"n": "Horn – Krebsbach 8 km",
+"why": "verboden voor voetgangers",
+"m": 40
 }
 ]
 },
 "thuringer-wald": {
 "checked": 50,
-"removed": []
+"removed": [
+{
+"id": "sff3f833089",
+"n": "Rotterode – Moosbach 26 km",
+"why": "verboden voor voetgangers",
+"m": 60
+},
+{
+"id": "s8fdc473bbf",
+"n": "Zella-Mehlis – Zahme Gera 56 km",
+"why": "verboden voor voetgangers",
+"m": 880
+}
+]
 },
 "vierwaldstattermeer": {
 "checked": 24,
@@ -9219,6 +11584,18 @@
 "n": "Steinen – Goldbach 70 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3061
+},
+{
+"id": "s3aab85f7ef",
+"n": "Greppen – Zugersee 18 km",
+"why": "verboden voor voetgangers",
+"m": 120
+},
+{
+"id": "s56fd256b73",
+"n": "Gersau – Vierwaldstättersee 41 km",
+"why": "verboden voor voetgangers",
+"m": 860
 }
 ]
 },
@@ -9248,6 +11625,12 @@
 "n": "Ehrwald – Loisach 88 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 8240
+},
+{
+"id": "seae399dd0e",
+"n": "Klais – Roßbrandbach 93 km",
+"why": "verboden voor voetgangers",
+"m": 1880
 }
 ]
 },
@@ -9355,6 +11738,24 @@
 "n": "Chřibská – Chřibská Kamenice 25 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2067
+},
+{
+"id": "s43c434d196",
+"n": "Doubice – Křinice 21 km",
+"why": "verboden voor voetgangers",
+"m": 660
+},
+{
+"id": "s7733080272",
+"n": "Vysoká Lípa – Kamenice 22 km",
+"why": "verboden voor voetgangers",
+"m": 140
+},
+{
+"id": "sf15da34f7c",
+"n": "Mezná – Kirnitzsch 33 km",
+"why": "verboden voor voetgangers",
+"m": 260
 }
 ]
 },
@@ -9366,6 +11767,36 @@
 "n": "Staniszów – Podgórna 26 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2347
+},
+{
+"id": "s31d8c4fc85",
+"n": "Podgórzyn – Wrzosówka 17 km",
+"why": "verboden voor voetgangers",
+"m": 100
+},
+{
+"id": "s7e3d38fa83",
+"n": "Ścięgny – Jedlica 33 km",
+"why": "verboden voor voetgangers",
+"m": 440
+},
+{
+"id": "s21fec95354",
+"n": "Piechowice – Kamienna 33 km",
+"why": "verboden voor voetgangers",
+"m": 540
+},
+{
+"id": "s3ed60e7d03",
+"n": "Podgórzyn – Wrzosówka 71 km",
+"why": "verboden voor voetgangers",
+"m": 1160
+},
+{
+"id": "sed40d1b245",
+"n": "Staniszów – Malina 80 km",
+"why": "verboden voor voetgangers",
+"m": 1380
 }
 ]
 },
@@ -9374,13 +11805,19 @@
 "removed": []
 },
 "nizke-tatry": {
-"checked": 25,
+"checked": 35,
 "removed": [
 {
-"id": "s21f3c8673b",
-"n": "Jarabá – Mlynná 88 km",
+"id": "sd8c71f5cde",
+"n": "Jarabá – Štiavnica 70 km",
 "why": "lang stuk asfalt aan één stuk",
-"m": 4421
+"m": 2841
+},
+{
+"id": "s5f402b8425",
+"n": "Magurka – Demänovka 89 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3859
 }
 ]
 },
@@ -9404,6 +11841,24 @@
 "n": "Ciocanu – Dâmbovița 87 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 23700
+},
+{
+"id": "se9306288b7",
+"n": "Viștișoara – Paltinu 19 km",
+"why": "verboden voor voetgangers",
+"m": 120
+},
+{
+"id": "s70dc8feef1",
+"n": "Viștișoara – Bâlea 49 km",
+"why": "verboden voor voetgangers",
+"m": 120
+},
+{
+"id": "s947561061c",
+"n": "Viștișoara – Topolog 55 km",
+"why": "verboden voor voetgangers",
+"m": 120
 }
 ]
 },
@@ -9431,73 +11886,31 @@
 ]
 },
 "sumava": {
-"checked": 48,
+"checked": 66,
 "removed": [
 {
-"id": "sf198516422",
-"n": "Stožec – Blanice 71 km",
-"why": "militair terrein",
-"m": 2462
+"id": "sa10d88a6bc",
+"n": "Volary – Boubínský potok 48 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2824
 },
 {
-"id": "sf4ea46cdb4",
-"n": "Nové Hutě – Studený potok 10 km",
+"id": "sfea1c83b9e",
+"n": "Bischofsreut – Wolfsteiner Ohe 98 km",
 "why": "lang stuk asfalt aan één stuk",
-"m": 2135
+"m": 3928
 },
 {
-"id": "s15716e737e",
-"n": "Zátoň – Kaplický potok 25 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 2555
+"id": "s4377c030d7",
+"n": "Mauth – Wolfsteiner Ohe 54 km",
+"why": "verboden voor voetgangers",
+"m": 40
 },
 {
-"id": "sec97b8522c",
-"n": "Kvilda – Teplá Vltava 27 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 2471
-},
-{
-"id": "sd945849532",
-"n": "Kubova Huť – Teplá Vltava 38 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 2293
-},
-{
-"id": "s5ccc56143f",
-"n": "Stožec – Teplá Vltava 41 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 3057
-},
-{
-"id": "s372a78b23d",
-"n": "Boubská – Pravětínský potok 43 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 2199
-},
-{
-"id": "sd56ec9e2eb",
-"n": "Lenora – Teplá Vltava 57 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 4289
-},
-{
-"id": "s5d84a2b101",
-"n": "Stožec – Teplá Vltava 74 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 3059
-},
-{
-"id": "s629002cfb4",
-"n": "Horská Kvilda – Hamerský potok 94 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 7291
-},
-{
-"id": "s004f6e997e",
-"n": "Horská Kvilda – Hamerský potok 104 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 4286
+"id": "sfea2c9990f",
+"n": "Horská Kvilda – Reschbach 98 km",
+"why": "verboden voor voetgangers",
+"m": 60
 }
 ]
 },
@@ -9750,13 +12163,13 @@
 ]
 },
 "slovaaks-paradijs": {
-"checked": 10,
+"checked": 13,
 "removed": [
 {
-"id": "s9e537f8a66",
-"n": "Smižany – Hornád 39 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 2230
+"id": "s7a4eb9ee73",
+"n": "Vernár – Mlynica 58 km",
+"why": "verboden voor voetgangers",
+"m": 40
 }
 ]
 },
@@ -9806,6 +12219,12 @@
 "n": "Kismaros – Malom-patak 26 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2123
+},
+{
+"id": "s103fbff9ef",
+"n": "Pilisszentkereszt – Dömösi-Malom-patak 57 km",
+"why": "verboden voor voetgangers",
+"m": 160
 }
 ]
 },
@@ -10190,6 +12609,12 @@
 "n": "Smast – Soča 42 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 3380
+},
+{
+"id": "s684276b5d7",
+"n": "Kal-Koritnica – Gereš 22 km",
+"why": "verboden voor voetgangers",
+"m": 100
 }
 ]
 },
@@ -10271,6 +12696,30 @@
 "n": "Bebenhausen – Echaz 105 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 16880
+},
+{
+"id": "se4cb465e75",
+"n": "Öschingen – Echaz 51 km",
+"why": "verboden voor voetgangers",
+"m": 120
+},
+{
+"id": "s9a54855ac7",
+"n": "Großengstingen – Erms 78 km",
+"why": "verboden voor voetgangers",
+"m": 280
+},
+{
+"id": "s26056e335a",
+"n": "Reutlingen – Echaz 82 km",
+"why": "verboden voor voetgangers",
+"m": 160
+},
+{
+"id": "sf28d3a4a6c",
+"n": "Gomadingen – Große Lauter 103 km",
+"why": "verboden voor voetgangers",
+"m": 18560
 }
 ]
 },
@@ -10389,6 +12838,12 @@
 "n": "Woensdrecht – Roelands Venloopke 55 km",
 "why": "militair terrein",
 "m": 2587
+},
+{
+"id": "s2d3bd72028",
+"n": "Bergen op Zoom – bossen 22 km",
+"why": "verboden voor voetgangers",
+"m": 220
 }
 ]
 },
@@ -10397,8 +12852,39 @@
 "removed": []
 },
 "meerdaal-brabant-wallon": {
-"checked": 32,
-"removed": []
+"checked": 53,
+"removed": [
+{
+"id": "sc89d9d5c3b",
+"n": "Grez-Doiceau – Glabais 25 km",
+"why": "militair terrein",
+"m": 479
+},
+{
+"id": "sf3e9f87e51",
+"n": "Rixensart – Laan 96 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 39000
+},
+{
+"id": "s9423ed300f",
+"n": "Overijse – IJse 73 km",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "s9ea068d09d",
+"n": "Louvain-la-Neuve – IJse 85 km",
+"why": "verboden voor voetgangers",
+"m": 6540
+},
+{
+"id": "s8cd508f2fa",
+"n": "La Hulpe – Voer 89 km",
+"why": "verboden voor voetgangers",
+"m": 3340
+}
+]
 },
 "vechtdal-lemelerberg": {
 "checked": 14,
@@ -10478,6 +12964,12 @@
 "n": "Smrekovica – Ľubochnianka 78 km",
 "why": "militair terrein",
 "m": 305
+},
+{
+"id": "s9e3ed0ce24",
+"n": "Liptovské Revúce – Necpalský potok 42 km",
+"why": "verboden voor voetgangers",
+"m": 940
 }
 ]
 },

@@ -16,6 +16,10 @@ def flags(w):
   return (int(NF[k]),int(MO[k]),int(MR[k])) if k<len(FI) and FI[k]==w else (0,0,0)
 # foot=no op een gewone autoweg betekent bijna altijd: er ligt een apart voet- of fietspad naast, en daar loopt de route over
 WEG={"motorway","trunk","primary","secondary","tertiary","unclassified","residential","living_street"}
+def mee(l,s0,g,h0):
+  a=shapely.line_interpolate_point(l,[max(0,s0-8),min(l.length,s0+8)]);b=shapely.line_interpolate_point(g,[max(0,h0-8),min(g.length,h0+8)])
+  u=np.array([a[1].x-a[0].x,a[1].y-a[0].y]);v=np.array([b[1].x-b[0].x,b[1].y-b[0].y]);n=np.linalg.norm(u)*np.linalg.norm(v)
+  return n==0 or abs(u@v)/n>=math.cos(math.radians(35))
 TXT="Hier rijden ook mountainbikers";PTXT="Deels over een privéweg"
 rep=json.load(open(f"{HERE}/qc_report.json"))
 F=[f"{ROOT}/sug.json"]+sorted(f"{ROOT}/sug/{x}" for x in os.listdir(f"{ROOT}/sug") if x.endswith(".json") and x!="index.json")
@@ -43,7 +47,10 @@ for f in F:
       for x in fi:
         h=shapely.line_locate_point(G[j[x]],p[i[x]])/max(1e-6,L[j[x]]);w=next((w for w in W[j[x]] if w[1]<=h<=w[2]),None)
         if not w:continue
-        nf,mo,mr=flags(w[0]);acc["nf"]+=20*(nf==1 and S[j[x]]["class"] not in WEG);acc["pr"]+=20*(nf==2);acc["mo"]+=20*mo;acc["mr"]+=20*mr
+        nf,mo,mr=flags(w[0])
+        # een kruising telt niet: enkel waar de route langs het pad loopt (richting binnen 35 graden)
+        if (nf==1 or mo) and not mee(l,s[i[x]],G[j[x]],h*L[j[x]]):nf=0;mo=0
+        acc["nf"]+=20*(nf==1 and S[j[x]]["class"] not in WEG);acc["pr"]+=20*(nf==2);acc["mo"]+=20*mo;acc["mr"]+=20*mr
     sc=r["d"]/max(D/1000,.1)/1000
     PR=int(os.environ.get("PRIVE","200"))
     why="verboden voor voetgangers" if acc["nf"]>=40 else "privéweg" if os.environ.get("PRIVEWEG")=="weg" and acc["pr"]>=PR else "pad enkel voor mountainbikes" if acc["mo"]>=100 else None

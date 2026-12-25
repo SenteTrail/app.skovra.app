@@ -6,6 +6,21 @@ def af(t):return merk.woordmerk(merk.zet(t)).replace('/*OUDE_DOMEINEN*/[]',json.
 s=open(os.path.join(ROOT,'src/src.html')).read();d=open(os.path.join(ROOT,'src/routes.js')).read()
 # Sporen van de vaste routes compact meesturen (zelfde cijfers, 5x kleiner): op zwakke 4G scheelt dat seconden bij elke start.
 # Elk punt [lat,lon,hoogte] wordt het verschil met het vorige punt (lat/lon op 6 decimalen, hoogte in hele meters), als tekst zoals bij sug.json.
+# namen van de routes (tools/routes-gen/eu/namen.json, gemaakt door namen.sh): plekken die op de route liggen. nn = de plekken los, zodat elke taal haar eigen "en" krijgt; ro = "Rond <plaats>"
+NAMEN=json.load(open(os.path.join(ROOT,'tools/routes-gen/eu/namen.json')))
+def noem(r):
+    v=NAMEN.get(r['id'])
+    if not v:return False
+    n=' en '.join(v) if isinstance(v,list) else 'Rond '+v
+    if r.get('n')==n and (r.get('nn')==v or r.get('ro')==v):return False
+    r.pop('nn',None);r.pop('ro',None);r['n']=n;r['nn' if isinstance(v,list) else 'ro']=v;return True
+def noem_sug():
+    import glob
+    for f in [os.path.join(ROOT,'sug.json')]+sorted(glob.glob(os.path.join(ROOT,'sug/*.json'))):
+        if f.endswith('index.json'):continue
+        t=open(f).read();A=json.loads(t)
+        if sum([noem(r) for r in A]):open(f,'w').write(json.dumps(A,ensure_ascii=False,separators=(',',':'))+('\n' if t.endswith('\n') else ''))
+noem_sug()
 def pak(d):
     i=d.index('const ROUTES=')+13;j=d.index('\n',i);A=json.loads(d[i:j].rstrip(';'))
     def enc(t):
@@ -19,12 +34,12 @@ def pak(d):
                 o.append(chr(x+63))
             pv=[int(v[0]),int(v[1]),int(v[2])]
         return ''.join(o)
-    for r in A:r['p6']=enc(r.pop('trk'))
+    for r in A:noem(r);r['p6']=enc(r.pop('trk'))
     js=json.dumps(A,ensure_ascii=False,separators=(',',':'))
     dec='(r=>{const s=r.p6,o=[],v=[0,0,0];let i=0;while(i<s.length){for(let k=0;k<3;k++){let b,h=0,x=0;do{b=s.charCodeAt(i++)-63;x+=(b&31)*2**h;h+=5}while(b>=32);v[k]+=x%2?-(x+1)/2:x/2}o.push([v[0]/1e6,v[1]/1e6,v[2]])}r.trk=o;delete r.p6;return r})'
     return d[:i]+js+'.map('+dec+');'+d[j:]
 d=pak(d)
-out=s.replace('/*ROUTES*/',d).replace('/*I18N*/',open(os.path.join(ROOT,'src/i18n.js')).read()).replace('/*PAD*/',open(os.path.join(ROOT,'src/pad.js')).read()).replace('/*NAVKAART*/',open(os.path.join(ROOT,'src/navkaart.js')).read()).replace('/*DEEL*/',open(os.path.join(ROOT,'src/deel.js')).read()).replace('/*PARTNER*/',open(os.path.join(ROOT,'src/partner.js')).read()).replace('/*SOS*/',open(os.path.join(ROOT,'src/sos.js')).read()).replace('/*SWIPE*/',open(os.path.join(ROOT,'src/swipe.js')).read()).replace('/*MELD*/',open(os.path.join(ROOT,'src/meld.js')).read()).replace('/*STORE*/',open(os.path.join(ROOT,'src/store.js')).read())
+out=s.replace('/*ROUTES*/',d).replace('/*I18N*/',open(os.path.join(ROOT,'src/i18n.js')).read()).replace('/*PAD*/',open(os.path.join(ROOT,'src/pad.js')).read()).replace('/*NAAM*/',open(os.path.join(ROOT,'src/naam.js')).read()+open(os.path.join(ROOT,'src/naamapp.js')).read()).replace('/*RIVIER*/',open(os.path.join(ROOT,'src/rivier.js')).read()).replace('/*NAVKAART*/',open(os.path.join(ROOT,'src/navkaart.js')).read()).replace('/*DEEL*/',open(os.path.join(ROOT,'src/deel.js')).read()).replace('/*PARTNER*/',open(os.path.join(ROOT,'src/partner.js')).read()).replace('/*SOS*/',open(os.path.join(ROOT,'src/sos.js')).read()).replace('/*SWIPE*/',open(os.path.join(ROOT,'src/swipe.js')).read()).replace('/*MELD*/',open(os.path.join(ROOT,'src/meld.js')).read()).replace('/*STORE*/',open(os.path.join(ROOT,'src/store.js')).read())
 if '--test' in sys.argv:
     open(os.path.join(ROOT,'test.html'),'w').write(af(out).replace('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css','lf/leaflet.css').replace('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js','lf/leaflet.js'))
 site=out.replace('<title>Sente</title>','<title>Sente</title>\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<link rel="icon" href="icon-192.png">\n<meta name="theme-color" content="#0b1210">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="Sente">')

@@ -18,6 +18,9 @@ function resample(trk, n) {
 const R = arr(fs.readFileSync(path.join(SRC, "routes.js"), "utf8"), "ROUTES")
   .filter(r => r.src !== "moto") // motorritten zijn niet gelopen: niet op de website
   .map(r => ({ id: r.id, slug: slug(r.n), n: r.n, w: r.w, c: r.c, d: r.d, e: r.e, kind: r.src || "run", l: level(r.d, r.e), loop: hav(r.trk[0], r.trk[r.trk.length - 1]) < 1, trk: resample(r.trk, 160) }));
+// zelfde namen als in de app (tools/routes-gen/eu/namen.json). De slug blijft van de oude naam komen: bestaande links blijven werken.
+const NAMEN = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "tools/routes-gen/eu/namen.json"), "utf8"));
+for (const r of R) { const v = NAMEN[r.id]; if (Array.isArray(v)) { r.oud = r.n; r.nn = v; r.n = v.join(" en ") } }
 const seen = new Set(); for (const r of R) { while (seen.has(r.slug)) r.slug += "-2"; seen.add(r.slug); }
 const races = arr(fs.readFileSync(path.join(SRC, "src.html"), "utf8"), "RACES");
 fs.writeFileSync(path.join(__dirname, "routes.json"), JSON.stringify(R));

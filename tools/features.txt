@@ -27,7 +27,7 @@ user-scalable=no|geen pagina-zoom (v68)
 id="poich"|puntenfilter
 function deSpur|spurs
 const mapReady|opstartscherm tot kaart scherp is (v75)
-Limone Piemonte – Via del Sale|geïmporteerde motorstukken (v75)
+20296186821-2|geïmporteerde motorstukken (v75)
 function poiChips|puntenfilter in lagenmenu
 <b>Punten op de kaart</b>|kop puntenfilter
 function toastSpot
@@ -308,5 +308,22 @@ function rsBlad(|runpagina: bladen Alle cijfers en Run aanpassen
 function hrPast(|hartslag uit een horlogebestand op tijd aan een opname hangen
 dal:climbs(r,-1)|afdalingen even duidelijk als klimmen (navigatie en routepagina)
 function lusStop(|run starten terwijl de planner lussen zoekt
+function watCalc(|route gaat door een rivier zonder brug: gemeld op de route
+const htErg=|overzicht Dit kom je tegen bevestigen vóór de start
+async function omDoe(|één tik Vermijden: route om een rivier, moeilijk pad of melding heen
+function watZin(|stem waarschuwt voor een rivier
+function mijdSheet(|planner: rivieren en gevaarlijke stukken vermijden
+function natNet(|padennetwerk kent rivieroversteken zonder brug
+function kpSync(|pijltje op je stip volgt het kompas als je stilstaat of traag loopt (navigeren en opnemen)
+const landNL=(|plaats en land vooraf ingevuld bij publiek delen
+function navVerder(|van de route af en verderop dichterbij: blauwe lijn daarheen
+function vakken(|kaart met stukke zoom zet de app niet meer vast (eindeloze lus van 25/12 13:45)
+function gpsRustig(|gps van de kaart rust op schermen zonder kaart en op de achtergrond (batterij)
+function gpsZie(|hoofdkaart tekent enkel als je ze ziet en je stip verschuift (batterij)
 function oudNet(|planner: nieuw onverhard pad weegt mee tijdens het zoeken naar lussen
 own:ownCells(st,D)|planner: je eigen runs gaan mee naar de lussenzoeker
+function watDicht(|rivierwaarschuwing ook als je van de route af bent of een lus oversloeg
+function naamCore(|routenamen uit plekken die op de route liggen
+function nmRun(|vrije opname krijgt een echte naam, zelf getypte namen blijven
+function runHl(|de drie bijzonderste dingen van een run
+function stravaTekst(|tekst onder je run op Strava: drie regels met icoontje en de slotregel

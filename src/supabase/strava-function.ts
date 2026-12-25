@@ -249,7 +249,7 @@ Deno.serve(async (req) => {
       const sport = ["TrailRun", "Walk", "Hike"].includes(body.sport) ? body.sport : "TrailRun";
       fd.append("sport_type", sport);
       fd.append("name", body.name || "Trailrun met Skovra");
-      fd.append("description", body.description || "Opgenomen met Skovra");
+      fd.append("description", (body.description ?? "Opgenomen met Skovra").trim());
       fd.append("external_id", "sente-" + uid.slice(0, 8) + "-" + Date.now());
       const r = await fetch("https://www.strava.com/api/v3/uploads", { method: "POST", headers: { Authorization: "Bearer " + row.access_token }, body: fd });
       const up = await r.json();

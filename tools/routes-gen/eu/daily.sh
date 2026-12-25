@@ -39,3 +39,9 @@ python3 tools/routes-gen/eu/toegang_nlbe.py "$ROOT" || echo "toegang NL/BE niet 
 python3 tools/routes-gen/eu/nl_fix.py "$ROOT"
 python3 tools/routes-gen/eu/jacht.py "$ROOT" || echo "jachtdagen niet bijgewerkt"
 python3 tools/routes-gen/eu/mkindex_repo.py "$ROOT"
+# planner: paden die verboden zijn voor voetgangers of enkel voor mtb (mtb/), maandelijks op de 1e, enkel gewijzigde blokken
+if [ "$(date -u +%d)" = "01" ]; then python3 tools/routes-gen/mtb_scan.py /tmp/tt/mtb.npz && cp /tmp/tt/mtb.npz /mnt/project-files/sente-routes/mtb.npz; MTB=/tmp/tt/mtb.npz python3 tools/routes-gen/eu/mtb_tiles_eu.py "$ROOT/mtb" | tail -2; fi
+# door een rivier zonder brug (veld wat) en gevaarlijke paden voor de planner (gev/): maandelijks op de 2e, heel Europa, zo'n 8 minuten. Nieuwe routes rekent de app intussen zelf na.
+if [ "$(date -u +%d)" = "02" ]; then OSMFLAGS=/tmp/tt/osmflags.npz python3 tools/routes-gen/eu/water_scan.py "$ROOT" /tmp/water | tail -1 && python3 tools/routes-gen/eu/qc_water.py "$ROOT" /tmp/water; fi
+# namen voor de nieuwe routes: plekken die er echt op liggen (src/naam.js); de build zet ze in sug/
+tools/routes-gen/eu/namen.sh || echo "namen niet bijgewerkt"

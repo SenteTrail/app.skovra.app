@@ -50,12 +50,15 @@ if [ -d /tmp/pp/node_modules ];then
   SEED=0 N=12 NODE_PATH=/tmp/pp/node_modules node src/tests/opnametest.js http://localhost:8777/test.html | tail -4 || { kill $(cat /tmp/rel_http.pid);echo "✗ opnametest faalt (punten, afstand, tijd of hoogte van een opname met pech onderweg)";rm -f .release.lock;exit 1; }
   node src/tests/raaktest.js | tail -9 || { kill $(cat /tmp/rel_http.pid);echo "✗ raaktest faalt (navigatie op routes die zichzelf raken)";rm -f .release.lock;exit 1; }
   NODE_PATH=/tmp/pp/node_modules node src/tests/padtest.js http://localhost:8777/test.html | tail -9 || { kill $(cat /tmp/rel_http.pid);echo "✗ padtest faalt (planner: trail eerst, afstand of tekenen te traag)";exit 1; }
+  NODE_PATH=/tmp/pp/node_modules node src/tests/riviertest.js http://localhost:8777/test.html | tail -9 || { kill $(cat /tmp/rel_http.pid);echo "✗ riviertest faalt (door een rivier: gemeld, bevestigd, gezegd en vermeden)";rm -f .release.lock;exit 1; }
+  NODE_PATH=/tmp/pp/node_modules node src/tests/routenaamtest.js http://localhost:8777/test.html > /tmp/rnaam.log 2>&1 && tail -1 /tmp/rnaam.log || { grep "✗" /tmp/rnaam.log;kill $(cat /tmp/rel_http.pid);echo "✗ routenaamtest faalt (naam van een route of de tekst op Strava)";rm -f .release.lock;exit 1; }
   NODE_PATH=/tmp/pp/node_modules node src/tests/koerstest.js http://localhost:8777/test.html | tail -9 || { kill $(cat /tmp/rel_http.pid);echo "✗ koerstest faalt (navigatie met looprichting boven)";rm -f .release.lock;exit 1; }
+  NODE_PATH=/tmp/pp/node_modules node src/tests/batterijtest.js http://localhost:8777/test.html | tail -14 || { kill $(cat /tmp/rel_http.pid);echo "✗ batterijtest faalt (een stil scherm tekent, of de gps blijft aan)";rm -f .release.lock;exit 1; }
   NODE_PATH=/tmp/pp/node_modules node src/tests/androidtest.js http://localhost:8777/test.html | tail -12 || { kill $(cat /tmp/rel_http.pid);echo "✗ Android-test faalt";exit 1; }
   NODE_PATH=/tmp/pp/node_modules node src/tests/i18ntest.js http://localhost:8777/test.html | tail -6 || { kill $(cat /tmp/rel_http.pid);echo "✗ vertaaltest faalt (ontbrekende vertalingen)";exit 1; }
   kill $(cat /tmp/rel_http.pid) 2>/dev/null || true
 else echo "✗ de browsertests kunnen hier niet draaien (geen puppeteer in /tmp/pp). Niets live gezet. Enkel met ZONDER_TESTS=1 en een goede reden ga je toch door.";[ "$ZONDER_TESTS" = 1 ] || exit 1;fi
-git add -A src tools .github RELEASE.md .gitignore index.html sw.js sug-ids.json sug-api.json site installeer native manifest.webmanifest
+git add -A src tools .github RELEASE.md .gitignore index.html sw.js sug.json sug sug-ids.json sug-api.json site installeer native manifest.webmanifest
 git commit -qm "$MSG"
 REMOTE_HEAD=$(git ls-remote origin refs/heads/main | cut -f1)
 git fetch -q origin main 2>/dev/null || true

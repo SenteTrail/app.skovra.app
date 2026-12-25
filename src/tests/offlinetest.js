@@ -29,6 +29,7 @@ const dec=(p,o=[],v=[0,0,0])=>{let i=0;while(i<p.length){for(let k=0;k<3;k++){le
   const bewaar=async()=>{await p.evaluate(()=>document.getElementById('offl2').click());return tot(()=>/Offline/.test(document.getElementById('offl2').textContent)&&!document.getElementById('offl2').disabled,null,90000)};
   await open('#kaart');await tot(()=>!!navigator.serviceWorker.controller);await w(1500);const nA=A.n.split(' – ')[0];
   await p.evaluate(i=>{location.hash='route-'+i},A.id);ok(await detail(nA)&&await bewaar(),'route in de bergen offline bewaard');const nTA=await tegels();ok(nTA>8,'kaarttegels staan op het toestel',nTA);
+  {const vb=await p.evaluate(async()=>(await(await caches.open('sente-base')).keys()).filter(q=>/\/mtb\/\d+_\d+\.json$/.test(q.url)).length);ok(vb>0,'waar je te voet niet mag staat er ook bij',vb)}
   await p.evaluate(()=>{location.hash='route-utest1'});ok(await detail('Publieke testroute')&&await bewaar(),'publieke route van een andere loper offline bewaard');const nAB=await tegels();
   // de streken eromheen laden, zoals wie de kaart bekijkt
   await open('#kaart');await w(4000);await open('#route-'+A.id);await w(3000);ok((await L('offline.m.'+A.id))?.p===A.p,'streek ernaast bekeken: de offline route blijft staan',await L('offline.m.'+A.id));

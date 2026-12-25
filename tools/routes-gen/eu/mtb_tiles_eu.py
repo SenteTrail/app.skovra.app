@@ -54,7 +54,14 @@ for frag in d.get_fragments(filter=f):
               q=ln.simplify(tol);B[(x>>4,y>>4)][f"14_{x}_{y}"][kk].append(enc([(c2[1],c2[0]) for c2 in q.coords]));n[kk]+=1
   done+=1;print("fragment",done,dict(n),"blokken",len(B),flush=True)
 os.makedirs(OUT,exist_ok=True);tot=0
+# Afgesproken met de planner (25/12): enkel "v" (MET_M=1 voor ook "m"), en enkel gewijzigde blokken herschrijven (kleine geschiedenis); wekelijks draaien
+KEYS=("v","m") if os.environ.get("MET_M")=="1" else ("v",);nieuw=set();gewijzigd=0
 for (bx,by),T in B.items():
-  T={k:{a:b for a,b in v.items() if b} for k,v in T.items()}
-  fn=f"{OUT}/{bx}_{by}.json";json.dump(T,open(fn,"w"),separators=(",",":"));tot+=os.path.getsize(fn)
-print("klaar: blokken",len(B),"lijnen",dict(n),"totaal",tot,"bytes",flush=True)
+  T={k:{a:b for a,b in v.items() if b and a in KEYS} for k,v in T.items()};T={k:v for k,v in T.items() if v}
+  if not T:continue
+  fn=f"{OUT}/{bx}_{by}.json";s_=json.dumps(T,separators=(",",":"),sort_keys=True);nieuw.add(os.path.basename(fn));tot+=len(s_)
+  if not os.path.exists(fn) or open(fn).read()!=s_:open(fn,"w").write(s_);gewijzigd+=1
+for f in os.listdir(OUT):
+  if f.endswith(".json") and f not in nieuw:os.remove(f"{OUT}/{f}");gewijzigd+=1
+print("gewijzigd",gewijzigd)
+print("klaar: blokken",len(nieuw),"lijnen",dict(n),"totaal",tot,"bytes",flush=True)
