@@ -139,7 +139,7 @@ ijsland-laugavegur -19.6,63.65,-19.0,63.95 15 30 "Laugavegur" ijsland
 rodopen 24.5,41.55,24.9,41.8 20 40 "Rodopen" rhodopen smolyan bulgarije
 centraal-balkan 24.6,42.6,25.1,42.8 25 50 "Centraal Balkan" stara planina bulgarije
 vitosha 23.15,42.5,23.4,42.65 15 30 "Vitosha" sofia bulgarije
-parnassos 22.45,38.45,22.7,38.6 15 30 "Parnassos" delphi griekenland
+# geen lussen boven de drempel (25/12): parnassos 22.45,38.45,22.7,38.6 15 30 "Parnassos" delphi griekenland
 taygetos 22.25,36.85,22.45,37.1 15 30 "Taygetos" mystras griekenland
 gorski-kotar 14.6,45.3,14.95,45.5 20 40 "Gorski kotar en Risnjak" risnjak kroatie
 mosor-split 16.45,43.48,16.8,43.62 15 30 "Mosor" split kroatie

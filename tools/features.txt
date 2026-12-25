@@ -242,3 +242,5 @@ function wegMag(t)|verboden en private wegen ook op eigen en gedeelde routes
 const sacOnb=r=>|bergroute met onbekende moeilijkheid: dat zeggen en laten bevestigen
 function ergNu(L)|gesloten pad blijft bovenaan na een algemene melding goed
 Weer enkel nagekeken aan de start|onbekende hoogte toont nooit geen waarschuwingen
+const legOk=l=>|lus van het toestel telt pas als nagekeken als de graad gekend is
+l.fine=ok>=T*.97?1:2|half nagevraagde lus telt niet als nagekeken

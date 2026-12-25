@@ -3096,15 +3096,8 @@
 "removed": []
 },
 "la-gomera": {
-"checked": 21,
-"removed": [
-{
-"id": "sa23e3503a7",
-"n": "Meriga – Barranco del Cedro 27 km",
-"why": "minder dan 70% onverhard",
-"m": 68
-}
-]
+"checked": 20,
+"removed": []
 },
 "la-palma": {
 "checked": 23,
@@ -10409,6 +10402,87 @@
 },
 "vechtdal-lemelerberg": {
 "checked": 14,
+"removed": []
+},
+"centraal-balkan": {
+"checked": 18,
+"removed": [
+{
+"id": "s7ed59bf2cc",
+"n": "Sopot – Stara reka 28 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 11340
+},
+{
+"id": "se8e6934547",
+"n": "Sopot – Cherni Osam 74 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 34900
+},
+{
+"id": "s9ae0c545e1",
+"n": "Karlovo – Stara reka 27 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3007
+},
+{
+"id": "s104de22602",
+"n": "Sopot – Stara reka 57 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2962
+},
+{
+"id": "s664d994a48",
+"n": "Moskovets – Goliamata Reka 68 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3053
+}
+]
+},
+"gorski-kotar": {
+"checked": 4,
+"removed": []
+},
+"ijsland-laugavegur": {
+"checked": 1,
+"removed": []
+},
+"kungsleden-abisko": {
+"checked": 5,
+"removed": []
+},
+"mosor-split": {
+"checked": 3,
+"removed": []
+},
+"rodopen": {
+"checked": 15,
+"removed": [
+{
+"id": "sa768a49287",
+"n": "Shiroka laka – Shirokolashka reka 69 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 3025
+}
+]
+},
+"taygetos": {
+"checked": 1,
+"removed": []
+},
+"velka-fatra": {
+"checked": 13,
+"removed": [
+{
+"id": "s76d2358ed2",
+"n": "Smrekovica – Ľubochnianka 78 km",
+"why": "militair terrein",
+"m": 305
+}
+]
+},
+"vitosha": {
+"checked": 4,
 "removed": []
 }
 }

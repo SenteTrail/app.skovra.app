@@ -1047,10 +1047,14 @@ const SACX={4:"T4 alpien: wegspoor soms onduidelijk, af en toe handen nodig, blo
 const alpG=r=>{const a=r&&(r.alp||(r.meta&&r.meta.alp));return a?+a.g||0:-1};
 // Bergpadgraad van een eigen, geplande of gedeelde route: uit de paden zelf (km per SAC-graad). Zonder dit kreeg enkel een Sente-suggestie de waarschuwing T4 tot T6
 function sacAlp(s,min){const km={};let g=0;for(const k of[4,5,6]){const v=+(s&&s[k])||0;if(v>=min){km[k]=+v.toFixed(2);g=k}}return g?{g,km}:null}
+// kennen we de graad van dit stuk? Van de routeserver (tg), of nagevraagd (fine). Weten we het niet zeker, dan is het nee
+const legOk=l=>!!(l.off||l.fine===1||l.gk||l.tg&&l.tg.some(x=>x[1]));
 const sacLegs=L=>{const s={};(L||[]).forEach(l=>(l.surf2||[]).forEach(x=>s[x[2]]=(s[x[2]]||0)+x[3]));return sacAlp(s,.02)};
 // op de routepagina: de graden uit de kaart van nu; 100 m of meer, zodat een kruisend pad niet meetelt
 // Bergroute waarvan we de graad niet konden nakijken (geen bereik, kaartdienst weg): dat zeggen, niet zwijgen
-const sacOnb=r=>!!((r.mine||r.comm)&&!r.sacok&&alpG(r)<4&&(r.nz||r.trk.some(q=>q[2]>=600)));
+const sacOnb=r=>!!((r.mine||r.comm)&&!r.sacok&&alpG(r)<4&&(r.nz?bergBij(r):r.trk.some(q=>q[2]>=600)));
+// hoogte van de route zelf onbekend: liggen er bergen in de buurt? Geen enkele route in de buurt om dat aan af te lezen = we weten het niet = ja
+function bergBij(r){const N=R.filter(x=>!x.nz&&hav(x.trk[0],r.trk[0])<30);return!N.length||N.some(x=>x.trk.some(q=>q[2]>=600))}
 function alpMis(r){const x=location.hash==="#route-"+r.id&&$("alpx");if(x&&sacOnb(r))x.innerHTML=alpInfo(r)+`<div class="alpw cl" data-mis>⚠ <b>Moeilijkheid van de bergpaden niet nagekeken.</b> Er kan alpien klimwerk (T4 tot T6) op deze route liggen. Kijk zelf op een bergkaart voor je vertrekt.</div>`}
 function alpLive(r,D){{const S=D&&D.sac&&D.w&&D.w.s;if(S){const T=Object.values(S).reduce((a,b)=>a+b,0);if(T&&(S.onb||0)<T*.4&&!r.sacok){r.sacok=1;const m=r.mine&&mine.find(x=>x.id===r.id);if(m){m.sacok=1;store.set("mine",mine)}const x=location.hash==="#route-"+r.id&&$("alpx");if(x&&x.querySelector("[data-mis]"))x.innerHTML=alpInfo(r)}}}
   const a=D&&D.sac&&sacAlp(D.sac.s,.1);if(!a||a.g<=alpG(r))return;r.alp={...(r.alp||{}),...a};r.l=alpL(a,r.l);const m=r.mine&&mine.find(x=>x.id===r.id);if(m){m.alp=r.alp;store.set("mine",mine)}
@@ -1311,7 +1315,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="192";
+const APPV="193";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -2491,9 +2495,10 @@ function alertsShow(r){
   const el=()=>location.hash==="#route-"+r.id?$("alrt"):null,so=()=>location.hash==="#route-"+r.id?$("sosn"):null;
   const s=so();if(s)s.innerHTML=sosFor(r).map(([n,t])=>`<a class="sosb" href="tel:${n}"><b>${n}</b><span>${esc(t)}</span></a>`).join("");
   alertsFor(r).then(A=>{const e=el();if(!e)return;const real=A.filter(a=>a.lvl>0),hoog=r.nz?9e3:Math.max(...r.trk.map(x=>x[2]||0)),geenLaw=A.some(a=>a.k==="lawonb"),lw=geenLaw?`<div class="alr" style="--c:${ALC[1]}"><i>🏔️</i><span><b>Lawinegevaar niet nagekeken</b><small>We vonden geen lawinebulletin voor deze route. Ligt er sneeuw, kijk dan zelf op het bulletin van de streek.</small></span></div>`:"";
+    /* hoogte nog niet bekend: het weer is dan enkel dat van de start, ook als er wél een waarschuwing staat */const nz=r.nz&&!A.some(a=>a.k==="geenweer")?`<div class="alr" style="--c:${ALC[1]}"><i>⛰️</i><span><b>Weer enkel nagekeken aan de start</b><small>De hoogte van deze route is nog niet bekend. Hogerop kan het kouder zijn en harder waaien.</small></span></div>`:"";
     if(A.some(a=>a.k==="geenweer")&&!real.length){e.innerHTML=lw&&`<h2>Veiligheid nu</h2>`+lw;return}
-    e.innerHTML=real.length?`<h2>Veiligheid nu</h2>`+real.map(a=>`<div class="alr" style="--c:${ALC[a.lvl]}" data-go="scroll:sosn"><i>${a.ic}</i><span><b>${esc(a.t)}</b><small>${a.h||esc(a.d)}</small></span></div>`).join("")+lw
-      :r.nz?`<h2>Veiligheid nu</h2><div class="alr" style="--c:${ALC[1]}"><i>⛰️</i><span><b>Weer enkel nagekeken aan de start</b><small>De hoogte van deze route is nog niet bekend. Hogerop kan het kouder zijn en harder waaien.</small></span></div>`+lw
+    e.innerHTML=real.length?`<h2>Veiligheid nu</h2>`+real.map(a=>`<div class="alr" style="--c:${ALC[a.lvl]}" data-go="scroll:sosn"><i>${a.ic}</i><span><b>${esc(a.t)}</b><small>${a.h||esc(a.d)}</small></span></div>`).join("")+nz+lw
+      :r.nz?`<h2>Veiligheid nu</h2>`+nz+lw
       :`<div class="alr ok" data-go="scroll:sosn"><i>✓</i><span><b>${geenLaw?"Geen weerwaarschuwingen voor deze route":"Geen waarschuwingen voor deze route"}</b><small>Weer${avTijd(hoog)&&!geenLaw?" en lawinegevaar":""} gecheckt voor de komende ${Math.min(72,Math.max(3,Math.ceil(tmin(r.d,r.e)/60)+1))} uur.</small></span></div>`+lw;
     if(real.some(a=>a.lvl>=2)){carKey="";if(location.hash==="")renderCarousel()}})}
 function navAlerts(){const n=nav;if(!n)return;
@@ -3181,10 +3186,10 @@ async function padRefine(l,sig){const P=l.pts,cum=[0];for(let i=1;i<P.length;i++
   const r=await brFetch(`${BROUTER}?lonlats=${V.map(p=>p[1].toFixed(6)+","+p[0].toFixed(6)).join("|")}&profile=${pr}&alternativeidx=0&format=geojson`,{sig},30000).catch(()=>null);if(!r||!r.ok)return false;const B=parseLeg(await r.json());if(sig&&sig.aborted)return false;
   const C=.00025,H=new Map(),key=(x,y)=>x+"_"+y;let q=0;B.pts.forEach((p,i)=>{while(q<B.tg.length-1&&B.tg[q][0]<i)q++;const o=B.pts[i-1]||p,m=Math.ceil(hav(o,p)/.01)||1;for(let k=1;k<=m;k++){const la=o[0]+(p[0]-o[0])*k/m,lo=o[1]+(p[1]-o[1])*k/m,c=key(Math.round(la/C),Math.round(lo/C/1.5));if(!H.has(c))H.set(c,[]);H.get(c).push([la,lo,B.tg[q]&&B.tg[q][1],p[2]])}});
   const near=p=>{const x=Math.round(p[0]/C),y=Math.round(p[1]/C/1.5);let b=.014,o=null;for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const e of H.get(key(x+i,y+j))||[]){const d=hav(p,e);if(d<b){b=d;o=e}}return o};
-  let ok=0;const N=P.map((p,i)=>{if(!i)return null;const a=P[i-1],o=near([(p[0]+a[0])/2,(p[1]+a[1])/2]);if(o)ok+=cum[i]-cum[i-1];return o});if(!T||ok<T*.85)return false;
+  let ok=0;const N=P.map((p,i)=>{if(!i)return null;const a=P[i-1],o=near([(p[0]+a[0])/2,(p[1]+a[1])/2]);if(o&&o[2])ok+=cum[i]-cum[i-1];return o});if(!T||ok<T*.85)return false;
   const s2=new Map();P.forEach((p,i)=>{if(!i||!p[3]&&l.ga)return;const t=N[i]&&N[i][2];if(t)p[3]=wayCls(t);const wi=t?wayInfo(wayTagStr(t)):{w:"onb",u:"onb",sac:0},k=wi.w+"|"+wi.u+"|"+wi.sac;s2.set(k,(s2.get(k)||0)+cum[i]-cum[i-1])});
   if(!l.el&&P.some(p=>p[2]==null)){const z=P.map(p=>{const o=near(p);return o?o[3]:null});let last=z.find(v=>v!=null);if(last!=null)P.forEach((p,i)=>{if(z[i]!=null)last=z[i];p[2]=last})}
-  l.surf2=[...s2].map(([k,d])=>{const[w,u,c]=k.split("|");return[w,u,+c,d]});legSurf(l);l.fine=1;return true}
+  l.surf2=[...s2].map(([k,d])=>{const[w,u,c]=k.split("|");return[w,u,+c,d]});legSurf(l);/* 1 = (bijna) elk stuk teruggevonden; 2 = een deel niet, daar kan nog een moeilijk stuk in zitten */l.fine=ok>=T*.97?1:2;return true}
 // tijdmeting op een echt toestel: laatste 30 berekeningen (Beheer van de eigenaar toont ze niet, wel de regel in het paneel)
 function planTime(k,src,ms){const L=store.get("plan.times",[])||[];L.push({t:Date.now(),k,src,ms:Math.round(ms)});store.set("plan.times",L.slice(-30));plan&&(plan.last={k,src,ms})}
 const planTimeTxt=()=>sbProf&&sbProf.founder&&plan&&plan.last&&plan.last.k===(plan.mode==="disc"?"lus":"stuk")?` · ${nf(plan.last.ms/1000,1)} s ${plan.last.src}`:"";
@@ -3429,14 +3434,14 @@ function planDraw(){const p=plan,t=planTrack();legSweep();$("pundo").disabled=!(
   {const A=sacLegs(p.legs),g=A?A.g:0;if(g>(p.sacg||0))toast(`Let op: deze route bevat een alpien bergpad (T${g}). Tik op de ondergrond voor uitleg.`);p.sacg=planBusy()?Math.max(g,p.sacg||0):g}
   p.sf=sf;if(p.mode==="draw"){clearTimeout(p.kt);p.kt=setTimeout(planKeep,400)}nameDodge();["psave","pnav","pwatch"].forEach(k=>$(k).disabled=false)}
 function planKeep(){const p=plan;if(!p||p.mode!=="draw")return;if(p.wp.length<2){store.set("plan.draft",null);return}if(planBusy())return;
-  store.set("plan.draft",{t:Date.now(),wp:p.wp.map(q=>[q[0],q[1]]),legs:p.legs.map(l=>({pts:l.pts,surf:l.surf,surf2:l.surf2,sc:l.sc,el:l.el,off:l.off,paved:l.paved}))})}
+  store.set("plan.draft",{t:Date.now(),wp:p.wp.map(q=>[q[0],q[1]]),legs:p.legs.map(l=>({pts:l.pts,surf:l.surf,surf2:l.surf2,sc:l.sc,el:l.el,off:l.off,paved:l.paved,gk:legOk(l)}))})}
 const planFit=()=>{try{pmap.fitBounds(L.latLngBounds(planTrack().map(q=>[q[0],q[1]])),{paddingTopLeft:[30,120],paddingBottomRight:[70,220],maxZoom:15})}catch{}};
 function planBack2(){const d=store.get("plan.draft",null);if(!d||!d.wp||d.wp.length<2||Date.now()-d.t>3*864e5)return false;plan.wp=d.wp;plan.legs=d.legs;planMarkers();planDraw();planFit();toast("Je vorige tekening staat er nog. Opnieuw beginnen? Tik op Wissen.");return true}
 // wissen kan je ongedaan maken
 function planClear(){if(!plan||!plan.wp.length)return;planSnap();plan.wp=[];plan.legs=[];plan.gaps=[];store.set("plan.draft",null);planMarkers();planDraw();toast("Alles gewist. Met Ongedaan maken krijg je het terug.")}
 function planReset(){if(!plan)return;plan.gaps=[];plan.legs.forEach(l=>{if(l.pend&&l.ac){l.ab=1;l.ac.abort()}});$("v-plan").classList.remove("has");plan.mk.forEach(m=>pmap.removeLayer(m));plan.wp=[];plan.legs=[];plan.mk=[];plan.hist=[];plan.redo=[];plan.pick=false;planDraw();planStartUI()}
 $("pln").onclick=$("plnbig").onclick=()=>{location.hash="plannen"};
-{let h0=-1,ht;const sz=()=>{const c=$("car");const h=c&&c.firstElementChild?c.offsetHeight:0;document.documentElement.style.setProperty("--carh",(h||0)+"px");/* kaartjes hoger of lager: de knop Plan een route schuift mee, dus bellen opnieuw schikken */if(h!==h0){h0=h;clearTimeout(ht);ht=setTimeout(()=>{try{if(map)clusterize()}catch{}},80)}};new ResizeObserver(sz).observe($("car"));new MutationObserver(sz).observe($("car"),{childList:true})}if(location.hostname==="localhost")window.__plan=()=>plan;window.__deSpur=deSpur;window.__pmap=()=>pmap;
+{let h0=-1,ht;const sz=()=>{const c=$("car");const h=c&&c.firstElementChild?c.offsetHeight:0;document.documentElement.style.setProperty("--carh",(h||0)+"px");/* kaartjes hoger of lager: de knop Plan een route schuift mee, dus bellen opnieuw schikken */if(h!==h0){h0=h;clearTimeout(ht);ht=setTimeout(()=>{try{if(map)clusterize()}catch{}},80)}};new ResizeObserver(sz).observe($("car"));new MutationObserver(sz).observe($("car"),{childList:true})}if(location.hostname==="localhost")window.__legOk=legOk,window.__plan=()=>plan;window.__deSpur=deSpur;window.__pmap=()=>pmap;
 // Terug: altijd naar de kaart, ook als de hash al klopt of iOS de klik inslikt
 function planBack(e){e&&e.preventDefault();if(location.hash==="#kaart")route();else location.hash="kaart"}
 ["click","touchend","pointerup"].forEach(ev=>$("pback").addEventListener(ev,e=>{if(planBack._t&&Date.now()-planBack._t<500)return;planBack._t=Date.now();planBack(e)},{passive:false}));
@@ -3454,7 +3459,7 @@ $("pgpx").onclick=()=>{const t=planTrack();if(t.length<2){toast("Plan eerst een 
 // Bewaren zonder vragen: naam = dichtste plaats + afstand (aanpassen kan later)
 async function planReady(b){const o=b&&b.innerHTML;let bz=planBusy();if(b&&bz){b.disabled=true;b.textContent="Even wachten…"}const t0=Date.now();while(planBusy()&&Date.now()-t0<45e3)await new Promise(r=>setTimeout(r,150));if(b){b.disabled=false;b.innerHTML=o}
   /* in de bergen: de moeilijkheid van de paden komt net na de lijn binnen, daar hoogstens 6 s op wachten */
-  {const hg=()=>plan&&plan.legs.some(l=>l.loc&&!l.fine&&!l.poog&&!l.off)&&(!plan.z||plan.z.some(z=>z>=600));if(!planBusy()&&navigator.onLine&&hg()){bz=true;const t1=Date.now();if(b){b.disabled=true;b.textContent="Even wachten…"}while(hg()&&!planBusy()&&Date.now()-t1<6e3&&location.hash==="#plannen")await new Promise(r=>setTimeout(r,150));if(b){b.disabled=false;b.innerHTML=o}}}
+  {const hg=()=>plan&&plan.legs.some(l=>l.loc&&!legOk(l)&&!l.poog)&&(!plan.z||plan.z.some(z=>z>=600));if(!planBusy()&&navigator.onLine&&hg()){bz=true;const t1=Date.now();if(b){b.disabled=true;b.textContent="Even wachten…"}while(hg()&&!planBusy()&&Date.now()-t1<6e3&&location.hash==="#plannen")await new Promise(r=>setTimeout(r,150));if(b){b.disabled=false;b.innerHTML=o}}}
   if(planBusy()){toast("De route is nog niet klaar. Probeer zo opnieuw.");return false}return!bz||location.hash==="#plannen"}
 // meters zonder pad (rechte lijnen, aansluiting op je startpunt): eerlijk vermelden op de routepagina
 const planNoPath=()=>{let m=0;plan.legs.forEach(l=>{if(l.off)for(let i=1;i<l.pts.length;i++)m+=hav(l.pts[i-1],l.pts[i])*1000});planGaps().forEach(g=>{m+=hav(g[0],g[1])*1000});return Math.round(m)};
@@ -3462,7 +3467,7 @@ function planSave(){const t=planTrack();if(t.length<2||plan.d<.2){if(!plan)try{p
   const st=t[0],tw=TOWNS.map(([n,lo,la])=>[n,hav(st,[la,lo])]).sort((a,b)=>a[1]-b[1])[0],near=tw&&tw[1]<25?tw[0]:"";
   const nm=`${plan.mode==="disc"?"Nieuwe lus":"Mijn route"}${near?" bij "+near:""} ${nf(plan.d,1)} km`;
   const sf={};plan.legs.forEach(l=>(l.surf||[]).forEach(([c,km])=>sf[c]=+((sf[c]||0)+km).toFixed(3)));
-  const m={id:"p"+Date.now(),n:nm,w:near||"Eigen route",c:"Eigen routes",d:+plan.d.toFixed(1),e:plan.up,ev:plan.el&&!plan.legs.some(l=>l.off)?3:undefined,date:today(),np:planNoPath()||undefined,alp:sacLegs(plan.legs)||undefined,sacok:plan.legs.every(l=>l.off||l.fine||!l.loc)?1:undefined,surf:Object.keys(sf).length?sf:undefined,nz:t.some((q,i)=>plan.z[i]!=null)?undefined:1,trk:zGat(t.map((q,i)=>[q[0],q[1],plan.z[i]])).map(q=>[+q[0].toFixed(6),+q[1].toFixed(6),Math.round(q[2]||0)])};
+  const m={id:"p"+Date.now(),n:nm,w:near||"Eigen route",c:"Eigen routes",d:+plan.d.toFixed(1),e:plan.up,ev:plan.el&&!plan.legs.some(l=>l.off)?3:undefined,date:today(),np:planNoPath()||undefined,alp:sacLegs(plan.legs)||undefined,sacok:plan.legs.every(legOk)?1:undefined,surf:Object.keys(sf).length?sf:undefined,nz:t.some((q,i)=>plan.z[i]!=null)?undefined:1,trk:zGat(t.map((q,i)=>[q[0],q[1],plan.z[i]])).map(q=>[+q[0].toFixed(6),+q[1].toFixed(6),Math.round(q[2]||0)])};
   // dezelfde route staat er al (eerst naar je horloge gestuurd, daarna Bewaar): geen tweede keer bewaren
   const zk=x=>{const T=x.trk||[],n=T.length;return[x.d,n,...[0,n>>1,n>>2,n-1].map(i=>T[i]&&T[i][0]+"_"+T[i][1])].join()},er=mine.find(x=>/^p\d/.test(x.id)&&zk(x)===zk(m));if(er)return er;
   mine=[...mine,m];if(!store.set("mine",mine)){/* ook hier weer weg: anders zei een tweede poging "bewaard" */mine=mine.filter(x=>x!==m);recs.ruim();toast("Kon niet bewaren op dit toestel");return null}
@@ -3612,7 +3617,7 @@ async function genLoops(){
   optCards();pickOpt(0);if(!own1)return;
   // daarna rustig: soort bospad en moeilijkheid van de routeserver, en een betere start als hier weinig onverhard ligt
   if(O[0]&&O[0].unp<.5)padStart(st,D,O[0].unp,sig,old).catch(()=>{});
-  for(const x of O){if(old())return;const ok=await padRefine(x,sig).catch(()=>false);x.poog=1;if(old()||disc.opts!==O)return;if(ok){x.unp=1-x.paved;x.up=eleCalc(x.pts,...(x.el||[])).up;optCards();const i=O.indexOf(x);if(i===disc.cur)pickOpt(i,1)}}}
+  for(const x of O){if(old())return;const ok=await padRefine(x,sig).catch(()=>false);x.poog=1;if(disc.opts===O&&O.indexOf(x)===disc.cur&&plan.mode==="disc"&&plan.legs[0])plan.legs[0].poog=1;if(old()||disc.opts!==O)return;if(ok){x.unp=1-x.paved;x.up=eleCalc(x.pts,...(x.el||[])).up;optCards();const i=O.indexOf(x);if(i===disc.cur)pickOpt(i,1)}}}
 // hoogte nog niet gekend (geen verbinding met de hoogtekaart)? Dan geen "0 hm" tonen
 const hmTx=x=>x.pts.some(q=>q[2]!=null)?` · ${x.up} hm`:"";
 // kaartjes: welke lus de meeste trail heeft en welke het nieuwst is, altijd volgens de getoonde percentages
@@ -3630,7 +3635,7 @@ function planNoteDraw(){const T=disc.tip,nt=[],x=disc.opts[disc.cur]||(T?{unp:1}
   if(x.rt>=.25)nt.push(`Er zijn hier weinig paden: ongeveer ${Math.min(100,Math.round(x.rt*200))}% van deze route loop je heen en terug.`);if(x.unp<.5&&!T)nt.push("Meer dan de helft van deze lus is verhard.");if(G&&G<40)nt.push(gp);/* elke zin apart, zo vindt de vertaling ze terug */pn.innerHTML=nt.map(q=>`<span>${q}</span>`).join(" ");
   if(T){const b=document.createElement("button");b.className="pbest";b.innerHTML=`<b>Meer trail ${nf(T.r,1)} km verderop</b><small>${T.nm?`<span translate="no">${esc(T.nm)}</span> · `:""}<span>ongeveer ${Math.round(T.u*100)}% onverhard</span></small>`;b.onclick=()=>discStart(T.ll,T.nm||"Punt met meer trail");pn.appendChild(b)}pn.hidden=!nt.length&&!T}
 function pickOpt(i,keep){const x=disc.opts[i];if(!x||plan.mode!=="disc")return;$("v-plan").classList.add("has");disc.cur=i;{$("phead").innerHTML=`<span class="pdots">${disc.opts.map((_,k)=>k===i?"●":"○").join("")}</span><span class="plx">Lus ${i+1} van ${disc.opts.length}</span><span class="pls"><span>${nf(x.d)} km${hmTx(x)} · ${tspan(x.d,x.up)}</span>${x.me!=null?`<b class="pnw"><i class="psep"> · </i>✦ ${Math.round(x.me*100)}% nieuw</b>`:""}</span>`}$("dopts").querySelectorAll("[data-o]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.o===i));
-  plan.mk.forEach(m=>pmap.removeLayer(m));plan.mk=[];plan.wp=[x.pts[0]];const n=x.pts.length;plan.gaps=[...(x.ga?[[x.pts[0],x.pts[1]]]:[]),...(x.gb?[[x.pts[n-2],x.pts[n-1]]]:[])];plan.legs=[{pts:x.pts,surf:x.surf,surf2:x.surf2,sc:x.sc,el:x.el}];planDraw();
+  plan.mk.forEach(m=>pmap.removeLayer(m));plan.mk=[];plan.wp=[x.pts[0]];const n=x.pts.length;plan.gaps=[...(x.ga?[[x.pts[0],x.pts[1]]]:[]),...(x.gb?[[x.pts[n-2],x.pts[n-1]]]:[])];plan.legs=[{pts:x.pts,surf:x.surf,surf2:x.surf2,sc:x.sc,el:x.el,loc:x.loc,poog:x.poog,gk:legOk(x)}];planDraw();
   $("pst").textContent=`${Math.round(x.unp*100)}% onverhard`+planTimeTxt();planNoteDraw();if(!keep)loopFit()}
 function pmode(m,stay){const dsc=m==="disc";radarOff();if(!dsc){disc.gen=(disc.gen||0)+1;disc.ac&&disc.ac.abort();$("pgen").disabled=false}
   if(!dsc&&disc.startMk){pmap.removeLayer(disc.startMk);disc.startMk=null;disc.start=null;$("v-plan").classList.remove("has");$("dopts").innerHTML="";$("phint").hidden=false}plan.pick=false;$("v-plan").classList.remove("srch");
@@ -3641,7 +3646,7 @@ function ptoolsLbl(){const LB={phere:"Mijn locatie",pfollow:"Volg paden",pundo:"
 function ptoolsHint(){const n=store.get("ptl.n",0);if(n>=3)return;store.set("ptl.n",n+1);ptoolsLbl();const t=document.querySelector("#v-plan .ptools");t.classList.add("lbl");setTimeout(()=>t.classList.remove("lbl"),5000);document.addEventListener("pointerdown",()=>t.classList.remove("lbl"),{once:true,capture:true})}
 function loopEdit(x){const P=x.pts,c=[0];for(let i=1;i<P.length;i++)c.push(c[i-1]+hav(P[i-1],P[i]));const T=c[c.length-1],n=Math.max(3,Math.min(16,Math.round(T/2.5))),ix=[0];let a=x.ga?1:0,b=P.length-1-(x.gb?1:0);if(a)ix.push(a);
   for(let k=1;k<n;k++){const i=c.findIndex(v=>v>=T*k/n);if(i>ix[ix.length-1]+1&&i<b-1)ix.push(i)}if(b<P.length-1)ix.push(b);ix.push(P.length-1);
-  return{wp:ix.map(i=>[P[i][0],P[i][1]]),legs:ix.slice(1).map((j,k)=>{const i=ix[k],off=x.ga&&!k||x.gb&&j===P.length-1,l={pts:P.slice(i,j+1).map(q=>q.slice()),surf:[],sc:[],el:x.el};return off?{...l,off:1}:legSurf(l)})}}
+  return{wp:ix.map(i=>[P[i][0],P[i][1]]),legs:ix.slice(1).map((j,k)=>{const i=ix[k],off=x.ga&&!k||x.gb&&j===P.length-1,l={pts:P.slice(i,j+1).map(q=>q.slice()),surf:[],/* de moeilijkheid van de paden gaat mee, naar lengte verdeeld */surf2:off?[]:(x.surf2||[]).map(q=>[q[0],q[1],q[2],q[3]*(c[j]-c[i])/(T||1)]),gk:legOk(x),el:x.el};return off?{...l,off:1}:legSurf(l)})}}
 $("pm-disc").onclick=()=>{if(plan.mode!=="disc"){$("toast").classList.remove("on");const s0=plan.wp[0];planKeep();planReset();pmode("disc");/* je start blijft dezelfde */if(s0)discStart([s0[0],s0[1]],stNm&&hav(stNm.ll,s0)<.03&&!stNm.near?stNm.n:"",startIsMe(s0))}};$("pm-draw").onclick=()=>{if(plan.mode!=="draw"){const x=$("v-plan").classList.contains("has")&&plan.legs.length&&disc.opts[disc.cur],s0=disc.start;planReset();const dr=store.get("plan.draft",null);pmode("draw",x||dr&&dr.wp&&dr.wp.length>1);
   if(x){const e=loopEdit(x);plan.wp=e.wp;plan.legs=e.legs;planMarkers();planDraw();planFit();setTimeout(()=>toast("Je lus staat klaar om aan te passen. Sleep een punt, of tik op de lijn voor een nieuw punt."),350);return}
   if(planBack2())return;if(s0)planStartTo([s0[0],s0[1]]);ptoolsHint()}};
