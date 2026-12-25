@@ -49,7 +49,7 @@
    <li><b>Your runs</b>: activities you record in Skovra (GPS track, time, distance, elevation, photos), saved routes, reviews and trail-condition reports.</li>
    <li><b>Running profile</b> (optional): your trail and track times, how much you run per week and, if you like, your VO2max, to estimate your run times. This stays on your device and is not sent to our server. Your VO2max is health data: we only use it if you give separate consent, and turning that off deletes it right away.</li>
    <li><b>Apple Health and Health Connect</b> (optional, app only): with your permission, Skovra reads the start time, distance, elevation gain and duration of your runs to estimate your run times. Skovra reads nothing else and writes nothing. This data stays on your device, is not sent to our server or to third parties and is never used for advertising. Disconnecting in "Your pace" deletes it right away.</li>
-   <li><b>Safety</b>: emergency contacts you add, and your position during a run you choose to share, only while you share it.</li>
+   <li><b>Safety</b>: emergency contacts you add, and, with Safe on the trail or SOS, your route, when you are expected back and your last known location. Your location is only sent while you are recording.</li>
    <li><b>Website</b>: your email address, phone type and running distance if you join the waitlist; your name, email address and message if you contact us.</li>
    <li><b>Help and contact</b>: your conversations with the Skovra assistant, with your device type and app version, so we can help you and fix bugs.</li>
   </ul>
@@ -66,18 +66,18 @@
   <h2>Why</h2>
   <p>To run the app: show routes, keep your runs, let runners you follow see what you share, send your runs to Strava when you ask, and answer your messages. Legal basis: our agreement with you (using the app) and your consent (Strava, Google, Facebook, waitlist). We do not sell data and do not show ads based on your data.</p>
   <h2>Who sees what</h2>
-  <p>Your runs are visible to your followers by default. A 500 m home zone around your home is hidden from everyone. You can delete any run.</p>
+  <p>Your runs are visible to your followers by default. You can choose to approve new followers first, and you can always remove a follower. Around your start and finish, a zone of at least 500 m stays hidden. Your followers do see the total distance and time of your run. You can delete any run.</p>
   <h2>How long</h2>
-  <p>Account data and runs until you delete them or your account. Your Strava connection until you disconnect. Waitlist: until launch plus six months, or until you ask us to delete it. Conversations with the assistant: 180 days, then deleted automatically.</p>
+  <p>Account data and runs until you delete them or your account. Your Strava connection until you disconnect. Waitlist: until launch plus six months, or until you ask us to delete it. Conversations with the assistant: 180 days, then deleted automatically. SOS alerts with your location: 30 days. A Safe on the trail trip with your last known location: until you delete your account; the tracking link does close after 2 or 7 days.</p>
   <h2>Processors</h2>
-  <p>Supabase (database and login, data centre in Frankfurt, EU), GitHub Pages (app hosting), Anthropic (the AI behind the Skovra assistant; it only receives what you write in the conversation and basic account details, never Strava data, and does not use it to train models), and, if you connect them, Strava, Google and Facebook. Maps and weather come from open services (OpenStreetMap, OpenFreeMap, Open-Meteo), which only see your IP address and the map area.</p>
+  <p>Supabase (database and login, data centre in Frankfurt, EU), GitHub Pages (app hosting), Anthropic (the AI behind the Skovra assistant; it only receives what you write in the conversation and basic account details, never Strava data, and does not use it to train models), and, if you connect them, Strava, Google and Facebook. For the route planner we send the points of your route to a routing server (BRouter). For alerts to your emergency contacts we use Resend (email): it receives the name you use in Skovra, your contact's address, your last known location and the tracking link. Maps, weather, place names and avalanche bulletins come from open services (OpenStreetMap, OpenFreeMap, Open-Meteo, Photon, avalanche.report), which see your IP address and the area or point you are looking at.</p>
   <h2>Cookies</h2>
   <p>No tracking or advertising cookies. The app keeps your settings on your device (local storage). Fonts are served by Google Fonts.</p>
   <h2>Your rights</h2>
   <p>You may access, correct, delete or export your data. In the app you can do this yourself right away: Profile, Settings, "Download my data" and "Delete account". For anything else, ask the assistant or use the <a href="en/contact.html">contact form</a>; we answer within 30 days. You can also complain to the Belgian Data Protection Authority (dataprotectionauthority.be). Skovra is for runners aged 16 and over.</p>
   <h2>Who</h2>
   <p>Skovra, Belgium. Contact via the <a href="en/contact.html">contact form</a>.</p>
-  <p class="note">Version 0.3, 21 December 2026.</p>
+  <p class="note">Version 0.4, 25 December 2026.</p>
  </div></section></main>
 <footer><div class="w">
  <div><img src="woordmerk.svg" alt="Skovra" width="164" height="30"><p style="margin-top:14px">Trail routes and a planner for paths you don't know yet.</p></div>

@@ -50,7 +50,7 @@
    <li><b>Je runs</b>: opnames die je in Skovra maakt (GPS-spoor, tijd, afstand, hoogtemeters, foto's), opgeslagen routes, reviews en meldingen over paden.</li>
    <li><b>Loopprofiel</b> (niet verplicht): je tijden op trail en baan, hoeveel je per week loopt en eventueel je VO2max, om je looptijd te schatten. Dit blijft op je toestel en gaat niet naar onze server. Je VO2max is een gezondheidsgegeven: we gebruiken hem alleen als je daar apart toestemming voor geeft, en zet je die uit, dan is hij meteen gewist.</li>
    <li><b>Apple Health en Health Connect</b> (niet verplicht, enkel in de app): na je toestemming leest Skovra van je hardlooptochten het tijdstip, de afstand, de hoogtemeters en de duur, om je looptijd te schatten. Skovra leest niets anders en schrijft niets. Deze gegevens blijven op je toestel, gaan niet naar onze server of naar derden en worden nooit voor reclame gebruikt. Ontkoppelen in "Jouw tempo" wist ze meteen.</li>
-   <li><b>Veiligheid</b>: noodcontacten die je zelf ingeeft, en tijdens een gedeelde run je positie, zolang je die deelt.</li>
+   <li><b>Veiligheid</b>: noodcontacten die je zelf ingeeft, en bij Veilig onderweg of SOS je route, wanneer je terug verwacht wordt en je laatst bekende plek. Je plek wordt enkel verstuurd terwijl je opname loopt.</li>
    <li><b>Website</b>: je e-mailadres, type telefoon en hoe ver je loopt als je je inschrijft op de wachtlijst; je naam, e-mailadres en bericht als je ons contacteert.</li>
    <li><b>Hulp en contact</b>: je gesprekken met de Skovra-assistent, met het type toestel en de appversie, zodat we je kunnen helpen en fouten kunnen oplossen.</li>
   </ul>
@@ -67,18 +67,18 @@
   <h2>Waarvoor</h2>
   <p>Om de app te laten werken: routes tonen, je runs bewaren, lopers die je volgt laten zien wat je deelt, je runs naar Strava sturen als je dat vraagt, en je bericht te beantwoorden. Rechtsgrond: de overeenkomst met jou (de app gebruiken) en je toestemming (Strava, Google, Facebook, wachtlijst). We verkopen niets door en tonen geen reclame op basis van je gegevens.</p>
   <h2>Wie ziet wat</h2>
-  <p>Je runs zijn standaard zichtbaar voor je volgers. Je kan kiezen of je nieuwe volgers eerst goedkeurt, en je kan een volger altijd verwijderen. Rond je huis geldt een thuiszone van 500 m die niemand ziet. Je kan elke run verwijderen.</p>
+  <p>Je runs zijn standaard zichtbaar voor je volgers. Je kan kiezen of je nieuwe volgers eerst goedkeurt, en je kan een volger altijd verwijderen. Rond je start en aankomst blijft een zone van minstens 500 m verborgen. Je volgers zien wel de totale afstand en tijd van je run. Je kan elke run verwijderen.</p>
   <h2>Hoe lang</h2>
-  <p>Accountgegevens en runs tot je ze verwijdert of je account wist. Je Strava-koppeling tot je ontkoppelt. Wachtlijst: tot de lancering plus zes maanden, of tot je vraagt om te wissen. Gesprekken met de assistent: 180 dagen, daarna worden ze automatisch gewist.</p>
+  <p>Accountgegevens en runs tot je ze verwijdert of je account wist. Je Strava-koppeling tot je ontkoppelt. Wachtlijst: tot de lancering plus zes maanden, of tot je vraagt om te wissen. Gesprekken met de assistent: 180 dagen, daarna worden ze automatisch gewist. SOS-meldingen met je plek: 30 dagen. Een tocht van Veilig onderweg met je laatst bekende plek: tot je je account wist; de volglink sluit wel na 2 of 7 dagen.</p>
   <h2>Wie verwerkt je gegevens</h2>
-  <p>Supabase (database en login, datacenter in Frankfurt, EU), GitHub Pages (hosting van de app), Anthropic (de AI achter de Skovra-assistent; ze krijgt alleen wat je in het gesprek schrijft en de basisgegevens van je account, nooit Strava-gegevens, en gebruikt het niet om modellen te trainen), en, als je ze koppelt, Strava, Google en Facebook. Kaarten en weer komen van open diensten (OpenStreetMap, OpenFreeMap, Open-Meteo); die zien enkel je IP-adres en het kaartgebied.</p>
+  <p>Supabase (database en login, datacenter in Frankfurt, EU), GitHub Pages (hosting van de app), Anthropic (de AI achter de Skovra-assistent; ze krijgt alleen wat je in het gesprek schrijft en de basisgegevens van je account, nooit Strava-gegevens, en gebruikt het niet om modellen te trainen), en, als je ze koppelt, Strava, Google en Facebook. Voor de routeplanner sturen we de punten van je route naar een routeserver (BRouter). Voor alarmberichten aan je noodcontacten gebruiken we Resend (e-mail): die krijgt de naam die je in Skovra gebruikt, het adres van je contact, je laatst bekende plek en de volglink. Kaarten, weer, plaatsnamen en lawineberichten komen van open diensten (OpenStreetMap, OpenFreeMap, Open-Meteo, Photon, avalanche.report); die zien je IP-adres en het gebied of punt dat je bekijkt.</p>
   <h2>Cookies</h2>
   <p>Geen tracking- of reclamecookies. De app bewaart je instellingen op je toestel (local storage). Lettertypes komen van Google Fonts.</p>
   <h2>Je rechten</h2>
   <p>Je mag je gegevens inkijken, laten verbeteren, laten wissen of meenemen. In de app kan je dat zelf meteen: Profiel, Instellingen, "Download mijn gegevens" en "Account verwijderen". Voor de rest kan je het vragen aan de assistent of via <a href="contact.html">contact</a>; we antwoorden binnen 30 dagen. Ben je niet tevreden, dan kan je klacht indienen bij de Gegevensbeschermingsautoriteit (gegevensbeschermingsautoriteit.be). Skovra is voor lopers vanaf 16 jaar.</p>
   <h2>Wie</h2>
   <p>Skovra, België. Contact via het <a href="contact.html">contactformulier</a>.</p>
-  <p class="note">Versie 0.3, 21 december 2026.</p>
+  <p class="note">Versie 0.4, 25 december 2026.</p>
  </div></section></main>
 <footer><div class="w">
  <div><img src="woordmerk.svg" alt="Skovra" width="164" height="30"><p style="margin-top:14px">Trailroutes en een planner voor paden die je nog niet kent.</p></div>
