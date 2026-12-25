@@ -2902,7 +2902,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="201";
+const APPV="202";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -3790,7 +3790,7 @@ const UIT={busy:null,get:()=>store.get("uit",[]),set:L=>store.set("uit",L),
   add(rows){const u=recOwn();if(!u)return false;const ids=new Set(rows.map(x=>x.id));UIT.set([...UIT.get().filter(x=>!ids.has(x.id)),...rows.map(x=>({...x,u,n:0,at:Date.now()}))].slice(-200));return true},
   has:ids=>UIT.get().some(x=>ids.includes(x.id)),
   send(){return UIT.busy=UIT.busy||(async()=>{await 0;/* eerst los: bij een leeg postvak was hij anders klaar vóór "busy" gezet werd, en vertrok er daarna nooit meer iets */try{if(!UIT.get().length)return;await sbInit();if(!sbUser||sbProv&&!navigator.onLine||!(await sb.auth.getSession()).data.session)return;/* login nog niet ververst: dan raakt een wijziging niets aan, zonder fout */const uid=sbUser.id;
-      for(const x of UIT.get().filter(x=>x.u===uid).sort((a,b)=>(b.t==="safety_trips")-(a.t==="safety_trips")/* veiligheid eerst */)){if(/^veilig/.test(x.id)&&sosOpen())continue;/* een SOS loopt: "veilig terug" van daarvoor mag je plek niet van de volglink halen */let q=x.o==="bestand"?null:sb.from(x.t),e;q=x.o==="bestand"?sb.storage.from(x.t).remove(x.d):x.o==="insert"?q.insert(x.d):x.o==="upsert"?q.upsert(x.d):x.o==="update"?q.update(x.d):q.delete();for(const k in x.m||{})q=q.eq(k,x.m[k]);if(x.o==="update")q=q.select(Object.keys(x.m)[0]);
+      for(const x of UIT.get().filter(x=>x.u===uid).sort((a,b)=>(b.t==="safety_trips")-(a.t==="safety_trips")/* veiligheid eerst */)){if(/^veilig/.test(x.id)&&sosOpen()&&!sosQ.done)continue;/* een SOS moet nog vertrekken: "veilig terug" van daarvoor mag je plek niet van de volglink halen. Is ze verstuurd, dan is de regel van die tocht al weg en mogen andere tochten gewoon afgesloten worden */let q=x.o==="bestand"?null:sb.from(x.t),e;q=x.o==="bestand"?sb.storage.from(x.t).remove(x.d):x.o==="insert"?q.insert(x.d):x.o==="upsert"?q.upsert(x.d):x.o==="update"?q.update(x.d):q.delete();for(const k in x.m||{})q=q.eq(k,x.m[k]);if(x.o==="update")q=q.select(Object.keys(x.m)[0]);
         try{const a=await q;e=a.error&&x.o==="bestand"?{code:a.error.statusCode||a.error.status||""}:a.error||(x.o==="update"&&!(a.data||[]).length?{code:"leeg"}:null)}catch(f){e=f}
         const net=e&&(!e.code||/^PGRST30|^5/.test(e.code)),weg=!e||e.code==="23505"||!net&&x.n>=4;/* al binnen, of de server weigert het blijvend */
         UIT.set(UIT.get().flatMap(y=>y.id!==x.id||y.at!==x.at?[y]:weg?[]:[{...y,n:y.n+(net?0:1)}]));if(!e&&x.ok&&Date.now()-x.at>9e3)toast(x.ok);if(net&&x.o!=="bestand")break}}catch{}finally{UIT.busy=null}})()},
