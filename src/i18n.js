@@ -1334,7 +1334,7 @@ Object.assign(window.I18N,{"Dit overzicht zie alleen jij. Tik een soort aan of u
 "Je plek wordt alleen doorgestuurd terwijl de opname loopt en Sente open is (scherm aan). Na \"Veilig terug\" stopt alles.":["Ta position n'est transmise que pendant l'enregistrement et si Sente est ouvert (écran allumé). Après « Bien rentré », tout s'arrête.", "Your position is only shared while recording and with Sente open (screen on). After \"Back safely\" everything stops.", "Dein Standort wird nur geteilt, solange die Aufzeichnung läuft und Sente offen ist (Bildschirm an). Nach „Sicher zurück“ endet alles."],
 "krijgen een link met je route, verwachte terugkeer en laatst bekende plek.":["reçoivent un lien avec ton parcours, ton heure de retour prévue et ta dernière position connue.", "get a link with your route, expected return and last known position.", "bekommen einen Link mit deiner Route, der erwarteten Rückkehr und dem letzten bekannten Ort."],
 "Je noodcontacten":["Tes contacts d'urgence", "Your emergency contacts", "Deine Notfallkontakte"],
-"✓ Veilig terug gemeld.":["✓ Retour signalé.", "✓ Reported back safely.", "✓ Sicher zurück gemeldet."],
+"✓ De loper meldt dat alles oké is.":["✓ Tout va bien, signale la personne.","✓ The runner reports that all is well.","✓ Die Person meldet, dass alles in Ordnung ist."],"✓ Veilig terug gemeld.":["✓ Retour signalé.", "✓ Reported back safely.", "✓ Sicher zurück gemeldet."],
 "Afstanden":["Distances", "Distances", "Distanzen"],
 "Trainen in de buurt":["S'entraîner à proximité", "Train nearby", "In der Nähe trainieren"],
 "WEDSTRIJD":["COURSE", "RACE", "WETTKAMPF"],
