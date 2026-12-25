@@ -246,3 +246,5 @@ const legOk=l=>|lus van het toestel telt pas als nagekeken als de graad gekend i
 l.fine=ok>=T*.97?1:2|half nagevraagde lus telt niet als nagekeken
 function klok(d,r)|zonsuren in de tijd van de plek van de route
 De loper meldt dat alles oké is|losse SOS voorbij zegt niet dat de loper terug is
+function plekNu(r|openingsuren op het uur van de plek van de route
+De klimmen van deze route zijn nog niet bekend|navigeren zonder hoogte zegt niet dat er geen klim meer komt

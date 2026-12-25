@@ -1315,7 +1315,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="194";
+const APPV="195";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -1974,7 +1974,7 @@ function watchSheet(r){let br=store.get("watch.brand","garmin");const sh=documen
     <div class="seg" role="tablist">${Object.entries(WATCH).map(([k,v])=>`<button type="button" role="tab" data-br="${k}" aria-selected="${k===br}">${k==="ander"?"Ander":v[0]}</button>`).join("")}</div>
     <ol class="wsteps">${W[2].map(t=>`<li>${t}</li>`).join("")}</ol>
     <button class="btn p" id="wgo" style="width:100%">${br==="ander"?"Download GPX":"Stuur naar "+W[0]}</button>${br!=="ander"?`<button class="btn s" id="wsave" style="width:100%${br==="garmin"&&/iPhone|iPad/.test(navigator.userAgent)?";display:none":""}">Bewaar in Bestanden</button>`:""}
-    <p class="sample" style="font-size:12px;margin:0">${br==="garmin"?"Een GPX-koers met hoogteprofiel en afstand. Rechtstreeks syncen zonder deelmenu komt zodra Garmin Sente goedkeurt.":"Een GPX-route met hoogteprofiel."} Werkt ook offline op je horloge.</p></div>`;
+    <p class="sample" style="font-size:12px;margin:0">${r.nz?"Een GPX-route, nog zonder hoogte.":br==="garmin"?"Een GPX-koers met hoogteprofiel en afstand. Rechtstreeks syncen zonder deelmenu komt zodra Garmin Sente goedkeurt.":"Een GPX-route met hoogteprofiel."} Werkt ook offline op je horloge.</p></div>`;
     sh.querySelector("#wcl").onclick=()=>sh.remove();sh.querySelectorAll("[data-br]").forEach(b=>b.onclick=()=>{br=b.dataset.br;store.set("watch.brand",br);draw()});
     sh.querySelector("#wgo").onclick=async()=>{if(!NATIVE&&br==="garmin"&&/iPhone|iPad/.test(navigator.userAgent)){sh.querySelector("#wsave")?.click();return}const safe=r.n.replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").slice(0,40)||"Sente-route";
       const res=WATCH[br][1]==="fit"?await sendFile(new Blob([fitCourse(r.n,r.trk)],{type:"application/vnd.ant.fit"}),safe+".fit","application/vnd.ant.fit"):await sendFile(new Blob([gpxRoute(r)],{type:"application/gpx+xml"}),safe+".gpx","application/gpx+xml");
@@ -2024,7 +2024,9 @@ function tzOf(r){const L=String(r.w||"").split(",").pop().trim(),[la,lo]=r.trk[0
   return TZL[L]||(/^(België|Nederland|Luxemburg|Frankrijk|Duitsland|Spanje|Italië|Zwitserland|Oostenrijk|Noorwegen|Zweden|Denemarken|Slovenië|Slowakije|Tsjechië|Polen|Kroatië|Montenegro|Andorra|Bosnië|HU|RS|AL|MK)$/.test(L)?"Europe/Brussels":undefined)}
 // uur en minuut van een moment op de plek van de route, als [h,m]
 function klok(d,r){try{const p=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:tzOf(r)}).format(d).split(":");return[+p[0],+p[1]]}catch{return[d.getHours(),d.getMinutes()]}}
-if(location.hostname==="localhost"){window.__sunT=sunT;window.__klok=klok}
+// "nu" op de plek van de route: een datum waarvan dag en uur die van daar zijn (openingsuren gelden daar, niet op je telefoon thuis)
+function plekNu(r,d=new Date()){try{const z=tzOf(r);return z?new Date(d.toLocaleString("sv-SE",{timeZone:z}).replace(" ","T")):d}catch{return d}}
+if(location.hostname==="localhost"){window.__sunT=sunT;window.__klok=klok;window.__oh=(s,d)=>{const o=ohParse(s);return o&&ohAt(o,new Date(d))};window.__plekNu=plekNu}
 // ---------- seizoenstips ----------
 function seasonTips(r,d){const m=new Date().getMonth(),maxA=Math.max(...r.trk.map(p=>p[2]||0)),s=d&&d.s||{},tot=Object.values(s).reduce((a,b)=>a+b,0)||1,unp=((s.single||0)+(s.bos||0)+(s.grind||0))/tot;
   const streams=(d&&d.poi||[]).filter(q=>q.k==="water"||q.k==="spring").length,ard=r.trk[0][0]>49.4&&r.trk[0][0]<50.8&&r.trk[0][1]>4.3&&r.trk[0][1]<6.6,wal=/België/.test(r.w||"");
@@ -3825,25 +3827,25 @@ function showWater(r,poi){
   const wat=poi.filter(q=>q.k==="water"||q.k==="spring").length,food=poi.filter(q=>q.k==="food"||q.k==="shop").length,{g,a}=waterGaps(r,poi);
   const ml=Math.round(Math.min(2.5,Math.max(.5,g/10*.75))*10)/10;
   el.innerHTML=`<div class="wsum"><div><b>${wat}</b><small>${wat===1?"waterpunt":"waterpunten"}</small></div><div><b>${food}</b><small>bevoorrading</small></div><div><b>${nf(g)}</b><small>km langste stuk zonder</small></div></div>
-   <p class="wtip">${g>8?`Langste stuk zonder water of bevoorrading: km ${nf(a)} tot ${nf(a+g)}. Neem minstens ${nf(ml,1)} liter mee.`:g>=r.km[r.km.length-1]-.01?"Onderweg vonden we geen plek om zeker water bij te vullen. Neem genoeg mee.":"Onderweg kun je vaak bijvullen. Neem toch een kleine fles mee."}</p>
+   <p class="wtip"><span>${g>8?`Langste stuk zonder water of bevoorrading: km ${nf(a)} tot ${nf(a+g)}. Neem minstens ${nf(ml,1)} liter mee.`:g>=r.km[r.km.length-1]-.01?"Onderweg vonden we geen plek om zeker water bij te vullen. Neem genoeg mee.":"Onderweg kun je vaak bijvullen. Neem toch een kleine fles mee."}</span>${food?" <span>Cafés en winkels kunnen dicht zijn: kijk de openingsuren na.</span>":""}</p>
    ${poi.length?`<div class="wlist">${poi.map((q,i)=>`<a class="wrow" href="javascript:void 0" data-pi="${i}"><i style="background:${POIK[q.k][1]}">${POIK[q.k][2]}</i><span><b>${esc(q.name||POIK[q.k][0])}${q.n>1?` <small>${q.n>4?`en ${q.n-1} andere zaken`:`+${q.n-1} meer`}</small>`:""}</b><small>${q.name?`<span>${POIK[q.k][0]}</span>`:""}${q.k==="spring"?`<span>${q.name?", ":""}drinkbaarheid niet zeker</span>`:""}<span>${(q.name||q.k==="spring"?" · ":"")+(q.off>40?`${q.off} m van de route`:"op de route")}</span><span class="ohs" data-oh="${i}"></span></small></span><em>km ${nf(q.km)}</em></a>`).join("")}</div>`:`<p class="sample" style="margin:0">Geen waterpunten of winkels langs de route gevonden.</p>`}
    <p class="sample">Tik op een punt voor openingsuren en wanneer je er passeert.</p>`;
   let OH;const open=i=>poiSheet(r,poi[i],OH?OH[poi[i].lat+","+poi[i].lon]??null:undefined);
   el.querySelectorAll("[data-pi]").forEach(a=>a.onclick=e=>{e.preventDefault();open(+a.dataset.pi)});
   if(dmap){const M=[];poi.forEach((q,i)=>M.push(L.marker([q.lat,q.lon],{icon:L.divIcon({className:"",html:`<div class="poipin" style="background:${POIK[q.k][1]}">${POIK[q.k][2]}</div>`,iconSize:[26,26],iconAnchor:[13,13]})}).on("click",()=>open(i)).addTo(dmap)));const m=dmap,free=()=>{if(dmap!==m)return;const T=[m.latLngToContainerPoint([r.trk[0][0],r.trk[0][1]])];M.forEach(k=>{const p=m.latLngToContainerPoint(k.getLatLng()),ok=T.every(t=>t.distanceTo(p)>(t===T[0]?22:28)),e=k.getElement();if(ok)T.push(p);if(e)e.style.display=ok?"":"none"})};free();m.on("zoomend resize",free)}
-  ohLoad(r,poi).then(h=>{OH=h||{};el.querySelectorAll("[data-oh]").forEach(sp=>{const q=poi[+sp.dataset.oh],t=ohText(ohParse(OH[q.lat+","+q.lon]),new Date());if(t)sp.innerHTML=` · <span style="color:${t.c}">${t.c==="#3fb950"?"Nu open":"Nu gesloten"}</span>`})});
-  if(nav&&nav.r?.id===r.id)nav.poi=poi;
+  ohLoad(r,poi).then(h=>{OH=h||{};el.querySelectorAll("[data-oh]").forEach(sp=>{const q=poi[+sp.dataset.oh],t=ohText(ohParse(OH[q.lat+","+q.lon]),plekNu(r));if(t)sp.innerHTML=` · <span style="color:${t.c}">${t.c==="#3fb950"?"Nu open":"Nu gesloten"}</span>`})});
+  if(nav&&nav.r?.id===r.id)nav.poi=nav.flip?poi.map(q=>({...q,km:nav.D-q.km})).sort((a,b)=>a.km-b.km):poi;
 }
 // ---------- openingsuren (OpenStreetMap opening_hours, eenvoudige parser) ----------
 const OHD=["Su","Mo","Tu","We","Th","Fr","Sa"],OHN=[0,1,2,3,4,5,6].map(k=>new Intl.DateTimeFormat(window.LANG||"nl",{weekday:"short"}).format(new Date(2026,0,4+k)).replace(/\.$/,""));
 function ohParse(s){if(!s)return null;s=s.trim();if(s==="24/7")return{a:true,days:Array.from({length:7},()=>[[0,1440]])};
   const days=Array.from({length:7},()=>null);let ok=false;
   /* andere uren per seizoen kunnen we niet lezen: dan liever niets dan "Nu open" bij een zaak met winterstop */if(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|week|easter)\b/.test(s))return null;
-  for(let rule of s.split(";")){rule=rule.trim();if(!rule||/\b(PH|SH|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|week|easter)\b/.test(rule))continue;
-    const m=rule.match(/^((?:(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?\s*,?\s*)+)?\s*(.*)$/);if(!m)continue;
-    let ds=[];if(m[1])for(const part of m[1].split(",")){const [a,b]=part.trim().split("-");if(!a)continue;const ia=OHD.indexOf(a),ib=b?OHD.indexOf(b):ia;if(ia<0||ib<0)continue;for(let i=ia;;i=(i+1)%7){ds.push(i);if(i===ib)break}}else ds=[0,1,2,3,4,5,6];
+  for(let rule of s.split(";")){rule=rule.trim().replace(/\b(PH|SH)\s*,\s*(?=(Mo|Tu|We|Th|Fr|Sa|Su)\b)|\s*,\s*(PH|SH)\b/g,"");if(!rule||/\b(PH|SH)\b/.test(rule))continue;
+    const m=rule.match(/^((?:(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?\s*,?\s*)+)?\s*(.*)$/);if(!m)return null;
+    let ds=[];if(m[1])for(const part of m[1].split(",")){const [a,b]=part.trim().split("-");if(!a)continue;const ia=OHD.indexOf(a),ib=b?OHD.indexOf(b):ia;if(ia<0||ib<0)return null;for(let i=ia;;i=(i+1)%7){ds.push(i);if(i===ib)break}}else ds=[0,1,2,3,4,5,6];
     const t=m[2].trim();let ranges=[];
-    if(/^(off|closed)$/i.test(t))ranges=[];else{for(const tr of t.split(",")){const x=tr.trim().match(/^(\d\d?):(\d\d)\s*-\s*(\d\d?):(\d\d)\+?$/);if(!x){ranges=null;break}let a=+x[1]*60+ +x[2],b=+x[3]*60+ +x[4];if(b<=a)b+=1440;ranges.push([a,b])}if(!ranges)continue}
+    if(/^(off|closed)$/i.test(t))ranges=[];else{for(const tr of t.split(",")){const x=tr.trim().match(/^(\d\d?):(\d\d)\s*-\s*(\d\d?):(\d\d)\+?$/);if(!x){ranges=null;break}let a=+x[1]*60+ +x[2],b=+x[3]*60+ +x[4];if(b<=a)b+=1440;ranges.push([a,b])}/* een regel die we niet kunnen lezen (tot zonsondergang, eerste maandag…): dan weten we het niet, en zeggen we niets */if(!ranges)return null}
     ds.forEach(d=>days[d]=ranges);ok=true}
   if(!ok)return null;return{days:days.map(d=>d||[])}}
 function ohAt(o,dt){if(!o)return null;const d=dt.getDay(),m=dt.getHours()*60+dt.getMinutes();
@@ -3863,8 +3865,8 @@ async function ohLoad(r,poi){const key="oh2."+r.id,c=store.get(key,null);if(c&&D
     const h={};for(const p of q){let best=null,bd=1e9;for(const e of j.elements||[]){const la=e.lat??e.center?.lat,lo=e.lon??e.center?.lon;if(la==null)continue;const d=hav([la,lo],[p.lat,p.lon])*1000;const nm=(e.tags.name||"").toLowerCase();const bonus=p.name&&nm===p.name.toLowerCase()?-50:0;if(d+bonus<bd&&(d<80||bonus&&d<130)){bd=d+bonus;best=e}}
       if(best)h[p.lat+","+p.lon]=best.tags.opening_hours}
     store.set(key,{t:Date.now(),h});return h}).catch(()=>null);return OHC[r.id]}
-function startAssume(){const n=new Date();if(n.getHours()>=6&&n.getHours()<14)return{d:n,lbl:"als je nu vertrekt"};const d=new Date(n);if(n.getHours()>=14)d.setDate(d.getDate()+1);d.setHours(9,0,0,0);return{d,lbl:(n.getHours()>=14?"als je morgen":"als je")+" om 9:00 vertrekt"}}
-function passAt(r,km){const tot=tmin(r.d,r.e)*60000,s=startAssume();return{d:new Date(s.d.getTime()+tot*(km/r.d)),lbl:s.lbl}}
+function startAssume(r){const n=plekNu(r);if(n.getHours()>=6&&n.getHours()<14)return{d:n,lbl:"als je nu vertrekt"};const d=new Date(n);if(n.getHours()>=14)d.setDate(d.getDate()+1);d.setHours(9,0,0,0);return{d,lbl:(n.getHours()>=14?"als je morgen":"als je")+" om 9:00 vertrekt"}}
+function passAt(r,km){const tot=tmin(r.d,r.e)*60000,s=startAssume(r);return{d:new Date(s.d.getTime()+tot*(km/r.d)),lbl:s.lbl}}
 /* Punt op de hoofdkaart: zelfde onderblad als de rest van de app (geen zwevend label) */
 function mapPoiSheet(cat,name,ll){const lo=+ll[0],la=+ll[1],d=gpsPos?hav(gpsPos,[la,lo]):null;
   const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum"><h2 style="margin:0">${esc(name||cat)}</h2><small class="sample" style="margin:0">${esc(cat)}${d!=null?` · ${d<1?Math.round(d*1000)+" m":nf(d)+" km"} van je`:""}</small>
@@ -3874,7 +3876,7 @@ function mapPoiSheet(cat,name,ll){const lo=+ll[0],la=+ll[1],d=gpsPos?hav(gpsPos,
   document.body.appendChild(sh);const close=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)close()};sh.querySelector("#mpcl").onclick=close;
   sh.querySelector("#mpplan").onclick=()=>{close();loopsAt(la,lo,"start = "+(name||cat))}}
 function loopsAt(la,lo,lbl){location.hash="plannen";let k=0;const go=()=>{if(!pmap||!plan){if(k++<30)setTimeout(go,150);return}try{if(plan.mode!=="disc"){planReset();pmode("disc")}pmap.setView([la,lo],14);discStart([la,lo],lbl)}catch(e){}};setTimeout(go,300)}
-function poiSheet(r,q,oh){const K=POIK[q.k],o=ohParse(oh),now=ohText(o,new Date()),pa=passAt(r,q.km),at=ohText(o,pa.d);
+function poiSheet(r,q,oh){const K=POIK[q.k],o=ohParse(oh),now=ohText(o,plekNu(r)),pa=passAt(r,q.km),at=ohText(o,pa.d);
   const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum">
     <div style="display:flex;gap:12px;align-items:center"><i style="flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:22px;background:${K[1]}">${K[2]}</i><div style="min-width:0"><h2 style="margin:0">${esc(q.name||K[0])}</h2><small class="sample" style="margin:0">${K[0]}${q.n>1?` · ${q.n} zaken in de buurt`:""}</small></div></div>
     <dl class="info" style="margin:12px 0 0">
@@ -3959,7 +3961,7 @@ function startNav(id){
   wake();
   // store-app: gps die doorloopt met het scherm uit, enkel als de loper zelf startte of verdergaat (niet bij een herladen pagina)
   const tapped=!navBoot||!!nav.resume;navBoot=false;navGps(nav,tapped);
-  $("ndemo").textContent="Demo";$("ndemo").hidden=!(location.hostname==="localhost"||!navigator.geolocation||!window.isSecureContext);$("ndone").textContent=nf(0);$("nleft").textContent=nf(r.d);$("nup").textContent=Math.round(r.e||0);$("ntime").textContent="0:00";nav.tick=setInterval(()=>nav&&nav.t0&&upd(),1000);$("nalert").hidden=true;navAlerts();nav.alt=setInterval(navAlerts,15*60e3);
+  $("ndemo").textContent="Demo";$("ndemo").hidden=!(location.hostname==="localhost"||!navigator.geolocation||!window.isSecureContext);$("ndone").textContent=nf(0);$("nleft").textContent=nf(r.d);$("nup").textContent=r.nz?"–":Math.round(r.e||0);$("ntime").textContent="0:00";nav.tick=setInterval(()=>nav&&nav.t0&&upd(),1000);$("nalert").hidden=true;navAlerts();nav.alt=setInterval(navAlerts,15*60e3);
 }
 // Waar op de route ben je? Projectie op de lijnstukken (km k), eerst rond waar je al was. Zo springt de navigatie niet naar het einde als
 // start en finish samenvallen, en niet naar een ander stuk van de lus dat toevallig dichtbij ligt.
@@ -4020,12 +4022,12 @@ function onPos(pt,c,t=Date.now()){
 function upd(){
   const n=nav;if(!n)return;const r=n.r,i=n.i||0,km=n.finished?r.d:Math.min(n.k||0,r.d),el=n.t0?Math.max(0,Date.now()-n.t0)/1000:0;
   let up=0;for(let k=i;k<n.p.length-1&&!n.finished;k++)up+=Math.max(0,n.p[k+1]-n.p[k]);
-  $("ndone").textContent=nf(km);$("nleft").textContent=nf(Math.max(0,r.d-km));$("nup").textContent=Math.round(up*(r.e/(climbTot(n.p)||1)));
+  $("ndone").textContent=nf(km);$("nleft").textContent=nf(Math.max(0,r.d-km));$("nup").textContent=r.nz?"–":Math.round(up*(r.e/(climbTot(n.p)||1)));
   $("nprog").style.width=(km/r.d*100)+"%";$("ntime").textContent=`${Math.floor(el/3600)?Math.floor(el/3600)+":":""}${String(Math.floor(el/60)%60).padStart(Math.floor(el/3600)?2:1,"0")}:${String(Math.floor(el%60)).padStart(2,"0")}`;
   {const kt=n.rc?n.rc.dist:n.demo?km:n.trav,mt=n.rc?movSecC(n.rc):el;$("npace").textContent=kt>0.2&&mt>30?fmtT(mt/kt):"–"}
   if(!n.poi){try{n.poi=(JSON.parse(localStorage.getItem("osm3."+r.id)||"null")||{}).poi||null}catch{}if(n.poi&&n.flip)n.poi=n.poi.map(q=>({...q,km:n.D-q.km})).sort((a,b)=>a.km-b.km)}
   const nw=(n.poi||[]).find(q=>q.km>km+.05);
-  if(nw){$("nacc").textContent=nf(nw.km-km);$("naccl").textContent=(nw.k==="water"||nw.k==="spring")?"km tot water":"km tot bevoorrading"}
+  if(nw){$("nacc").textContent=nf(nw.km-km);$("naccl").textContent=nw.k==="spring"?"km tot bron":nw.k==="water"?"km tot water":"km tot bevoorrading"}
   else{$("nacc").textContent=n.demo?"demo":n.acc?Math.round(n.acc)+" m":"–";$("naccl").textContent="gps-precisie"}
   const nb=$("nban");
   if(n.mode!=="run")return;
@@ -4045,10 +4047,11 @@ function upd(){
     if(dm<=40&&st<2){n.said[nt.i]=2;say(`Nu ${lb.toLowerCase()}`);try{navigator.vibrate?.(120)}catch{}}
     if(dm<=300){if(ic)ic.style.transform=`rotate(${Math.max(-150,Math.min(150,nt.a)).toFixed(0)}deg)`;$("nbt").textContent=lb;
       const nx2=n.cls.find(c=>c.b>km);$("nbs").textContent=(dm<=40?"Nu":`over ${Math.round(dm/10)*10} m`)+(nx2&&nx2.a<=km?` · klimmen tot km ${nf(nx2.b)}`:"");return}}
-  if(n.finished){$("nbt").textContent="Je bent er!";$("nbs").textContent=`${nf(r.d)} km en ${r.e} hm, proficiat`;return}
+  if(n.finished){$("nbt").textContent="Je bent er!";$("nbs").textContent=r.nz?`${nf(r.d)} km, proficiat`:`${nf(r.d)} km en ${r.e} hm, proficiat`;return}
   const nx=n.cls.find(c=>c.b>km);
   if(nx&&nx.a<=km){$("nbt").textContent=`Klimmen: nog ${Math.max(0,Math.round(nx.up*(nx.b-km)/((nx.b-nx.a)||1)))} m`;$("nbs").textContent=`Gemiddeld ${nf(nx.g,0)}%, top bij km ${nf(nx.b)}`}
   else if(nx){$("nbt").textContent=`Klim over ${nx.a-km<1?Math.round((nx.a-km)*1000)+" m":nf(nx.a-km)+" km"}`;$("nbs").textContent=`+${Math.round(nx.up)} m aan gemiddeld ${nf(nx.g,0)}%`}
+  else if(r.nz){$("nbt").textContent="Volg het oranje spoor";$("nbs").textContent="De klimmen van deze route zijn nog niet bekend"}
   else{$("nbt").textContent="Geen grote klim meer";$("nbs").textContent="Rustig doorlopen naar de finish"}
 }
 // van de route af: de weg terug over echte paden tonen (blauwe stippellijn), ook zonder bereik als de kaart op het toestel staat
