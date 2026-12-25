@@ -146,7 +146,9 @@ Deno.serve(async (req) => {
     // SOS-meldingen met een plek erin niet langer dan 30 dagen bewaren
     await admin.from("sos_alerts").delete().lt("created_at", new Date(Date.now() - 30 * 864e5).toISOString());
     const limit = new Date(Date.now() - 30 * 60 * 1000).toISOString();
-    const { data: due } = await admin.from("safety_trips").select("*").eq("status", "actief").lt("expected_back", limit).is("alerted_at", null).limit(50);
+    const { data: due } = await admin.from("safety_trips").select("*").eq("status", "actief").lt("expected_back", limit).is("alerted_at", null)
+      // de nieuwste eerst, en na een dag stoppen: een adres dat blijft weigeren mag nieuwe alarmen niet tegenhouden
+      .gte("expected_back", new Date(Date.now() - 864e5).toISOString()).order("expected_back", { ascending: false }).limit(50);
     let sent = 0, later = 0;
     const uur = (d: string) => new Date(d).toLocaleString("nl-BE", { timeZone: "Europe/Brussels", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
     for (const t of due || []) {

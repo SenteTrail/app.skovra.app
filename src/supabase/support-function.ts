@@ -342,10 +342,6 @@ Deno.serve(async (req) => {
   if (body.action === "delete_account") {
     if (!user) return J({ error: "Log eerst in" }, 401);
     if (body.confirm !== "VERWIJDER") return J({ error: "Niet bevestigd" }, 400);
-    try {
-      const { data: tok } = await admin.from("strava_tokens").select("*").eq("user_id", user.id).maybeSingle();
-      if (tok?.access_token) await fetch("https://www.strava.com/oauth/deauthorize", { method: "POST", headers: { Authorization: "Bearer " + tok.access_token } }).catch(() => {});
-    } catch { /* Strava-ontkoppeling is best effort; het token wordt hieronder sowieso gewist */ }
     // Foto's en video's van runs staan in <uid>/<run>/<bestand>: elke map openen, want een mapnaam wissen doet niets.
     // Lukt dat niet volledig, dan blijft het account bestaan: zonder account kan de loper ze nooit meer laten wissen.
     try {
@@ -358,6 +354,11 @@ Deno.serve(async (req) => {
         if ((await allFiles(admin, bucket, user.id)).length) throw new Error("nog bestanden over in " + bucket);
       }
     } catch (e) { console.error("wissen", e); return J({ error: "Wissen lukte niet. Probeer opnieuw." }, 500); }
+    // pas nu, zodat een mislukte poging je Strava-koppeling niet half losmaakt
+    try {
+      const { data: tok } = await admin.from("strava_tokens").select("*").eq("user_id", user.id).maybeSingle();
+      if (tok?.access_token) await fetch("https://www.strava.com/oauth/deauthorize", { method: "POST", headers: { Authorization: "Bearer " + tok.access_token } }).catch(() => {});
+    } catch { /* Strava-ontkoppeling is best effort; het token wordt hieronder sowieso gewist */ }
     // tabellen die niet vanzelf mee verdwijnen met het account
     await admin.from("ideas").delete().eq("user_id", user.id);
     await admin.from("events").delete().or(`actor.eq.${user.id},target.eq.${user.id}`);
