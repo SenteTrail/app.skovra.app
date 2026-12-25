@@ -1315,7 +1315,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="196";
+const APPV="197";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -2137,7 +2137,7 @@ async function supExport(){if(!sbUser){toast("Log eerst in om je gegevens te dow
     const u=await sendFile(f,f.name,"application/json");if(u==="fail")throw 0;if(u!=="cancel")toast("Je gegevens staan klaar")}
   catch{toast("Downloaden lukte niet. Probeer opnieuw.")}}
 if(location.hostname==="localhost")window.__exp=()=>supExport();
-function wisLokaal(){const weg=/^trail\.(sente\.recs|sente\.strava|rec\.|favs(\.|$)|mine$|plan\.draft|nav\.cur|sb\.|prof\.|ec\.|safe\.|reviews$|reports$|pace|health\.|hr\.|ev\.|sup\.|blk$|chk\.|lv$|comm$|strava\.|sos\.q|uit$|swh\.|promo\.|trial\.)/;recs._a=[];recs._x=null;recs._n.clear();Object.keys(localStorage).forEach(k=>{if(weg.test(k)&&!/^trail\.(ev\.off)$/.test(k))localStorage.removeItem(k)})}
+function wisLokaal(){const weg=/^trail\.(sente\.recs|sente\.strava|rec\.|favs(\.|$)|mine$|plan\.draft|nav\.cur|sb\.|prof\.|ec\.|safe\.|reviews$|reports$|pace|health\.|hr\.|ev\.|sup\.|blk$|chk\.|lv$|comm$|strava\.|sos\.q|hz\.|uit$|swh\.|promo\.|trial\.)/;recs._a=[];recs._x=null;recs._n.clear();Object.keys(localStorage).forEach(k=>{if(weg.test(k)&&!/^trail\.(ev\.off)$/.test(k))localStorage.removeItem(k)})}
 function supDelete(){if(!sbUser){needAcc("Log eerst in om je account te verwijderen");return}
   if(safe){/* je contacten volgen je nog: eerst veilig terug melden */safeAsk();return}
   const sh=document.createElement("div");sh.className="sheet on";document.body.appendChild(sh);const close=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)close()};
@@ -2649,7 +2649,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)return;recA
   if(rec.stil&&rmap){rec.stil=0;rec.line.setLatLngs(rec.pts.map(p=>[p[0],p[1]]));if(rec.pos){if(rec.me)rec.me.setLatLng(rec.pos);if(rec.follow!==false&&rec.state==="run")rmap.setView(rec.pos,rmap.getZoom(),{animate:false})}}
   const o=rec,t=Date.now();setTimeout(()=>{if(rec!==o||document.hidden||o.done||(o.posT||0)>=t||o.deny||o.watch==null&&!o.bgs)return;if(o.watch!=null){navigator.geolocation.clearWatch(o.watch);o.watch=null}if(o.bgs){o.bgs();o.bgs=null}recWatch()},8000)});
 window.__recPos=q=>recPos(q);
-if(location.hostname==="localhost")window.__beep=()=>beep(),window.__run={open:id=>recSheet(id),photoCloud,fotoWeg,UIT,fav:(i,o)=>setFav(i,o),runnerSheet,homeCut,homeFix,homeEnds,shareRec,cloud:async(x,q,u)=>{const o=[sb,sbUser,sbLoad];sb=q;sbUser=u;sbLoad=Promise.resolve(q);try{await recCloud(x)}finally{[sb,sbUser,sbLoad]=o}},vidNoGps,get nav(){return nav},get rec(){return rec},my:()=>myActs(),recs,ptsEnc,ptsDec,R:()=>R};
+if(location.hostname==="localhost")window.__beep=()=>beep(),window.__run={hzNet,open:id=>recSheet(id),photoCloud,fotoWeg,UIT,fav:(i,o)=>setFav(i,o),runnerSheet,homeCut,homeFix,homeEnds,shareRec,cloud:async(x,q,u)=>{const o=[sb,sbUser,sbLoad];sb=q;sbUser=u;sbLoad=Promise.resolve(q);try{await recCloud(x)}finally{[sb,sbUser,sbLoad]=o}},vidNoGps,get nav(){return nav},get rec(){return rec},my:()=>myActs(),recs,ptsEnc,ptsDec,R:()=>R};
 // Eén gps-punt bij een run. Na een pauze (gap) telt de sprong naar het nieuwe punt niet mee als afstand of klim.
 function trkAdd(o,c,t){/* de klok van het toestel ging terug: het vorige punt ligt in de toekomst. Dan schuiven de nieuwe punten mee op, zodat je spoor in de juiste volgorde blijft */{const n=Date.now(),l=o.pts[o.pts.length-1];if(Math.abs(t-n)<6e4){if(l&&l[3]-n-(o.off||0)>6e4)o.off=l[3]+1000-t;if(o.off)t+=o.off}}
   const p=[+c.latitude.toFixed(6),+c.longitude.toFixed(6),c.altitude!=null?Math.round(c.altitude*10)/10:null,t],last=o.pts[o.pts.length-1];
@@ -2824,11 +2824,20 @@ async function vidNoGps(f){const b=new Uint8Array(await f.arrayBuffer()),dig=c=>
   const num=(i,n)=>{if(!sg(b[i]))return 0;let k=i+1;for(let j=0;j<n;j++)if(!dig(b[k++]))return 0;if(b[k++]!==46||!dig(b[k]))return 0;while(dig(b[k]))k++;return k};
   for(let i=0;i<b.length-12;i++){if(!sg(b[i]))continue;const m=num(i,2);if(!m)continue;const e=num(m,3);if(!e)continue;for(let k=i;k<e;k++)if(dig(b[k]))b[k]=48;hit=1;i=e}
   return hit?new Blob([b],{type:f.type}):f}
-// thuiszone (privacyverklaring): alles binnen 500 m van je start en einde blijft op je toestel, ook als je er halverwege passeert
-const HOMEZ=.5,nearHome=(q,P)=>!!P&&P.length>0&&(hav(q,P[0])<HOMEZ||hav(q,P[P.length-1])<HOMEZ);
-function homeCut(P){const t=(P||[]).filter(q=>!nearHome(q,P));return t.length<10?null:t.map(q=>[q[0],q[1],q[2]])}
+// thuiszone (privacyverklaring): alles binnen 500 m van je start en einde blijft verborgen, ook als je er halverwege passeert.
+// Precies 500 m rond de voordeur wegknippen verraadt het huis: uit enkele runs is het middelpunt van die cirkel uit te rekenen (nagerekend: 7 m fout).
+// Dus 1 km rond een punt dat 100 tot 300 m verschoven is, willekeurig maar vast per startplek. De server bewaart het (mijn_zone); lukt dat nu niet, dan kiest het toestel er zelf een.
+const HOMEZ=1,hzKey=()=>"hz."+(recOwn()||"x"),hzVind=q=>store.get(hzKey(),[]).filter(z=>hav(z.q,q)<.2).sort((a,b)=>hav(a.q,q)-hav(b.q,q))[0];
+const hzZet=z=>store.set(hzKey(),[z,...store.get(hzKey(),[]).filter(y=>hav(y.q,z.q)>=.001)].slice(0,300));
+function hzPunt(q){let z=hzVind(q);if(!z){const h=Math.random()*2*Math.PI,d=Math.sqrt(.01+Math.random()*.08);z={q:[q[0],q[1]],c:[q[0]+d*Math.cos(h)/111.195,q[1]+d*Math.sin(h)/(111.195*Math.cos(q[0]*Math.PI/180))],l:1};hzZet(z)}return z.c}
+// het vaste punt van de server halen, zodat al je toestellen hetzelfde knippen
+async function hzNet(P){if(!P||!P.length||!sbUser||sbProv||!navigator.onLine)return;for(const q of[P[0],P[P.length-1]]){const z=hzVind(q);if(z&&!z.l)continue;try{const{data,error}=await maxWait(sb.rpc("mijn_zone",{la:q[0],lo:q[1]}),4000);if(error||!Array.isArray(data)||!isFinite(data[0]))return;if(z)store.set(hzKey(),store.get(hzKey(),[]).filter(y=>hav(y.q,z.q)>=.001));hzZet({q:[q[0],q[1]],c:[+data[0],+data[1]]})}catch{return}}}
+const nearHome=(q,P)=>!!P&&P.length>0&&(hav(q,P[0])<.5||hav(q,P[P.length-1])<.5||hav(q,hzPunt(P[0]))<HOMEZ||hav(q,hzPunt(P[P.length-1]))<HOMEZ);
+// zelfde vraag voor een heel spoor: de twee punten maar één keer opzoeken
+const hzTest=P=>{const a=P[0],b=P[P.length-1],c=hzPunt(a),d=hzPunt(b);return q=>hav(q,c)<HOMEZ||hav(q,d)<HOMEZ||hav(q,a)<.5||hav(q,b)<.5};
+function homeCut(P){if(!P||!P.length)return null;const th=hzTest(P),t=P.filter(q=>!th(q));return t.length<10?null:t.map(q=>[q[0],q[1],q[2]])}
 // enkel begin en einde weg, zonder gaten onderweg: voor routes die een ander moet kunnen lopen
-function homeEnds(P){let a=0,b=P.length;while(a<b&&nearHome(P[a],P))a++;while(b>a&&nearHome(P[b-1],P))b--;return P.slice(a,b)}
+function homeEnds(P){if(!P.length)return P;const th=hzTest(P);let a=0,b=P.length;while(a<b&&th(P[a]))a++;while(b>a&&th(P[b-1]))b--;return P.slice(a,b)}
 // online spoor: het eerste punt krijgt een vierde waarde, zodat de database weet dat het al ingekort is (supabase-thuiszone.sql)
 const homeTrk=P=>{const t=homeCut(P);if(t)t[0]=[t[0][0],t[0][1],t[0][2]??null,1];return t};
 // x.cloud: 1 = nog met start en einde bewaard, 2 = ingekort, 3 = ingekort + volledig spoor in je eigen afgeschermde tabel (voor een nieuw toestel)
@@ -2836,7 +2845,7 @@ async function homeFull(x,id){const{error}=await sb.from("run_tracks_full").inse
   if(error&&error.code!=="23505")return false;x.cloud=3;recs.put(x);return true}
 async function homeFix(){const M=sbData.myRuns||[],loc=recs.all(),D=new Map(loc.map(x=>[x.t0,x]));
   for(const x of loc.filter(x=>x.cloud&&x.cloud<3)){const y=M.find(y=>Date.parse(y.started_at||0)===x.t0);if(!y)continue;
-    if(x.cloud===1){if((y.track||[]).some(q=>nearHome(q,x.pts))){const{error}=await sb.from("runs").update({track:homeTrk(x.pts)}).eq("id",y.id);if(error)continue}
+    if(x.cloud===1){if((y.track||[]).some(hzTest(x.pts))){const{error}=await sb.from("runs").update({track:homeTrk(x.pts)}).eq("id",y.id);if(error)continue}
       if((x.photos||[]).some(p=>p.u))await photoCloud(x);x.cloud=2;recs.put(x)}
     if(!await homeFull(x,y.id))break}
   for(const x of loc)if(x.cloud>=2&&!x.fp&&(x.photos||[]).some(p=>p.u&&p.la!=null&&!fotoPlek(p,x.pts))){x.fp=1;recs.put(x);await photoCloud(x)}
@@ -2850,7 +2859,7 @@ const cloudBusy=new Set();
 // foto's die je tijdens de run toevoegde: toen stond de run nog niet in je account, dus nu pas erbij zetten
 const fotoMee=x=>(x.photos||[]).some(p=>p.u)?photoCloud(x):0;
 async function recCloud(x){if(cloudBusy.has(x.t0))return;cloudBusy.add(x.t0);const uid=sbUser.id;try{await sbInit();/* kwam het antwoord van een vorige poging niet aan, dan staat de run er misschien al: nooit een tweede keer */if(x.cu||x.tr){const q=await sb.from("runs").select("id").eq("user_id",uid).eq("started_at",new Date(x.t0).toISOString()).limit(1);if(q.error)throw q.error;if(q.data&&q.data[0]){x.cloud=2;delete x.cu;recs.put(x);await fotoMee(x);await homeFull(x,q.data[0].id);return}}
-  if(!x.tr&&recs.get(x.id)){x.tr=1;recs.put(x)}const {data,error}=await sb.from("runs").insert({user_id:sbUser.id,route_id:x.route,title:x.name,distance_m:x.dist,duration_s:runMov(x),elev_gain_m:runUp(x),started_at:new Date(x.t0).toISOString(),track:homeTrk(x.pts),ran_on:/* de dag waar jij was, niet die van Greenwich */new Date(x.t0-new Date(x.t0).getTimezoneOffset()*6e4).toISOString().slice(0,10)}).select("id").single();if(!error){if(recs.weg.has(x.id)){/* intussen zelf gewist: dan ook online weg */await sb.from("runs").delete().eq("id",data.id);return}x.cloud=2;delete x.cu;recs.put(x);await fotoMee(x);await homeFull(x,data.id)}else throw error}catch{if(!x.cloud&&x.cu!==uid&&recs.get(x.id)){x.cu=uid;recs.put(x)}}finally{cloudBusy.delete(x.t0)}}
+  await hzNet(x.pts);if(!x.tr&&recs.get(x.id)){x.tr=1;recs.put(x)}const {data,error}=await sb.from("runs").insert({user_id:sbUser.id,route_id:x.route,title:x.name,distance_m:x.dist,duration_s:runMov(x),elev_gain_m:runUp(x),started_at:new Date(x.t0).toISOString(),track:homeTrk(x.pts),ran_on:/* de dag waar jij was, niet die van Greenwich */new Date(x.t0-new Date(x.t0).getTimezoneOffset()*6e4).toISOString().slice(0,10)}).select("id").single();if(!error){if(recs.weg.has(x.id)){/* intussen zelf gewist: dan ook online weg */await sb.from("runs").delete().eq("id",data.id);return}x.cloud=2;delete x.cu;recs.put(x);await fotoMee(x);await homeFull(x,data.id)}else throw error}catch{if(!x.cloud&&x.cu!==uid&&recs.get(x.id)){x.cu=uid;recs.put(x)}}finally{cloudBusy.delete(x.t0)}}
 // van wie is een run: het account dat ingelogd is, of het laatst gekende (zonder bereik weet de app na herstarten nog niet dat je ingelogd bent)
 const recOwn=()=>sbUser?.id||store.get("sb.last",null);
 // opgenomen zonder bereik: zodra er weer internet is alsnog in je account (enkel runs van dit account, nooit dubbel)
@@ -3162,7 +3171,7 @@ const hasTrk=x=>!!x&&!!x.pts&&x.pts.length>1&&x.dist>=50;
 $("rgpx").onclick=()=>{const x=recs.get($("rsheet").dataset.id)||RSX;if(!x)return;if(!hasTrk(x)){toast("Deze run heeft geen gps-spoor om te bewaren.");return}saveFile(new Blob([gpxOf(x)],{type:"application/gpx+xml"}),fileNm(x.name,BESTAND)+".gpx","application/gpx+xml")};
 $("rdel").onclick=async()=>{const id=$("rsheet").dataset.id,x=recs.get(id),foto=(x||(sbData.myRuns||[]).find(y=>"c"+y.id===id)||{}).photos||[];if(!confirm("Deze run definitief wissen?"))return;let rest="";
   try{if(!x&&/^c/.test(id)){const {error}=await sb.from("runs").delete().eq("id",id.slice(1));if(error)throw error;sbData.myRuns=sbData.myRuns.filter(y=>"c"+y.id!==id)}
-    else if(x){if(x.cloud&&sbUser){const t=new Date(x.t0).toISOString(),{error}=await sb.from("runs").delete().eq("user_id",sbUser.id).eq("started_at",t);if(error)throw error;sbData.myRuns=sbData.myRuns.filter(y=>Date.parse(y.started_at||0)!==x.t0)}/* zonder bereik of zonder login, of misschien toch online geraakt terwijl het antwoord wegviel: online wissen zodra het kan */else if(x.cloud||x.tr){const u=recOwn(),rij=[{id:"runweg"+x.t0,t:"runs",o:"delete",m:{user_id:u,started_at:new Date(x.t0).toISOString()}}];if(!(u&&await UIT.now(rij))&&x.cloud)rest=u?"Gewist op dit toestel. Online volgt zodra je verbinding hebt.":"Gewist op dit toestel. Log in om hem ook online te wissen."}recs.del(id)}
+    else if(x){/* via het postvak: zonder bereik of zonder login wordt hij online gewist zodra het kan, ook als het antwoord van een eerdere poging wegviel */if(x.cloud||x.tr){const u=recOwn(),rij=[{id:"runweg"+x.t0,t:"runs",o:"delete",m:{user_id:u,started_at:new Date(x.t0).toISOString()}}];if(!(u&&await UIT.now(rij))&&x.cloud)rest=u?"Gewist op dit toestel. Online volgt zodra je verbinding hebt.":"Gewist op dit toestel. Log in om hem ook online te wissen.";sbData.myRuns=(sbData.myRuns||[]).filter(y=>Date.parse(y.started_at||0)!==x.t0)}recs.del(id)}
     else{await ADB.del(id);ACTS=ACTS.filter(y=>y.id!==id)}}catch{toast("Wissen lukte niet. Probeer opnieuw.");return}
   if(foto.length)fotoWeg(foto);$("rsheet").classList.remove("on");rsSeq++;if(recLive())recEnd(false);toast(rest||"Run gewist");actsNew()};
 setTimeout(stravaCallback,0); // na alle let-declaraties (sbLoad e.a.)
@@ -3741,12 +3750,12 @@ function pubSheet(pts,name,source){
     <label>Naam<input class="inp" name="n" maxlength="80" required value="${esc(name||"")}"></label>
     <label>Plaats (dorp of streek)<input class="inp" name="w" maxlength="80" required placeholder="bv. Zermatt"></label>
     <label>Land<select class="inp" name="c" required><option value="" disabled selected>Kies een land</option>${cs.map(c=>`<option>${esc(c)}</option>`).join("")}<option>Ander land</option></select></label>
-    <label class="tgl"><span>Verberg de eerste en laatste 500 m (thuiszone)</span><input type="checkbox" name="hz" checked></label>
+    <label class="tgl"><span>Verberg start en einde (thuiszone)</span><input type="checkbox" name="hz" checked></label>
     <div id="pubres" class="sample" style="margin:0"></div>
     <button class="btn p" id="pubgo">Controleer en publiceer</button></form>`;
   document.body.appendChild(sh);const close=()=>sh.remove();sh.querySelector("[data-x]").onclick=close;sh.onclick=e=>{if(e.target===sh)close()};
   sh.querySelector("form").onsubmit=async e=>{e.preventDefault();const f=e.target,btn=sh.querySelector("#pubgo"),res=sh.querySelector("#pubres");
-    let t=f.hz.checked?homeEnds(trk):trk;
+    if(f.hz.checked){btn.disabled=true;await hzNet(trk);btn.disabled=false}let t=f.hz.checked?homeEnds(trk):trk;
     if(t.length<10){res.textContent="Na het verbergen van de thuiszone blijft er te weinig over.";return}
     btn.disabled=true;btn.textContent="Ondergrond controleren…";res.textContent="";
     let o;try{o=await offroadShare(t)}catch{btn.disabled=false;btn.textContent="Controleer en publiceer";res.textContent="De controle lukt nu niet. Probeer zo opnieuw.";return}
@@ -4224,7 +4233,7 @@ async function stravaHook(){if(store.get("strava.hook",0)>Date.now()-864e5)retur
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cr],.rcard[data-rec],.rcard[data-rt]");if(!b||b.onclick)return;
   if(b.dataset.cr){$("asheet")?.classList.remove("on");runSheet(b.dataset.cr)}else if(b.dataset.rec){$("asheet")?.classList.remove("on");recSheet(b.dataset.rec)}else if(b.dataset.rt){$("asheet")?.classList.remove("on");location.hash="route-"+b.dataset.rt}});
 function myActs(){const loc=recs.all().filter(x=>(x.dist>0||!x.draft)&&recs.vanMij(x)).map(x=>({id:x.id,n:x.name,t:x.t0,km:x.dist/1000,up:runUp(x),dur:runMov(x),pts:x.pts,strava:x.strava,local:1,ph:x.photos}));
-  const ids=new Set(loc.map(x=>x.t));const cl=(sbData.myRuns||[]).filter(x=>x.distance_m&&!ids.has(Date.parse(x.started_at||0))).map(x=>({id:"c"+x.id,n:noDate(x.title)||"Run",t:Date.parse(x.started_at||x.ran_on),km:x.distance_m/1000,up:x.elev_gain_m||0,dur:x.duration_s||0,ph:x.photos,pts:x.track||(R.find(y=>y.id===x.route_id)||{}).trk,route:x.track?null:x.route_id,strava:x.strava_id||false,sapi:!!x.strava_api}));
+  const ids=new Set(loc.map(x=>x.t));/* net gewist, maar online nog niet weg: niet opnieuw tonen */UIT.get().forEach(x=>{if(/^runweg/.test(x.id))ids.add(+x.id.slice(6))});const cl=(sbData.myRuns||[]).filter(x=>x.distance_m&&!ids.has(Date.parse(x.started_at||0))).map(x=>({id:"c"+x.id,n:noDate(x.title)||"Run",t:Date.parse(x.started_at||x.ran_on),km:x.distance_m/1000,up:x.elev_gain_m||0,dur:x.duration_s||0,ph:x.photos,pts:x.track||(R.find(y=>y.id===x.route_id)||{}).trk,route:x.track?null:x.route_id,strava:x.strava_id||false,sapi:!!x.strava_api}));
   const rt=(sbData.myRuns||[]).filter(x=>!x.distance_m&&x.route_id).map(x=>{const r=R.find(y=>y.id===x.route_id);return r&&{id:"r"+x.id,n:r.n,t:Date.parse(x.ran_on),km:r.d,up:r.e,dur:0,pts:r.trk,route:r.id}}).filter(Boolean);
   // runs uit bestanden: dezelfde run staat maar één keer in de lijst, met de gemeten cijfers uit het bestand
   const L=[...loc,...cl,...rt],used=new Set();for(const a of L){const m=ACTS.find(x=>!used.has(x.id)&&(actSame(x,a.t,a.km)||!a.local&&actDay(x,a.t,a.km)));if(m){used.add(m.id);Object.assign(a,{act:m.id,km:m.dist/1000,up:m.up,dur:m.dur,t:m.t0,nr:m.nr})}}
@@ -4663,7 +4672,7 @@ for(const i of ["ndone","nleft","pdist"])$(i).textContent=nf(0);$("rdist").textC
 // dichtste plaatsnaam uit de kaart van de planner zelf: werkt ook zonder bereik of als de zoekdienst niet antwoordt
 function mapPlace(la,lo){try{const g=pmap&&pmap._vecGL&&pmap._vecGL.getMaplibreMap(),src=g&&Object.entries(g.getStyle().sources).find(x=>x[1].type==="vector");if(!src)return"";let b="",bd=6;
   g.querySourceFeatures(src[0],{sourceLayer:"place"}).forEach(f=>{const q=f.properties;if(!/^(city|town|village|suburb|hamlet)$/.test(q.class)||!q.name||f.geometry.type!=="Point")return;const[x,y]=f.geometry.coordinates,d=hav([la,lo],[y,x])+(q.class==="hamlet"?1:0);if(d<bd){bd=d;b=q["name:"+MAPLANG]||q.name}});return b}catch{return""}}
-async function placeOf(la,lo){try{const j=await fetch(`https://photon.komoot.io/reverse?lat=${la.toFixed(5)}&lon=${lo.toFixed(5)}&limit=1&lang=${["de","en","fr","it"].includes(MAPLANG)?MAPLANG:"default"}`).then(r=>r.json());const p=j.features?.[0]?.properties||{};
+async function placeOf(la,lo){try{const j=await fetch(`https://photon.komoot.io/reverse?lat=${la.toFixed(3)}&lon=${lo.toFixed(3)}&limit=1&lang=${["de","en","fr","it"].includes(MAPLANG)?MAPLANG:"default"}`).then(r=>r.json());const p=j.features?.[0]?.properties||{};
   return{place:p.city||p.town||p.village||p.name||p.county||"",area:p.county||p.state||p.district||"",country:p.country||""}}catch{const v=mapPlace(la,lo);if(v)return{place:v,area:"",country:""};const n=R.filter(r=>!r.mine&&!r.comm).sort((a,b)=>hav([la,lo],a.trk[0])-hav([la,lo],b.trk[0]))[0];return{place:n&&hav([la,lo],n.trk[0])<20?String(n.w).split(",")[0]:"",area:"",country:n?.c||""}}}
 const CTRY_NL={Belgique:"België",Belgien:"België",Belgium:"België",France:"Frankrijk",Deutschland:"Duitsland",Germany:"Duitsland",Luxembourg:"Luxemburg",Nederland:"Nederland",Italia:"Italië",España:"Spanje",Schweiz:"Zwitserland",Suisse:"Zwitserland",Österreich:"Oostenrijk",Slovenija:"Slovenië"};
 async function watchCheck(f){const nm=f.name.toLowerCase();let x;
@@ -4671,9 +4680,9 @@ async function watchCheck(f){const nm=f.name.toLowerCase();let x;
   if(!x||x.pts.length<20)return{ok:0,why:"Geen gps-spoor gevonden"};
   if(!WOK(x.sport)||/cycl|bik|ride|fiets|motor|driv|ski|swim/.test(x.type||""))return{ok:0,why:"Geen loop- of wandelactiviteit"};
   try{paceAdd(x)}catch{}
-  let t=x.pts;t=homeEnds(t);
+  let t=x.pts;await hzNet(t);t=homeEnds(t);
   let km=0;for(let i=1;i<t.length;i++)km+=hav(t[i-1],t[i]);
-  if(km<3)return{ok:0,why:"Korter dan 3 km (na de thuiszone van 500 m)"};
+  if(km<3)return{ok:0,why:"Korter dan 3 km zonder je thuiszone"};
   const el=await zVul(t);if(!el)return{ok:0,why:"Controle lukte nu niet, probeer later opnieuw",retry:1};
   const tr=trkKeep(t).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5),Math.round(p[2]||0)]);
   const rm=runMatch(tr);const dup=rm?.r||R.find(r=>hav(r.trk[0],tr[0])<.3&&Math.abs(r.d-km)/km<.1);if(dup){(window.__pendChk=window.__pendChk||[]).push(rm||{r:dup,f:.8});return{ok:0,why:"Staat al in Sente ("+dup.n+"): we vragen zo hoe het erbij lag"}}
@@ -4690,7 +4699,7 @@ function watchImportSheet(){
   const n0=myCommN(),T0=trofee(n0);
   const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum" id="wsheet">
     <div class="row"><h2 style="margin:0">Laad je horloge-routes op</h2><button class="pill" data-x>Sluiten</button></div>
-    <p class="sample" style="margin:8px 0 0;font-size:13.5px">Garmin, Suunto, Coros, Polar, Wahoo: kies één of meer <b>GPX- of FIT-bestanden</b> van je trailruns en tochten. Sente controleert elke route: minstens 60% paden en bosweg, niet te veel heen en terug, geen fiets of motor. Goedgekeurde routes komen op de kaart voor iedereen, met jouw naam erbij. De eerste en laatste 500 m worden altijd weggelaten (thuiszone).</p>
+    <p class="sample" style="margin:8px 0 0;font-size:13.5px">Garmin, Suunto, Coros, Polar, Wahoo: kies één of meer <b>GPX- of FIT-bestanden</b> van je trailruns en tochten. Sente controleert elke route: minstens 60% paden en bosweg, niet te veel heen en terug, geen fiets of motor. Goedgekeurde routes komen op de kaart voor iedereen, met jouw naam erbij. De omgeving van je start en einde wordt altijd weggelaten (thuiszone).</p>
     <details class="sample" style="margin:8px 0 0;font-size:13px"><summary>Waar vind ik die bestanden?</summary><p style="margin:6px 0 0"><b>Garmin Connect</b> (computer): activiteit, tandwiel, "Exporteer origineel" (FIT) of "Exporteer naar GPX". <b>Suunto app</b>: activiteit, drie puntjes, "Exporteer GPX". <b>Coros app</b>: activiteit, deelknop, "Exporteer bestand", GPX of FIT. <b>Polar Flow</b>: training, "Exporteer sessie", GPX. Op je iPhone kies je ze daarna hier via Bestanden.</p></details>
     <label class="btn p" style="width:100%;margin-top:12px;display:flex;justify-content:center;cursor:pointer">Kies bestanden<input type="file" id="wfiles" accept=".gpx,.fit,application/gpx+xml,application/octet-stream" multiple hidden></label>
     <div id="wprog" class="sample" style="margin:10px 0 0"></div><div id="wlist" style="display:grid;gap:6px;margin-top:6px"></div>
