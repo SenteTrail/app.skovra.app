@@ -24,6 +24,7 @@ python3 src/build.py --test
 if command -v node >/dev/null && [ -f site/tools/build.js ];then { node site/tools/prep.js >/dev/null && node site/tools/build.js | tail -1; } || { echo "✗ website bouwen faalt"; rm -f .release.lock; exit 1; };fi
 python3 src/merk.py --check || exit 1
 python3 tools/check.py
+command -v node >/dev/null || { echo "✗ node ontbreekt: de tests kunnen niet draaien. Niets live gezet.";exit 1; }
 if command -v node >/dev/null;then node src/tests/eletest.js | grep -v "^✓" || [ ${PIPESTATUS[0]} -eq 0 ] || { echo "✗ routecijfers kloppen niet meer (hoogtemeters of ondergrond)";exit 1; };fi
 if [ -d /tmp/pp/node_modules ];then
   [ -e lf ] || ln -s /home/user/sente/lf lf
@@ -42,16 +43,18 @@ if [ -d /tmp/pp/node_modules ];then
   NODE_PATH=$(npm root -g) node src/tests/codetest.js 2>&1 | tail -2 || { kill $(cat /tmp/rel_http.pid);echo "✗ codetest faalt (functie die niet bestaat)";rm -f .release.lock;exit 1; }
   node src/tests/ohtest.js 2>&1 | tail -2 || { kill $(cat /tmp/rel_http.pid);echo "✗ ohtest faalt (openingsuren)";rm -f .release.lock;exit 1; }
   { NODE_PATH=/tmp/pp/node_modules node src/tests/swipetest.js http://localhost:8777/test.html > /tmp/swipe.log 2>&1 || NODE_PATH=/tmp/pp/node_modules node src/tests/swipetest.js http://localhost:8777/test.html > /tmp/swipe.log 2>&1; st=$?; grep "✗" /tmp/swipe.log; tail -1 /tmp/swipe.log; [ $st -eq 0 ]; } || { kill $(cat /tmp/rel_http.pid);echo "✗ veegtest faalt (vegen en doortikken)";exit 1; }
+  NODE_PATH=/tmp/pp/node_modules node src/tests/logintest.js http://localhost:8777/test.html | tail -2 || { kill $(cat /tmp/rel_http.pid);echo "✗ logintest faalt (verlopen login: uitleg en Inloggen, runs blijven zichtbaar)";exit 1; }
   NODE_PATH=/tmp/pp/node_modules node src/tests/apptest.js http://localhost:8777/test.html | tail -2 || { kill $(cat /tmp/rel_http.pid);echo "✗ apptest faalt (iPhone-app: gps-plugin zonder belofte breekt planner of opname)";exit 1; }
   NODE_PATH=/tmp/pp/node_modules node src/tests/starttest.js http://localhost:8777/test.html | tail -2 || { kill $(cat /tmp/rel_http.pid);echo "✗ starttest faalt (lus start niet op je locatie)";exit 1; }
   NODE_PATH=/tmp/pp/node_modules node src/tests/racetest.js http://localhost:8777/test.html | tail -12 || { kill $(cat /tmp/rel_http.pid);echo "✗ racetest faalt (wedstrijdparcoursen in de iPhone-app zonder toestemming)";exit 1; }
+  SEED=0 N=12 NODE_PATH=/tmp/pp/node_modules node src/tests/opnametest.js http://localhost:8777/test.html | tail -4 || { kill $(cat /tmp/rel_http.pid);echo "✗ opnametest faalt (punten, afstand, tijd of hoogte van een opname met pech onderweg)";rm -f .release.lock;exit 1; }
   node src/tests/raaktest.js | tail -9 || { kill $(cat /tmp/rel_http.pid);echo "✗ raaktest faalt (navigatie op routes die zichzelf raken)";rm -f .release.lock;exit 1; }
   NODE_PATH=/tmp/pp/node_modules node src/tests/padtest.js http://localhost:8777/test.html | tail -9 || { kill $(cat /tmp/rel_http.pid);echo "✗ padtest faalt (planner: trail eerst, afstand of tekenen te traag)";exit 1; }
   NODE_PATH=/tmp/pp/node_modules node src/tests/koerstest.js http://localhost:8777/test.html | tail -9 || { kill $(cat /tmp/rel_http.pid);echo "✗ koerstest faalt (navigatie met looprichting boven)";rm -f .release.lock;exit 1; }
   NODE_PATH=/tmp/pp/node_modules node src/tests/androidtest.js http://localhost:8777/test.html | tail -12 || { kill $(cat /tmp/rel_http.pid);echo "✗ Android-test faalt";exit 1; }
   NODE_PATH=/tmp/pp/node_modules node src/tests/i18ntest.js http://localhost:8777/test.html | tail -6 || { kill $(cat /tmp/rel_http.pid);echo "✗ vertaaltest faalt (ontbrekende vertalingen)";exit 1; }
   kill $(cat /tmp/rel_http.pid) 2>/dev/null || true
-else echo "(knoppentest overgeslagen: geen puppeteer op deze machine)";fi
+else echo "✗ de browsertests kunnen hier niet draaien (geen puppeteer in /tmp/pp). Niets live gezet. Enkel met ZONDER_TESTS=1 en een goede reden ga je toch door.";[ "$ZONDER_TESTS" = 1 ] || exit 1;fi
 git add -A src tools .github RELEASE.md .gitignore index.html sw.js sug-ids.json sug-api.json site installeer native manifest.webmanifest
 git commit -qm "$MSG"
 REMOTE_HEAD=$(git ls-remote origin refs/heads/main | cut -f1)

@@ -12,6 +12,8 @@ Jonah wil nooit meer dat een update iets weghaalt dat eerder gebouwd is.
 6. **Regressiecheck.** `tools/check.py` controleert dat elke functie uit `tools/features.txt` nog in de app zit, dat het aantal routes niet daalt (`tools/min_routes.txt`) en dat de JavaScript geldig is. Nieuwe functie gebouwd? Voeg er een regel aan toe. Een regel weghalen mag alleen als Jonah die functie bewust schrapt.
 7. **Knoppentest.** `src/tests/taptest.js` tikt elke zichtbare knop aan en controleert het woordmerk op het opstartscherm. `src/tests/gebruikstest.js` speelt hele tochten na: navigeren van start tot einde, opnemen, een gedeelde link openen en een lus plannen.
 8. **Main bewoog?** Dan weigert het script te pushen. Draai het gewoon opnieuw.
+9. **Eerst in de echte iPhone-app.** Raakt een update opnemen, navigeren of plannen, geef dan de commit door aan de thread "Breng Skovra in de App Store" voor je publiceert. Die draait hem in de echte iPhone-app in de simulator (echte plugins). Publiceer pas na een goede uitslag.
+10. **Lees de uitslag.** Kijk na elke release de volledige log na op ✗, ook als het script groen eindigt.
 
 ## Naam, adressen en kanalen
 - Alles staat in `src/merk.json`. `"naam"`, `"adres"` en `"kanalen"` kiezen elk welk merk geldt. Wisselen = die regels aanpassen en releasen.

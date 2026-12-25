@@ -261,7 +261,7 @@ function koers(|looprichting op je stip
 function koersAan(|navigatie: noorden boven of kaart die meedraait
 function navKies(|aanwijzing enkel waar een ander pad aansluit
 recVerder(|na een herstart loopt je opname of navigatie vanzelf verder
-kaartLos|scherm uit tijdens een run: kaarten loslaten (geheugen)
+function zuin(|geheugen: kaarten die je niet ziet loslaten, tijdens een run ook de routes van de streek
 bgMag|nooit "locatie staat uit" als iOS enkel op de achtergrond weigert
 route.n=|navigatie die niet opent: opnieuw proberen, run niet afsluiten
 n.na=nt.km|na elke bocht meteen de volgende bocht met de afstand
@@ -283,6 +283,8 @@ nkUitleg|navigatie: tik op de schaal voor uitleg van wegen en lijnen
 lijnTik|navigatie: tik op een lijn op de kaart en zie wat het is
 verTik|van de route af: terug of verder, met wat we van het pad weten
 PADW|pad bestaat niet meer: melden en vermijden
+function gTel(|locatiemetingen tellen, ook bij navigeren
+dataset.leeg|geen lege kaart "Deel je run"
 function navMis(|verkeerd lopen over een stuk van de route dat je al had: meteen melden
 function navAfZin(|van de route af: gesproken, met afstand en kant
 Dan meteen |eerst rechts en vlak daarna links: allebei gezegd
@@ -291,3 +293,14 @@ Je slaat ${v} over|zeggen hoeveel je overslaat bij afsnijden
 function samenDoe(|stukken van een onderbroken opname samenvoegen tot één tocht
 id="rsoort"|trailrun, wandeling of hike kiezen, ook voor Strava
 function stravaDubbel(|melding als de tocht al op Strava staat (bv. via je horloge)
+staart(id|elk gps-punt meteen bewaard
+function vergeten(|vergeten te stoppen: run bewaard en gps uit
+shSpoor|delen met cijfers als start en einde dicht bij elkaar liggen
+function gpsSlaap(|vergeten of lange rust: gps rust, run blijft open
+function trkUp(|hoogtemeters onderweg gelijk aan die na je run
+function navVoorbij(|navigatie: bocht voorbijgelopen wordt meteen gezegd
+const rInfo=|run "in je account" pas als de server ja zei
+function safeNiet(|veilig terug wordt nooit stil opgegeven
+const eleRec=|hoogtemeters onderweg gelijk aan erna
+dal:climbs(r,-1)|afdalingen even duidelijk als klimmen (navigatie en routepagina)
+function lusStop(|run starten terwijl de planner lussen zoekt

@@ -8,7 +8,7 @@ const UA='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605
 const INIT=([st,nat])=>{for(const k in st)if(localStorage.getItem('trail.'+k)==null)localStorage.setItem('trail.'+k,JSON.stringify(st[k]));
   Object.defineProperty(navigator,'geolocation',{configurable:true,value:{watchPosition:()=>1,clearWatch(){},getCurrentPosition(){}}});
   if(nat){window.__m={on:0,alarm:0,off:0,f:null};const P=new Proxy({SenteMotion:{addListener:async(n,f)=>{__m.f=f;return{remove(){__m.f=null}}},start:async()=>{__m.on++},stop:async()=>{__m.on--},alarm:async()=>{__m.alarm++},alarmOff:async()=>{__m.off++}},
-    BackgroundGeolocation:{addWatcher:async()=>'w',removeWatcher:async()=>{},openSettings:async()=>{}}},{get:(t,k)=>t[k]||new Proxy({},{get:(_,m)=>m==='then'?undefined:async()=>({})})});window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'ios',isPluginAvailable:()=>true,Plugins:P}}};
+    BackgroundGeolocation:{addWatcher:()=>'w',removeWatcher:async()=>{},openSettings:async()=>{}}},{get:(t,k)=>t[k]||new Proxy({},{get:(_,m)=>m==='then'?undefined:async()=>({})})});window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'ios',isPluginAvailable:()=>true,Plugins:P}}};
 // nagebootste bewegingen in g, 50 per seconde
 const SIM=()=>{let s=1;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,gs=()=>(rnd()+rnd()+rnd()+rnd()-2)*1.2;
   window.__sim=(seed,parts)=>{s=seed*7919+13;const D=__sos.fallDet();let t=1e12,hit=null,n=0,dir=[.15,.95,.25];const emit=(x,y,z)=>{const r=D.push(t,x,y,z);if(r&&hit===null)hit=t;t+=20};
