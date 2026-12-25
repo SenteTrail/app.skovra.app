@@ -1335,7 +1335,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="209";
+const APPV="210";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -1389,7 +1389,7 @@ function trailLayers(m){
 const LOGB=(()=>{let L=[],V=[];try{L=JSON.parse(localStorage.getItem("trail.logb"))||[]}catch{}try{V=JSON.parse(localStorage.getItem("trail.logb.v"))||[]}catch{}
   /* iets ernstigs (lege kaart): die regel blijft bewaard tot de volgende melding, ook als er intussen veel anders gebeurt */
   const vast=s=>{put(s);V.push([Math.round(Date.now()/1000),String(s).slice(0,90)]);V=V.slice(-4);try{localStorage.setItem("trail.logb.v",JSON.stringify(V))}catch{}},klaar=()=>{V=[];try{localStorage.removeItem("trail.logb.v")}catch{}};
-  const put=s=>{L.push([Math.round(Date.now()/1000),String(s).slice(0,48)]);L=L.slice(-30);try{localStorage.setItem("trail.logb",JSON.stringify(L))}catch{}};
+  const put=s=>{s=String(s);L.push([Math.round(Date.now()/1000),s.slice(0,/^fout/.test(s)?110:48)]);L=L.slice(-30);try{localStorage.setItem("trail.logb",JSON.stringify(L))}catch{}};
   const netjes=v=>{try{localStorage.setItem("trail.logb.uit",v)}catch{}};let was="1";try{was=localStorage.getItem("trail.logb.uit")||"1"}catch{}
   /* stond de app nog open toen ze stopte, dan is ze herladen of door het toestel afgebroken (te weinig geheugen) */put((was==="0"?"afgebroken, ":"")+"start "+(location.hash.split("-")[0]||"#kaart"));netjes(document.hidden?"1":"0");
   addEventListener("pagehide",()=>netjes("1"));let last=Date.now();document.addEventListener("visibilitychange",()=>{netjes(document.hidden?"1":"0");last=Date.now();put(document.hidden?"weg":"terug")});
@@ -1905,7 +1905,7 @@ function locHelp(code){const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(
     <ol style="margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px"><li>Tik hieronder op Open instellingen</li><li>${IOSAPP?"Kies Locatie en dan Bij gebruik van de app":"Kies Machtigingen, Locatie en dan Toestaan tijdens gebruik"}</li><li>Kom terug naar Sente</li></ol>
     <button class="btn p" id="lhre" style="width:100%">Open instellingen</button><button class="pill" id="lhcl" style="width:100%">Sluiten</button></div>`;
     document.body.appendChild(sh);const close=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)close()};sh.querySelector("#lhcl").onclick=close;
-    sh.querySelector("#lhre").onclick=()=>{close();const back=()=>{if(document.hidden)return;document.removeEventListener("visibilitychange",back);gpsStart(startHere)};document.addEventListener("visibilitychange",back);CP.BackgroundGeolocation?.openSettings?.().catch(()=>{})};return}
+    sh.querySelector("#lhre").onclick=()=>{close();const back=()=>{if(document.hidden)return;document.removeEventListener("visibilitychange",back);gpsStart(startHere)};document.addEventListener("visibilitychange",back);BGP?.openSettings?.().catch(()=>{})};return}
   const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0">Locatie aanzetten</h2>
     <p class="sample" style="margin:0;font-size:14px">${code===1?"Je browser blokkeert je locatie voor Sente.":"Je toestel geeft nog geen locatie door."} <span>Een website mag je instellingen niet zelf openen, dus zo zet je het aan</span> <span>(${esc(t)})</span>:</p>
     <ol style="margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px">${st.map(x=>`<li>${x}</li>`).join("")}</ol>
@@ -2718,12 +2718,12 @@ $("rctr").onclick=()=>{if(!rec)return;rec.follow=true;rec.zm=0;$("rctr").hidden=
 // Achtergrond-gps van de store-app (blijft lopen met het scherm uit), gedeeld door opnemen en navigeren: er loopt er nooit meer dan één.
 // Geeft een functie terug om te stoppen. Stopt de laatste gebruiker, dan stopt de gps, ook als het id pas daarna binnenkomt.
 const BG={subs:new Set(),id:null,n:0};
-const bgOk=()=>!!(NATIVE&&CP.BackgroundGeolocation);
-function bgStop(){const id=BG.id;BG.id=null;BG.n++;BG.wacht=null;store.set("bg.id",null);if(id)CP.BackgroundGeolocation.removeWatcher({id}).catch(()=>{})}
+const bgOk=()=>!!(NATIVE&&BGP);
+function bgStop(){const id=BG.id;BG.id=null;BG.n++;BG.wacht=null;store.set("bg.id",null);if(id)BGP.removeWatcher({id}).catch(()=>{})}
 // Mag de app je locatie echt gebruiken? true, false, of undefined als deze versie van de app dat niet kan zeggen
-const bgMag=async()=>{try{return(await CP.BackgroundGeolocation.state()).authorized}catch{}};
+const bgMag=async()=>{try{return(await BGP.state()).authorized}catch{}};
 function bgWatch(title,msg,on,err){const s={on,err},tt=x=>window.tr?tr(x):x;BG.subs.add(s);
-  if(BG.subs.size===1){const n=++BG.n,P=CP.BackgroundGeolocation,since=BG.since||0;let fout=0,tot=0;BG.since=0;CP.LocalNotifications?.requestPermissions?.().catch(()=>{});
+  if(BG.subs.size===1){const n=++BG.n,P=BGP,since=BG.since||0;let fout=0,tot=0;BG.since=0;CP.LocalNotifications?.requestPermissions?.().catch(()=>{});
     const geef=l=>{const q={coords:{latitude:l.latitude,longitude:l.longitude,accuracy:l.accuracy,altitude:l.altitude,speed:l.speed,heading:l.bearing},timestamp:l.time||Date.now()};[...BG.subs].forEach(x=>x.on(q))},
     start=()=>{if(n!==BG.n)return;let weg=0;
       /* iOS weigert een nieuwe gps-volger op de achtergrond, en noemt dat ook "geweigerd" als je toestemming gewoon in orde is (Jonah, 25/12).
@@ -2743,7 +2743,7 @@ function bgWatch(title,msg,on,err){const s={on,err},tt=x=>window.tr?tr(x):x;BG.s
 document.addEventListener("visibilitychange",()=>{const f=BG.wacht;if(!document.hidden&&f){BG.wacht=null;f()}});
 // pagina herladen of weg: de gps van de telefoon mag niet doorlopen
 // Midden in een run wel, als de app de punten zelf bijhoudt: na het herladen leest de nieuwe pagina ze in
-addEventListener("pagehide",()=>{if(BG.subs.size&&!(CP.BackgroundGeolocation?.points&&(rec&&rec.state==="run"&&!rec.done||nav&&!nav.finished))){BG.subs.clear();bgStop()}});
+addEventListener("pagehide",()=>{if(BG.subs.size&&!(BGP?.points&&(rec&&rec.state==="run"&&!rec.done||nav&&!nav.finished))){BG.subs.clear();bgStop()}});
 // gestopt: gps meteen uit en het scherm mag weer slapen, ook als het overzicht nog open staat
 function recGpsOff(){if(!rec)return;if(rec.watch!=null){navigator.geolocation.clearWatch(rec.watch);rec.watch=null}if(rec.bgs){rec.bgs();rec.bgs=null}try{rec.wl?.release()}catch{}}
 function recWatch(){if(rec.watch!=null||rec.bgs)return;if(bgOk()){
@@ -2847,13 +2847,13 @@ function recResumeCheck(){if(rec&&rec.state!=="idle"||nav)return;
   // Enkel als de pagina wegviel terwijl de telefoon bleef opnemen, of na hoogstens 3 minuten: wie de app zelf wegveegde na zijn run, krijgt de vraag
   const sv=d.nav?store.get(NAVK,null):null,t=Math.max(d.upd||0,sv&&sv.rid===d.id?sv.at:0),oud=Date.now()-t,ok=()=>!(rec&&rec.state!=="idle")&&!nav&&/^#?(kaart|ontdek|bewaard|lopers|nav-.*|opnemen.*)?$/.test(location.hash)&&!document.querySelector(".sheet.on"),kan=d.nav?sv&&sv.rid===d.id&&d.route:d.st==="run";
   if(kan&&oud<3*6e4&&ok()){recVerder(d,1);return}
-  if(kan&&oud<30*6e4&&CP.BackgroundGeolocation?.state){Promise.race([CP.BackgroundGeolocation.state(),new Promise((_,no)=>setTimeout(no,2000))]).then(s=>!!(s&&s.orphan),()=>false).then(o=>{if(o&&ok())recVerder(d,1);else if(!nav&&!(rec&&rec.state!=="idle"))recVraag(d)});return}
+  if(kan&&oud<30*6e4&&BGP?.state){Promise.race([BGP.state(),new Promise((_,no)=>setTimeout(no,2000))]).then(s=>!!(s&&s.orphan),()=>false).then(o=>{if(o&&ok())recVerder(d,1);else if(!nav&&!(rec&&rec.state!=="idle"))recVraag(d)});return}
   recVraag(d)}
 // niemand gaat verder met de run: de gps die de telefoon nog aanhield mag uit
-function bgWees(){const id=store.get("bg.id",null);if(!id||!bgOk()||BG.subs.size||runLive())return;store.set("bg.id",null);CP.BackgroundGeolocation.removeWatcher({id}).catch(()=>{})}
+function bgWees(){const id=store.get("bg.id",null);if(!id||!bgOk()||BG.subs.size||runLive())return;store.set("bg.id",null);BGP.removeWatcher({id}).catch(()=>{})}
 const HERST="Sente startte even opnieuw. Je run loopt gewoon verder.",recOpenst=x=>x.draft&&x.pts&&x.pts.length>1&&x.dist>50&&Date.now()-(x.upd||x.t0)<6*3600e3;
 // waarom viel de app weg? Bewaren bij de run, zodat we het de volgende keer weten: enkel de webpagina of de hele app, en hoeveel geheugen
-function herstart(o){const x={t:Date.now(),s:"?"};o.hs=[...(o.hs||[]),x].slice(-10);try{CP.BackgroundGeolocation?.state?.().then(s=>{const v=s.previous||{};x.s=s.previous?"app":s.orphan||s.adopted?"pagina":"?";x.mb=v.memory??s.memory;x.lp=v.lowPower??s.lowPower}).catch(()=>{})}catch{}}
+function herstart(o){const x={t:Date.now(),s:"?"};o.hs=[...(o.hs||[]),x].slice(-10);try{BGP?.state?.().then(s=>{const v=s.previous||{};x.s=s.previous?"app":s.orphan||s.adopted?"pagina":"?";x.mb=v.memory??s.memory;x.lp=v.lowPower??s.lowPower}).catch(()=>{})}catch{}}
 // goTab: ook als het adres al juist stond. Daarop bleef "Verder navigeren" zonder gevolg
 function recVerder(d,auto){store.set("rec.skip",null);if(d.nav&&d.route){recVerder.auto=auto;goTab("nav-"+d.route);return}recIdleOff();window.__resumeRec=d;window.__resumeRun=auto;goTab("opnemen"+(d.route?"-"+d.route:""))}
 function recVraag(d){if($("recvr"))return;
@@ -4428,9 +4428,13 @@ $("nstop").onclick=()=>{const n=nav,id=n?.r.id,rid=n&&!n.demo&&n.rc&&n.rc.id;let
 const SB_URL="https://usewnqqhvswypxiotiih.supabase.co",SB_KEY="sb_publishable_VXFwS2eN7lz0z1UIt9jLUA_U45CE3_t";
 // ---------- Sente als app (Android/iPhone via Capacitor, map native/): echte app-functies ----------
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()),CP=NATIVE?(window.Capacitor.Plugins||{}):{},AUTH_CB="com.sentetrail.app://auth",IOSAPP=NATIVE&&window.Capacitor.getPlatform?.()==="ios";
+// De gps-plugin van de telefoon geeft niet in elke appversie een belofte terug (Jonah, 25/12, app 83: "BGG.addWatcher(...).then is not a function":
+// de planner stopte halfweg het openen, kaart zwart en geen knop werkte). Elke oproep geeft hier altijd een belofte, en een fout wordt een afwijzing.
+const BGP=(()=>{let P;try{P=NATIVE&&CP["BackgroundGeolocation"]}catch{}if(!P)return null;const z=f=>function(...a){try{const r=f.apply(P,a);return r&&typeof r.then==="function"?r:Promise.resolve(r)}catch(e){return Promise.reject(e)}};
+  try{return new Proxy({},{get:(_,k)=>{const v=P[k];return typeof v==="function"?z(v):v},has:(_,k)=>k in P})}catch{return P}})();
 // Store-app: ook de gewone locatie komt van de telefoon zelf. De webweergave vraagt anders op iPhone een tweede keer toestemming, voor een webadres.
 // Zonder backgroundMessage loopt deze gps enkel zolang de app open in beeld staat. Lukt de plugin niet, dan de locatie van de webweergave.
-if(NATIVE&&CP.BackgroundGeolocation)try{const web=navigator.geolocation,BGG=CP.BackgroundGeolocation,W=new Map();let n=0;const G={
+if(NATIVE&&BGP)try{const web=navigator.geolocation,BGG=BGP,W=new Map();let n=0;const G={
   watchPosition(ok,no,o={}){const k=++n,w={id:null,web:null,on:1,t:0};W.set(k,w);let got=0;if(o.timeout&&isFinite(o.timeout))w.t=setTimeout(()=>{if(w.on&&!got&&w.web==null)no&&no({code:3,message:"timeout"})},o.timeout);
     let fout=0;const go=()=>{if(!w.on)return;let weg=0;BGG.addWatcher({requestPermissions:true,stale:false},(l,e)=>{if(!w.on||weg)return;if(e){if(e.code==="NOT_AUTHORIZED"||e.code==="BACKGROUND"){/* zie bgWatch: op de achtergrond zegt "geweigerd" niets over je toestemming */weg=1;const id=w.id;w.id=null;if(id)BGG.removeWatcher({id}).catch(()=>{});
         if(document.hidden){const f=()=>{if(document.hidden)return;document.removeEventListener("visibilitychange",f);go()};document.addEventListener("visibilitychange",f)}else if(++fout<2||e.code==="BACKGROUND"&&fout<6)setTimeout(go,300*fout);else{clearTimeout(w.t);no&&no({code:1,message:"denied"})}}return}
