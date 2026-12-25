@@ -6,7 +6,7 @@ const BASE=process.argv[2]||'http://localhost:8765/test.html';
 const SCREENS=['kaart','ontdek','bewaard','lopers','plannen','opnemen'];
 (async()=>{const b=await p.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});
  const pg=await b.newPage();await pg.setViewport({width:390,height:844,isMobile:true,hasTouch:true});
- const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+ const errs=[];pg.on('pageerror',e=>errs.push(String(e.stack||e.message).split('\n').slice(0,12).join(' < ')));
  await pg.setRequestInterception(true);
  // routeserver traag laten antwoorden: zo testen we knoppen tijdens het laden
  pg.on('request',r=>{const u=r.url();if(u.includes('brouter.de'))return setTimeout(()=>r.respond({status:503,headers:{'Access-Control-Allow-Origin':'*'},body:''}),8000);
@@ -70,5 +70,7 @@ const SCREENS=['kaart','ontdek','bewaard','lopers','plannen','opnemen'];
    const ok=__deSpur(mk([[A,B,40],[B,C,40],[C,D,40],[D,A,40]]));
    return{mid:mid.cut,st:st.cut,stOpen:Math.round(Math.hypot((st.pts[0][0]-S[0])*111.2,(st.pts[0][1]-S[1])*71.5)*1000),ok:ok.cut}});
  if(sp.mid<.5||sp.st<.5||sp.stOpen<250||sp.ok>0){bad++;console.log('✗ heen-en-terug niet weg',sp)}else console.log('✓ heen-en-terug: midden en start opgeruimd');
+ // een kaart sluiten terwijl ze nog zoomt gaf een kwart seconde later een fout, die in de planner het foutscherm opende
+ await pg.evaluate(async()=>{location.hash='plannen';await new Promise(r=>setTimeout(r,900));for(let i=0;i<4;i++){const d=document.createElement('div');d.style.cssText='position:fixed;left:0;top:0;width:300px;height:300px';document.body.appendChild(d);const m=L.map(d).setView([50,5],10);await new Promise(r=>setTimeout(r,60));m.setView([50,5],12);await new Promise(r=>setTimeout(r,40+i*40));__sluit(m);d.remove();await new Promise(r=>setTimeout(r,400))}});console.log(errs.length?'✗ kaartfout':'✓ kaart sluiten tijdens het zoomen');
  if(errs.length){console.log('JS-fouten:',errs);bad+=errs.length}
  await b.close();console.log(bad?`${bad} problemen`:'Alle knoppen bereikbaar');process.exit(bad?1:0)})();

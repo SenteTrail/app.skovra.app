@@ -27,7 +27,7 @@ Jonah wil nooit meer dat een update iets weghaalt dat eerder gebouwd is.
 
 
 ## Probleem melden (tijdelijk, tot de app echt live is)
-- Testers zien op elk scherm een oranje lipje (`src/meld.js`): de iPhone-app uit TestFlight, en elders enkel het account van de oprichter. In de App Store-versie verschijnt het nooit; `src/tests/meldtest.js` speelt beide na.
+- Testers zien op elk scherm een gele meldknop (`src/meld.js`; rond op de kaart, een smal tabje op bladzijden met tekst): de iPhone-app uit TestFlight, en elders enkel het account van de oprichter. In de App Store-versie verschijnt het nooit; `src/tests/meldtest.js` speelt beide na.
 - Helemaal weg? Zet `TESTFASE` in `src/src.html` op false. Een nieuwe app mag niet zonder het onderdeel `sente-beeld` naar de App Store zolang `TESTFASE` aan staat.
 - Beelden komen pas aan als `src/supabase/supabase-meldbeeld.sql` gedraaid is. Tot dan vertrekt de tekst en wacht het beeld op de telefoon.
 

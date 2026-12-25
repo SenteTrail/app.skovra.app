@@ -4,7 +4,7 @@
 // en de rand van het scherm blijft vrij voor de terugveeg van de telefoon.
 const SW={busy:0,on:0},swLess=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
 function swBlocked(t,root){for(let e=t;e&&e.nodeType===1;e=e.parentElement){
-  if(e.matches("input,textarea,select,.prof,[data-nosw]")||e.matches(".leaflet-container,.maplibregl-map")&&!(e.id==="rsmap"&&!e.classList.contains("xl")))return true;
+  if(e.matches("input,textarea,select,.prof,[data-nosw]")||e.matches(".leaflet-container,.maplibregl-map")&&!(e.id==="rsmap"&&!e.closest(".xl,.toon")))return true;
   if(e===root)return false;if(e.classList.contains("sheet"))return true;
   if(e.scrollWidth>e.clientWidth+2&&/auto|scroll/.test(getComputedStyle(e).overflowX))return true}
   return false}
@@ -129,7 +129,7 @@ let npN=null;addEventListener("hashchange",()=>{if(/^#nav-/.test(location.hash))
 [["rtime","rp:1"],["rpace","rp:1"],["rup","rp:2"],["rdist","rall"],["rgps","racc"],["rroute","rall"],["ndone","np:3"],["nleft","nvall"],["nup","np:1"],["ntime","np:3"],["npace","np:3"],["nacc","np:2"],["nban","nvban"],["nprog","nvall"]].forEach(([id,go])=>{const e=$(id);(e.tagName==="B"||e.tagName==="I"?e.parentElement:e).dataset.go=go});
 
 // --- run: vorige of volgende run ---
-const RNO={els:()=>["rsmap","racts","rstats"].map($),has:d=>{const i=rnAt();return i>=0&&!!RNO.L[i+d]},go:async d=>{const id=RNO.L[rnAt()+d];await Promise.resolve(recs.get(id)?recSheet(id):runSheet(id));$("rform").scrollTop=0},L:[]};
+const RNO={ok:()=>$("rsheet").dataset.blad!=="beheer",els:()=>["rsheld","rskern","racts","rstats"].map($),has:d=>{const i=rnAt();return i>=0&&!!RNO.L[i+d]},go:async d=>{const id=RNO.L[rnAt()+d];await Promise.resolve(recs.get(id)?recSheet(id):runSheet(id));$("rform").scrollTop=0},L:[]};
 const rnAt=()=>RNO.L.indexOf($("rsheet").dataset.id);
 swOn($("rform"),RNO);
 function runPager(){const el=$("rspg");if(!el)return;let A=[];try{A=recLive()?[]:myActs().map(a=>a.id)}catch{}RNO.L=A;const i=rnAt(),n=A.length;el.hidden=i<0||n<2;if(el.hidden)return;

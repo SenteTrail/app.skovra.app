@@ -11,7 +11,7 @@ function pendLeg|terug/opnieuw robuust (v74)
 id="pundo"|knop terug
 id="predo"|knop opnieuw
 function openShareD|delen naar verhalen (v71)
-data-f="ov"|deelafbeelding over je foto
+ov:"Doorzichtig"|deelafbeelding over je foto
 id="lgrab"|lagenmenu als sheet (v70)
 id="chippaths"|paden in kleur
 function pathStyle|padenlaag
@@ -122,7 +122,6 @@ raceLoad=()=>|officiële wedstrijdparcoursen (GPX van de organisator) laden
 function raceInfo|wedstrijdparcours: naam wedstrijd, editie, bron, privéterrein-waarschuwing
 function raceCourses|wedstrijdfiche toont de parcoursen van die wedstrijd
 srct race|label "🏁 Officieel parcours · wedstrijd" op kaartjes en routepagina
-async function healthSync(|loopjes uit Apple Health en Health Connect voor je tempo (store-app)
 window.__t80={loopFix|lus vanaf je locatie start en eindigt op je locatie (starttest)
 clShut=m=>|seizoenssluitingen (cl): route buiten het seizoen verborgen, in het seizoen waarschuwing
 function evSheet(|meldingen: activiteitenlijst voor de oprichter, volgers voor iedereen
@@ -269,6 +268,11 @@ bgWees|gps van de telefoon uit als niemand de run verderzet
 NAVW|herstart op weg naar de start: navigatie wacht verder
 navAf|stuk van de lus afgesneden: meteen verder waar je de route weer volgt
 lijnVast|lijnen blijven op hun plaats tijdens het zoomen
+function navMis(|verkeerd lopen over een stuk van de route dat je al had: meteen melden
+function navAfZin(|van de route af: gesproken, met afstand en kant
+Dan meteen |eerst rechts en vlak daarna links: allebei gezegd
+Je slaat ${v} over|zeggen hoeveel je overslaat bij afsnijden
+🔇 Stem uit|duidelijk zien dat de stem uit staat
 function meldNu|probleem melden vanaf elk scherm, met schermafbeelding (testers)
 sente.meld|meldingen wachten op de telefoon tot de server ze heeft
 nkStijl|navigatiekaart: licht en rustig, paden springen eruit, hoogtelijnen
@@ -285,11 +289,8 @@ verTik|van de route af: terug of verder, met wat we van het pad weten
 PADW|pad bestaat niet meer: melden en vermijden
 function gTel(|locatiemetingen tellen, ook bij navigeren
 dataset.leeg|geen lege kaart "Deel je run"
-function navMis(|verkeerd lopen over een stuk van de route dat je al had: meteen melden
-function navAfZin(|van de route af: gesproken, met afstand en kant
-Dan meteen |eerst rechts en vlak daarna links: allebei gezegd
-Je slaat ${v} over|zeggen hoeveel je overslaat bij afsnijden
-🔇 Stem uit|duidelijk zien dat de stem uit staat
+function shPlek(|deelblad: stijlen en juiste formaat per app
+data-app=|deelblad: een knop per app
 function samenDoe(|stukken van een onderbroken opname samenvoegen tot één tocht
 id="rsoort"|trailrun, wandeling of hike kiezen, ook voor Strava
 function stravaDubbel(|melding als de tocht al op Strava staat (bv. via je horloge)
@@ -302,5 +303,8 @@ function navVoorbij(|navigatie: bocht voorbijgelopen wordt meteen gezegd
 const rInfo=|run "in je account" pas als de server ja zei
 function safeNiet(|veilig terug wordt nooit stil opgegeven
 const eleRec=|hoogtemeters onderweg gelijk aan erna
+function rsHeld(|runpagina: je klim groot, kaart klein, de rest achter één tik
+function rsBlad(|runpagina: bladen Alle cijfers en Run aanpassen
+function hrPast(|hartslag uit een horlogebestand op tijd aan een opname hangen
 dal:climbs(r,-1)|afdalingen even duidelijk als klimmen (navigatie en routepagina)
 function lusStop(|run starten terwijl de planner lussen zoekt

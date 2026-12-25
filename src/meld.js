@@ -1,5 +1,5 @@
 // ---------- Probleem melden, overal (Jonah 25/12: "die knop overal, met automatisch een screenshot van dat moment", tijdelijk tot de app echt live is) ----------
-// Een smal oranje lipje op de rechterrand van elk scherm. Tikken legt het scherm vast en opent het meldblad met het beeld erbij.
+// Een gele knop op elk scherm. Tikken legt het scherm vast en opent het meldblad met het beeld erbij.
 // Enkel voor testers: de iPhone-app uit TestFlight, en elders het account van de oprichter. In de App Store-versie verschijnt het nooit (meldtest.js bewaakt dat).
 // Het beeld komt van het toestel zelf (native/plugins/sente-beeld): de kaart tekent met WebGL, een nagebouwd beeld kan een lege kaart tonen die er niet was.
 const MELD_OUD=83;/* laatste TestFlight-build zonder dat onderdeel: tot en met deze bestaat er geen App Store-versie */
@@ -9,27 +9,43 @@ if(IOSAPP)(CP.SenteBeeld?CP.SenteBeeld.bron().then(x=>x.bron):CP.App?CP.App.getI
 function meldTester(){if(!TESTFASE)return false;if(!IOSAPP)return!!(sbUser&&sbProf&&sbProf.founder);if(TST.bron!=="testflight"&&TST.bron!=="test")return false;
   if(sbUser){const j=!/^(demo|review|apple|keur|hallo)|\+(apple|review|demo)/i.test(sbUser.email||"");if(store.get("tester",null)!==j)store.set("tester",j)}return!!store.get("tester",false)}
 
-// --- het lipje: 12 px breed, in de lege rand naast de inhoud. Ligt er toch iets, dan schuift het naar de dichtstbijzijnde vrije plek ---
-const LIP={w:12,h:56,y:null,el:null,sc:0},LIPKN="button,a,input,select,textarea,label,summary,[role=button],[data-go],[data-c],.rc,.cc,.rcard",LIPTIK=LIPKN+",.leaflet-marker-icon";
+// --- de meldknop (Jonah 25/12: "iets duidelijker", "in het geel dat het opvalt"). Op een groot kaartbeeld een ronde gele knop met 🐞 en het woord Meld.
+// Op bladzijden met tekst is nergens 58 px vrij: daar een geel tabje in de lege rand rechts. Ligt er toch iets, dan schuift hij naar de dichtstbijzijnde vrije plek ---
+const LIP={get w(){return LIP.smal||innerWidth<350?12:16},h:76,D:58,rond:false,x:0,y:null,el:null,sc:0},LIPKN="button,a,input,select,textarea,label,summary,[role=button],[data-go],[data-c],.rc,.cc,.rcard",LIPTIK=LIPKN+",.leaflet-marker-icon,.maplibregl-marker",LIPKAART=".leaflet-container,.maplibregl-map";
 const lipVast=()=>!!TST.bezig||!!document.querySelector("#meldsheet,#sossh.on,.sheet.falls,#svol,#splash:not(.gone)")||document.documentElement.classList.contains("ligt");
-// ruim: ook geen knop die er net tegenaan ligt
-function lipVrij(y,ruim){const x=innerWidth-LIP.w-(ruim?3:-LIP.w/2),l=innerWidth-LIP.w;for(let d=-3;d<=LIP.h+3;d+=6){const e=document.elementsFromPoint(x,y+d).find(e=>e!==LIP.el&&!LIP.el.contains(e));if(!e)continue;
-    /* onderweg schuift de kaart vanzelf: het lipje blijft dan staan in plaats van voor elk kaartpunt opzij te springen */const k=e.closest(runLive()?LIPKN:LIPTIK);if(k)return false;if(ruim)continue;
+const lipTop=(x,y)=>document.elementsFromPoint(x,y).find(e=>e!==LIP.el&&!LIP.el.contains(e));
+// ronde knop: overal eronder en 6 px errond enkel kaart. Punten die geen tik aannemen (je locatie, een melding onderaan) ziet elementsFromPoint niet: die meten we zelf.
+function lipVrijRond(x,y){const D=LIP.D,m=6,live=runLive();
+  for(const e of document.querySelectorAll(".me,#toast.on"+(live?"":",.leaflet-marker-icon,.maplibregl-marker"))){const r=e.getBoundingClientRect();if(r.width&&r.right>x-m&&r.left<x+D+m&&r.bottom>y-m&&r.top<y+D+m)return false}
+  for(let i=0;i<=5;i++)for(let j=0;j<=5;j++){const px=x-m+i*(D+2*m)/5,py=y-m+j*(D+2*m)/5,e=lipTop(Math.max(1,Math.min(innerWidth-1,px)),py);
+    const k=e&&e.closest(LIPKAART);if(!k||k.clientHeight<innerHeight*.6||e.closest(".leaflet-control,.leaflet-popup,.maplibregl-ctrl,.maplibregl-popup"))return false;/* onderweg schuift de kaart vanzelf: niet voor elk kaartpunt opzij springen */if(e.closest(live?LIPKN:LIPTIK))return false}
+  return true}
+// tabje; ruim: ook geen knop die er net tegenaan ligt
+function lipVrijTab(y,ruim){const x=innerWidth-LIP.w-(ruim?3:-1),l=innerWidth-LIP.w;for(let d=-3;d<=LIP.h+3;d+=6){const e=lipTop(x,y+d);if(!e)continue;
+    const k=e.closest(runLive()?LIPKN:LIPTIK);if(k)return false;if(ruim)continue;
     for(const n of e.childNodes)if(n.nodeType===3&&n.nodeValue.trim()){const r=document.createRange();r.selectNodeContents(n);for(const q of r.getClientRects())if(q.right>l&&q.top<y+LIP.h&&q.bottom>y)return false}}
   return true}
-function lipZet(){const el=LIP.el,H=innerHeight,lo=Math.min(90,H*.15),hi=H-LIP.h-90,wens=Math.max(lo,Math.min(hi,store.get("lip",.36)*H));
-  if(LIP.y!=null&&LIP.wens===wens&&LIP.H===H&&lipVrij(LIP.y)&&(!LIP.ruim||lipVrij(LIP.y,1)))return;LIP.wens=wens;LIP.H=H;let y=null;for(const ruim of[1,0])for(let d=0;d<H&&y==null;d+=8)for(const s of d?[1,-1]:[1]){const k=wens+s*d;if(k>=lo&&k<=hi&&lipVrij(k)&&(!ruim||lipVrij(k,1))){y=k;LIP.ruim=ruim;break}}
-  el.classList.toggle("vol",y==null);/* nergens een lege rand: doorschijnend blijven staan waar het stond */if(y==null)y=LIP.y??wens;LIP.y=y;el.style.top=y+"px"}
+const lipVrij=(y,ruim)=>LIP.rond?lipVrijRond(LIP.x,y):lipVrijTab(y,ruim);
+// dichtstbijzijnde hoogte waar het past
+function lipZoek(wens,lo,hi,past){for(let d=0;d<innerHeight;d+=4)for(const s of d?[1,-1]:[1]){const k=wens+s*d;if(k>=lo&&k<=hi&&past(k))return k}return null}
+function lipZet(){const el=LIP.el,H=innerHeight,W=innerWidth,lo=Math.min(90,H*.15),f=store.get("lip",.36)*H,links=!!store.get("lip.l",0),wens=f+(links?.5:0);
+  /* een tabje kijkt geregeld of er intussen plaats is voor de ronde knop, bijvoorbeeld na het sluiten van een blad */const zelfde=LIP.y!=null&&LIP.wens===wens&&LIP.H===H&&LIP.W===W,her=!LIP.rond&&Date.now()-(LIP.t||0)>1300;
+  /* stond hij doorschijnend omdat alles even vol lag, dan opnieuw plaatsen: anders bleef hij zo ook toen er weer plaats was */const vol=el.classList.contains("vol");if(zelfde&&!her&&!vol&&lipVrij(LIP.y)&&(LIP.rond||!LIP.ruim||lipVrij(LIP.y,1)))return;LIP.wens=wens;LIP.H=H;LIP.W=W;LIP.t=Date.now();
+  let y=null;const xs=links?[10,W-LIP.D-10]:[W-LIP.D-10,10],klem=(h)=>Math.max(lo,Math.min(H-h-90,f));
+  if([...document.querySelectorAll(LIPKAART)].some(k=>k.clientHeight>=H*.6)){const ys=xs.map(x=>lipZoek(klem(LIP.D),lo,H-LIP.D-90,k=>lipVrijRond(x,k)));/* de kant die je koos, tenzij die helemaal vol staat */const i=ys[0]!=null?0:1;if(ys[i]!=null){y=ys[i];LIP.x=xs[i];LIP.rond=true}}
+  if(y==null){if(zelfde&&!vol&&!LIP.rond&&lipVrijTab(LIP.y)&&(!LIP.ruim||lipVrijTab(LIP.y,1)))return;LIP.rond=false;/* past 16 px nergens naast de knoppen, dan 12 px */for(const[smal,ruim]of[[0,1],[0,0],[1,0]]){LIP.smal=smal;y=lipZoek(klem(LIP.h),lo,H-LIP.h-90,k=>lipVrijTab(k)&&(!ruim||lipVrijTab(k,1)));if(y!=null){LIP.ruim=ruim;break}}}
+  el.classList.toggle("rond",LIP.rond);el.classList.toggle("vol",y==null);/* nergens een lege rand: doorschijnend blijven staan waar het stond */if(y==null)y=LIP.y??klem(LIP.h);LIP.y=y;if(!LIP.rond)LIP.x=W-LIP.w;el.style.width=LIP.rond?"":LIP.w+"px";lipTeken()}
+function lipTeken(){LIP.el.style.left=LIP.x+"px";LIP.el.style.top=LIP.y+"px"}
 function lipKijk(){const on=meldTester()&&!lipVast();if(!on){if(LIP.el)LIP.el.hidden=true;return}
-  if(!LIP.el){const el=LIP.el=document.createElement("button");el.type="button";el.id="lip";el.setAttribute("aria-label","Probleem melden");el.innerHTML='<span translate="no">!</span>';document.body.appendChild(el);let S=null;
-    el.addEventListener("pointerdown",e=>{S={y:e.clientY,t:LIP.y,m:0};try{el.setPointerCapture(e.pointerId)}catch{}});
-    el.addEventListener("pointermove",e=>{if(!S)return;const d=e.clientY-S.y;if(!S.m&&Math.abs(d)<8)return;S.m=1;LIP.y=Math.max(60,Math.min(innerHeight-LIP.h-60,S.t+d));el.style.top=LIP.y+"px"});
-    const los=()=>{if(S&&S.m){store.set("lip",LIP.y/innerHeight);LIP.sl=Date.now();LIP.y=null;lipZet()}S=null};el.addEventListener("pointerup",los);el.addEventListener("pointercancel",los);
-    el.onclick=e=>{e.stopPropagation();if(Date.now()-(LIP.sl||0)>400)meldNu()}}
-  LIP.el.hidden=false;if(Date.now()-LIP.sc>250)lipZet();
-  if(!store.get("lip.tip",0)&&!runLive()&&!document.querySelector(".sheet.on")){store.set("lip.tip",1);toast("Iets mis? Tik op het oranje lipje rechts. Je kan het ook verslepen.")}}
-// Een lipje van 12 px is klein voor een duim: een tik er vlak naast telt ook, tenzij daar zelf iets te tikken valt.
-document.addEventListener("click",e=>{const el=LIP.el;if(!el||el.hidden||e.target===el||!e.isTrusted||e.clientX<innerWidth-34||e.clientY<LIP.y-6||e.clientY>LIP.y+LIP.h+6||!e.target.closest||e.target.closest(LIPTIK))return;e.preventDefault();e.stopPropagation();if(Date.now()-(LIP.sl||0)>400)meldNu()},true);
+  if(!LIP.el){const el=LIP.el=document.createElement("button");el.type="button";el.id="lip";el.setAttribute("aria-label","Probleem melden");el.innerHTML='<i aria-hidden="true" translate="no">🐞</i><b>Meld</b>';document.body.appendChild(el);let S=null;
+    el.addEventListener("pointerdown",e=>{LIP.veeg=0;S={y:e.clientY,x:e.clientX,t:LIP.y,l:LIP.x,m:0};try{el.setPointerCapture(e.pointerId)}catch{}});
+    el.addEventListener("pointermove",e=>{if(!S)return;const d=e.clientY-S.y,q=LIP.rond?e.clientX-S.x:0;if(!S.m&&Math.hypot(d,q)<8)return;S.m=LIP.veeg=1;const h=LIP.rond?LIP.D:LIP.h;LIP.y=Math.max(60,Math.min(innerHeight-h-60,S.t+d));if(LIP.rond)LIP.x=Math.max(4,Math.min(innerWidth-LIP.D-4,S.l+q));lipTeken()});
+    const los=()=>{if(S&&S.m){store.set("lip",LIP.y/innerHeight);if(LIP.rond)store.set("lip.l",LIP.x+LIP.D/2<innerWidth/2?1:0);LIP.sl=Date.now();LIP.y=null;lipZet()}S=null};el.addEventListener("pointerup",los);el.addEventListener("pointercancel",los);LIP.pak=()=>!!S;
+    el.onclick=e=>{e.stopPropagation();/* slepen is geen tik, ook niet als een traag toestel de tik pas later doorgeeft */if(LIP.veeg){LIP.veeg=0;return}if(Date.now()-(LIP.sl||0)>400)meldNu()}}
+  LIP.el.hidden=false;if(LIP.pak())return;/* wordt net versleept */if(Date.now()-LIP.sc>250)lipZet();
+  if(!store.get("lip.tip2",0)&&!runLive()&&!document.querySelector(".sheet.on")){store.set("lip.tip2",1);toast("Iets mis? Tik op de gele knop met 🐞 en vertel het ons. Je kan hem ook verslepen.")}}
+// Het tabje is smal voor een duim: een tik er vlak naast telt ook, tenzij daar zelf iets te tikken valt.
+document.addEventListener("click",e=>{const el=LIP.el;if(!el||el.hidden||LIP.rond||e.target===el||!e.isTrusted||e.clientX<innerWidth-44||e.clientY<LIP.y||e.clientY>LIP.y+LIP.h||!e.target.closest||el.contains(e.target)||e.target.closest(LIPTIK))return;e.preventDefault();e.stopPropagation();if(Date.now()-(LIP.sl||0)>400)meldNu()},true);
 document.addEventListener("scroll",()=>{LIP.sc=Date.now()},{capture:true,passive:true});
 addEventListener("hashchange",()=>setTimeout(()=>{if(!LIP.el||LIP.el.hidden||Date.now()-LIP.sc>250)LIP.wens=null;lipKijk()},350));setInterval(()=>{if(!document.hidden)lipKijk()},700);
 
