@@ -269,6 +269,8 @@ bgWees|gps van de telefoon uit als niemand de run verderzet
 NAVW|herstart op weg naar de start: navigatie wacht verder
 navAf|stuk van de lus afgesneden: meteen verder waar je de route weer volgt
 lijnVast|lijnen blijven op hun plaats tijdens het zoomen
+function meldNu|probleem melden vanaf elk scherm, met schermafbeelding (testers)
+sente.meld|meldingen wachten op de telefoon tot de server ze heeft
 nkStijl|navigatiekaart: licht en rustig, paden springen eruit, hoogtelijnen
 nkSpoor|navigatie toont je echt gelopen spoor naast de route
 omZoek|knop Pad geblokkeerd: omweg over bestaande paden

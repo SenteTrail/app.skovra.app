@@ -23,6 +23,12 @@ Jonah wil nooit meer dat een update iets weghaalt dat eerder gebouwd is.
 - Na een wijziging aan offline bewaren, de lijst met routes of `sw.js`: `node src/tests/offlinetest.js` (bewaren, geen of heel zwak bereik, navigeren, wissen).
 - Voor elke release: `node src/tests/codetest.js` (na de build, nodig: eslint). Vindt aanroepen van functies die niet bestaan.
 
+
+## Probleem melden (tijdelijk, tot de app echt live is)
+- Testers zien op elk scherm een oranje lipje (`src/meld.js`): de iPhone-app uit TestFlight, en elders enkel het account van de oprichter. In de App Store-versie verschijnt het nooit; `src/tests/meldtest.js` speelt beide na.
+- Helemaal weg? Zet `TESTFASE` in `src/src.html` op false. Een nieuwe app mag niet zonder het onderdeel `sente-beeld` naar de App Store zolang `TESTFASE` aan staat.
+- Beelden komen pas aan als `src/supabase/supabase-meldbeeld.sql` gedraaid is. Tot dan vertrekt de tekst en wacht het beeld op de telefoon.
+
 ## Website
 - `tools/release.sh` bouwt bij elke release ook `site/` opnieuw uit de app-data (routes, wedstrijden, aantallen): `node site/tools/prep.js && node site/tools/build.js`.
 - Voegt een release iets toe dat gebruikers zien? Pas dan ook de tekst of het functie-overzicht op de homepage aan (site/tools/build.js), en de schermafbeeldingen als de app er anders uitziet.

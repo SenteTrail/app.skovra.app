@@ -921,6 +921,7 @@ Object.assign(window.I18N,{"Hou in om te stoppen":["Maintiens pour arrêter","Ho
 "✓ Ik ben veilig terug":["✓ Je suis bien rentré, tout va bien", "✓ I'm safely back", "✓ Ich bin sicher zurück"],
 "Offline: padenkaart niet beschikbaar":["Hors ligne : carte des sentiers indisponible", "Offline: trail map not available", "Offline: Wegekarte nicht verfügbar"],
 "De kaart laadt niet. Tik om opnieuw te proberen.":["La carte ne se charge pas. Touche pour réessayer.","The map isn't loading. Tap to try again.","Die Karte lädt nicht. Tippe, um es erneut zu versuchen."],
+"De planner startte niet goed op.":["Le planificateur n'a pas bien démarré.","The planner didn't start properly.","Der Planer ist nicht richtig gestartet."],"Opnieuw laden":["Recharger","Reload","Neu laden"],
 "Padenkaart laadt niet":["La carte des sentiers ne se charge pas", "Trail map isn't loading", "Wegekarte lädt nicht"],
 "E-mail of wachtwoord klopt niet":["E-mail ou mot de passe incorrect", "Email or password is wrong", "E-Mail oder Passwort stimmt nicht"],
 "Nog te behalen:":["Encore à obtenir :", "Still to earn:", "Noch zu holen:"],
@@ -1551,6 +1552,24 @@ Object.assign(window.I18N,{"⛓ Voeg samen tot één tocht":["⛓ Réunir en une
 "Laat die op Strava staan":["Garder celle qui est sur Strava","Keep the one on Strava","Die auf Strava behalten"],
 "Strava zette ze als trailrun. Open ze op Strava, tik op bewerken en kies als sport:":["Strava l'a classée comme trail. Ouvre-la sur Strava, touche modifier et choisis comme sport :","Strava saved it as a trail run. Open it on Strava, tap edit and choose as sport:","Strava hat sie als Traillauf gespeichert. Öffne sie auf Strava, tippe auf Bearbeiten und wähle als Sportart:"]});
 Object.assign(window.I18N,{"Tik nog eens om te verwijderen":["Touche encore une fois pour supprimer","Tap again to delete","Zum Löschen noch einmal tippen"],"Verwijder foto":["Supprimer la photo","Delete photo","Foto löschen"]});
+Object.assign(window.I18N,{ // probleem melden met beeld (src/meld.js)
+"Iets mis? Tik op het oranje lipje rechts. Je kan het ook verslepen.":["Un souci ? Touche l'onglet orange à droite. Tu peux aussi le déplacer.", "Something wrong? Tap the orange tab on the right. You can also drag it.", "Stimmt etwas nicht? Tippe rechts auf die orange Lasche. Du kannst sie auch verschieben."],
+"We sturen je appversie, het soort toestel en de laatste stappen in de app mee. Jonah leest alles zelf.":["Nous joignons la version de l'app, le type d'appareil et les dernières étapes dans l'app. Jonah lit tout lui-même.", "We include your app version, device type and your last steps in the app. Jonah reads everything himself.", "Wir senden App-Version, Gerätetyp und die letzten Schritte in der App mit. Jonah liest alles selbst."],
+"Op het beeld kan je plaats staan. Alleen Jonah kan het zien, en na 30 dagen wordt het gewist.":["L'image peut montrer où tu es. Seul Jonah peut la voir, et elle est effacée après 30 jours.", "The image may show where you are. Only Jonah can see it, and it is deleted after 30 days.", "Auf dem Bild kann dein Standort zu sehen sein. Nur Jonah kann es sehen, und nach 30 Tagen wird es gelöscht."],
+"Log in om het beeld mee te sturen. Zonder account vertrekt alleen je tekst.":["Connecte-toi pour joindre l'image. Sans compte, seul ton texte est envoyé.", "Log in to include the image. Without an account only your text is sent.", "Melde dich an, um das Bild mitzusenden. Ohne Konto wird nur dein Text gesendet."],
+"Beeld weglaten":["Retirer l'image", "Remove image", "Bild weglassen"],
+"Beeld groter of kleiner":["Agrandir ou réduire l'image", "Enlarge or shrink image", "Bild größer oder kleiner"],
+"Schermafbeelding":["Capture d'écran", "Screenshot", "Screenshot"],
+"Foto of schermafbeelding toevoegen":["Ajouter une photo ou une capture", "Add a photo or screenshot", "Foto oder Screenshot hinzufügen"],
+"Dit beeld openen lukte niet. Kies een ander.":["Impossible d'ouvrir cette image. Choisis-en une autre.", "Couldn't open this image. Choose another one.", "Dieses Bild ließ sich nicht öffnen. Wähle ein anderes."],
+"Bedankt! Je tekst is verstuurd. Het beeld wacht op je telefoon en volgt vanzelf.":["Merci ! Ton texte est envoyé. L'image attend sur ton téléphone et suivra toute seule.", "Thanks! Your text was sent. The image is waiting on your phone and will follow by itself.", "Danke! Dein Text ist verschickt. Das Bild wartet auf deinem Handy und folgt von selbst."],
+"Je stuurde vandaag al veel berichten. Deze vertrekt morgen vanzelf.":["Tu as déjà envoyé beaucoup de messages aujourd'hui. Celui-ci partira tout seul demain.", "You've already sent many messages today. This one will go out by itself tomorrow.", "Du hast heute schon viele Nachrichten gesendet. Diese geht morgen von selbst raus."],
+"Je melding is bewaard en vertrekt vanzelf zodra er bereik is.":["Ton message est enregistré et partira tout seul dès qu'il y a du réseau.", "Your report is saved and will be sent by itself once you have signal.", "Deine Meldung ist gespeichert und geht von selbst raus, sobald du Empfang hast."],
+"Problemen en ideeën":["Problèmes et idées", "Problems and ideas", "Probleme und Ideen"],
+"Toon beeld":["Voir l'image", "Show image", "Bild zeigen"],
+"Beeld laden lukte niet. Probeer opnieuw.":["Impossible de charger l'image. Réessaie.", "Couldn't load the image. Try again.", "Bild ließ sich nicht laden. Versuch es noch einmal."],
+"Laden lukte niet. Probeer straks opnieuw.":["Chargement impossible. Réessaie plus tard.", "Couldn't load. Try again later.", "Laden hat nicht geklappt. Versuch es später noch einmal."],
+"Nog geen problemen of ideeën.":["Pas encore de problèmes ni d'idées.", "No problems or ideas yet.", "Noch keine Probleme oder Ideen."]});
 Object.assign(window.I18N,{ // partners: label, partnerpagina, teamcodes en voorbeeld (src/partner.js)
 "Partner":["Partenaire","Partner","Partner"],
 "Voorbeeld":["Exemple","Example","Beispiel"],
