@@ -28,4 +28,9 @@ await roep(str,ath({subscription_id:42}));ok(n()===1,'"ontkoppeld" terwijl de to
 await roep(str,{object_type:'activity',owner_id:77,object_id:5,aspect_type:'delete',subscription_id:9});ok(DB.runs.length===2,'vreemde kan geen run laten wissen');
 await roep(str,{object_type:'activity',owner_id:77,object_id:5,aspect_type:'delete',subscription_id:42});ok(DB.runs.length===1&&!DB.runs[0].strava_api,'echt bericht van Strava werkt wel, en eigen runs blijven');
 strava='weg';await roep(str,ath({subscription_id:42}));ok(n()===0&&DB.runs.length===1,'echt ontkoppeld bij Strava: toegang gewist');
+// upload: het gekozen soort gaat mee, een dubbele wordt gemeld
+{reset();const oud=globalThis.fetch,vraag=[];let fout=null;globalThis.fetch=async(u,o={})=>{vraag.push([String(u),o]);const r=(s,b)=>({ok:s<300,status:s,json:async()=>b});return/\/uploads$/.test(u)?r(201,{id:5}):/\/uploads\/5/.test(u)?r(200,fout?{error:fout}:{activity_id:99}):r(200,{})};
+ const up=b=>roep(str,{action:'upload',gpx:'<gpx/>',name:'x',description:'y',...b}),soort=()=>[vraag.find(x=>/\/uploads$/.test(x[0]))[1].body.get('sport_type'),JSON.parse(vraag.find(x=>x[1].method==='PUT')[1].body).sport_type].join();
+ let a=await up({sport:'Walk'});ok(a.activity_id===99&&a.sport==='Walk'&&soort()==='Walk,Walk','Strava: wandeling blijft wandeling',a);vraag.length=0;a=await up({});ok(a.sport==='TrailRun'&&soort()==='TrailRun,TrailRun','zonder soort (oude app): trailrun');vraag.length=0;a=await up({sport:'Ride'});ok(a.sport==='TrailRun','onbekend soort wordt trailrun');
+ fout="x.gpx duplicate of <a href='/activities/12345678'>x</a>";a=await up({});ok(a.st===400&&/duplicate/.test(a.error),'dubbel op Strava: fout komt terug',a);globalThis.fetch=oud}
 fs.rmSync(tmp,{recursive:true});if(bad){console.log(bad+' fout(en)');process.exit(1)}console.log('Servertest ok');

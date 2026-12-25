@@ -281,3 +281,11 @@ nkUitleg|navigatie: tik op de schaal voor uitleg van wegen en lijnen
 lijnTik|navigatie: tik op een lijn op de kaart en zie wat het is
 verTik|van de route af: terug of verder, met wat we van het pad weten
 PADW|pad bestaat niet meer: melden en vermijden
+function navMis(|verkeerd lopen over een stuk van de route dat je al had: meteen melden
+function navAfZin(|van de route af: gesproken, met afstand en kant
+Dan meteen |eerst rechts en vlak daarna links: allebei gezegd
+Je slaat ${v} over|zeggen hoeveel je overslaat bij afsnijden
+🔇 Stem uit|duidelijk zien dat de stem uit staat
+function samenDoe(|stukken van een onderbroken opname samenvoegen tot één tocht
+id="rsoort"|trailrun, wandeling of hike kiezen, ook voor Strava
+function stravaDubbel(|melding als de tocht al op Strava staat (bv. via je horloge)

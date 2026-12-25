@@ -245,21 +245,24 @@ Deno.serve(async (req) => {
       const fd = new FormData();
       fd.append("file", new Blob([body.gpx], { type: "application/gpx+xml" }), "sente.gpx");
       fd.append("data_type", "gpx");
+      // trailrun, wandeling of hike: de loper kiest in de app. Oudere app-versies sturen niets mee.
+      const sport = ["TrailRun", "Walk", "Hike"].includes(body.sport) ? body.sport : "TrailRun";
+      fd.append("sport_type", sport);
       fd.append("name", body.name || "Trailrun met Skovra");
       fd.append("description", body.description || "Opgenomen met Skovra");
       fd.append("external_id", "sente-" + uid.slice(0, 8) + "-" + Date.now());
       const r = await fetch("https://www.strava.com/api/v3/uploads", { method: "POST", headers: { Authorization: "Bearer " + row.access_token }, body: fd });
       const up = await r.json();
       if (!r.ok) return J({ error: up.message || "Upload mislukt" }, 400);
-      // even wachten op verwerking en het type op TrailRun zetten
-      for (let i = 0; i < 6 && !up.activity_id; i++) {
+      // even wachten op verwerking (een "duplicate" van Strava komt soms pas na een tiental seconden) en het type nog eens zetten
+      for (let i = 0; i < 14 && !up.activity_id; i++) {
         await new Promise((s) => setTimeout(s, 1500));
         const s = await fetch("https://www.strava.com/api/v3/uploads/" + up.id, { headers: { Authorization: "Bearer " + row.access_token } }).then((x) => x.json());
         if (s.error) return J({ error: s.error }, 400);
         up.activity_id = s.activity_id;
       }
-      if (up.activity_id) await fetch("https://www.strava.com/api/v3/activities/" + up.activity_id, { method: "PUT", headers: { Authorization: "Bearer " + row.access_token, "Content-Type": "application/json" }, body: JSON.stringify({ sport_type: "TrailRun" }) }).catch(() => {});
-      return J({ ok: true, activity_id: up.activity_id || null, upload_id: up.id });
+      if (up.activity_id) await fetch("https://www.strava.com/api/v3/activities/" + up.activity_id, { method: "PUT", headers: { Authorization: "Bearer " + row.access_token, "Content-Type": "application/json" }, body: JSON.stringify({ sport_type: sport }) }).catch(() => {});
+      return J({ ok: true, activity_id: up.activity_id || null, upload_id: up.id, sport });
     }
     return J({ error: "onbekende actie" }, 400);
   } catch (e) {
