@@ -252,3 +252,4 @@ const fotoPlek=|plaats van een foto ver van de run (thuis) gaat nooit online
 Gewist op dit toestel. Online volgt|run gewist zonder login verdwijnt later ook online
 function hzPunt(q)|thuiszone rond een verschoven punt, huis niet uit te rekenen
 last_lat:null,last_lon:null,last_seen:null|veilig terug gemeld: laatste plek gaat van de volglink en de server af
+const sosOpen=()|SOS vlak na "veilig terug" zonder bereik: je plek blijft op de volglink

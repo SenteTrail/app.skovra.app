@@ -2902,7 +2902,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="200";
+const APPV="201";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -3790,7 +3790,7 @@ const UIT={busy:null,get:()=>store.get("uit",[]),set:L=>store.set("uit",L),
   add(rows){const u=recOwn();if(!u)return false;const ids=new Set(rows.map(x=>x.id));UIT.set([...UIT.get().filter(x=>!ids.has(x.id)),...rows.map(x=>({...x,u,n:0,at:Date.now()}))].slice(-200));return true},
   has:ids=>UIT.get().some(x=>ids.includes(x.id)),
   send(){return UIT.busy=UIT.busy||(async()=>{await 0;/* eerst los: bij een leeg postvak was hij anders klaar vóór "busy" gezet werd, en vertrok er daarna nooit meer iets */try{if(!UIT.get().length)return;await sbInit();if(!sbUser||sbProv&&!navigator.onLine||!(await sb.auth.getSession()).data.session)return;/* login nog niet ververst: dan raakt een wijziging niets aan, zonder fout */const uid=sbUser.id;
-      for(const x of UIT.get().filter(x=>x.u===uid).sort((a,b)=>(b.t==="safety_trips")-(a.t==="safety_trips")/* veiligheid eerst */)){let q=x.o==="bestand"?null:sb.from(x.t),e;q=x.o==="bestand"?sb.storage.from(x.t).remove(x.d):x.o==="insert"?q.insert(x.d):x.o==="upsert"?q.upsert(x.d):x.o==="update"?q.update(x.d):q.delete();for(const k in x.m||{})q=q.eq(k,x.m[k]);if(x.o==="update")q=q.select(Object.keys(x.m)[0]);
+      for(const x of UIT.get().filter(x=>x.u===uid).sort((a,b)=>(b.t==="safety_trips")-(a.t==="safety_trips")/* veiligheid eerst */)){if(/^veilig/.test(x.id)&&sosOpen())continue;/* een SOS loopt: "veilig terug" van daarvoor mag je plek niet van de volglink halen */let q=x.o==="bestand"?null:sb.from(x.t),e;q=x.o==="bestand"?sb.storage.from(x.t).remove(x.d):x.o==="insert"?q.insert(x.d):x.o==="upsert"?q.upsert(x.d):x.o==="update"?q.update(x.d):q.delete();for(const k in x.m||{})q=q.eq(k,x.m[k]);if(x.o==="update")q=q.select(Object.keys(x.m)[0]);
         try{const a=await q;e=a.error&&x.o==="bestand"?{code:a.error.statusCode||a.error.status||""}:a.error||(x.o==="update"&&!(a.data||[]).length?{code:"leeg"}:null)}catch(f){e=f}
         const net=e&&(!e.code||/^PGRST30|^5/.test(e.code)),weg=!e||e.code==="23505"||!net&&x.n>=4;/* al binnen, of de server weigert het blijvend */
         UIT.set(UIT.get().flatMap(y=>y.id!==x.id||y.at!==x.at?[y]:weg?[]:[{...y,n:y.n+(net?0:1)}]));if(!e&&x.ok&&Date.now()-x.at>9e3)toast(x.ok);if(net&&x.o!=="bestand")break}}catch{}finally{UIT.busy=null}})()},
@@ -3800,7 +3800,7 @@ addEventListener("online",()=>setTimeout(()=>UIT.send(),1500));document.addEvent
 const uitId=k=>k+Date.now()+Math.random().toString(36).slice(2,6);
 // veilig thuis: de laatste plek (vaak je huis) heeft niemand nog nodig, dus die gaat meteen van de volglink en de server af
 const VEILIG={status:"veilig",last_lat:null,last_lon:null,last_seen:null};
-async function safeEnd(ok){if(!safe)return;if(ok&&!recOwn()){/* zonder account komt de melding nooit aan: dat zeggen, en de tocht laten staan */toast("Nog niet gemeld: je bent afgemeld. Log in en meld je veilig terug, of bel je noodcontact.");return}const tok=safe.tok;safe=null;store.set("safe.cur",null);UIT.set(UIT.get().filter(x=>x.id!=="later"+tok));
+async function safeEnd(ok){if(!safe)return;if(ok&&!recOwn()){/* zonder account komt de melding nooit aan: dat zeggen, en de tocht laten staan */toast("Nog niet gemeld: je bent afgemeld. Log in en meld je veilig terug, of bel je noodcontact.");return}const tok=safe.tok;safe=null;if(ok&&sosOpen())sosOk();/* je zegt zelf dat je veilig bent: dan is ook je SOS voorbij en krijgen je contacten dat te horen */store.set("safe.cur",null);UIT.set(UIT.get().filter(x=>x.id!=="later"+tok));
   const gelukt=await UIT.now([{id:"veilig"+tok,t:"safety_trips",o:"update",d:VEILIG,m:{token:tok},ok:"Veilig terug gemeld ✓"}]);if(!ok)return;if(gelukt){toast("Veilig terug gemeld ✓");return}
   /* niet doen alsof: zonder bereik krijgen je contacten straks een bericht dat je te laat bent */
   const sh=document.createElement("div");sh.className="sheet on";sh.id="sfnet";sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0">Nog niet gemeld: geen bereik</h2><p class="sample" style="margin:0">Skovra meldt je veilig terug zodra er bereik is. Laat de app open. Ben je later terug dan afgesproken, bel of sms dan je noodcontact.</p><button class="btn p" style="margin:0">Oké</button></div>`;document.body.appendChild(sh);sh.onclick=e=>{if(e.target===sh||e.target.closest("button"))sh.remove()}}
@@ -6527,6 +6527,7 @@ function smsUrl(ph,msg){const n=ph.map(x=>x.replace(/[^\d+]/g,"")).filter(Boolea
 let sirT=null,sirN=0;
 function sirTone(ms=1600){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=="running")actx.resume();const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime,e=t+ms/1000;o.type="square";
   for(let x=t,k=0;x<e;x+=.2,k++)o.frequency.setValueAtTime(k%2?2300:3100,x);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.9,t+.03);g.gain.setValueAtTime(.9,e-.05);g.gain.exponentialRampToValueAtTime(.0001,e);o.connect(g).connect(actx.destination);o.start(t);o.stop(e)}catch{}try{navigator.vibrate?.([400,150,400])}catch{}}
+const sosOpen=()=>!!sosQ&&!sosQ.off;
 const sirOn=()=>sirT!==null;
 function sirStep(){if(!sirOn()||Date.now()-sirT<9800)return;sirT=Date.now();if(sirN++%12<6){sirTone();fallBell("Noodsignaal","Open de app om het signaal te stoppen.")}}
 setInterval(()=>sirStep(),1000);
@@ -6546,7 +6547,7 @@ const sosReach=L=>!recOwn()||!sosCap?[]:L.filter(c=>!String(c.id).startsWith("l"
 function sosStart(kind){if(sosQ&&!sosQ.off)return;const p=sosPos();sosQ={id:crypto.randomUUID?crypto.randomUUID():rndTok().slice(0,32).replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,"$1-$2-$3-$4-$5"),kind,at:Date.now(),p,done:0};store.set("sos.q",sosQ);sosTry()}
 async function sosTry(){const q=sosQ;if(!q||q.done||sosBusy)return;if(Date.now()-q.at>SOSMAX){sosQ=null;store.set("sos.q",null);return}
   sosBusy=1;q.try=Date.now();sosDraw();try{const p=sosPos()||q.p,j=await sosCall(q.off?{action:"sos_ok",id:q.id,lang:window.LANG||"nl"}:{action:"sos",id:q.id,kind:q.kind,at:q.at,lat:p&&p.la,lon:p&&p.lo,acc:p&&p.acc,seen:p&&p.t,lang:window.LANG||"nl",trip:safe&&safe.tok},true);
-    if(sosQ!==q){if(sosQ)setTimeout(sosTry,50)}else if(j.ok&&(q.off||j.email+j.sms>0)){q.done=1;q.blind=!q.off&&!p;q.email=j.email;q.sms=j.sms;q.err=null;if(!q.off&&j.token&&!safe){safe={tok:j.token,eb:Date.now()+12*36e5,last:0,sos:1};store.set("safe.cur",safe)}if(q.off){sosQ=null;if(safe&&safe.sos)safeEnd(false);toast("Je contacten weten dat je oké bent.")}store.set("sos.q",sosQ)}
+    if(sosQ!==q){if(sosQ)setTimeout(sosTry,50)}else if(j.ok&&(q.off||j.email+j.sms>0)){q.done=1;q.blind=!q.off&&!p;q.email=j.email;q.sms=j.sms;q.err=null;if(!q.off&&j.token)UIT.set(UIT.get().filter(x=>x.id!=="veilig"+j.token));/* de SOS hangt aan deze tocht: ze is niet meer "veilig" tot je dat opnieuw zegt */if(!q.off&&j.token&&!safe){safe={tok:j.token,eb:Date.now()+12*36e5,last:0,sos:1};store.set("safe.cur",safe)}if(q.off){sosQ=null;if(safe&&safe.sos)safeEnd(false);toast("Je contacten weten dat je oké bent.")}store.set("sos.q",sosQ)}
     else{q.err=j.st===429?"max":"srv";store.set("sos.q",q)}}catch{if(sosQ===q)q.err="net"}
   sosBusy=0;sosDraw()}
 // vertrok het bericht zonder plek, dan volgt er één keer een tweede zodra de gps er is

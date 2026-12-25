@@ -24,6 +24,7 @@ function smsUrl(ph,msg){const n=ph.map(x=>x.replace(/[^\d+]/g,"")).filter(Boolea
 let sirT=null,sirN=0;
 function sirTone(ms=1600){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=="running")actx.resume();const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime,e=t+ms/1000;o.type="square";
   for(let x=t,k=0;x<e;x+=.2,k++)o.frequency.setValueAtTime(k%2?2300:3100,x);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.9,t+.03);g.gain.setValueAtTime(.9,e-.05);g.gain.exponentialRampToValueAtTime(.0001,e);o.connect(g).connect(actx.destination);o.start(t);o.stop(e)}catch{}try{navigator.vibrate?.([400,150,400])}catch{}}
+const sosOpen=()=>!!sosQ&&!sosQ.off;
 const sirOn=()=>sirT!==null;
 function sirStep(){if(!sirOn()||Date.now()-sirT<9800)return;sirT=Date.now();if(sirN++%12<6){sirTone();fallBell("Noodsignaal","Open de app om het signaal te stoppen.")}}
 setInterval(()=>sirStep(),1000);
@@ -43,7 +44,7 @@ const sosReach=L=>!recOwn()||!sosCap?[]:L.filter(c=>!String(c.id).startsWith("l"
 function sosStart(kind){if(sosQ&&!sosQ.off)return;const p=sosPos();sosQ={id:crypto.randomUUID?crypto.randomUUID():rndTok().slice(0,32).replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,"$1-$2-$3-$4-$5"),kind,at:Date.now(),p,done:0};store.set("sos.q",sosQ);sosTry()}
 async function sosTry(){const q=sosQ;if(!q||q.done||sosBusy)return;if(Date.now()-q.at>SOSMAX){sosQ=null;store.set("sos.q",null);return}
   sosBusy=1;q.try=Date.now();sosDraw();try{const p=sosPos()||q.p,j=await sosCall(q.off?{action:"sos_ok",id:q.id,lang:window.LANG||"nl"}:{action:"sos",id:q.id,kind:q.kind,at:q.at,lat:p&&p.la,lon:p&&p.lo,acc:p&&p.acc,seen:p&&p.t,lang:window.LANG||"nl",trip:safe&&safe.tok},true);
-    if(sosQ!==q){if(sosQ)setTimeout(sosTry,50)}else if(j.ok&&(q.off||j.email+j.sms>0)){q.done=1;q.blind=!q.off&&!p;q.email=j.email;q.sms=j.sms;q.err=null;if(!q.off&&j.token&&!safe){safe={tok:j.token,eb:Date.now()+12*36e5,last:0,sos:1};store.set("safe.cur",safe)}if(q.off){sosQ=null;if(safe&&safe.sos)safeEnd(false);toast("Je contacten weten dat je oké bent.")}store.set("sos.q",sosQ)}
+    if(sosQ!==q){if(sosQ)setTimeout(sosTry,50)}else if(j.ok&&(q.off||j.email+j.sms>0)){q.done=1;q.blind=!q.off&&!p;q.email=j.email;q.sms=j.sms;q.err=null;if(!q.off&&j.token)UIT.set(UIT.get().filter(x=>x.id!=="veilig"+j.token));/* de SOS hangt aan deze tocht: ze is niet meer "veilig" tot je dat opnieuw zegt */if(!q.off&&j.token&&!safe){safe={tok:j.token,eb:Date.now()+12*36e5,last:0,sos:1};store.set("safe.cur",safe)}if(q.off){sosQ=null;if(safe&&safe.sos)safeEnd(false);toast("Je contacten weten dat je oké bent.")}store.set("sos.q",sosQ)}
     else{q.err=j.st===429?"max":"srv";store.set("sos.q",q)}}catch{if(sosQ===q)q.err="net"}
   sosBusy=0;sosDraw()}
 // vertrok het bericht zonder plek, dan volgt er één keer een tweede zodra de gps er is
