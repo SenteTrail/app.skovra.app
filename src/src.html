@@ -1293,7 +1293,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="186";
+const APPV="187";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -2534,10 +2534,11 @@ function recVol(x){if($("recvol"))return;const sh=document.createElement("div");
 const noDate=n=>String(n||"").replace(/ · \d{1,2}[./-]\d{1,2}[./-]\d{4}$/,"");
 // Past een run er niet meer bij, dan gaat hij naar IndexedDB (veel ruimer) en telt hij hier gewoon mee via _n. Er gaat dus nooit een run weg om plaats te maken.
 const recs={weg:new Set(),_r:null,_a:[],_l:null,_x:null,_n:new Map(),
-  un(x){if(x&&x.z!=null){x.pts=ptsDec(x.z,x.zt);delete x.z;delete x.zt}if(x&&x.name)x.name=noDate(x.name);return x},
+  /* één run die niet te lezen is mag de andere niet meetrekken (dan leek de lijst leeg en wiste de volgende bewaarbeurt alles): zijn spoor blijft ingepakt staan */
+  un(x){if(x&&x.z!=null){let P=null;try{P=ptsDec(x.z,x.zt)}catch{}if(P&&P.length&&P.every(p=>isFinite(p[0])&&isFinite(p[1]))){x.pts=P;delete x.z;delete x.zt}else x.pts=[]}if(x&&x.name)x.name=noDate(x.name);return x},
   pk(x){const P=x.pts;if(!P||!P.length||P.some(p=>p.length>4))return x;const {pts,...o}=x;return{...o,z:ptsEnc(P),zt:P[0][3]||0}},
   all(){const r=localStorage.getItem("trail.sente.recs"),l=localStorage.getItem("trail.rec.live"),N=this._n;
-    if(r!==this._r){try{this._a=(JSON.parse(r)||[]).map(this.un)}catch{this._a=[]}this._r=r}if(l!==this._l){try{this._x=this.un(JSON.parse(l))}catch{this._x=null}this._l=l}
+    if(r!==this._r){try{this._a=(JSON.parse(r)||[]).filter(x=>x&&x.id).map(this.un)}catch{/* onleesbaar: een kopie houden voor de volgende bewaarbeurt eroverheen gaat */try{if(r)localStorage.setItem("trail.sente.recs.oud",r)}catch{}this._a=[]}this._r=r}if(l!==this._l){try{this._x=this.un(JSON.parse(l))}catch{this._x=null}this._l=l}
     let a=this._a.slice();if(this._x&&!a.some(y=>y.id===this._x.id&&!y.draft))a=[this._x,...a.filter(y=>y.id!==this._x.id)];
     return N.size?[...a.filter(y=>!N.has(y.id)),...N.values()].sort((p,q)=>(q.t0||0)-(p.t0||0)):a},
   save(a){const A=a.map(x=>this.pk(x)),off=store.get("offline",[]),set=()=>{if(!store.set("sente.recs",A))return false;this._a=a;this._r=localStorage.getItem("trail.sente.recs");return true};

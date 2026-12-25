@@ -6,12 +6,13 @@ const ROOT=path.join(__dirname,'../..'),M=require('../merk.json'),APP=M.merken[M
 x('openssl',['req','-x509','-newkey','rsa:2048','-nodes','-keyout',T+'/k','-out',T+'/c','-days','2','-subj','/CN=localhost'],{stdio:'ignore'});
 const PAD=JSON.parse(require('zlib').gunzipSync(fs.readFileSync(path.join(__dirname,'data/paden.json.gz')))),TEGEL=Buffer.from(Object.values(PAD)[0],'base64');
 const TY={html:'text/html',js:'text/javascript',json:'application/json',css:'text/css',svg:'image/svg+xml',png:'image/png',webmanifest:'application/manifest+json'},H={'access-control-allow-origin':'*','cache-control':'no-store'};
-let net_='aan',bad=0;const ok=(c,t,d)=>{if(!c)bad++;console.log((c?'✓ ':'✗ ')+t+(c||d===undefined?'':' '+JSON.stringify(d)))},w=ms=>new Promise(r=>setTimeout(r,ms));
+let net_='aan',bad=0,stuk=null,nieuwV='',hang=[];const ok=(c,t,d)=>{if(!c)bad++;console.log((c?'✓ ':'✗ ')+t+(c||d===undefined?'':' '+JSON.stringify(d)))},w=ms=>new Promise(r=>setTimeout(r,ms));
 const STIJL=JSON.stringify({version:8,sources:{openmaptiles:{type:'vector',url:'https://tiles.openfreemap.org/planet'}},glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',layers:[{id:'background',type:'background',paint:{'background-color':'#111'}},{id:'highway_minor',type:'line',source:'openmaptiles','source-layer':'transportation',paint:{'line-color':'#fff'}}]});
-const srv=https.createServer({key:fs.readFileSync(T+'/k'),cert:fs.readFileSync(T+'/c')},(q,r)=>{if(net_==='weg')return q.socket.destroy();if(net_==='zwak')return;/* verbinding, maar er komt nooit iets */
+const srv=https.createServer({key:fs.readFileSync(T+'/k'),cert:fs.readFileSync(T+'/c')},(q,r)=>{if(net_==='weg')return q.socket.destroy();if(net_==='zwak'){hang.push(q.socket);return}/* verbinding, maar er komt nooit iets */
   const h=q.headers.host.split(':')[0],u=decodeURIComponent(q.url.split('?')[0]),stuur=(b,t)=>r.writeHead(200,{...H,'content-type':t}).end(b);
   if(h==='tiles.openfreemap.org')return u.startsWith('/styles/')?stuur(STIJL,TY.json):/^\/planet\/?$/.test(u)?stuur(JSON.stringify({tilejson:'3.0.0',tiles:['https://tiles.openfreemap.org/planet/v1/{z}/{x}/{y}.pbf'],minzoom:0,maxzoom:14}),TY.json):/\/planet\//.test(u)?stuur(TEGEL,'application/x-protobuf'):r.writeHead(404,H).end();
   if(h==='fonts.googleapis.com')return stuur('','text/css');let p=(u.endsWith('/')?u+'index.html':u).slice(1);if(h==='cdnjs.cloudflare.com')p='lf/'+path.basename(p).replace('.min','');else if(h!==APP)return r.writeHead(503,H).end();
+  if(stuk&&stuk.test(p))return r.writeHead(503,H).end();if(p==='sw.js'&&nieuwV)return stuur(fs.readFileSync(path.join(ROOT,p),'utf8').replace(/const V="[^"]+/,'$&'+nieuwV),TY.js);
   if(p.includes('..'))return r.writeHead(400).end();try{stuur(fs.readFileSync(path.join(ROOT,p)),TY[p.split('.').pop()]||'application/octet-stream')}catch{r.writeHead(404).end()}});
 const dec=(p,o=[],v=[0,0,0])=>{let i=0;while(i<p.length){for(let k=0;k<3;k++){let b,s=0,r=0;do{b=p.charCodeAt(i++)-63;r|=(b&31)<<s;s+=5}while(b>=32);v[k]+=r&1?~(r>>1):r>>1}o.push([v[0]/1e5,v[1]/1e5,v[2]])}return o};
 (async()=>{await new Promise(r=>srv.listen(0,'127.0.0.1',r));
@@ -37,6 +38,11 @@ const dec=(p,o=[],v=[0,0,0])=>{let i=0;while(i<p.length){for(let k=0;k<3;k++){le
     await p.evaluate(()=>{location.hash='route-utest1'});ok(await detail('Publieke testroute'),`${naam}: publieke route opent`);
     await p.evaluate(i=>{location.hash='nav-'+i},A.id);await w(700);await p.evaluate(()=>document.querySelector('.sheet.on [data-ok]')?.click());ok(await tot(()=>/km te gaan/.test(document.getElementById('v-nav').innerText.replace(/\n/g,' '))&&!!document.querySelector('#v-nav canvas'),null,20000),`${naam}: navigeren met kaart`);
     await p.evaluate(()=>{location.hash='kaart'});await w(500)}
+  // bijwerken bij zwak bereik: een deel van de nieuwe versie komt niet binnen
+  const V=()=>p.evaluate(async()=>(await caches.keys()).filter(k=>/^sente-v/.test(k)).join()),bij=()=>p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update().catch(()=>{});await new Promise(o=>setTimeout(o,3500))}).catch(()=>{});
+  net_='aan';hang.forEach(x=>x.destroy());await c.setOffline(false);await open('#kaart');const v0=await V();stuk=/^index\.html$/;nieuwV='b';await bij();ok(await V()===v0,'update zonder de app zelf: de vorige versie blijft staan',[v0,await V()]);
+  stuk=/leaflet|^sb\.js$|osm\.json/;nieuwV='c';await bij();await w(1500);const vc=await V();ok(vc.endsWith('c'),'update waarvan een deel niet binnenkomt: de rest komt van de vorige versie',vc);stuk=null;
+  net_='weg';await c.setOffline(true);await open('#route-'+A.id);ok(await detail(nA),'en zonder bereik gaat de app daarna gewoon open');
   net_='aan';await c.setOffline(false);await open('#bewaard');const wis=async i=>{ok(await tot(i=>!!document.querySelector(`[data-offrm="${i}"]`),i),'staat in de lijst om te wissen');await p.evaluate(i=>document.querySelector(`[data-offrm="${i}"]`).click(),i);await w(2500)};
   await wis('utest1');const na=await tegels();ok(na<nAB&&na>=nTA,'wissen maakt plaats, en de andere route houdt haar kaart',[nTA,nAB,na]);await wis(A.id);ok(await tegels()===0,'alles gewist: geen kaarttegels meer op het toestel',await tegels());
   ok(!fout.length,'geen fouten in de app',fout.slice(0,3));await c.close();srv.close();px.close();fs.rmSync(T,{recursive:true,force:true});console.log(bad?`✗ offlinetest: ${bad} fouten`:'Offlinetest ok');process.exit(bad?1:0)})();

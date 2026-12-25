@@ -23,8 +23,8 @@ const TX: Record<string, Txt> = {
   en: { knop: "SOS: # is asking for help.", val: "SOS: # may have fallen and is not responding.", place: (l) => `Position: ${l}`, noplace: "Position not known yet.", live: (l) => `Follow: ${l}`, call: "Call them first. No answer? Call 112.", ok: "# says: everything is OK.", subj: "SOS from #", oksubj: "# is OK" },
   de: { knop: "SOS: # bittet um Hilfe.", val: "SOS: # ist vielleicht gestürzt und reagiert nicht.", place: (l) => `Position: ${l}`, noplace: "Position noch unbekannt.", live: (l) => `Verfolgen: ${l}`, call: "Ruf zuerst selbst an. Keine Antwort? Ruf 112 an.", ok: "# meldet: alles in Ordnung.", subj: "SOS von #", oksubj: "# geht es gut" },
 };
-async function mail(to: string, subject: string, text: string) {
-  const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + env("RESEND_API_KEY"), "Content-Type": "application/json" }, body: JSON.stringify({ from: `SOS <alarm@${env("MAIL_DOMAIN")}>`, to, subject, text }) }).catch(() => null);
+async function mail(to: string, subject: string, text: string, van = "SOS") {
+  const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + env("RESEND_API_KEY"), "Content-Type": "application/json" }, body: JSON.stringify({ from: `${van} <alarm@${env("MAIL_DOMAIN")}>`, to, subject, text }) }).catch(() => null);
   return !!r?.ok;
 }
 // Eén teken buiten het gsm-alfabet (± of ê) maakt van 153 tekens per sms-deel er 67: dubbele kost en trager. Zulke tekens vervangen.
@@ -50,6 +50,14 @@ async function tell(cs: Contact[], subject: string, text: string) {
   const r = await Promise.all(jobs);
   return { email: r.filter((x) => x[0] === "m" && x[1]).length, sms: r.filter((x) => x[0] === "s" && x[1]).length };
 }
+// Te laat terug. We kennen de taal van het contact niet, dus staat het er in de vier talen van de app.
+const lateTxt = (nm: string, rt: string, back: string, place: string, link: string) => [
+  `${nm || "Je contact"} is nog niet terug van een trailrun${rt}. Verwacht terug: ${back}. Bel eerst zelf. Geen antwoord en ongerust? Bel 112.`,
+  `${nm || "Ton contact"} n'est pas encore rentré(e) d'un trail${rt}. Retour prévu : ${back}. Appelle d'abord. Pas de réponse et inquiet ? Appelle le 112.`,
+  `${nm || "Your contact"} is not back yet from a trail run${rt}. Expected back: ${back}. Call them first. No answer and worried? Call 112.`,
+  `${nm || "Dein Kontakt"} ist noch nicht von einem Trailrun zurück${rt}. Zurück erwartet: ${back}. Ruf zuerst selbst an. Keine Antwort und besorgt? Ruf 112 an.`,
+  place ? `Laatste plek / Dernière position / Last position / Letzte Position:\n${place}` : "Geen plek bekend / Position inconnue / Position unknown / Position unbekannt",
+  `Volg / Suivre / Follow / Verfolgen:\n${link}`, "Skovra"].join("\n\n");
 const num = (v: unknown, a: number, b: number) => typeof v === "number" && isFinite(v) && v >= a && v <= b ? v : null;
 
 // deno-lint-ignore no-explicit-any
@@ -139,21 +147,22 @@ Deno.serve(async (req) => {
     await admin.from("sos_alerts").delete().lt("created_at", new Date(Date.now() - 30 * 864e5).toISOString());
     const limit = new Date(Date.now() - 30 * 60 * 1000).toISOString();
     const { data: due } = await admin.from("safety_trips").select("*").eq("status", "actief").lt("expected_back", limit).is("alerted_at", null).limit(50);
-    const key = Deno.env.get("RESEND_API_KEY");
-    let sent = 0;
+    let sent = 0, later = 0;
+    const uur = (d: string) => new Date(d).toLocaleString("nl-BE", { timeZone: "Europe/Brussels", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
     for (const t of due || []) {
-      const { data: cs } = await admin.from("emergency_contacts").select("name,email").eq("user_id", t.user_id);
-      const link = APP + "#volg-" + t.token;
-      const where = t.last_lat ? `Laatst bekende positie (${new Date(t.last_seen).toLocaleTimeString("nl-BE", { timeZone: "Europe/Brussels", hour: "2-digit", minute: "2-digit" })}): https://www.openstreetmap.org/?mlat=${t.last_lat}&mlon=${t.last_lon}#map=16/${t.last_lat}/${t.last_lon}` : "Geen positie doorgekregen.";
-      if (key) for (const c of (cs || []).filter((c) => c.email)) {
-        await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" }, body: JSON.stringify({
-          from: "Skovra <alarm@" + (Deno.env.get("MAIL_DOMAIN") || "resend.dev") + ">", to: c.email,
-          subject: `${t.runner_name || "Je contact"} is nog niet terug van een trailrun`,
-          text: `Hallo ${c.name},\n\n${t.runner_name || "Je contact"} liep ${t.route_name || "een trailroute"} en verwachtte terug te zijn om ${new Date(t.expected_back).toLocaleTimeString("nl-BE", { timeZone: "Europe/Brussels", hour: "2-digit", minute: "2-digit" })}. Dat is meer dan 30 minuten geleden en we kregen nog geen "veilig terug".\n\n${where}\n\nVolg live: ${link}\n\nProbeer eerst te bellen. Geen antwoord en ongerust? Bel 112.\n\nSkovra` }) }).then((r) => r.ok && sent++).catch(() => {});
-      }
-      await admin.from("safety_trips").update({ status: "alarm", alerted_at: new Date().toISOString() }).eq("id", t.id);
+      const { data: cs, error } = await admin.from("emergency_contacts").select("name,email").eq("user_id", t.user_id).order("id");
+      if (error) { later++; continue; }
+      const to = canMail() ? (cs || []).filter((c) => c.email).slice(0, 5) : [];
+      const nm = String(t.runner_name || "").replace(/[\r\n]+/g, " ").slice(0, 60), rt = t.route_name && t.route_name !== "een trailrun" ? ` (${String(t.route_name).replace(/[\r\n]+/g, " ").slice(0, 120)})` : "";
+      const text = lateTxt(nm, rt, uur(t.expected_back), t.last_lat != null && t.last_lon != null ? `https://www.openstreetmap.org/?mlat=${t.last_lat}&mlon=${t.last_lon}#map=16/${t.last_lat}/${t.last_lon} (${uur(t.last_seen || t.started_at)})` : "", APP + "#volg-" + t.token);
+      const n = (await Promise.all(to.map((c) => mail(c.email, `${nm || "Skovra"}: nog niet terug / pas encore de retour / not back yet / noch nicht zurück`, text, "Skovra")))).filter(Boolean).length;
+      sent += n;
+      // geen enkele mail vertrokken (maildienst even plat): niet als "verwittigd" aanvinken, de volgende controle probeert opnieuw
+      if (to.length && !n) { later++; continue; }
+      // intussen veilig terug gemeld of een uur later gekozen: dat laten staan
+      await admin.from("safety_trips").update({ status: "alarm", alerted_at: new Date().toISOString() }).eq("id", t.id).eq("status", "actief").eq("expected_back", t.expected_back);
     }
-    return J({ ok: true, due: (due || []).length, sent });
+    return J({ ok: true, due: (due || []).length, sent, later });
   }
   return J({ error: "onbekende actie" }, 400);
 });

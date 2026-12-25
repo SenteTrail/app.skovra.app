@@ -118,6 +118,21 @@ async function sha(s: string) {
   return Array.from(new Uint8Array(b)).slice(0, 12).map((x) => x.toString(16).padStart(2, "0")).join("");
 }
 
+// alle bestanden onder een map, ook in de mappen eronder (een map heeft geen id)
+// deno-lint-ignore no-explicit-any
+async function allFiles(admin: any, bucket: string, dir: string, depth = 0): Promise<string[]> {
+  const out: string[] = [];
+  for (let offset = 0;; offset += 1000) {
+    const { data, error } = await admin.storage.from(bucket).list(dir, { limit: 1000, offset, sortBy: { column: "name", order: "asc" } });
+    if (error) throw error;
+    for (const f of data || []) {
+      if (f.id) out.push(dir + "/" + f.name);
+      else if (depth < 4) out.push(...await allFiles(admin, bucket, dir + "/" + f.name, depth + 1));
+    }
+    if ((data || []).length < 1000) return out;
+  }
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -317,6 +332,7 @@ Deno.serve(async (req) => {
       profile: await t("profiles", "id"), home_zone: await t("home_zones"), runs: await t("runs"), saved_routes: await t("saved_routes"), reviews: await t("reviews"),
       reports: await t("reports"), route_status: await t("route_status"), emergency_contacts: await t("emergency_contacts"), community_routes: await t("community_routes"),
       follows_given: await t("follows", "follower"), followers: await t("follows", "followee"), follow_requests: [...await t("follow_requests", "follower"), ...await t("follow_requests", "followee")], strava_linked: (await t("strava_tokens")).length > 0,
+      runs_full_track: await t("run_tracks_full"), safety_trips: await t("safety_trips"), sos_alerts: await t("sos_alerts"), blocked_runners: await t("blocks", "blocker"), ideas: await t("ideas"),
       support_conversations: await Promise.all(convs.map(async (c: any) => ({ ...c, messages: ((await admin.from("support_messages").select("role,created_at,content").eq("conv_id", c.id).order("id")).data || []).map((m: any) => ({ role: m.role, at: m.created_at, text: textOf(m.role, m.content) })).filter((m: any) => m.text) }))),
     };
     return J({ ok: true, data: out });
@@ -330,10 +346,21 @@ Deno.serve(async (req) => {
       const { data: tok } = await admin.from("strava_tokens").select("*").eq("user_id", user.id).maybeSingle();
       if (tok?.access_token) await fetch("https://www.strava.com/oauth/deauthorize", { method: "POST", headers: { Authorization: "Bearer " + tok.access_token } }).catch(() => {});
     } catch { /* Strava-ontkoppeling is best effort; het token wordt hieronder sowieso gewist */ }
-    for (const bucket of ["avatars", "photos"]) {
-      const { data: files } = await admin.storage.from(bucket).list(user.id, { limit: 1000 });
-      if (files?.length) await admin.storage.from(bucket).remove(files.map((f) => user!.id + "/" + f.name));
-    }
+    // Foto's en video's van runs staan in <uid>/<run>/<bestand>: elke map openen, want een mapnaam wissen doet niets.
+    // Lukt dat niet volledig, dan blijft het account bestaan: zonder account kan de loper ze nooit meer laten wissen.
+    try {
+      for (const bucket of ["avatars", "photos"]) {
+        const files = await allFiles(admin, bucket, user.id);
+        for (let i = 0; i < files.length; i += 100) {
+          const { error } = await admin.storage.from(bucket).remove(files.slice(i, i + 100));
+          if (error) throw error;
+        }
+        if ((await allFiles(admin, bucket, user.id)).length) throw new Error("nog bestanden over in " + bucket);
+      }
+    } catch (e) { console.error("wissen", e); return J({ error: "Wissen lukte niet. Probeer opnieuw." }, 500); }
+    // tabellen die niet vanzelf mee verdwijnen met het account
+    await admin.from("ideas").delete().eq("user_id", user.id);
+    await admin.from("events").delete().or(`actor.eq.${user.id},target.eq.${user.id}`);
     const { error } = await admin.auth.admin.deleteUser(user.id);
     if (error) return J({ error: "Wissen lukte niet. Probeer opnieuw." }, 500);
     return J({ ok: true });

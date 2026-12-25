@@ -230,3 +230,4 @@ naamUit=(|nieuwe naam van een run gaat ook naar je account
 opnames_op_dit_toestel|gegevens downloaden bevat ook wat enkel op dit toestel staat
 sbProv|zonder bereik met een verlopen login blijf je wie je was: noodcontacten, profiel en runs staan er
 homeVol|nieuwe telefoon: alle runs komen volledig terug
+sente.recs.oud|één onleesbare run trekt de andere runs nooit mee

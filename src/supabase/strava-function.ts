@@ -117,6 +117,24 @@ async function ensureHook() {
   return r.ok ? "aangemaakt" : "mislukt: " + JSON.stringify(j).slice(0, 200);
 }
 
+// Het nummer van onze webhook bij Strava, een uur onthouden (bij een onbekend nummer hoogstens één keer per minuut opnieuw gevraagd).
+let hookIds: number[] = [], hookAt = 0;
+async function ownHook(id: unknown) {
+  if (typeof id !== "number") return false;
+  const age = Date.now() - hookAt;
+  if (age > 36e5 || (!hookIds.includes(id) && age > 6e4)) {
+    hookAt = Date.now();
+    const list = await fetch(`https://www.strava.com/api/v3/push_subscriptions?client_id=${Deno.env.get("STRAVA_CLIENT_ID")}&client_secret=${Deno.env.get("STRAVA_CLIENT_SECRET")}`).then((x) => x.json()).catch(() => null);
+    if (Array.isArray(list)) hookIds = list.filter((s) => s.callback_url === HOOK_URL).map((s) => s.id);
+  }
+  return hookIds.includes(id);
+}
+// "Ontkoppeld bij Strava": zelf nakijken. Werkt de toegang nog, dan klopt het bericht niet.
+// deno-lint-ignore no-explicit-any
+async function stillLinked(admin: any, row: any) {
+  try { return (await fetch("https://www.strava.com/api/v3/athlete", { headers: { Authorization: "Bearer " + await tokenFor(admin, row) } })).ok; } catch { return false; }
+}
+
 Deno.serve(async (req) => {
   const og = req.headers.get("origin") || "";
   if (ORIGINS.includes(og)) CORS["Access-Control-Allow-Origin"] = og;
@@ -133,9 +151,11 @@ Deno.serve(async (req) => {
   // Gebeurtenis van Strava: snel 200 antwoorden, verwerking op de achtergrond
   if (body.object_type && body.owner_id && body.aspect_type && !body.action) {
     const work = (async () => {
+      // iedereen kan naar dit adres sturen: enkel berichten van onze eigen webhook verwerken
+      if (!await ownHook(body.subscription_id)) return;
       const { data: row } = await admin.from("strava_tokens").select("*").eq("athlete_id", body.owner_id).maybeSingle();
       if (!row) return;
-      if (body.object_type === "athlete" && body.updates?.authorized === "false") { await forget(admin, row.user_id); return; }
+      if (body.object_type === "athlete" && body.updates?.authorized === "false") { if (await stillLinked(admin, row)) return; await forget(admin, row.user_id); return; }
       if (body.object_type !== "activity") return;
       if (body.aspect_type === "create") { if (IMPORT) await importAct(admin, row, body.object_id); }
       else if (body.aspect_type === "delete") await admin.from("runs").delete().eq("user_id", row.user_id).eq("strava_id", body.object_id).eq("strava_api", true);
