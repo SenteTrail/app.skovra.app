@@ -30,6 +30,8 @@ python3 tools/routes-gen/eu/qc.py "$ROOT" $(ls -t sug/*.json | head -n $((N+1)) 
 [ -f /tmp/tt/osmflags.npz ] || cp /mnt/project-files/sente-routes/osmflags.npz /mnt/project-files/sente-routes/osmflags_cond.json /tmp/tt/ 2>/dev/null || python3 tools/routes-gen/osm_flags_scan.py /tmp/tt/osmflags.npz
 OSMFLAGS=/tmp/tt/osmflags.npz python3 tools/routes-gen/eu/qc_osm.py "$ROOT" $(cat /tmp/reg/nieuw.txt 2>/dev/null)
 python3 tools/routes-gen/eu/qc_paved.py "$ROOT" $(cat /tmp/reg/nieuw.txt 2>/dev/null)
+[ -f /tmp/tt/mtb.npz ] || cp /mnt/project-files/sente-routes/mtb.npz /tmp/tt/ 2>/dev/null || python3 tools/routes-gen/mtb_scan.py /tmp/tt/mtb.npz
+MTB=/tmp/tt/mtb.npz python3 tools/routes-gen/eu/qc_mtb.py "$ROOT" $(cat /tmp/reg/nieuw.txt 2>/dev/null)
 python3 tools/routes-gen/eu/qc_apply.py "$ROOT"
 python3 tools/routes-gen/eu/mkindex_repo.py "$ROOT"
 python3 tools/routes-gen/eu/dedupe_new.py "$ROOT" $(cat /tmp/reg/nieuw.txt 2>/dev/null)

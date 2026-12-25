@@ -269,3 +269,15 @@ bgWees|gps van de telefoon uit als niemand de run verderzet
 NAVW|herstart op weg naar de start: navigatie wacht verder
 navAf|stuk van de lus afgesneden: meteen verder waar je de route weer volgt
 lijnVast|lijnen blijven op hun plaats tijdens het zoomen
+nkStijl|navigatiekaart: licht en rustig, paden springen eruit, hoogtelijnen
+nkSpoor|navigatie toont je echt gelopen spoor naast de route
+omZoek|knop Pad geblokkeerd: omweg over bestaande paden
+omMeld|na een omweg andere lopers waarschuwen, enkel met een tik
+meldTik|navigatie waarschuwt voor meldingen van andere lopers op je route
+rsleg|pagina van je run: gepland naast gelopen
+kijkAan|navigatie: omgeving bekijken en vanzelf terug
+nkSchaal|navigatie: schaal op de kaart
+nkUitleg|navigatie: tik op de schaal voor uitleg van wegen en lijnen
+lijnTik|navigatie: tik op een lijn op de kaart en zie wat het is
+verTik|van de route af: terug of verder, met wat we van het pad weten
+PADW|pad bestaat niet meer: melden en vermijden

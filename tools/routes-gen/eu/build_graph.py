@@ -100,6 +100,10 @@ def node(cid,lon,lat):
   if cid not in nid:nid[cid]=len(nodes);nodes.append((lon,lat))
   return nid[cid]
 skipped=collections.Counter()
+WEGK={"motorway","trunk","primary","secondary","tertiary","unclassified","residential","living_street"}
+MTBF=None
+if os.path.exists(os.environ.get("MTB","/tmp/tt/mtb.npz")):
+  _z=np.load(os.environ.get("MTB","/tmp/tt/mtb.npz"));MTBF=(_z["id"],_z["nofoot"],_z["mtbonly"])
 for r in seg:
   if r["subtype"]!="road" or r["class"] in EXCL:continue
   ar=r["access_restrictions"] or []
@@ -111,6 +115,15 @@ for r in seg:
     if a["access_type"]=="denied" and w.get("mode") and "foot" in w["mode"]:bad=True
     if a["access_type"]=="allowed" and (w.get("recognized") or [])==["as_private"] and r["class"] not in("track","path"):bad=True
   if bad:skipped["access"]+=1;continue
+  # volledige OSM-tags (mtb_scan.py): verboden voor voetgangers (niet op gewone autowegen, daar ligt een pad naast) of enkel voor mtb = niet in de graaf
+  if MTBF is not None and r["class"] not in WEGK:
+    hit=False
+    for s_ in r.get("sources") or []:
+      rid=s_.get("record_id") or ""
+      if s_.get("dataset")=="OpenStreetMap" and rid.startswith("w"):
+        w_=int(rid[1:].split("@")[0]);k_=np.searchsorted(MTBF[0],w_)
+        if k_<len(MTBF[0]) and MTBF[0][k_]==w_ and (MTBF[1][k_]==1 or MTBF[2][k_]):hit=True
+    if hit:skipped["mtb/verboden"]+=1;continue
   g=shapely.from_wkb(r["geometry"]);co=np.asarray(g.coords)
   if len(co)<2:continue
   x,y=P(co[:,0],co[:,1]);d=np.r_[0,np.cumsum(np.hypot(np.diff(x),np.diff(y)))];L=d[-1]
