@@ -238,3 +238,4 @@ Deze route laden lukt nu niet|zwak net: niet zeggen dat een route weg is, wel op
 .test(document.referrer))return;|verhuislink neemt enkel gegevens over van ons oude adres
 function zGat(t)|geen ravijn tot 0 m waar de hoogte ontbreekt
 function sacAlp(s,min)|T4 tot T6 ook op eigen, geplande en gedeelde routes
+function wegMag(t)|verboden en private wegen ook op eigen en gedeelde routes

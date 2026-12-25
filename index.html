@@ -2886,7 +2886,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="190";
+const APPV="191";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -3826,7 +3826,7 @@ async function saveArea(){if(!map)return;if(!("caches" in window)||!navigator.se
   try{const idx=new Set(await fetch("l/index.json").then(x=>x.json()));for(let x=Math.floor(b.getWest()*10);x<=Math.floor(b.getEast()*10);x++)for(let y=Math.floor(b.getSouth()*10);y<=Math.floor(b.getNorth()*10);y++)if(idx.has(x+"_"+y))await fetch("l/"+x+"_"+y+".json").catch(()=>{})}catch{}
   navigator.storage?.persist?.().catch(()=>{});
   const ct=b.getCenter(),tw=TOWNS.map(([n,lo,la])=>[n,hav([ct.lat,ct.lng],[la,lo])]).sort((a,b2)=>a[1]-b2[1])[0];
-  const A=store.get("offA",[]);A.push({id:"a"+Date.now(),n:"Gebied rond "+(tw&&tw[1]<40?tw[0]:`${ct.lat.toFixed(2)}, ${ct.lng.toFixed(2)}`),b:[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()],v:1,t:Date.now(),mb:Math.max(1,Math.round(bytes/1048576))});store.set("offA",A);
+  const A=store.get("offA",[]);A.push({id:"a"+Date.now(),n:"Gebied rond "+(tw&&tw[1]<40?tw[0]:`${ct.lat.toFixed(2)}, ${ct.lng.toFixed(2)}`),b:[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()],v:1,t:Date.now(),mb:Math.max(1,Math.round(bytes/1048576))});if(!store.set("offA",A)){btn.disabled=false;btn.textContent="⬇️ Offline";toast("Kon niet bewaren op dit toestel");return}
   btn.disabled=false;btn.textContent="⬇️ Offline";$("lsheet").hidden=true;notify("Offline kaart klaar","Het gebied staat op je telefoon.");toast(`Gebied staat offline (±${A[A.length-1].mb} MB): kaart tot op paadjesniveau, water, paden en punten.`);renderOffList()}
 // kaarttegels wissen die geen enkele bewaarde route of gebied nog nodig heeft
 let offBezig=0;async function offRuim(){if(offBezig)return;try{const A=store.get("offA",[]),I=store.get("offline",[]);if(!A.length&&!I.length){await caches.delete("sente-base");store.set("offline.vec",0);return}
@@ -3914,6 +3914,8 @@ function osmKm(r,d){if(!d||!r.km||r.km.length!==r.trk.length)return d;const km=r
   const w=(d.w||[]).map(x=>x.i!=null?{...x,a:at(x.i),b:at(x.j)}:x);let ss=d.s;
   if(d.seg&&d.seg.length){ss={};d.seg.forEach(([a,b,c])=>ss[c]=(ss[c]||0)+at(b)-at(a))}return{...d,s:ss,poi,w}}
 const srfNope=()=>document.querySelectorAll("#surf .sample").forEach(e=>{if(/laden/.test(e.dataset.l||""))e.textContent="Details per ondergrond zijn nu niet bereikbaar."});
+// mag je er te voet op? (kaartgegevens van de weg zelf). Zo krijgt ook een eigen of gedeelde route "Let op onderweg", niet enkel de vooraf berekende
+function wegMag(t){const v=t.foot||t.access||"";if(t["foot:conditional"]||!t.foot&&t["access:conditional"])return"tijd";return v==="no"?"dicht":v==="private"?"prive":t.highway==="steps"?"trap":""}
 async function enrich(r,again){
   const show=d=>{if(location.hash!=="#route-"+r.id)return;
     const tot=Object.values(d.s).reduce((a,b)=>a+b,0)||1,known=tot-(d.s.onb||0),trail=unpOf(r)!=null?unpOf(r):known>.05?((d.s.single||0)+(d.s.bos||0)+(d.s.grind||0))/known:null;
@@ -3927,7 +3929,7 @@ async function enrich(r,again){
   };
   // vooraf berekend voor alle Skovra-routes (OpenStreetMap via Overture Maps), dus geen live server nodig
   try{const all=await (window.__osm=window.__osm||fetch("osm.json").then(x=>x.json()).catch(()=>{window.__osm=null;return{}}));const c=osmKm(r,all[r.id]);if(c){try{localStorage.setItem("osm3."+r.id,JSON.stringify(c))}catch{}show(c);return c}}catch{}
-  try{const c=osmKm(r,JSON.parse(localStorage.getItem("osm3."+r.id)||"null"));if(c){show(c);return c}}catch{}
+  try{const c=osmKm(r,JSON.parse(localStorage.getItem("osm3."+r.id)||"null"));/* oudere kopie zonder de verboden wegen: opnieuw ophalen als er bereik is */if(c&&(c.w||c.v||again||!navigator.onLine)){show(c);return c}}catch{}
   // geplande lus: de ondergrond is al bekend uit de planner, toon die meteen (ook als de kaartserver niet antwoordt)
   if(r.surf&&location.hash==="#route-"+r.id){try{const d={s:r.surf},tot=Object.values(d.s).reduce((a,b)=>a+b,0)||1,known=tot-(d.s.onb||0);srfShow(r,srfFromOld(d),known>.05?((d.s.single||0)+(d.s.bos||0)+(d.s.grind||0))/known:null)}catch{}}
   const lats=r.trk.map(p=>p[0]),lons=r.trk.map(p=>p[1]),pad=.002,bb=`${Math.min(...lats)-pad},${Math.min(...lons)-pad},${Math.max(...lats)+pad},${Math.max(...lons)+pad}`,[sl,sn]=r.trk[0];
@@ -3942,17 +3944,18 @@ async function enrich(r,again){
   const pois=[];
   for(const e of j.elements||[]){const t=e.tags||{},k=poiKind(t);if(k){const c=e.center||(e.lat?{lat:e.lat,lon:e.lon}:null);if(c)pois.push({k,lat:c.lat,lon:c.lon,name:t.name||"",t:t.amenity||t.shop||t.natural||"",pot:t.drinking_water,oh:t.opening_hours||""});continue}
     if(t.amenity==="parking"){const c=e.center||(e.lat?{lat:e.lat,lon:e.lon}:null);if(c&&e.tags.access!=="private")parks.push({lat:c.lat,lon:c.lon,name:e.tags.name,dist:Math.round(hav([sl,sn],[c.lat,c.lon])*1000)})}
-    else if(e.type==="way"&&e.geometry&&e.tags?.highway){const g=e.geometry;ways.push({c:classify(e.tags),g,b:[Math.min(...g.map(x=>x.lat)),Math.min(...g.map(x=>x.lon)),Math.max(...g.map(x=>x.lat)),Math.max(...g.map(x=>x.lon))]})}}
+    else if(e.type==="way"&&e.geometry&&e.tags?.highway){const g=e.geometry;ways.push({c:classify(e.tags),m:wegMag(e.tags),g,b:[Math.min(...g.map(x=>x.lat)),Math.min(...g.map(x=>x.lon)),Math.max(...g.map(x=>x.lat)),Math.max(...g.map(x=>x.lon))]})}}
   const cl=Math.cos(sl*Math.PI/180),D=.0004;
-  const cls=r.trk.map(p=>{let best=0.025,bc="onb";const P=[p[1]*cl*111.32,p[0]*110.57];
+  const mag=[],cls=r.trk.map((p,pi)=>{let best=0.025,bc="onb";mag[pi]="";const P=[p[1]*cl*111.32,p[0]*110.57];
     for(const w of ways){if(p[0]<w.b[0]-D||p[0]>w.b[2]+D||p[1]<w.b[1]-D||p[1]>w.b[3]+D)continue;
-      for(let k=0;k<w.g.length-1;k++){const a=[w.g[k].lon*cl*111.32,w.g[k].lat*110.57],b=[w.g[k+1].lon*cl*111.32,w.g[k+1].lat*110.57],dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy||1e-12,t=Math.max(0,Math.min(1,((P[0]-a[0])*dx+(P[1]-a[1])*dy)/L2)),d=Math.hypot(a[0]+t*dx-P[0],a[1]+t*dy-P[1]);if(d<best){best=d;bc=w.c}}}
+      for(let k=0;k<w.g.length-1;k++){const a=[w.g[k].lon*cl*111.32,w.g[k].lat*110.57],b=[w.g[k+1].lon*cl*111.32,w.g[k+1].lat*110.57],dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy||1e-12,t=Math.max(0,Math.min(1,((P[0]-a[0])*dx+(P[1]-a[1])*dy)/L2)),d=Math.hypot(a[0]+t*dx-P[0],a[1]+t*dy-P[1]);if(d<best){best=d;bc=w.c;mag[pi]=w.m}}}
     return bc});
+  /* twee punten na elkaar op dezelfde weg: een oprit die je enkel kruist telt niet mee */const wg=[];for(let i=1;i<mag.length;i++){const k=mag[i],l=wg[wg.length-1];if(!k||mag[i-1]!==k)continue;if(l&&l.k===k&&l.j===i-1){l.j=i;l.b=r.km[i]}else wg.push({k,a:r.km[i-1],b:r.km[i],i:i-1,j:i})}
   const s={},seg=[];
   for(let i=0;i<cls.length-1;i++){const c=cls[i]===cls[i+1]?cls[i]:(cls[i]==="onb"?cls[i+1]:cls[i]);s[c]=(s[c]||0)+(r.km[i+1]-r.km[i]);
     if(seg.length&&seg[seg.length-1][2]===c)seg[seg.length-1][1]=i+1;else seg.push([i,i+1,c])}
   parks.sort((a,b)=>a.dist-b.dist);
-  const d={s,seg,park:parks[0]||null,poi:poiOnRoute(r,pois)};
+  const d={s,seg,park:parks[0]||null,poi:poiOnRoute(r,pois),w:wg,v:2};
   if(ways.length)try{localStorage.setItem("osm3."+r.id,JSON.stringify(d))}catch{}
   show(d);return d;
 }
@@ -4082,7 +4085,7 @@ function huntSheet(){const sh=document.createElement("div");sh.className="sheet 
 <button class="btn s" id="hgo" style="margin:0">Officiële sluitingskaart ↗</button><button class="pill" style="width:100%">Sluiten</button></div>`;document.body.appendChild(sh);
   sh.querySelector("#hgo").onclick=()=>open("https://www.wallonie.be/fr/actualites/chasseonweb-un-nouvel-outil-pour-tous-les-usagers-de-la-foret","_blank","noopener");sh.onclick=e=>{if(e.target===sh||e.target.matches(".pill"))sh.remove()}}
 window.huntSheet=huntSheet;
-function huntInfo(r){const [la,lo]=r.trk[0],m=new Date().getMonth(),season=m>=8||m<=1,w=r.w||"";
+function huntInfo(r){const [la,lo]=r.trk[0],m=new Date().getMonth(),season=m>=8||m<=1,w=(r.w||"")+" "+(r.c||"");
   const wal=/België/.test(w)&&la<50.72&&lo>3.0;
   if(wal)return{on:season,t:season?"Jachtseizoen in Wallonië: bossen kunnen op jachtdagen dicht zijn.":"Buiten het hoofdjachtseizoen, maar check toch op jachtdagen.",l:"https://www.wallonie.be/fr/actualites/chasseonweb-un-nouvel-outil-pour-tous-les-usagers-de-la-foret",lt:"Bekijk ChasseOnWeb (officiële kaart)"};
   if(/Frankrijk|Luxemburg|Duitsland/.test(w))return{on:season,t:season?"Jachtseizoen: let op borden (chasse en cours / Jagd) en draag iets opvallends.":"Buiten het hoofdjachtseizoen. Volg altijd de borden ter plaatse.",l:null};
