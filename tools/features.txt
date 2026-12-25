@@ -235,3 +235,4 @@ Lawinegevaar niet nagekeken|zegt eerlijk wanneer er geen lawinebulletin is, i.p.
 id="stnu"|pad dicht of gevaarlijk gemeld: staat bovenaan de routepagina
 function sunT|daglicht en hoofdlamp volgens de plek van de route, ook zonder weerbericht
 Deze route laden lukt nu niet|zwak net: niet zeggen dat een route weg is, wel opnieuw proberen
+.test(document.referrer))return;|verhuislink neemt enkel gegevens over van ons oude adres

@@ -907,6 +907,8 @@ try{if(!localStorage.getItem("trail.reserve"))localStorage.setItem("trail.reserv
   const ub64=t=>{const s=atob(t.replace(/-/g,"+").replace(/_/g,"/"));const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
   const gz=async(txt,dir)=>new Uint8Array(await new Response(new Blob([txt]).stream().pipeThrough(dir?new CompressionStream("gzip"):new DecompressionStream("gzip"))).arrayBuffer());
   if(location.hash.startsWith("#mig=")){const t=location.hash.slice(5);history.replaceState(null,"",location.pathname);
+    /* enkel als je echt van ons oude adres komt: anders kon een vreemde link gegevens in je app zetten, of je in andermans account laten lopen */
+    if(!/^https:\/\/sentetrail\.github\.io\//i.test(document.referrer))return;
     (async()=>{try{const txt=new TextDecoder().decode(await new Response(new Blob([ub64(t)]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());const o=JSON.parse(txt);let n=0;
       for(const k in o)if((k.startsWith("trail.")||k.startsWith("sb-")||k.startsWith("ml."))&&localStorage.getItem(k)==null){try{localStorage.setItem(k,o[k]);n++}catch{}}
       if(n){sessionStorage.setItem("mig","1");location.reload()}}catch{}})();return}
@@ -1298,7 +1300,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="188";
+const APPV="189";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
