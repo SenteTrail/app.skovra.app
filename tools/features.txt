@@ -253,3 +253,10 @@ Gewist op dit toestel. Online volgt|run gewist zonder login verdwijnt later ook 
 function hzPunt(q)|thuiszone rond een verschoven punt, huis niet uit te rekenen
 last_lat:null,last_lon:null,last_seen:null|veilig terug gemeld: laatste plek gaat van de volglink en de server af
 const sosOpen=()|SOS vlak na "veilig terug" zonder bereik: je plek blijft op de volglink
+function navJoin(|navigatie begint aan de start of als je de route echt volgt, nooit ineens aan het einde van de lus
+function gpsNu(|lus vanaf je locatie wacht op een verse, precieze plek
+function horlogeCheck(|waarschuwing als je horloge een andere route heeft
+function navVolg(|navigatie houdt je plek in beeld, met knop Centreer
+function koers(|looprichting op je stip
+function koersAan(|navigatie: noorden boven of kaart die meedraait
+function navKies(|aanwijzing enkel waar een ander pad aansluit

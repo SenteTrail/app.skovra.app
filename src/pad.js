@@ -131,5 +131,19 @@ function padCore(){
     have.forEach(k=>{const[a,b]=k.split("_").map(Number);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const q=(a+i)+"_"+(b+j);if(H.has(q)||F.has(q))continue;const r=Math.hypot(a+i+.5-x0,b+j+.5-y0)*w;if(r>D*.36+w*.5)continue;
       let t=0,c=0;for(let u=-1;u<=1;u++)for(let v=-1;v<=1;v++){const z=(a+i+u)+"_"+(b+j+v);if(H.has(z)){t+=tkm(z);c++}}F.set(q,(t+.5)/(c+1)*(1+c*.12)*(1-r/(D*.36+w)*.4))}});
     return[...F].sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>x[0])}
-  return{loops,starts,grow,addTile,has:(k)=>tiles.has(k),net,snap,path,cut,out,route:between,COST,TAGS,gx,gy,la,lo,tiles}}
+  // splitsingen op een route: waar sluit een ander pad aan? Enkel daar kan je kiezen, een bocht in hetzelfde pad is geen afslag.
+  // Per splitsing: k = km op de route, a = hoek van de route zelf, o = hoeken van de andere paden (0 = rechtdoor, + = rechts)
+  function forks(keys,T,km){const g=net(keys),X=T.map(p=>[gx(p[1]),gy(p[0])]),R=[],nd=d=>((d+540)%360)-180,br=(a,b)=>Math.atan2(b[0]-a[0],a[1]-b[1])*180/Math.PI;
+    const S=Math.round(60/g.M),H=new Map();g.NX.forEach((x,n)=>{if(g.adj[n].length<3)return;const k=Math.floor(x/S)*1e6+Math.floor(g.NY[n]/S);(H.get(k)||H.set(k,[]).get(k)).push(n)});
+    const hit=new Map(),lim=14/g.M;for(let i=1;i<X.length;i++){const a=X[i-1],b=X[i],dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy;
+      for(let u=Math.floor((Math.min(a[0],b[0])-lim)/S);u<=Math.floor((Math.max(a[0],b[0])+lim)/S);u++)for(let v=Math.floor((Math.min(a[1],b[1])-lim)/S);v<=Math.floor((Math.max(a[1],b[1])+lim)/S);v++)for(const n of H.get(u*1e6+v)||[]){
+        const f=L?Math.max(0,Math.min(1,((g.NX[n]-a[0])*dx+(g.NY[n]-a[1])*dy)/L)):0,d=Math.hypot(a[0]+dx*f-g.NX[n],a[1]+dy*f-g.NY[n]);if(d>lim)continue;const k=km[i-1]+(km[i]-km[i-1])*f,Q=hit.get(n)||hit.set(n,[]).get(n),l=Q[Q.length-1];if(l&&k-l.k<.06){if(d<l.d){l.k=k;l.d=d;l.i=i;l.f=f}}else Q.push({k,d,i,f})}}
+    const op=(k)=>{let i=km.findIndex(q=>q>=k);if(i<0)return X[X.length-1];if(!i)return X[0];const f=(k-km[i-1])/((km[i]-km[i-1])||1);return[X[i-1][0]+(X[i][0]-X[i-1][0])*f,X[i-1][1]+(X[i][1]-X[i-1][1])*f]};
+    // richting van een zijpad: 20 m ver langs dat pad gemeten
+    const arm=(e,n)=>{const P=e.a===n?e.p:e.p.slice().reverse();let l=0;for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])*g.M;if(l+d>=20){const f=(20-l)/d;return[P[i-1][0]+(P[i][0]-P[i-1][0])*f,P[i-1][1]+(P[i][1]-P[i-1][1])*f]}l+=d}return l<12&&g.adj[e.a===n?e.b:e.a].length<2?null:P[P.length-1]};
+    const E1=km[km.length-1];hit.forEach((Q,n)=>Q.forEach(q=>{if(q.k<.015||E1-q.k<.015)return;const c=[g.NX[n],g.NY[n]],p0=op(q.k),A=op(Math.max(0,q.k-.022)),B=op(Math.min(E1,q.k+.022)),inn=br(A,p0),a=nd(br(p0,B)-inn),o=[];
+      for(const i of g.adj[n]){const e=g.E[i];if(e.a===e.b)continue;const z=arm(e,n);if(!z)continue;/* ligt dat pad op de route zelf (waar je vandaan komt of heen gaat), dan is het geen keuze */let w=1e9;for(let m=-.03;m<=.0301;m+=.003){const r=op(Math.max(0,Math.min(E1,q.k+m)));w=Math.min(w,Math.hypot(r[0]-z[0],r[1]-z[1])*g.M)}if(w<8)continue;const h=nd(br(c,z)-inn);if(Math.abs(h)>160)continue;o.push(Math.round(h))}
+      if(o.length)R.push({k:q.k,a:Math.round(a),o})}));
+    return R.sort((a,b)=>a.k-b.k)}
+  return{forks,loops,starts,grow,addTile,has:(k)=>tiles.has(k),net,snap,path,cut,out,route:between,COST,TAGS,gx,gy,la,lo,tiles}}
 if(typeof module!=="undefined"&&module.exports)module.exports=padCore;

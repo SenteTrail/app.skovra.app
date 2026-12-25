@@ -11,16 +11,18 @@ function swBlocked(t,root){for(let e=t;e&&e.nodeType===1;e=e.parentElement){
 // o: ok() mag het nu, els() wat meebeweegt, has(d) is er een buur (d=1 volgende, -1 vorige), go(d) erheen, y(d) omhoog (-1) of omlaag (1)
 function swOn(root,o){let S=null;
   root.addEventListener("touchstart",e=>{S=null;const t=e.touches[0];if(e.touches.length>1||SW.busy||innerWidth>=1000||t.clientX<24||t.clientX>innerWidth-24||swBlocked(e.target,root)||o.ok&&!o.ok(e))return;
-    S={x:t.clientX,y:t.clientY,t:Date.now(),dx:0,dy:0,ax:"",tg:e.target,els:[]}},{passive:true});
+    S={x:t.clientX,y:t.clientY,t:Date.now(),dx:0,dy:0,ax:"",tg:e.target,els:[],nx:o.nx&&o.nx(e)}},{passive:true});
   root.addEventListener("touchmove",e=>{if(!S)return;if(e.touches.length>1){stop();return}const t=e.touches[0],dx=S.dx=t.clientX-S.x,dy=S.dy=t.clientY-S.y;
     if(!S.ax){if(Math.max(Math.abs(dx),Math.abs(dy))<10)return;
-      if(o.go&&Math.abs(dx)>1.4*Math.abs(dy)&&e.cancelable){S.ax="x";S.els=o.els().filter(Boolean);SW.on=1}
-      else if(o.y&&Math.abs(dy)>1.4*Math.abs(dx)&&!swScrolls(S.tg,root))S.ax="y";else{S=null;return}}
+      if(o.go&&!S.nx&&Math.abs(dx)>1.4*Math.abs(dy)&&e.cancelable){S.ax="x";S.els=o.els().filter(Boolean);SW.on=1}
+      else if(o.y&&Math.abs(dy)>1.4*Math.abs(dx)&&!swScrolls(S.tg,root)){S.ax="y";S.t=Date.now();o.sleep&&o.sleep(0,0)}else{S=null;return}}
     if(e.cancelable)e.preventDefault();
+    if(S.ax==="y"&&o.sleep){S.v=(dy-(S.vy??dy))/Math.max(1,Date.now()-(S.vt||0));S.vy=dy;S.vt=Date.now();o.sleep(dy,1)}
     if(S.ax==="x"){const f=o.has(dx<0?1:-1)?1:.22;S.els.forEach(x=>{x.style.transition="none";x.style.transform=`translateX(${(dx*f).toFixed(1)}px)`})}},{passive:false});
-  const stop=()=>{if(!S)return;const s=S;S=null;SW.on=0;s.els.forEach(x=>{x.style.transition="transform .18s";x.style.transform="";setTimeout(()=>{if(!x.style.transform)x.style.transition=""},200)})};
+  const stop=()=>{if(!S)return;const s=S;S=null;SW.on=0;if(s.ax==="y"&&o.sleep)o.los(0);s.els.forEach(x=>{x.style.transition="transform .18s";x.style.transform="";setTimeout(()=>{if(!x.style.transform)x.style.transition=""},200)})};
   root.addEventListener("touchcancel",stop);
   root.addEventListener("touchend",()=>{if(!S)return;const s=S,v=Date.now()-s.t<350;
+    if(s.ax==="y"&&o.sleep){S=null;o.los(Date.now()-(s.vt||0)<90?s.v||0:0,s.dy);return}
     if(s.ax==="y"){S=null;if(Math.abs(s.dy)>(v?32:60))o.y(s.dy>0?1:-1,s.tg);return}
     const d=s.dx<0?1:-1;if(s.ax!=="x"||Math.abs(s.dx)<(v?36:innerWidth*.28)||!o.has(d)){stop();return}
     S=null;SW.on=0;swGo(o,d,s.els,s.dx)})}
@@ -85,27 +87,33 @@ const poiKm=q=>nf(q,q<10?1:0);
 function pager(box,names,first,o){const wrap=document.createElement("div"),tabs=document.createElement("div");wrap.className="rpgs";tabs.className="rpgt";tabs.setAttribute("role","tablist");
   first[0].before(wrap);const pg=names.map((n,i)=>{const p=document.createElement("div");p.className="rpp"+(i?" x":" on");wrap.appendChild(p);const b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.textContent=n;b.onclick=()=>P.to(i);tabs.appendChild(b);return p});
   first.forEach(e=>pg[0].appendChild(e));wrap.before(tabs);
-  const gr=document.createElement("button");gr.type="button";gr.className="pgrab rpgr";gr.setAttribute("aria-label","Paneel kleiner of groter");gr.innerHTML="<i></i>";gr.onclick=()=>P.mini(!box.classList.contains("mini"));box.prepend(gr);
+  const gr=document.createElement("button");gr.type="button";gr.className="pgrab rpgr";gr.setAttribute("aria-label","Paneel kleiner of groter");gr.innerHTML="<i></i>";gr.onclick=()=>klap(!box.classList.contains("mini"));box.prepend(gr);
+  // het paneel volgt je vinger en klapt daarna door of terug (Jonah, 25/12: "gaat niet vlot"). f = 0 groot, 1 klein
+  let G=null,an=0;const zet=f=>{G.f=f=Math.max(0,Math.min(1,f));wrap.style.height=G.w1+(G.w2-G.w1)*f+"px";tabs.style.cssText=`height:${G.t*(1-f)}px;opacity:${1-f};margin-bottom:${-G.gap*f}px;overflow:hidden`},
+    pak=()=>{cancelAnimationFrame(an);if(G)return;const was=box.classList.contains("mini");box._veeg=1;box.classList.add("mini");const h2=box.offsetHeight,w2=wrap.offsetHeight;box.classList.remove("mini");const h1=box.offsetHeight,w1=wrap.offsetHeight,t=tabs.offsetHeight;G={w1,w2,t,gap:Math.max(0,h1-h2-(w1-w2)-t),H:Math.max(1,h1-h2),was};G.f0=was?1:0;zet(G.f0)},
+    klaar=on=>{wrap.style.height=tabs.style.cssText="";G=null;box._veeg=0;P.mini(on)},
+    glij=on=>{const a=G.f,b=on?1:0,t0=performance.now(),d=swLess()?0:Math.max(90,220*Math.abs(b-a));const st=()=>{const k=d?Math.min(1,(performance.now()-t0)/d):1;zet(a+(b-a)*(1-(1-k)**3));if(k<1)an=requestAnimationFrame(st);else klaar(on)};st()},
+    klap=on=>{if(on===box.classList.contains("mini")&&!G)return;if(document.hidden||swLess()){if(G)klaar(on);else P.mini(on);return}pak();glij(on)};
   const P={i:0,pg,set(i){P.i=i;pg.forEach((p,k)=>p.classList.toggle("on",k===i));[...tabs.children].forEach((b,k)=>b.setAttribute("aria-selected",k===i));o.draw(i,pg[i])},
     to(i){if(i===P.i)return;if(box.classList.contains("mini"))P.mini(false);const d=i>P.i?1:-1;return swGo({els:()=>[pg[P.i]],has:()=>true,go:()=>P.set(i)},d)},
     mini(on){box.classList.toggle("mini",on);if(on&&P.i)P.set(0)},tick(){if(P.i)o.draw(P.i,pg[P.i])},tabs(on){if(tabs.hidden===!on)return;tabs.hidden=!on;if(!on&&P.i)P.set(0)}};
-  swOn(box,{ok:e=>!tabs.hidden&&!e.target.closest(".rbtns,.nact"),els:()=>[pg[P.i]],has:d=>!!pg[P.i+d]&&!box.classList.contains("mini"),go:d=>P.set(P.i+d),y:d=>P.mini(d>0)});P.set(0);return P}
+  swOn(box,{ok:()=>!tabs.hidden,nx:e=>e.target.closest(".rbtns,.nact"),els:()=>[pg[P.i]],has:d=>!!pg[P.i+d]&&!box.classList.contains("mini"),go:d=>P.set(P.i+d),y:d=>klap(d>0),sleep:(dy,m)=>{if(!m){pak();G.f0=G.f;return}if(G)zet(G.f0+dy/G.H)},los:(v,dy=0)=>{if(G)glij(Math.abs(v)>.35?v>0:G.f>(dy>0?.35:.65))}});P.set(0);return P}
 // tussentijden per kilometer uit de punten zelf; een pauze telt niet mee (o.gi = punten waar je na een pauze verderging)
 function kmSplits(o){const P=o.pts;let c=o._sp;if(!c||P.length<c.i)c=o._sp={L:[],a:0,i:1,d:0,k:0,u:0,z:null};const gp=i=>(o.gi||[]).includes(i)||P[i][3]-P[i-1][3]>12e4;
   for(;c.i<P.length;c.i++){const p=P[c.i];if(gp(c.i)){c.z=p[2];continue}c.d+=hav(P[c.i-1],p);if(p[2]!=null){if(c.z==null)c.z=p[2];else if(p[2]-c.z>3){c.u+=p[2]-c.z;c.z=p[2]}else if(c.z-p[2]>3)c.z=p[2]}
     if(c.d>=c.k+1){const km=c.d-c.k;c.L.push({p:movSec(P.slice(c.a,c.i+1))/km,up:c.u});c.k=Math.floor(c.d);c.a=c.i;c.u=0;c.k===c.L.length||(c.L.length=c.k)}}
   const rest=c.d-c.k;return{L:c.L,now:rest>.1?{km:rest,p:movSec(P.slice(c.a))/rest,up:c.u}:null}}
 function kmHtml(o){if(!o||o.pts.length<2)return`<p class="rpe">Je kilometers verschijnen hier zodra je loopt.</p>`;const s=kmSplits(o),A=s.L.filter(x=>x&&x.p>0),v=[...A,...(s.now&&s.now.p?[s.now]:[])].map(x=>x.p),f=Math.min(...v),sl=Math.max(...v);
-  const row=(k,x,n)=>`<div class="rpk${n?" n":""}"><span translate="no">${k}</span><b>${pc(x.p)}</b><u><i style="width:${Math.round(100-70*(x.p-f)/Math.max(sl-f,90))}%"></i></u><small translate="no">+${Math.round(x.up)} m</small></div>`;
-  const h=(s.now&&s.now.p?row(nf(s.L.length+s.now.km,1),s.now,1):"")+s.L.map((x,i)=>x&&x.p>0?row(i+1,x):"").reverse().join("");
+  const row=(k,x,n)=>`<div class="rpk${n?" n":""}"><span class="rpc"><span translate="no">${k}</span></span><b>${pc(x.p)}</b><u><i style="width:${Math.round(100-70*(x.p-f)/Math.max(sl-f,90))}%"></i></u><small translate="no">+${Math.round(x.up)} m</small></div>`;
+  const h=(s.now&&s.now.p?row(`${s.L.length+1}</span><span class="rpn">Nu`,s.now,1):"")+s.L.map((x,i)=>x&&x.p>0?row(i+1,x):"").reverse().join("");
   return h?`<div class="rpk h"><span>km</span><span>tempo</span><span></span><span>klim</span></div>`+h:`<p class="rpe">Je kilometers verschijnen hier zodra je loopt.</p>`}
-const altPath=(K,Z,T)=>{const lo=Math.min(...Z),hi=Math.max(...Z),st=Math.max(1,Math.floor(Z.length/240));let d="M0 60";for(let i=0;i<Z.length;i+=st)d+=` L${(K[i]/T*600).toFixed(1)} ${(56-(Z[i]-lo)/Math.max(hi-lo,20)*50).toFixed(1)}`;return d+" L600 60Z"};
+const altPath=(K,Z,T)=>{const lo=Math.min(...Z),hi=Math.max(...Z),st=Math.max(1,Math.floor(Z.length/240));let d="M0 60";for(let i=0;i<Z.length;i+=st)d+=` L${(K[i]/T*600).toFixed(1)} ${(56-(Z[i]-lo)/Math.max(hi-lo,20)*46).toFixed(1)}`;return d+" L600 60Z"};
 const RP=pager($("rbot"),["Nu","Kilometers","Hoogte"],[...$("rbot").querySelectorAll(".rmain,.rsub")],{draw(i,el){if(!i||!rec)return;let h;
   if(i===1)h=kmHtml(rec);else{const Q=rec.pts.filter(p=>p[2]!=null);if(Q.length<5)h=`<p class="rpe">Je hoogte verschijnt hier zodra je loopt.</p>`;else{let k=0;const K=Q.map((p,j)=>j?(k+=hav(Q[j-1],p)):0),Z=Q.map(p=>p[2]);
     h=`<div class="rsub"><div><b>${Math.round(Z[Z.length-1])}</b><small>hoogte nu</small></div><div><b>${Math.round(Math.max(...Z))}</b><small>hoogste punt</small></div><div><b>${Math.round(rec.up)}</b><small>hm</small></div></div><svg class="rpa" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="${altPath(K,Z,k||1)}" fill="rgba(232,116,59,.35)"/></svg>`}}
   if(el._h!==h){const y=el.scrollTop;el.innerHTML=el._h=h;el.scrollTop=y}}});
-const nvGo=(la,lo,z=16)=>{if(!nav||!nmap)return;nav.follow=false;$("nrec").hidden=false;nmap.setView([la,lo],Math.max(nmap.getZoom(),z),{animate:true})};
-const nvAll=P=>{if(!nav||!nmap)return;nav.follow=false;$("nrec").hidden=false;nmap.fitBounds(L.latLngBounds(P||nav.ll),{...navPad(26),maxZoom:17})};
+const nvGo=(la,lo,z=16)=>{if(!nav||!nmap)return;nav.tik=Date.now();navCtr(false);navNaar([la,lo],Math.max(nmap.getZoom(),z),{animate:true})};
+const nvAll=P=>{if(!nav||!nmap)return;nav.tik=Date.now();navCtr(false);nmap.fitBounds(L.latLngBounds(P||nav.ll),{...navPad(26),maxZoom:17})};
 const kmAway=k=>k<1?Math.round(k*100)*10+" m":nf(k)+" km";
 const NP=pager(document.querySelector("#v-nav .nbot"),["Overzicht","Hoogte","Wat komt er","Kilometers"],[...document.querySelectorAll("#v-nav .nbot .nstats")],{draw(i,el){const n=nav;if(!i||!n)return;const km=n.finished?n.D:n.k||0,ah=n.cls.map((c,j)=>[c,j]).filter(([c])=>c.b>km);let h="";
   const kl=([c,j])=>`<button type="button" class="rpr" data-go="nvk:${j}"><i>⛰️</i><b>Klim ${j+1}</b><span><span translate="no">+${Math.round(c.up)} m · ${nf(c.g,0)}%</span></span><em>${c.a<=km?"Nu":"over "+kmAway(c.a-km)}</em></button>`;
@@ -155,4 +163,4 @@ Object.assign(GO,{rcgo:d=>swGo(RCO,+d),rngo:d=>swGo(RNO,+d),fav:(id,b)=>{const o
   rall:()=>{if(!rec||!rmap)return;const r=rec.route&&R.find(x=>x.id===rec.route),P=[...rec.pts.map(p=>[p[0],p[1]]),...(r?r.trk.map(p=>[p[0],p[1]]):[])];if(P.length<2)return;rec.follow=false;$("rctr").hidden=false;rmap.fitBounds(L.latLngBounds(P),{padding:[40,40],maxZoom:17})},
   racc:()=>toast("Nauwkeurigheid van je gps. Onder 10 m is goed. In een diep dal of dicht bos ligt ze hoger."),
   nvall:()=>nvAll(),nvp:a=>{const[la,lo]=a.split(",").map(Number);nvGo(la,lo)},nvk:i=>{const c=nav&&nav.cls[+i];if(c)nvAll(nav.ll.filter((q,j)=>nav.km[j]>=c.a&&nav.km[j]<=c.b))},
-  nvban:()=>{const n=nav;if(!n)return;if(n.mode!=="run"){if(n.pt)nvAll([n.pt,n.ll[0]]);return}if(n.off>=2&&n.pt){nvAll([n.pt,n.ll[navProj(n.ll,n.km,n.pt,0,n.D).i]]);return}const t=n.turns.find(x=>x.km>n.k+.003);if(t&&t.km-n.k<=.3){nvGo(...n.ll[t.i],17);return}NP.to(1)}});
+  nvban:()=>{const n=nav;if(!n)return;if(n.mode!=="run"){if(n.pt)nvAll([n.pt,n.ll[0]]);return}if(n.off>=2&&n.pt){nvAll([n.pt,n.ll[navProj(n.ll,n.km,n.pt,0,n.D).i]]);return}const t=n.turns.find(x=>x.km>n.k+.003);if(t&&t.km-n.k<=.3){nvGo(...n.ll[Math.max(0,n.km.findIndex(k=>k>=t.km-1e-6))],17);return}NP.to(1)}});

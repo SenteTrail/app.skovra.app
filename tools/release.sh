@@ -43,6 +43,7 @@ if [ -d /tmp/pp/node_modules ];then
   NODE_PATH=/tmp/pp/node_modules node src/tests/starttest.js http://localhost:8777/test.html | tail -2 || { kill $(cat /tmp/rel_http.pid);echo "✗ starttest faalt (lus start niet op je locatie)";exit 1; }
   NODE_PATH=/tmp/pp/node_modules node src/tests/racetest.js http://localhost:8777/test.html | tail -12 || { kill $(cat /tmp/rel_http.pid);echo "✗ racetest faalt (wedstrijdparcoursen in de iPhone-app zonder toestemming)";exit 1; }
   NODE_PATH=/tmp/pp/node_modules node src/tests/padtest.js http://localhost:8777/test.html | tail -9 || { kill $(cat /tmp/rel_http.pid);echo "✗ padtest faalt (planner: trail eerst, afstand of tekenen te traag)";exit 1; }
+  NODE_PATH=/tmp/pp/node_modules node src/tests/koerstest.js http://localhost:8777/test.html | tail -9 || { kill $(cat /tmp/rel_http.pid);echo "✗ koerstest faalt (navigatie met looprichting boven)";rm -f .release.lock;exit 1; }
   NODE_PATH=/tmp/pp/node_modules node src/tests/androidtest.js http://localhost:8777/test.html | tail -12 || { kill $(cat /tmp/rel_http.pid);echo "✗ Android-test faalt";exit 1; }
   NODE_PATH=/tmp/pp/node_modules node src/tests/i18ntest.js http://localhost:8777/test.html | tail -6 || { kill $(cat /tmp/rel_http.pid);echo "✗ vertaaltest faalt (ontbrekende vertalingen)";exit 1; }
   kill $(cat /tmp/rel_http.pid) 2>/dev/null || true

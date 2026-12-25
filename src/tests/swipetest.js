@@ -56,13 +56,17 @@ const T0=Date.now(),rn=(i,dagen,km)=>{const n=Math.round(km*60),pts=[...Array(n)
  await sw('#rbot .rmain',0,-130);ok(!await ev(()=>document.getElementById('rbot').classList.contains('mini')),'omhoog vegen = groot paneel');ok(await ev(()=>__run.rec.state)==='run','de opname loopt gewoon door');
  // pauze telt niet mee in de tussentijden
  {const f=await ev(()=>{const r=__run.rec;return[r.dist,r.pts.length]});await ev(()=>document.getElementById('rpause').click());await w(200);await ev(()=>document.getElementById('rres').click());await ev(t=>{for(let i=0;i<60;i++)__geo(50.25+i*9e-5,5.57,t+9e6+i*4000,240)},T0);await w(1300);await tap('#rbot .rpgt button:nth-child(2)',1300);
-  const s=await ev(()=>[__run.rec.dist,document.querySelector('#rbot .rpk.n span').textContent]);ok(Math.abs(s[0]-parseFloat(s[1].replace(',','.')))<.06,'kilometers kloppen met de afstand, ook na een pauze',[f,s])}
+  const s=await ev(()=>[__run.rec.dist,document.querySelector('#rbot .rpk.n span').textContent]);ok(parseInt(s[1])===Math.floor(s[0])+1,'kilometers kloppen met de afstand, ook na een pauze',[f,s])}
  await ev(()=>{const r=__run.rec;r.state='idle';location.hash='kaart'});await w(500);
  // navigeren
  await ev(()=>{const r=__run.R().filter(r=>r.trk&&r.d>12&&r.e>500)[0];localStorage.setItem('osm3.'+r.id,JSON.stringify({s:{},poi:[{k:'water',lat:r.trk[60][0],lon:r.trk[60][1],km:r.km[60],name:'Fontaine du Moulin'}]}));location.hash='nav-'+r.id});await w(1500);
  await ev(()=>{const n=__run.nav;for(let i=0;i<3;i++)__geo(n.ll[i][0],n.ll[i][1],Date.now()+i*20000)});await w(1200);await shot('nav-1');
  for(const[i,q]of[[2,'.rpa'],[3,'.rpr'],[4,'.rpe,.rpk']]){await sw('#v-nav .rpgs',-200);ok(await ev(([i,q])=>document.querySelectorAll('#v-nav .rpp')[i-1].classList.contains('on')&&!!document.querySelector('#v-nav .rpp.on '+q),[i,q]),'navigeren scherm '+i);await shot('nav-'+i)}
  await tap('#v-nav .rpgt button',700);await tap('#nacc',700);await tap('#v-nav .rpp.on .rpr',900);ok(await ev(()=>__run.nav.follow===false&&!document.getElementById('nrec').hidden),'tik op het waterpunt toont het op de kaart, met Centreer om terug te gaan');await ev(()=>document.getElementById('nrec').click());
+ // het paneel volgt je vinger, zonder de kaart te hertekenen, en klapt vlot door
+ {const r=await ev(()=>{const e=document.querySelector('#v-nav .nbar').getBoundingClientRect(),m=SENTE_MAPS.find(m=>m.getContainer().id==='nmap');window.__rz=0;m.on('resize',()=>window.__rz++);return[innerWidth/2,e.top+e.height/2]});const top=()=>ev(()=>document.querySelector('#v-nav .nbot').getBoundingClientRect().top),y0=await top(),V=[];
+  await touch('touchStart',r[0],r[1]);await touch('touchMove',r[0],r[1]+12);for(const d of[30,50,70]){await touch('touchMove',r[0],r[1]+d);await w(30);V.push(Math.round(await top()-y0-d))}await touch('touchMove',r[0],r[1]+25);await w(150);await touch('touchEnd');await w(350);const terug=Math.round(await top()-y0);
+  ok(V.every(v=>Math.abs(v)<=13)&&Math.abs(terug)<=1&&!await ev(()=>window.__rz),'paneel volgt je vinger en schuift terug als je niet doorveegt; de kaart hertekent niet',[V,terug,await ev(()=>window.__rz)])}
  await sw('#v-nav .nbar',0,130);ok(await ev(()=>document.querySelector('#v-nav .nbot').classList.contains('mini')),'navigeren: paneel klein');await shot('nav-klein');await heel('navigeren');
  // runs en periodes
  await ev(()=>{location.hash='lopers'});await w(700);await ev(()=>{const p={id:'u1',name:'Test',created_at:'2026-01-01'};__profTest({id:'u1',identities:[]},p,{profiles:[p],follows:[],runs:[],myRuns:[]})});await w(600);
