@@ -145,6 +145,8 @@ Deno.serve(async (req) => {
     if (!cronSecret || req.headers.get("x-cron-secret") !== cronSecret) return J({ error: "nee" }, 401);
     // SOS-meldingen met een plek erin niet langer dan 30 dagen bewaren
     await admin.from("sos_alerts").delete().lt("created_at", new Date(Date.now() - 30 * 864e5).toISOString());
+    // ook oude tochten van Veilig onderweg (laatst bekende plek) gaan na 30 dagen weg
+    await admin.from("safety_trips").delete().lt("expected_back", new Date(Date.now() - 30 * 864e5).toISOString());
     const limit = new Date(Date.now() - 30 * 60 * 1000).toISOString();
     const { data: due } = await admin.from("safety_trips").select("*").eq("status", "actief").lt("expected_back", limit).is("alerted_at", null)
       // de nieuwste eerst, en na een dag stoppen: een adres dat blijft weigeren mag nieuwe alarmen niet tegenhouden

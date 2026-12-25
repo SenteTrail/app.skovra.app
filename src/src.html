@@ -1315,7 +1315,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="197";
+const APPV="198";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -2824,14 +2824,17 @@ async function vidNoGps(f){const b=new Uint8Array(await f.arrayBuffer()),dig=c=>
   const num=(i,n)=>{if(!sg(b[i]))return 0;let k=i+1;for(let j=0;j<n;j++)if(!dig(b[k++]))return 0;if(b[k++]!==46||!dig(b[k]))return 0;while(dig(b[k]))k++;return k};
   for(let i=0;i<b.length-12;i++){if(!sg(b[i]))continue;const m=num(i,2);if(!m)continue;const e=num(m,3);if(!e)continue;for(let k=i;k<e;k++)if(dig(b[k]))b[k]=48;hit=1;i=e}
   return hit?new Blob([b],{type:f.type}):f}
-// thuiszone (privacyverklaring): alles binnen 500 m van je start en einde blijft verborgen, ook als je er halverwege passeert.
+// thuiszone (privacyverklaring): alles binnen minstens 500 m van je start en einde blijft verborgen, ook als je er halverwege passeert.
 // Precies 500 m rond de voordeur wegknippen verraadt het huis: uit enkele runs is het middelpunt van die cirkel uit te rekenen (nagerekend: 7 m fout).
 // Dus 1 km rond een punt dat 100 tot 300 m verschoven is, willekeurig maar vast per startplek. De server bewaart het (mijn_zone); lukt dat nu niet, dan kiest het toestel er zelf een.
 const HOMEZ=1,hzKey=()=>"hz."+(recOwn()||"x"),hzVind=q=>store.get(hzKey(),[]).filter(z=>hav(z.q,q)<.2).sort((a,b)=>hav(a.q,q)-hav(b.q,q))[0];
 const hzZet=z=>store.set(hzKey(),[z,...store.get(hzKey(),[]).filter(y=>hav(y.q,z.q)>=.001)].slice(0,300));
 function hzPunt(q){let z=hzVind(q);if(!z){const h=Math.random()*2*Math.PI,d=Math.sqrt(.01+Math.random()*.08);z={q:[q[0],q[1]],c:[q[0]+d*Math.cos(h)/111.195,q[1]+d*Math.sin(h)/(111.195*Math.cos(q[0]*Math.PI/180))],l:1};hzZet(z)}return z.c}
-// het vaste punt van de server halen, zodat al je toestellen hetzelfde knippen
-async function hzNet(P){if(!P||!P.length||!sbUser||sbProv||!navigator.onLine)return;for(const q of[P[0],P[P.length-1]]){const z=hzVind(q);if(z&&!z.l)continue;try{const{data,error}=await maxWait(sb.rpc("mijn_zone",{la:q[0],lo:q[1]}),4000);if(error||!Array.isArray(data)||!isFinite(data[0]))return;if(z)store.set(hzKey(),store.get(hzKey(),[]).filter(y=>hav(y.q,z.q)>=.001));hzZet({q:[q[0],q[1]],c:[+data[0],+data[1]]})}catch{return}}}
+// het vaste punt van de server halen (die neemt het punt van dit toestel over als hij er nog geen heeft), zodat alles hetzelfde geknipt wordt: twee verschillende ringen verraden het huis alsnog.
+// true = de server en dit toestel gebruiken hetzelfde punt, of de server kent verschoven zones nog niet
+async function hzNet(P){if(!P||!P.length||!sbUser||sbProv||!navigator.onLine)return false;for(const q of[P[0],P[P.length-1]]){const z=hzVind(q);if(z&&!z.l)continue;hzPunt(q);const y=hzVind(q);
+  try{const{data,error}=await maxWait(sb.rpc("mijn_zone",{la:y.q[0],lo:y.q[1],vla:y.c[0],vlo:y.c[1]}),5000);if(error)return error.code==="PGRST202";if(!Array.isArray(data)||!isFinite(data[0]))return false;
+    store.set(hzKey(),store.get(hzKey(),[]).filter(x=>x!==y&&hav(x.q,y.q)>=.001));hzZet({q:y.q,c:[+data[0],+data[1]]})}catch{return false}}return true}
 const nearHome=(q,P)=>!!P&&P.length>0&&(hav(q,P[0])<.5||hav(q,P[P.length-1])<.5||hav(q,hzPunt(P[0]))<HOMEZ||hav(q,hzPunt(P[P.length-1]))<HOMEZ);
 // zelfde vraag voor een heel spoor: de twee punten maar één keer opzoeken
 const hzTest=P=>{const a=P[0],b=P[P.length-1],c=hzPunt(a),d=hzPunt(b);return q=>hav(q,c)<HOMEZ||hav(q,d)<HOMEZ||hav(q,a)<.5||hav(q,b)<.5};
@@ -3023,7 +3026,7 @@ async function runSheet(id){const my=++rsSeq,ok=()=>my===rsSeq&&$("rsheet").clas
   // geen gps-spoor: dan valt er niets te delen, te uploaden of te downloaden
   if((e.k==="rec"||e.k==="act")&&!hasTrk(e)){document.querySelectorAll('#racts [data-rq=rshare],#racts [data-rq=strava],#racts [data-rq=rgpx],#rgpx,#rpub').forEach(b=>b.hidden=true);[$("rtag"),$("rstrava")].forEach(x=>x.closest("[data-ro]").hidden=true)}
   $("racts").hidden=$("racts").querySelectorAll("[data-ro]:not([hidden])").length<2; // één losse knop "Bewerk" is overbodig: het naamveld staat eronder
-  $("rdel").textContent="Wis deze run";if(!full)$("rinfo").textContent=e.sapi?"Deze run kwam van Strava en is enkel voor jou zichtbaar.":"Bewaard in je Sente-account.";else if(!rec1)$("rinfo").textContent="Deze run staat enkel op dit toestel.";if(e.k==="vr")$("rinfo").innerHTML=`<span translate="no">${esc(e.who)}</span> · <span>Start en einde (500 m) blijven privé.</span>`;
+  $("rdel").textContent="Wis deze run";if(!full)$("rinfo").textContent=e.sapi?"Deze run kwam van Strava en is enkel voor jou zichtbaar.":"Bewaard in je Sente-account.";else if(!rec1)$("rinfo").textContent="Deze run staat enkel op dit toestel.";if(e.k==="vr")$("rinfo").innerHTML=`<span translate="no">${esc(e.who)}</span> · <span>Start en einde blijven privé.</span>`;
   RSX=full?{id,name:e.name,t0:e.t0,dist:e.dist,dur:e.dur,up:e.up,pts:e.pts,route:e.route,fix:1}:null;if(e.k==="act")recNewUI(RSX);
   vosSet(rec1?e.x.strava:e.strava);
   RS=null;rsMark("");if(rsMap){const m=rsMap;rsMap=null;rsMk=null;safeRemove(m)}
@@ -3755,7 +3758,7 @@ function pubSheet(pts,name,source){
     <button class="btn p" id="pubgo">Controleer en publiceer</button></form>`;
   document.body.appendChild(sh);const close=()=>sh.remove();sh.querySelector("[data-x]").onclick=close;sh.onclick=e=>{if(e.target===sh)close()};
   sh.querySelector("form").onsubmit=async e=>{e.preventDefault();const f=e.target,btn=sh.querySelector("#pubgo"),res=sh.querySelector("#pubres");
-    if(f.hz.checked){btn.disabled=true;await hzNet(trk);btn.disabled=false}let t=f.hz.checked?homeEnds(trk):trk;
+    if(f.hz.checked){btn.disabled=true;const k=await hzNet(trk);btn.disabled=false;if(!k){res.textContent="De controle lukt nu niet. Probeer zo opnieuw.";return}}let t=f.hz.checked?homeEnds(trk):trk;
     if(t.length<10){res.textContent="Na het verbergen van de thuiszone blijft er te weinig over.";return}
     btn.disabled=true;btn.textContent="Ondergrond controleren…";res.textContent="";
     let o;try{o=await offroadShare(t)}catch{btn.disabled=false;btn.textContent="Controleer en publiceer";res.textContent="De controle lukt nu niet. Probeer zo opnieuw.";return}
@@ -4288,7 +4291,7 @@ function profRender(el){
         </div><h3 class="seth">Hulp</h3><div class="set"><button data-go="idea"><span>💡 Idee of suggestie</span><span>›</span></button>
         <button id="shelp"><span>💬 Hulp en contact</span><span class="sample" style="margin:0">Chat ›</span></button>
 <button data-go="follow"><span>📣 Volg Sente<small>Website, Instagram, Facebook, LinkedIn</small></span><span>›</span></button>
-        </div><h3 class="seth">Privacy en account</h3><div class="set"><button data-go="privacy"><span>🔒 Privacy<small>Runs zichtbaar voor volgers · 500 m thuiszone</small></span><span>›</span></button>
+        </div><h3 class="seth">Privacy en account</h3><div class="set"><button data-go="privacy"><span>🔒 Privacy<small>Runs zichtbaar voor volgers · thuiszone verborgen</small></span><span>›</span></button>
         ${sbProf&&typeof sbProf.follow_ask==="boolean"?`<button id="sfask" role="switch" aria-checked="${sbProf.follow_ask}"><span>👋 Volgers eerst goedkeuren<small>Je volgers zien je runs, zonder start en einde</small></span><span class="sample" style="margin:0">${sbProf.follow_ask?"Aan":"Uit"} ›</span></button>`:""}
         <button data-go="blocks"><span>🚫 Geblokkeerde lopers</span><span>›</span></button>
         <button id="sexp"><span>📦 Download mijn gegevens</span><span>›</span></button>
@@ -4680,7 +4683,7 @@ async function watchCheck(f){const nm=f.name.toLowerCase();let x;
   if(!x||x.pts.length<20)return{ok:0,why:"Geen gps-spoor gevonden"};
   if(!WOK(x.sport)||/cycl|bik|ride|fiets|motor|driv|ski|swim/.test(x.type||""))return{ok:0,why:"Geen loop- of wandelactiviteit"};
   try{paceAdd(x)}catch{}
-  let t=x.pts;await hzNet(t);t=homeEnds(t);
+  let t=x.pts;if(!await hzNet(t))return{ok:0,why:"Controle lukte nu niet, probeer later opnieuw",retry:1};t=homeEnds(t);
   let km=0;for(let i=1;i<t.length;i++)km+=hav(t[i-1],t[i]);
   if(km<3)return{ok:0,why:"Korter dan 3 km zonder je thuiszone"};
   const el=await zVul(t);if(!el)return{ok:0,why:"Controle lukte nu niet, probeer later opnieuw",retry:1};
