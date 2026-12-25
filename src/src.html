@@ -1321,7 +1321,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="205";
+const APPV="206";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -1371,7 +1371,25 @@ function trailLayers(m){
         if(!m.hasLayer(T.p.get(pk)))T.p.get(pk).addTo(m)}}};
   let tmr;m.on("moveend zoomend",()=>{clearTimeout(tmr);tmr=setTimeout(upd,120)});setTimeout(upd,300);
 }
-function topo(m){
+// Logboek voor "Probleem melden": de laatste gebeurtenissen van de app zelf (geen plekken, geen namen), zodat een zwarte kaart of een vastloper na te gaan is.
+const LOGB=(()=>{let L=[];try{L=JSON.parse(localStorage.getItem("trail.logb"))||[]}catch{}
+  const put=s=>{L.push([Math.round(Date.now()/1000),String(s).slice(0,48)]);L=L.slice(-30);try{localStorage.setItem("trail.logb",JSON.stringify(L))}catch{}};
+  const netjes=v=>{try{localStorage.setItem("trail.logb.uit",v)}catch{}};let was="1";try{was=localStorage.getItem("trail.logb.uit")||"1"}catch{}
+  /* stond de app nog open toen ze stopte, dan is ze herladen of door het toestel afgebroken (te weinig geheugen) */put((was==="0"?"afgebroken, ":"")+"start "+(location.hash.split("-")[0]||"#kaart"));netjes(document.hidden?"1":"0");
+  addEventListener("pagehide",()=>netjes("1"));let last=Date.now();document.addEventListener("visibilitychange",()=>{netjes(document.hidden?"1":"0");last=Date.now();put(document.hidden?"weg":"terug")});
+  addEventListener("hashchange",()=>put(location.hash.split("-")[0]||"#kaart"));
+  addEventListener("error",e=>put("fout "+(e.message||"")));addEventListener("unhandledrejection",e=>put("fout "+String(e.reason&&e.reason.message||e.reason||"")));
+  /* de app reageerde seconden lang niet terwijl ze in beeld stond */setInterval(()=>{const n=Date.now();if(n-last>5000&&!document.hidden)put("vast "+Math.round((n-last)/1000)+"s");last=n},1000);
+  return{put,txt:()=>{const n=Date.now()/1000;return L.slice(-14).map(([t,s])=>Math.round(n-t)+"s "+s).join("; ")}}})();
+// Verliest een kaartlaag haar grafisch geheugen (iPhone met weinig geheugen, meerdere kaarten open), dan komt ze niet altijd vanzelf terug en blijft de kaart zwart.
+// Dan bouwen we de laag opnieuw op; lukt dat twee keer niet, dan verder zonder die laag.
+function glBewaak(m,gl,naam,herbouw){try{const cv=gl.getMaplibreMap().getCanvas();let weg=0;cv.addEventListener("webglcontextrestored",()=>{if(weg)LOGB.put(naam+" kaart terug");weg=0});
+  cv.addEventListener("webglcontextlost",()=>{const my=weg=Date.now();LOGB.put(naam+" kaart kwijt");const kijk=()=>{if(weg!==my||!cv.isConnected)return;if(document.hidden){setTimeout(kijk,3000);return}
+    if(Date.now()-(m._glT||0)>12e4)m._glN=0;m._glT=Date.now();m._glN=(m._glN||0)+1;LOGB.put(naam+" herbouw "+m._glN);try{herbouw(m._glN>2)}catch{}};setTimeout(kijk,2500)})}catch{}}
+// Lijnen die tijdens het zoomen van vorm veranderen (je gelopen stuk schuift op) werden al op de nieuwe schaal getekend terwijl de rest nog meerekte:
+// dan lag er een tweede, kleinere route over de kaart (Jonah, 25/12). Zulke lijnen wachten tot de kaart weer op schaal getekend is.
+function lijnVast(){if(lijnVast.k)return;lijnVast.k=1;const P=L.Path.prototype,rd=P.redraw;P.redraw=function(){const m=this._map,r=this._renderer;if(m&&r&&r._zoom!=null&&r._zoom!==m._zoom){if(!m._lw){m._lw=new Set();m.once("moveend",()=>setTimeout(()=>{const S=m._lw;m._lw=null;S.forEach(l=>{if(l._map)l.redraw()})}))}m._lw.add(this);return this}return rd.call(this)}}
+function topo(m){lijnVast();
   if(!m.getPane("relief")){m.createPane("relief").style.zIndex=150;m.createPane("base").style.zIndex=200;const l=m.createPane("lbl");l.style.zIndex=450;l.style.pointerEvents="none"}
   m._sente=m._sente||[];m._sente.forEach(l=>m.removeLayer(l));m._sente=[];m._vec=0;m._vecGL=null;
   const add=l=>{l.addTo(m);m._sente.push(l)};
@@ -1387,16 +1405,22 @@ function topo(m){
     add(new T({pane:"relief",updateWhenZooming:false,keepBuffer:3,det:1,tileSize:512,minNativeZoom:11,maxNativeZoom:12,minZoom:11,maxZoom:18,bounds:[[49.6,4.57],[50.74,6.51]]}));
   }
   const offV=!navigator.onLine&&vecSaved(),VB=B.dark?"dark":baseMode==="topo"||offV?"liberty":null,bm0=baseMode;
-  if(remote&&VB&&(navigator.onLine||offV)&&window.WebGLRenderingContext){const tok=m._vtok=(m._vtok||0)+1;vecStyle(VB).then(st=>st&&lglLoad().then(()=>offV?offProto():VB==="liberty"?ctLoad().catch(()=>{}):0).then(()=>{if(m._vtok!==tok||baseMode!==bm0||navigator.onLine===offV||!m._loaded&&!m._container)return;
-      const gl=L.maplibreGL({style:(m._nav&&B.dark?vecNav:x=>x)(offV?vecOffStyle(st):VB==="liberty"?vecTopo(st):vecWithRelief(st)),pane:"base",interactive:false,attributionControl:false,fadeDuration:0,maxTileCacheSize:LOWMEM?40:100,refreshExpiredTiles:false,pixelRatio:Math.min(devicePixelRatio||1,LOWMEM?1.5:2)});add(gl);
+  if(remote&&VB&&(navigator.onLine||offV)&&window.WebGLRenderingContext&&!m._glOff){const tok=m._vtok=(m._vtok||0)+1;vecStyle(VB).then(st=>st&&lglLoad().then(()=>offV?offProto():VB==="liberty"?ctLoad().catch(()=>{}):0).then(()=>{if(m._vtok!==tok||baseMode!==bm0||navigator.onLine===offV||!m._loaded&&!m._container)return;
+      const gl=L.maplibreGL({style:(m._nav&&B.dark?vecNav:x=>x)(offV?vecOffStyle(st):VB==="liberty"?vecTopo(st):vecWithRelief(st)),pane:"base",interactive:false,attributionControl:false,fadeDuration:0,maxTileCacheSize:LOWMEM?40:100,refreshExpiredTiles:false,pixelRatio:Math.min(devicePixelRatio||1,LOWMEM?1.5:2)});add(gl);glBewaak(m,gl,m.getContainer().id,uit=>{if(uit)m._glOff=1;topo(m)});
       // oude rasterkaart pas weghalen als de vectorkaart getekend is (anders even een zwarte kaart)
-      let sw=false;const gc=gl.getContainer&&gl.getContainer();if(gc)gc.style.visibility="hidden";const swap=()=>{if(sw)return;sw=true;/* de vectorkaart heeft zelf al alle water: onze eigen waterlaag (enkel in sommige vakken) gaat dan weg */m._vec=1;m._vecGL=gl;if(m===pmap)nameDodge();if(m._tl)m._tl.g.forEach(g=>{m.removeLayer(g);if(m._nav)m.removeLayer(g._paths)});if(gc)gc.style.visibility="";m._sente.filter(l=>l instanceof L.TileLayer&&l.options.pane==="base").forEach(l=>{m.removeLayer(l);m._sente=m._sente.filter(x=>x!==l)});bp.style.filter=""};
-      try{gl.getMaplibreMap().once("idle",swap)}catch{swap()}setTimeout(swap,8000)})).catch(()=>{})}
+      let sw=false;const gc=gl.getContainer&&gl.getContainer();if(gc)gc.style.visibility="hidden";const swap=()=>{if(sw)return;sw=true;/* de vectorkaart heeft zelf al alle water: onze eigen waterlaag (enkel in sommige vakken) gaat dan weg */m._vec=1;m._vecGL=gl;if(m===nmap&&KO.on)koersZet(KO.h);if(m===pmap)nameDodge();if(m._tl)m._tl.g.forEach(g=>{m.removeLayer(g);if(m._nav)m.removeLayer(g._paths)});if(gc)gc.style.visibility="";m._sente.filter(l=>l instanceof L.TileLayer&&l.options.pane==="base").forEach(l=>{m.removeLayer(l);m._sente=m._sente.filter(x=>x!==l)});bp.style.filter=""};
+      try{gl.getMaplibreMap().once("idle",swap)}catch{swap()}/* traag bereik: de gewone kaart blijft staan tot de nieuwe echt iets te tonen heeft, anders is de kaart zwart */setTimeout(()=>{try{if(gl.getMaplibreMap().loaded())swap()}catch{swap()}},8000)})).catch(()=>{})}
   if(remote)B.t.forEach(([u,pane,o])=>add(L.tileLayer(u,{pane,detectRetina:false,updateWhenZooming:false,keepBuffer:4,attribution:pane==="base"?B.a:"",...o,...(navigator.onLine?{}:{maxNativeZoom:Math.min(16,o.maxNativeZoom||19)})})));
   if(!MAPS.includes(m))MAPS.push(m);
   if(!m._tl)trailLayers(m);
 }
 addEventListener("online",()=>MAPS.forEach(m=>{try{topo(m)}catch{}}));addEventListener("offline",()=>{MAPS.forEach(m=>{try{topo(m)}catch{}});toast("Geen bereik: Sente toont je offline kaarten")});
+// Scherm uit tijdens een run: de kaart is dan nergens voor nodig, maar houdt wel veel geheugen vast. iOS stopt de pagina als ze te zwaar wordt.
+// Na 15 seconden laten we de kaarten los; kijk je weer, dan staan ze er na een tel terug.
+let losT=0;function kaartLos(){clearTimeout(losT);if(!document.hidden||!runLive())return;for(const m of[nmap,rmap])if(m&&!m._los&&m._sente){m._los=1;m._vtok=(m._vtok||0)+1;try{m._sente.forEach(l=>m.removeLayer(l))}catch{}m._sente=[];m._vec=0;m._vecGL=null}
+  try{const st=ML.m&&!ML.los&&ML.m.style,C=st&&(st.sourceCaches||st.tileManagers);if(C){ML.los=1;Object.values(C).forEach(c=>c.clearTiles&&c.clearTiles())}}catch{}}
+document.addEventListener("visibilitychange",()=>{clearTimeout(losT);if(document.hidden){losT=setTimeout(kaartLos,15e3);return}
+  for(const m of[nmap,rmap])if(m&&m._los){m._los=0;try{topo(m)}catch{}}if(ML.los){ML.los=0;try{ML.m._sourcesDirty=true;ML.m.triggerRepaint()}catch{}}});
 function setBase(k){baseMode=k;try{localStorage.setItem("sente.base",k)}catch{}mlBase().catch(()=>{});MAPS.forEach(m=>{try{topo(m)}catch{}});
   document.querySelectorAll("[data-base]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.base===k));}
 function tileUrls(b,zs){const B=BASES[baseMode],out=[];
@@ -1735,7 +1759,7 @@ function ml3d(on){const m=ML.m;if(!m)return;ML.d3=on;try{localStorage.setItem("m
     const r=selId&&R.find(x=>x.id===selId);if(r){const b=L.latLngBounds(r.trk.map(p=>[p[0],p[1]]));m.fitBounds([[b.getWest(),b.getSouth()],[b.getEast(),b.getNorth()]],{pitch:62,padding:{top:140,bottom:170,left:20,right:60},maxZoom:14,duration:1100})}
     else{m.easeTo({pitch:62,zoom:Math.max(m.getZoom(),11.5),duration:900});if(m.getZoom()<10)toast("Kies een route voor het mooiste 3D-zicht")}}
   else{m.setTerrain(null);m.easeTo({pitch:0,bearing:0,duration:700})}}
-window.__ml=()=>({rot:ML.m&&[ML.m.dragRotate.isEnabled(),ML.m.touchPitch.isEnabled(),ML.m.touchZoomRotate.isEnabled()],ml:!!(map&&map._ml),z:map&&map.getZoom(),mk:ML.mk.length,fail:ML.fail,busy:ML.busy,pitch:ML.m&&ML.m.getPitch(),d3:ML.d3,tl:ML.m&&ML.m.getSource("tl")?._data?.features?.length,lays:ML.m&&ML.m.getStyle().layers.map(l=>l.id).join(" ")});window.__sel=id=>select(id,true);window.__mlf=()=>[ML.m.getFilter("r-sel"),ML.m.getTerrain()];window.__fitR=i=>{const r=ROUTES[i];map.fitBounds(L.latLngBounds(r.trk.map(p=>[p[0],p[1]])),{padding:[40,40],maxZoom:14})};
+window.__ml=()=>({tegels:ML.m&&Object.values(ML.m.style&&(ML.m.style.sourceCaches||ML.m.style.tileManagers)||{}).reduce((q,c)=>q+(c.getIds?c.getIds().length:0),0),rot:ML.m&&[ML.m.dragRotate.isEnabled(),ML.m.touchPitch.isEnabled(),ML.m.touchZoomRotate.isEnabled()],ml:!!(map&&map._ml),z:map&&map.getZoom(),mk:ML.mk.length,fail:ML.fail,busy:ML.busy,pitch:ML.m&&ML.m.getPitch(),d3:ML.d3,tl:ML.m&&ML.m.getSource("tl")?._data?.features?.length,lays:ML.m&&ML.m.getStyle().layers.map(l=>l.id).join(" ")});window.__sel=id=>select(id,true);window.__mlf=()=>[ML.m.getFilter("r-sel"),ML.m.getTerrain()];window.__fitR=i=>{const r=ROUTES[i];map.fitBounds(L.latLngBounds(r.trk.map(p=>[p[0],p[1]])),{padding:[40,40],maxZoom:14})};
 function ml3dGuard(){if(ML.d3&&map&&map.getZoom()<8){ml3d(false);toast("3D werkt pas als je inzoomt op een gebied")}}
 async function mlInit(){
   const st0=await mlStyleFor();ML.kind=st0.kind;
@@ -1747,8 +1771,8 @@ async function mlInit(){
   // Grafisch geheugen kwijt: op de achtergrond is dat gewoon, dan herstelt de kaart zichzelf. Pas als dat niet lukt, herladen met de lichte kaart,
   // en nooit tijdens een opname of navigatie: herladen stopt de gps, en dan is de rest van je run weg.
   let mlWeg=0;m.getCanvas().addEventListener("webglcontextrestored",()=>{mlWeg=0});
-  m.getCanvas().addEventListener("webglcontextlost",()=>{try{localStorage.removeItem("ml.boot")}catch{}const my=mlWeg=Date.now(),kijk=(n=0)=>{if(mlWeg!==my)return;if(document.hidden||runLive()){setTimeout(kijk,4000);return}if(n<1){setTimeout(()=>kijk(1),3000);return}
-    try{localStorage.setItem("ml.off","1")}catch{}toast("Je toestel had te weinig grafisch geheugen. We schakelen over op de lichte kaart.");setTimeout(()=>runLive()?kijk():location.reload(),1500)};setTimeout(kijk,1000)});
+  m.getCanvas().addEventListener("webglcontextlost",()=>{LOGB.put("hoofdkaart kwijt");try{localStorage.removeItem("ml.boot")}catch{}const my=mlWeg=Date.now(),kijk=(n=0)=>{if(mlWeg!==my)return;if(document.hidden||runLive()){setTimeout(kijk,4000);return}if(n<1){setTimeout(()=>kijk(1),3000);return}
+    try{localStorage.setItem("ml.off","1")}catch{}LOGB.put("herladen, lichte kaart");toast("Je toestel had te weinig grafisch geheugen. We schakelen over op de lichte kaart.");setTimeout(()=>runLive()?kijk():location.reload(),1500)};setTimeout(kijk,1000)});
   ML.m=m;m.getContainer().dataset.base=baseMode;m.getContainer().classList.add("ml");
   m.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-right");m.once("load",()=>setTimeout(()=>document.querySelectorAll("#map .maplibregl-compact-show").forEach(e=>e.classList.remove("maplibregl-compact-show")),400));
   m.touchZoomRotate.disableRotation();try{m.keyboard.disableRotation()}catch{}
@@ -1781,7 +1805,7 @@ async function mlInit(){
 let gpsW=null,gpsPos=null,gpsMk=null,gpsAcc=null,follow=false;
 function gpsStart(onFix){
   if(!navigator.geolocation){toast("Je toestel geeft geen locatie door");return false}
-  if(gpsW===null){gpsW=navigator.geolocation.watchPosition(p=>{if(!gpsPos)store.set("gps.ok",true);gpsPos=[p.coords.latitude,p.coords.longitude,p.coords.accuracy];gpsPos.t=p.timestamp||Date.now();gpsDraw();meAll();gpsCbs.forEach(f=>f(gpsPos))},e=>{/* even geen bereik terwijl je plek al bekend is: gewoon blijven volgen, geen melding (de navigatie en de opname zeggen het zelf) */if(e.code!==1&&gpsPos)return;gpsW=null;if(gpsEcb)gpsEcb(e);if(Date.now()-gpsQuiet<25e3);else if(Date.now()-(window.__tapT||0)<4000&&(e.code===1||(e.code===2&&!/iPhone|iPad|Android/.test(navigator.userAgent))))locHelp(e.code);else if(e.code===1)toast("Locatie staat uit voor Sente. Tik op de locatieknop voor hulp");else toast("Locatie niet gevonden, probeer buiten opnieuw")},{enableHighAccuracy:true,maximumAge:5000,timeout:20000})}
+  if(gpsW===null){gpsW=navigator.geolocation.watchPosition(p=>{if(!gpsPos)store.set("gps.ok",true);gpsPos=[p.coords.latitude,p.coords.longitude,p.coords.accuracy];gpsPos.t=p.timestamp||Date.now();gpsDraw();meAll();gpsCbs.forEach(f=>f(gpsPos))},e=>{/* even geen bereik terwijl je plek al bekend is: gewoon blijven volgen, geen melding (de navigatie en de opname zeggen het zelf) */if(e.code!==1&&gpsPos)return;gpsW=null;if(gpsEcb)gpsEcb(e);if(Date.now()-gpsQuiet<25e3);else if(Date.now()-(window.__tapT||0)<4000&&(e.code===1||(e.code===2&&!/iPhone|iPad|Android/.test(navigator.userAgent))))locHelp(e.code);else if(e.code===1){if(!document.hidden)toast(NATIVE?"Je locatie komt niet door. Tik op de locatieknop voor hulp":"Locatie staat uit voor Sente. Tik op de locatieknop voor hulp")}else toast("Locatie niet gevonden, probeer buiten opnieuw")},{enableHighAccuracy:true,maximumAge:5000,timeout:20000})}
   if(onFix)gpsCbs.push(onFix);return true;
 }
 const gpsCbs=[];
@@ -2148,7 +2172,7 @@ async function supExport(){if(!sbUser){toast("Log eerst in om je gegevens te dow
     const u=await sendFile(f,f.name,"application/json");if(u==="fail")throw 0;if(u!=="cancel")toast("Je gegevens staan klaar")}
   catch{toast("Downloaden lukte niet. Probeer opnieuw.")}}
 if(location.hostname==="localhost")window.__exp=()=>supExport();
-function wisLokaal(){const weg=/^trail\.(sente\.recs|sente\.strava|rec\.|favs(\.|$)|mine$|plan\.draft|nav\.cur|sb\.|prof\.|ec\.|safe\.|reviews$|reports$|pace|health\.|hr\.|ev\.|sup\.|blk$|chk\.|lv$|comm$|strava\.|sos\.q|hz\.|uit$|swh\.|promo\.|trial\.)/;recs._a=[];recs._x=null;recs._n.clear();Object.keys(localStorage).forEach(k=>{if(weg.test(k)&&!/^trail\.(ev\.off)$/.test(k))localStorage.removeItem(k)})}
+function wisLokaal(){const weg=/^trail\.(sente\.recs|sente\.strava|rec\.|favs(\.|$)|mine$|plan\.draft|nav\.(cur|r|weg)$|sb\.|prof\.|ec\.|safe\.|reviews$|reports$|pace|health\.|hr\.|ev\.|sup\.|blk$|chk\.|lv$|comm$|strava\.|sos\.q|hz\.|uit$|swh\.|promo\.|trial\.)/;recs._a=[];recs._x=null;recs._n.clear();Object.keys(localStorage).forEach(k=>{if(weg.test(k)&&!/^trail\.(ev\.off)$/.test(k))localStorage.removeItem(k)})}
 function supDelete(){if(!sbUser){needAcc("Log eerst in om je account te verwijderen");return}
   if(safe){/* je contacten volgen je nog: eerst veilig terug melden */safeAsk();return}
   const sh=document.createElement("div");sh.className="sheet on";document.body.appendChild(sh);const close=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)close()};
@@ -2628,10 +2652,10 @@ const fmtT=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60
 function recOpen(routeId){
   if(!rmap){rmap=L.map("rmap",{zoomControl:false,attributionControl:false});rmap._nav=1;topo(rmap);rmap.on("dragstart",()=>{if(rec){rec.follow=false;$("rctr").hidden=false}});/* zelf in- of uitgezoomd: die zoom blijft staan, en tijdens een aanraking schuift de kaart niet weg */{const c=rmap.getContainer(),m=rmap;c.addEventListener("touchstart",e=>{m._vast=1;if(e.touches.length>1&&rec)rec.zm=1},{passive:true});["touchend","touchcancel"].forEach(t=>c.addEventListener(t,e=>{if(!e.touches.length)m._vast=0},{passive:true}));c.addEventListener("wheel",()=>{if(rec)rec.zm=1},{passive:true})}rmap.setView(gpsPos?[gpsPos[0],gpsPos[1]]:refPos(),gpsPos?16:mapZoomed()?map.getZoom():7)}
   setTimeout(()=>rmap&&rmap.invalidateSize(),60);
-  if(!rec){const rs=window.__resumeRec;window.__resumeRec=null;
-    rec=rs?{id:rs.id,route:rs.route,name:rs.name,t0:rs.t0,pts:rs.pts.slice(),dist:rs.dist/1000,up:rs.up||0,moving:rs.dur||0,state:"pause",g:rs.g,gi:rs.gi,ow:rs.ow,photos:rs.photos,line:L.polyline(rs.pts.map(p=>[p[0],p[1]]),{color:"#E8743B",weight:5}).addTo(rmap),me:null,lastT:null}
+  if(!rec){const rs=window.__resumeRec,auto=!!(rs&&window.__resumeRun);window.__resumeRec=window.__resumeRun=null;
+    rec=rs?{id:rs.id,route:rs.route,name:rs.name,t0:rs.t0,pts:rs.pts.slice(),dist:rs.dist/1000,up:rs.up||0,moving:rs.dur||0,state:auto?"run":"pause",gap:auto,gs:auto,hs:rs.hs,g:rs.g,gi:rs.gi,ow:rs.ow,photos:rs.photos,line:L.polyline(rs.pts.map(p=>[p[0],p[1]]),{color:"#E8743B",weight:5}).addTo(rmap),me:null,lastT:null,hr:auto?rs.upd:0}
       :{id:"r"+Date.now(),route:routeId,pts:[],dist:0,up:0,moving:0,state:"idle",line:L.polyline([],{color:"#E8743B",weight:5}).addTo(rmap),me:null,lastT:null};
-    if(rs)setTimeout(()=>{try{rmap.fitBounds(rec.line.getBounds(),rPad())}catch{}toast("Opname staat op pauze. Tik op Verder om door te lopen.")},300);
+    if(auto){BG.since=rs.pts[rs.pts.length-1][3];herstart(rec);wakeRec();toast(HERST)}else if(rs)setTimeout(()=>{try{rmap.fitBounds(rec.line.getBounds(),rPad())}catch{}toast("Opname staat op pauze. Tik op Verder om door te lopen.")},300);
     const r=routeId&&R.find(x=>x.id===routeId);if(r){L.polyline(r.trk.map(p=>[p[0],p[1]]),{color:"#F4EFE6",weight:5,opacity:.85,dashArray:"2 9",lineCap:"round"}).addTo(rmap);rmap.fitBounds(L.latLngBounds(r.trk.map(p=>[p[0],p[1]])),rPad())}
     recWatch()}
   recUI()}
@@ -2643,15 +2667,31 @@ $("rctr").onclick=()=>{if(!rec)return;rec.follow=true;rec.zm=0;$("rctr").hidden=
 // Geeft een functie terug om te stoppen. Stopt de laatste gebruiker, dan stopt de gps, ook als het id pas daarna binnenkomt.
 const BG={subs:new Set(),id:null,n:0};
 const bgOk=()=>!!(NATIVE&&CP.BackgroundGeolocation);
-function bgStop(){const id=BG.id;BG.id=null;BG.n++;if(id)CP.BackgroundGeolocation.removeWatcher({id}).catch(()=>{})}
+function bgStop(){const id=BG.id;BG.id=null;BG.n++;BG.wacht=null;store.set("bg.id",null);if(id)CP.BackgroundGeolocation.removeWatcher({id}).catch(()=>{})}
+// Mag de app je locatie echt gebruiken? true, false, of undefined als deze versie van de app dat niet kan zeggen
+const bgMag=async()=>{try{return(await CP.BackgroundGeolocation.state()).authorized}catch{}};
 function bgWatch(title,msg,on,err){const s={on,err},tt=x=>window.tr?tr(x):x;BG.subs.add(s);
-  if(BG.subs.size===1){const n=++BG.n;CP.LocalNotifications?.requestPermissions?.().catch(()=>{});
-    CP.BackgroundGeolocation.addWatcher({backgroundTitle:tt(title),backgroundMessage:tt(msg),requestPermissions:true,stale:false},(l,e)=>{if(n!==BG.n)return;
-      if(e)[...BG.subs].forEach(x=>x.err(e));else if(l){const q={coords:{latitude:l.latitude,longitude:l.longitude,accuracy:l.accuracy,altitude:l.altitude,speed:l.speed,heading:l.bearing},timestamp:l.time||Date.now()};[...BG.subs].forEach(x=>x.on(q))}})
-      .then(id=>{if(n===BG.n)BG.id=id;else CP.BackgroundGeolocation.removeWatcher({id}).catch(()=>{})}).catch(e=>{if(n===BG.n)[...BG.subs].forEach(x=>x.err(e||{}))})}
+  if(BG.subs.size===1){const n=++BG.n,P=CP.BackgroundGeolocation,since=BG.since||0;let fout=0,tot=0;BG.since=0;CP.LocalNotifications?.requestPermissions?.().catch(()=>{});
+    const geef=l=>{const q={coords:{latitude:l.latitude,longitude:l.longitude,accuracy:l.accuracy,altitude:l.altitude,speed:l.speed,heading:l.bearing},timestamp:l.time||Date.now()};[...BG.subs].forEach(x=>x.on(q))},
+    start=()=>{if(n!==BG.n)return;let weg=0;
+      /* iOS weigert een nieuwe gps-volger op de achtergrond, en noemt dat ook "geweigerd" als je toestemming gewoon in orde is (Jonah, 25/12).
+         Dus: opnieuw proberen, op de achtergrond zodra je de app weer ziet, en pas na de tweede keer iets zeggen */
+      const stuk=e=>{if(weg||n!==BG.n)return;if(!/^(NOT_AUTHORIZED|BACKGROUND)$/.test(e&&e.code||"")){[...BG.subs].forEach(x=>x.err(e||{}));return}
+        weg=1;const id=BG.id;BG.id=null;if(id)P.removeWatcher({id}).catch(()=>{});
+        if(document.hidden){BG.wacht=start;if(runLive()&&!BG.gem){BG.gem=1;notify("Open Sente even","Je opname wacht op je locatie. Open de app, dan loopt ze verder.")}return}
+        if(++fout===2)bgMag().then(ok=>{if(n===BG.n&&ok!==true)[...BG.subs].forEach(x=>x.err({...e,code:"NOT_AUTHORIZED",zeker:ok===false}))});
+        setTimeout(()=>{if(document.hidden)BG.wacht=start;else start()},[300,1200,4000][fout-1]||8000)};
+      /* een gps-volger van vóór een herlaad bleef lopen zonder dat iemand luisterde: die mag weg (nieuwere versies van de app nemen hem zelf over) */
+      const oud=store.get("bg.id",null);if(oud&&!P.points&&!document.hidden){store.set("bg.id",null);P.removeWatcher({id:oud}).catch(()=>{})}
+      P.addWatcher({backgroundTitle:tt(title),backgroundMessage:tt(msg),requestPermissions:true,stale:false},(l,e)=>{if(n!==BG.n||weg)return;if(e)stuk(e);else if(l){fout=0;BG.gem=0;if(!(tot&&(l.time||0)<=tot&&l.time))geef(l)}})
+        .then(id=>{if(n===BG.n&&!weg){BG.id=id;store.set("bg.id",id)}else P.removeWatcher({id}).catch(()=>{})}).catch(stuk)};
+    /* na een herlaad midden in je run: eerst inlezen wat de telefoon intussen zelf bijhield */
+    if(since&&P.points)Promise.race([P.points({since}),new Promise((_,no)=>setTimeout(no,4000))]).then(r=>{if(n!==BG.n)return;BG.rp=1;try{for(const l of r&&r.points||[]){tot=l.time||tot;geef(l)}}finally{BG.rp=0}}).catch(()=>{}).then(start);else start()}
   return()=>{if(BG.subs.delete(s)&&!BG.subs.size)bgStop()}}
+document.addEventListener("visibilitychange",()=>{const f=BG.wacht;if(!document.hidden&&f){BG.wacht=null;f()}});
 // pagina herladen of weg: de gps van de telefoon mag niet doorlopen
-addEventListener("pagehide",()=>{if(BG.subs.size){BG.subs.clear();bgStop()}});
+// Midden in een run wel, als de app de punten zelf bijhoudt: na het herladen leest de nieuwe pagina ze in
+addEventListener("pagehide",()=>{if(BG.subs.size&&!(CP.BackgroundGeolocation?.points&&(rec&&rec.state==="run"&&!rec.done||nav&&!nav.finished))){BG.subs.clear();bgStop()}});
 // gestopt: gps meteen uit en het scherm mag weer slapen, ook als het overzicht nog open staat
 function recGpsOff(){if(!rec)return;if(rec.watch!=null){navigator.geolocation.clearWatch(rec.watch);rec.watch=null}if(rec.bgs){rec.bgs();rec.bgs=null}try{rec.wl?.release()}catch{}}
 function recWatch(){if(rec.watch!=null||rec.bgs)return;if(bgOk()){
@@ -2672,6 +2712,7 @@ function trkAdd(o,c,t){/* de klok van het toestel ging terug: het vorige punt li
   /* punten komen soms te laat of gebundeld binnen: nooit terug in de tijd. Het startpunt kreeg de klok van het toestel, die kan wat voorlopen op de gps */
   if(last&&t<=last[3]&&last[3]-t<6e4){if(o.pts.length>1)return null;last[3]=t-1000}
   /* hoe slechter de gps, hoe verder je echt weg moet zijn: anders telt het trillen van je stip in bos of bij stilstaan mee als gelopen meters */
+  /* de app startte opnieuw, maar dit punt sluit gewoon aan op het vorige: geen gat */if(o.gs){if(o.gap&&last&&t-last[3]<6e4)o.gap=false;o.gs=0}
   if(last&&!o.gap){const d=hav(last,p);if(d<Math.max(.004,Math.min(.024,(c.accuracy||0)*.0008)))return null;/* Math.abs: bij een punt met een oudere tijd werd de snelheid negatief en glipte een sprong van kilometers door de controle */if(d/(Math.abs(t-last[3])/3.6e6||1e-9)>30){
       /* te ver om gelopen te zijn. Kloppen acht nieuwe punten na elkaar wel met elkaar, dan was het oude punt fout: vandaar verder, zonder de sprong mee te tellen */
       const q=o.rej,ok=q&&t>q.p[3]&&hav(q.p,p)/((t-q.p[3])/3.6e6)<=30;o.rej={p,n:ok?q.n+1:1};if(o.rej.n<8)return null;o.rej=null;o.gap=true;return trkAdd(o,c,t)}
@@ -2697,7 +2738,7 @@ function idleAsk(o,since,fast){if(o.asked||document.getElementById("idle"))retur
 // alles na dit moment weglaten (stilstaan of de rit naar huis)
 function trkCut(o,t){while(o.pts.length>2&&o.pts[o.pts.length-1][3]>t){const b=o.pts.pop(),a=o.pts[o.pts.length-1];o.dist=Math.max(0,o.dist-hav(a,b))}
   if(o.moving!=null&&o.lastT){o.moving=Math.max(0,recTime()-(Date.now()-t)/1000);o.lastT=null;o.state="pause"}}
-function recPos(q){const c=q.coords,ll=[c.latitude,c.longitude],t=q.timestamp||Date.now();if(!rec)return;rec.deny=0;rec.posT=Date.now();recTime();/* houdt ook met het scherm uit in het oog of de klok verspringt */if(rec.state==="run"){const g=rec.g=rec.g||{n:0,uit:0,stil:0,laat:0};g.n++;if(document.hidden)g.uit++;if(g.t)g.stil=Math.max(g.stil,t-g.t);g.t=t;g.laat=Math.max(g.laat,Date.now()-t)}if(c.accuracy<=35)rec.okT=Date.now();if(c.accuracy<=35)rec.fix=[+ll[0].toFixed(6),+ll[1].toFixed(6),c.altitude!=null?Math.round(c.altitude*10)/10:null,t];
+function recPos(q){const c=q.coords,ll=[c.latitude,c.longitude],t=q.timestamp||Date.now();if(!rec)return;rec.deny=0;rec.posT=Date.now();/* na een herstart telt de tijd ertussen enkel mee als de punten gewoon doorliepen */if(rec.hr){const l=rec.pts[rec.pts.length-1];rec.lastT=l&&t-Math.max(l[3],rec.hr)<6e4?rec.hr:Math.min(Date.now(),t);rec.hr=0}recTime();/* houdt ook met het scherm uit in het oog of de klok verspringt */if(rec.state==="run"){const g=rec.g=rec.g||{n:0,uit:0,stil:0,laat:0};g.n++;if(document.hidden)g.uit++;if(g.t)g.stil=Math.max(g.stil,t-g.t);g.t=t;g.laat=Math.max(g.laat,Date.now()-t)}if(c.accuracy<=35)rec.okT=Date.now();if(c.accuracy<=35)rec.fix=[+ll[0].toFixed(6),+ll[1].toFixed(6),c.altitude!=null?Math.round(c.altitude*10)/10:null,t];
   $("racc").textContent=Math.round(c.accuracy)+" m";$("rgps").className="gpsq "+(c.accuracy<=10?"q3":c.accuracy<=25?"q2":"q1");if(c.altitude!=null)$("ralt").textContent=Math.round(c.altitude);
   /* scherm uit: de kaart niet bijwerken, dat laadt kaarttegels en kost batterij */rec.pos=ll;rec.ruw={la:ll[0],lo:ll[1],alt:c.altitude??null,acc:c.accuracy,t};if(document.hidden)rec.stil=1;else{
   const hd=c.heading!=null&&!isNaN(c.heading)&&c.speed>0.5?c.heading:rec.hd;rec.hd=hd;
@@ -2744,17 +2785,32 @@ function recWeak(){return rec.state==="run"&&Date.now()-Math.max(rec.okT||0,rec.
 function recUI2(){if(rec.state==="run"){const z=recWeak();$("rstt").textContent=z?"Zwak gps-signaal":"Opname loopt";$("rdot").classList.toggle("p",z);if(z&&Date.now()-(rec.okT||0)>25e3){$("rgps").className="gpsq";$("racc").textContent="–"}}
   $("rdist").textContent=nf(rec.dist,2);$("rup").textContent=Math.round(rec.up);$("rtime").textContent=fmtT(recTime());const tm=recTime();$("rpace").textContent=rec.dist>.05?fmtT(tm/rec.dist):"–"}
 function recSave(draft){if(!rec)return;rec.sv=Date.now();const r=rec.route&&R.find(x=>x.id===rec.route);
-  recs.put({id:rec.id,route:rec.route||null,name:rec.name||(r?ownN(r):"Trailrun"),t0:rec.t0||Date.now(),dist:Math.round(rec.dist*1000),dur:Math.round(recTime()),up:Math.round(rec.up),pts:rec.pts,draft:!!draft,upd:Date.now(),strava:null,g:rec.g,gi:rec.gi,ow:rec.ow=rec.ow||recOwn(),...(rec.photos?{photos:rec.photos}:{})})}
+  recs.put({id:rec.id,route:rec.route||null,name:rec.name||(r?ownN(r):"Trailrun"),t0:rec.t0||Date.now(),dist:Math.round(rec.dist*1000),dur:Math.round(recTime()),up:Math.round(rec.up),pts:rec.pts,draft:!!draft,upd:Date.now(),strava:null,g:rec.g,gi:rec.gi,hs:rec.hs,st:rec.state,ow:rec.ow=rec.ow||recOwn(),...(rec.photos?{photos:rec.photos}:{})})}
 // iPhone sluit Safari soms tijdens een lange loop: een onderbroken opname kan je na het heropenen gewoon verder zetten
 function recResumeCheck(){if(rec&&rec.state!=="idle"||nav)return;
   /* langer dan 6 uur geleden onderbroken: dat is gewoon een run, zo gaat hij ook mee naar je account */for(const x of recs.all().filter(x=>x.draft&&x.pts&&x.pts.length>1&&x.dist>50&&Date.now()-(x.upd||x.t0)>=6*3600e3)){recs.put({...x,draft:false});cloudRetry().catch(()=>{})}
-  const d=recs.all().filter(x=>x.draft&&x.pts&&x.pts.length>1&&x.dist>50&&Date.now()-(x.upd||x.t0)<6*3600e3).sort((a,b)=>(b.upd||0)-(a.upd||0))[0];if(!d||store.get("rec.skip",null)===d.id)return;
-  const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0">Je opname werd onderbroken</h2>
+  const d=recs.all().filter(recOpenst).sort((a,b)=>(b.upd||0)-(a.upd||0))[0];if(!d||store.get("rec.skip",null)===d.id){
+    /* op weg naar de start toen de app wegviel: gewoon verder */const w=store.get(NAVW,null);if(w&&Date.now()-w.at<3*6e4&&/^#?(kaart)?$/.test(location.hash)&&!document.querySelector(".sheet.on")){recVerder.auto=1;goTab("nav-"+w.id)}else bgWees();return}
+  // net nog bezig: niets vragen, gewoon verdergaan (Jonah, 25/12: na tien minuten in de zak vroeg de app het, en de knop deed niets)
+  // Enkel als de pagina wegviel terwijl de telefoon bleef opnemen, of na hoogstens 3 minuten: wie de app zelf wegveegde na zijn run, krijgt de vraag
+  const sv=d.nav?store.get(NAVK,null):null,t=Math.max(d.upd||0,sv&&sv.rid===d.id?sv.at:0),oud=Date.now()-t,ok=()=>!(rec&&rec.state!=="idle")&&!nav&&/^#?(kaart|ontdek|bewaard|lopers|nav-.*|opnemen.*)?$/.test(location.hash)&&!document.querySelector(".sheet.on"),kan=d.nav?sv&&sv.rid===d.id&&d.route:d.st==="run";
+  if(kan&&oud<3*6e4&&ok()){recVerder(d,1);return}
+  if(kan&&oud<30*6e4&&CP.BackgroundGeolocation?.state){Promise.race([CP.BackgroundGeolocation.state(),new Promise((_,no)=>setTimeout(no,2000))]).then(s=>!!(s&&s.orphan),()=>false).then(o=>{if(o&&ok())recVerder(d,1);else if(!nav&&!(rec&&rec.state!=="idle"))recVraag(d)});return}
+  recVraag(d)}
+// niemand gaat verder met de run: de gps die de telefoon nog aanhield mag uit
+function bgWees(){const id=store.get("bg.id",null);if(!id||!bgOk()||BG.subs.size||runLive())return;store.set("bg.id",null);CP.BackgroundGeolocation.removeWatcher({id}).catch(()=>{})}
+const HERST="Sente startte even opnieuw. Je run loopt gewoon verder.",recOpenst=x=>x.draft&&x.pts&&x.pts.length>1&&x.dist>50&&Date.now()-(x.upd||x.t0)<6*3600e3;
+// waarom viel de app weg? Bewaren bij de run, zodat we het de volgende keer weten: enkel de webpagina of de hele app, en hoeveel geheugen
+function herstart(o){const x={t:Date.now(),s:"?"};o.hs=[...(o.hs||[]),x].slice(-10);try{CP.BackgroundGeolocation?.state?.().then(s=>{const v=s.previous||{};x.s=s.previous?"app":s.orphan||s.adopted?"pagina":"?";x.mb=v.memory??s.memory;x.lp=v.lowPower??s.lowPower}).catch(()=>{})}catch{}}
+// goTab: ook als het adres al juist stond. Daarop bleef "Verder navigeren" zonder gevolg
+function recVerder(d,auto){store.set("rec.skip",null);if(d.nav&&d.route){recVerder.auto=auto;goTab("nav-"+d.route);return}recIdleOff();window.__resumeRec=d;window.__resumeRun=auto;goTab("opnemen"+(d.route?"-"+d.route:""))}
+function recVraag(d){if($("recvr"))return;
+  const sh=document.createElement("div");sh.id="recvr";sh.className="sheet on";sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><h2 style="margin:0">Je opname werd onderbroken</h2>
     <p class="sample" style="margin:0">${nf(d.dist/1000,2)} km in ${fmtT(d.dur)}. Niets is verloren: zet ze verder of bewaar ze zoals ze is.</p>
     <button class="btn p" data-a="go" style="margin:0">${d.nav?"Verder navigeren":"Verder opnemen"}</button><button class="btn s" data-a="keep" style="margin:0">Bewaar zoals ze is</button><button class="pill" data-a="later" style="width:100%">Later</button></div>`;document.body.appendChild(sh);
   sh.onclick=e=>{const a=e.target.closest("[data-a]")?.dataset.a;if(e.target!==sh&&!a)return;sh.remove();
-    if(a==="go"&&d.nav&&d.route){location.hash="nav-"+d.route}else if(a==="go"){/* na herladen op het opnamescherm staat er al een lege opname klaar: die maakt plaats */recIdleOff();window.__resumeRec=d;const h="#opnemen"+(d.route?"-"+d.route:"");if(location.hash===h)recOpen(d.route||null);else location.hash=h}else if(a==="keep"){d.draft=false;recs.put(d);recSheet(d.id)}else store.set("rec.skip",d.id)}}
-setTimeout(()=>recsKlaar.then(recResumeCheck),2500);/* pas als ook de runs uit IndexedDB er zijn */
+    /* na herladen op het opnamescherm staat er al een lege opname klaar: die maakt plaats */if(a==="go"){recVerder(d);return}bgWees();if(a==="keep"){d.draft=false;recs.put(d);recSheet(d.id)}else store.set("rec.skip",d.id)}}
+setTimeout(()=>recsKlaar.then(recResumeCheck),1200);/* pas als ook de runs uit IndexedDB er zijn */
 // opnamescherm open maar nog niet gestart: weggaan zet de gps weer uit (die liep anders gewoon door, in de store-app zelfs op de achtergrond)
 function recIdleOff(){if(!rec||rec.state!=="idle")return;recGpsOff();rec=null;if(rmap){const m=rmap;rmap=null;safeRemove(m)}}
 function recEnd(keep){if(!rec)return;recGpsOff();if(!keep)recs.del(rec.id);rec=null;if(rmap){const m=rmap;rmap=null;safeRemove(m)}location.hash="lopers"}
@@ -2823,12 +2879,12 @@ async function addVideo(x,f,n){const {th,dur}=await vidThumb(f);if(dur>61){toast
 
 addEventListener("touchstart",()=>{window.__tch=1},{capture:true,passive:true});["touchend","touchcancel"].forEach(k=>addEventListener(k,e=>{if(!e.touches||!e.touches.length)window.__tch=0},{capture:true,passive:true}));
 function recSheet(id){/* deze opname loopt nog: naar het opnamescherm. Het overzicht sluiten zou ze stilletjes stoppen */if(rec&&rec.id===id&&rec.state!=="idle"&&!rec.done){goTab("opnemen");return}if(nav&&nav.rc&&nav.rc.id===id&&nav.mode==="run"&&!nav.finished){goTab("nav-"+nav.r.id);return}
-  const x=recs.get(id);if(!x)return runSheet(id);$("rsheet").classList.add("on");/* net na het inhouden van Stop ligt je vinger nog op het scherm: het loslaten mag niets in het overzicht aantikken */if(window.__tch){const rs=$("rsheet"),un=()=>setTimeout(()=>{rs.style.pointerEvents=""},350);rs.style.pointerEvents="none";addEventListener("touchend",un,{once:true,capture:true});setTimeout(()=>{if(!window.__tch)rs.style.pointerEvents=""},4000)}$("rsheet").dataset.id=id;
+  const x=recs.get(id);if(!x)return runSheet(id);/* onderbroken run: ook hier kan je hem verderzetten */if(recOpenst(x)&&!nav&&!(rec&&rec.state!=="idle")){recVraag(x);return}$("rsheet").classList.add("on");/* net na het inhouden van Stop ligt je vinger nog op het scherm: het loslaten mag niets in het overzicht aantikken */if(window.__tch){const rs=$("rsheet"),un=()=>setTimeout(()=>{rs.style.pointerEvents=""},350);rs.style.pointerEvents="none";addEventListener("touchend",un,{once:true,capture:true});setTimeout(()=>{if(!window.__tch)rs.style.pointerEvents=""},4000)}$("rsheet").dataset.id=id;
   $("rname").value=x.name;$("rtag").checked=store.get("sente.stravatag",true);
   $("rstrava").textContent=x.strava?"✓ Op Strava":"Upload naar Strava";$("rstrava").disabled=!!x.strava;
   {const lk=!!store.get("strava.linked",null)||!!x.strava;$("rstrava").hidden=!lk;$("rcws").hidden=lk;vosSet(x.strava)}
   $("rinfo").textContent=sbUser||!navigator.onLine&&store.get("sb.last",null)?!x.cloud&&(x.cu||!navigator.onLine)?"Bewaard op dit toestel. Komt in je account zodra er internet is.":"Bewaard op dit toestel en in je Sente-account.":"Bewaard op dit toestel. Log in via Profiel om je runs ook in je account te bewaren.";
-  /* enkel voor de eigenaar: kwam de locatie ook met het scherm uit binnen? */if(NATIVE&&sbProf&&sbProf.founder)$("rinfo").insertAdjacentHTML("beforeend",`<br><span>${x.g?`Locatie: ${x.g.n} metingen, ${x.g.uit} met het scherm uit. Langste stilte ${Math.round(x.g.stil/1000)} s, grootste vertraging ${Math.round(x.g.laat/1000)} s.`:"Locatie: geen metingen tijdens deze run."}</span>`);
+  /* enkel voor de eigenaar: kwam de locatie ook met het scherm uit binnen? */if(NATIVE&&sbProf&&sbProf.founder)$("rinfo").insertAdjacentHTML("beforeend",`<br><span>${x.g?`Locatie: ${x.g.n} metingen, ${x.g.uit} met het scherm uit. Langste stilte ${Math.round(x.g.stil/1000)} s, grootste vertraging ${Math.round(x.g.laat/1000)} s.`:"Locatie: geen metingen tijdens deze run."}${(x.hs||[]).map(h=>`<br>Herstart ${new Date(h.t).toLocaleTimeString("nl-BE",{hour:"2-digit",minute:"2-digit"})}: ${h.s}${h.mb>0?`, ${h.mb} MB`:""}${h.lp?", energiebesparing":""}`).join("")}${(f=>f&&f.t>x.t0&&f.t<x.t0+864e5?`<br>Fout: ${esc(f.m)}`:"")(store.get("rec.fout",null))}</span>`);
   runSheet(id);recPhotosUI(x);if(sbUser&&!x.cloud&&!x.draft&&(!x.ow||x.ow===sbUser.id))recCloud(x);recNewUI(x)}
 // Na elke run: hoeveel pad was nieuw voor jou + meteen een voorbeeld van je deelkaart (elke run wordt zo reclame)
 async function recNewUI(x){const b=$("rnewb");if(!x.pts||x.pts.length<2||x.dist<500){b.hidden=true;return}const D=shareRec(x);b.hidden=!D;if(!D)return;
@@ -3286,7 +3342,7 @@ function pathLayer(m){if(m._paths||m._pathGL)return;if(!REMOTE||!navigator.onLin
   const fail=()=>{m._paths=0;if(m===pmap)pathSt("Padenkaart laadt niet",true)};
   vecStyle().then(st=>{const src=st&&st.sources&&Object.values(st.sources).find(x=>x.type==="vector");if(!src)return fail();
   return lglLoad().then(()=>{if(!m.getPane("paths")){const pn=m.createPane("paths");pn.style.zIndex=280;pn.style.pointerEvents="none"}
-    m._pathGL=L.maplibreGL({style:pathStyle(src),pane:"paths",interactive:false,attributionControl:false,fadeDuration:0,refreshExpiredTiles:false,pixelRatio:Math.min(devicePixelRatio||1,2)}).addTo(m);if(m._tl)m._tl.g.forEach(g=>m.removeLayer(g._paths));
+    m._pathGL=L.maplibreGL({style:pathStyle(src),pane:"paths",interactive:false,attributionControl:false,fadeDuration:0,refreshExpiredTiles:false,pixelRatio:Math.min(devicePixelRatio||1,2)}).addTo(m);glBewaak(m,m._pathGL,m.getContainer().id+" paden",uit=>{try{m.removeLayer(m._pathGL)}catch{}m._pathGL=null;m._paths=0;if(!uit)pathLayer(m);else if(m===pmap)pathSt("Padenkaart laadt niet",true)});if(m._tl)m._tl.g.forEach(g=>m.removeLayer(g._paths));
     if(m===pmap){$("plegend").hidden=false;pathZoomHint();m.on("zoomend",pathZoomHint);
       const g=m._pathGL.getMaplibreMap&&m._pathGL.getMaplibreMap();if(g)g.on("error",e=>console.warn("paden",e&&e.error))}})}).catch(fail)}
 // hoofdkaart (MapLibre): dezelfde padenlijnen onder de routes, aan/uit in het lagenmenu
@@ -3938,7 +3994,7 @@ function poiSheet(r,q,oh){const K=POIK[q.k],o=ohParse(oh),now=ohText(o,plekNu(r)
   sh.querySelector("#prep").onclick=()=>{close();const b=$("rp");if(b){b.click();setTimeout(()=>{const t=document.querySelector("#rep textarea");if(t&&!t.value)t.value=`${K[0]} "${q.name||""}" bij km ${nf(q.km)}: `},80)}}}
 // ---------- navigatie (echte gps, met demo) ----------
 let nav=null,actx=null;
-function beep(k){try{if(actx&&actx.state==="closed")actx=null;actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+function beep(k){if(BG.rp)return;try{if(actx&&actx.state==="closed")actx=null;actx=actx||new (window.AudioContext||window.webkitAudioContext)();
   /* na een telefoongesprek of een andere app staat het geluid stil: eerst weer aanzetten */if(actx.state!=="running"&&!k){const a=actx;a.resume().then(()=>beep(1)).catch(()=>{});return}const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.001,actx.currentTime);g.gain.exponentialRampToValueAtTime(.4,actx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.5);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.5)}catch{}}
 function nearestIdx(ll,pt,from){
   let best=1e9,bi=0;const scan=(a,b)=>{for(let k=Math.max(0,a);k<Math.min(ll.length,b);k++){const d=hav(pt,ll[k]);if(d<best){best=d;bi=k}}};
@@ -3950,7 +4006,7 @@ function segDist(ll,pt,i){ // afstand tot lijnstuk rond punt i, in km
   for(let k=Math.max(0,i-2);k<Math.min(ll.length-1,i+2);k++){const a=P(ll[k]),b=P(ll[k+1]),dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1e-9,t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L)),x=a[0]+t*dx-p[0],y=a[1]+t*dy-p[1];best=Math.min(best,Math.hypot(x,y))}
   return best;
 }
-document.addEventListener("visibilitychange",()=>{if(nav&&!document.hidden){wake();{const n=nav,t=Date.now();setTimeout(()=>{if(nav!==n||document.hidden||n.demo||n.finished||(n.at||0)>=t)return;/* gps stilgevallen of toestemming net teruggegeven */navGps(n,!!n.bgs||n.mode==="run")},n.deny?300:8000)}if(nav.pt){nav.tik=0;if(nav.mode==="run")navPaint(nav);else onPos(nav.pt)}}else if(nav){navRec(false);navKeep()}});
+document.addEventListener("visibilitychange",()=>{if(nav&&!document.hidden){wake();{const n=nav,t=Date.now();setTimeout(()=>{if(nav!==n||document.hidden||n.demo||n.finished||(n.at||0)>=t)return;/* gps stilgevallen of toestemming net teruggegeven */navGps(n,!!n.bgs||n.mode==="run")},n.deny?300:8000)}/* de app ging weg terwijl je vinger nog op de kaart lag: anders blijft ze denken dat je schuift */if(nmap)nmap._vast=nmap._knijp=0;if(nav.pt){nav.tik=0;navCtr(true);if(nav.mode==="run"){navPaint(nav);navVolg(nav,1)}else onPos(nav.pt)}}else if(nav){navRec(false);navKeep()}});
 async function wake(){try{nav.wl=await navigator.wakeLock?.request("screen")}catch{}}
 // Duidelijke route: richtingspijltjes om de 400 m (ook offline, geen kaartdata nodig)
 function routeArrows(trk,m){let acc=0;const g=L.layerGroup();for(let i=1;i<trk.length;i++){acc+=hav(trk[i-1],trk[i]);if(acc<.4)continue;acc=0;
@@ -3971,7 +4027,7 @@ const turnTxt=(a,u)=>{const r=a>0,x=Math.abs(a);/* u = we weten nog niet of hier
 function navKies(T,F,km){const O=[],used=new Set();
   for(const t of T){let b=null;F.forEach((f,i)=>{const d=Math.abs(f.k-t.km);if(d<=.022&&(!b||d<b.d))b={d,f,i}});if(b||Math.abs(t.a)>=165){if(b)F.forEach((f,i)=>{if(Math.abs(f.k-t.km)<=.025)used.add(i)});O.push(t)}}
   // bijna rechtdoor, maar een ander pad lijkt er sterk op: zeg welke kant je aanhoudt
-  F.forEach((f,i)=>{if(used.has(i)||Math.abs(f.a)>=70||O.some(t=>Math.abs(t.km-f.k)<.03))return;const re=Math.abs(f.a)<20,L=f.o.filter(h=>{const d=Math.abs(h-f.a);return d>=10&&(re?d<=35:d<=55&&(Math.abs(h)<=45))});if(!L.length)return;const l=L.some(h=>h<f.a),r=L.some(h=>h>f.a),m=re||l&&r;O.push({i:"s"+Math.round(f.k*1e4),km:f.k,a:m?0:f.a,t:m?"Rechtdoor":l?"Houd rechts":"Houd links"})});
+  F.forEach((f,i)=>{if(used.has(i))return;/* duidelijke afslag op een splitsing die in de vorm van het spoor opging in een andere bocht vlakbij */if(Math.abs(f.a)>=55&&!O.some(t=>Math.abs(t.km-f.k)<.02)){O.push({i:"f"+Math.round(f.k*1e4),km:f.k,a:f.a});return}if(Math.abs(f.a)>=70||O.some(t=>Math.abs(t.km-f.k)<.03))return;const re=Math.abs(f.a)<20,L=f.o.filter(h=>{const d=Math.abs(h-f.a);return d>=10&&(re?d<=35:d<=55&&(Math.abs(h)<=45))});if(!L.length)return;const l=L.some(h=>h<f.a),r=L.some(h=>h>f.a),/* loopt een ander pad rechter door dan jouw route, dan is "rechtdoor" net fout */m=re&&!L.some(h=>Math.abs(h)<Math.abs(f.a)-5)||l&&r;O.push({i:"s"+Math.round(f.k*1e4),km:f.k,a:m?0:f.a,t:m?"Rechtdoor":l?"Houd rechts":"Houd links"})});
   return O.sort((a,b)=>a.km-b.km)}
 // de paden rond de route ophalen (ook uit de bewaarde kaart, zonder bereik) en de aanwijzingen verfijnen
 async function navForks(n){const q=n.r,T=n.turns;T.forEach(t=>t.u=1);if(!REMOTE)return;const km=q.km,D=km[km.length-1],F=[];let zeker=[];
@@ -3981,15 +4037,15 @@ async function navForks(n){const q=n.r,T=n.turns;T.forEach(t=>t.u=1);if(!REMOTE)
     const in1=k=>zeker.some(z=>k>=z[0]&&k<z[1]);n.turns=[...navKies(T.filter(t=>in1(t.km)).map(t=>({...t,u:0})),F),...T.filter(t=>!in1(t.km))].sort((x,y)=>x.km-y.km);if(n.mode==="run")upd()}
   if(zeker.length*8<D&&(n.fkN=(n.fkN||0)+1)<6)setTimeout(()=>{if(nav===n&&n.r===q){n.turns=T;navForks(n)}},6e4)}
 const VOX={on:store.get("nav.voice",true)};
-function say(t){if(VOX.kap)VOX.kap(t);if(!VOX.on||!window.speechSynthesis)return;try{const u=new SpeechSynthesisUtterance(window.tr?tr(t):t);VOX.u=u;/* vasthouden, anders breekt iOS lange zinnen af */if(speechSynthesis.paused)speechSynthesis.resume();u.lang=({nl:"nl-BE",fr:"fr-FR",en:"en-GB",de:"de-DE"})[window.LANG||"nl"]||"en-GB";speechSynthesis.cancel();speechSynthesis.speak(u)}catch{}}
+function say(t,t2){if(BG.rp)return;if(VOX.kap){VOX.kap(t);if(t2)VOX.kap(t2)}if(!VOX.on||!window.speechSynthesis)return;try{const T=window.tr||(x=>x),u=new SpeechSynthesisUtterance(T(t)+(t2?". "+T(t2):""));VOX.u=u;/* vasthouden, anders breekt iOS lange zinnen af */if(speechSynthesis.paused)speechSynthesis.resume();u.lang=({nl:"nl-BE",fr:"fr-FR",en:"en-GB",de:"de-DE"})[window.LANG||"nl"]||"en-GB";speechSynthesis.cancel();speechSynthesis.speak(u)}catch{}}
 // iPhone laat spraak pas toe na een tik: bij de eerste tik in de app één stil woord uitspreken
 document.addEventListener("click",()=>{if(VOX.pr||!window.speechSynthesis)return;VOX.pr=1;try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch{}},{capture:true});
 function navVoice(){const b=$("nvoice");if(b)b.setAttribute("aria-pressed",VOX.on)}
 let navBoot=/^#nav-/.test(location.hash);
 function navGps(n,bg){navGpsOff(n);
   const pos=q=>{if(nav!==n||n.demo)return;n.acc=q.coords.accuracy;n.deny=0;onPos([q.coords.latitude,q.coords.longitude],q.coords,q.timestamp||Date.now())},
-    err=e=>{if(nav!==n||n.at&&e.code!==1)return;if(e.code===1)n.deny=1;$("nbt").textContent=e.code===1?"Geen toegang tot je locatie":"Gps niet gevonden";$("nbs").textContent=e.code===1?(NATIVE?"Zet locatie aan voor Sente in je instellingen":"Je browser blokkeert je locatie. Zet ze aan voor deze website."):"We blijven zoeken. Buiten, met vrij zicht op de lucht, lukt het sneller."};
-  if(bg&&bgOk()){n.bgs=bgWatch("Sente navigeert","Tik om terug te gaan naar je route.",pos,e=>{if(e.code==="NOT_AUTHORIZED")err({code:1});else if(nav===n&&!n.at)navGps(n,false)});return}
+    err=e=>{if(nav!==n||n.at&&e.code!==1)return;if(e.code===1)n.deny=1;const vaag=NATIVE&&e.code===1&&!e.zeker;$("nbt").textContent=vaag?"Je locatie komt niet door":e.code===1?"Geen toegang tot je locatie":"Gps niet gevonden";$("nbs").textContent=e.code===1?(NATIVE?vaag?"We blijven proberen. Staat locatie aan voor Sente in je instellingen?":"Zet locatie aan voor Sente in je instellingen":"Je browser blokkeert je locatie. Zet ze aan voor deze website."):"We blijven zoeken. Buiten, met vrij zicht op de lucht, lukt het sneller."};
+  if(bg&&bgOk()){n.bgs=bgWatch("Sente navigeert","Tik om terug te gaan naar je route.",pos,e=>{if(e.code==="NOT_AUTHORIZED")err({code:1,zeker:e.zeker});else if(nav===n&&!n.at)navGps(n,false)});return}
   if(navigator.geolocation&&window.isSecureContext)n.watch=navigator.geolocation.watchPosition(pos,err,{enableHighAccuracy:true,maximumAge:2000,timeout:30000});
   else{$("nbt").textContent="Gps werkt hier niet";$("nbs").textContent="Open Sente via "+APPURL.replace(/^https:\/\/|\/$/g,"")}}
 function navGpsOff(n){if(n.watch!=null){try{navigator.geolocation.clearWatch(n.watch)}catch{}n.watch=null}if(n.bgs){n.bgs();n.bgs=null}}
@@ -4026,7 +4082,8 @@ let vrijT=0;function navVrij(){clearTimeout(vrijT);vrijT=setTimeout(()=>{const n
   nmap.getContainer().querySelectorAll(".tpoi2,.poipin").forEach(i=>{const r=i.getBoundingClientRect(),v=Math.hypot(r.left+r.width/2-x,r.top+r.height/2-y)<r.width/2+17;if((i.style.visibility==="hidden")!==v)i.style.visibility=v?"hidden":""})},320)}
 function navCtr(on){if(!nav)return;nav.follow=on;$("nrec").hidden=on}
 function startNav(id){
-  const r=R.find(x=>x.id===id);if(!r){routeWait(id,()=>startNav(id),"nav");return}
+  const sn=store.get("nav.r",null),r=R.find(x=>x.id===id)||(sn&&sn.id===id?sn:null);if(!r){routeWait(id,()=>startNav(id),"nav");return}
+  /* loopt al: niet opnieuw beginnen, dat zou je run afsluiten */if(nav&&nav.r.id===id&&nmap&&nav.rc&&nav.mode==="run"&&!nav.finished&&!nav.demo)return;
   stopNav();if(!window.L)return;$("nstop").textContent="Stop";
   nmap=L.map("nmap",{zoomSnap:.25,zoomControl:false,attributionControl:false});nmap._nav=1;topo(nmap);
   const ll=r.trk.map(q=>[q[0],q[1]]),p=r.trk.map(x=>x[2]);
@@ -4035,18 +4092,21 @@ function startNav(id){
   const done=L.polyline([ll[0],ll[0]],{color:"#9aa8a0",weight:7}).addTo(nmap);
   L.circleMarker(ll[0],{radius:7,color:"#fff",weight:3,fillColor:"#E8743B",fillOpacity:1}).addTo(nmap);
   const me=L.marker(ll[0],{icon:L.divIcon({className:"",html:MEK,iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:1000});
+  me.on("click",()=>$("nrec").onclick());/* op je stip tikken = kaart terug op jou */
   const toStart=L.polyline([ll[0],ll[0]],{color:"#4ea3ff",weight:4,dashArray:"6 8"});
   KO.h=0;koersAan(KO.on,1);nmap.fitBounds(L.latLngBounds(ll),navPad(26));setTimeout(()=>{if(!nmap)return;if(KO.on)koersPlek();else nmap.invalidateSize()},60);
   nav={r,r0:r,ll,p,km:r.km,D:r.km[r.km.length-1]||r.d,loopy:hav(ll[0],ll[ll.length-1])<.15,k:0,k0:0,trav:0,i:0,arr,cls:climbs(r),turns:navTurns(r),said:{},kmSaid:0,done,me,toStart,off:0,alarmAt:0,mode:"wait",t0:null,follow:true,demo:null,acc:null,finished:false};navVoice();setTimeout((n=>()=>{if(nav===n)navForks(n)})(nav),0);nav.turns.forEach(t=>t.u=1);
   // app of scherm onderweg gesloten? Verder waar je was, met dezelfde tijd en dezelfde opname
-  {const sv=store.get(NAVK,null);if(sv&&sv.id===id&&Date.now()-sv.at<6*36e5){if(sv.flip)navFlip(nav);nav.resume=sv;const d=sv.rid&&recs.get(sv.rid);if(d&&d.draft&&!rec)nav.rc={id:d.id,name:d.name,t0:d.t0,pts:d.pts.slice(),dist:d.dist/1000,up:d.up||0,gap:true}}}
+  {const sv=store.get(NAVK,null);if(sv&&sv.id===id&&Date.now()-sv.at<6*36e5){if(sv.flip)navFlip(nav);nav.resume=sv;const d=sv.rid&&recs.get(sv.rid);const zet=d=>{nav.rc={id:d.id,name:d.name,t0:d.t0,pts:d.pts.slice(),dist:d.dist/1000,up:d.up||0,gi:d.gi,hs:d.hs,ow:d.ow,gap:true,gs:1};BG.since=d.pts[d.pts.length-1][3];herstart(nav.rc)};
+    if(d&&d.draft&&!rec){zet(d);if(recVerder.auto||navBoot)toast(HERST)}/* run in de ruimere opslag: die is er pas even later */else if(!d&&sv.rid&&!rec){const n=nav;recsKlaar.then(()=>{const d=recs.get(sv.rid);if(nav!==n||rec||!d||!d.draft)return;const o=n.rc;zet(d);if(o)for(const q of o.pts)trkAdd(n.rc,{latitude:q[0],longitude:q[1],altitude:q[2],accuracy:10},q[3]);if(o)recs.del(o.id)})}}recVerder.auto=0}
   try{const c=JSON.parse(localStorage.getItem("osm3."+r.id)||"null");(c?.poi||[]).forEach(q=>L.marker([q.lat,q.lon],{interactive:false,icon:L.divIcon({className:"",html:`<div class="poipin" style="background:${POIK[q.k][1]}">${POIK[q.k][2]}</div>`,iconSize:[26,26],iconAnchor:[13,13]})}).addTo(nmap))}catch{}
   nmap.on("dragstart",()=>{if(nav&&!nmap._knijp)navCtr(false)});nmap.on("moveend zoomend",navVrij);nmap.on("zoomend",()=>{if(nav&&nav.nog)setTimeout(()=>nav&&navVolg(nav),30)});$("nrec").hidden=true;koersSleep(nmap);nmap.on("layeradd",e=>{if(KO.on&&e.layer.getMaplibreMap)setTimeout(()=>koersZet(KO.h),0)});
   {const m=nmap,c=m.getContainer(),tik=()=>{if(nav)nav.tik=Date.now()};c.addEventListener("touchstart",e=>{m._vast=1;tik();if(e.touches.length===1)m._was=nav&&nav.follow;/* zoomen met twee vingers is niet schuiven: de kaart blijft je volgen */else{m._knijp=1;if(nav){nav.zm=1;if(m._was)navCtr(true)}}},{passive:true});
     ["touchend","touchcancel"].forEach(t=>c.addEventListener(t,e=>{tik();if(!e.touches.length)m._vast=m._knijp=0},{passive:true}));c.addEventListener("pointermove",tik,{passive:true});c.addEventListener("wheel",()=>{if(nav){nav.zm=1;tik()}},{passive:true})}
   wake();
   // store-app: gps die doorloopt met het scherm uit, enkel als de loper zelf startte of verdergaat (niet bij een herladen pagina)
-  if(!nav.resume)horlogeCheck(r);const tapped=!navBoot||!!nav.resume;navBoot=false;navGps(nav,tapped);
+  if(!nav.resume)horlogeCheck(r);const wg=store.get(NAVW,null),weg=wg&&wg.id===id&&Date.now()-wg.at<15*6e4?wg:null;/* de app startte opnieuw op weg naar de start: zelfde gps als daarvoor, en wat al meetelde blijft */if(weg&&!nav.resume&&weg.pre){nav.pre={...weg.pre,gap:true,gs:1};BG.since=nav.pre.pts[nav.pre.pts.length-1][3]}
+  const tapped=!navBoot||!!nav.resume||!!weg;navBoot=false;navGps(nav,tapped);
   $("ndemo").textContent="Demo";$("ndemo").hidden=!(location.hostname==="localhost"||!navigator.geolocation||!window.isSecureContext);$("nprog").style.width="0";$("ndone").textContent=nf(0);$("nleft").textContent=nf(r.d);$("nup").textContent=r.nz?"–":Math.round(r.e||0);$("ntime").textContent="0:00";nav.tick=setInterval(()=>nav&&nav.t0&&upd(),1000);$("nalert").hidden=true;navAlerts();nav.alt=setInterval(navAlerts,15*60e3);
 }
 // Waar op de route ben je? Projectie op de lijnstukken (km k), eerst rond waar je al was. Zo springt de navigatie niet naar het einde als
@@ -4057,21 +4117,33 @@ function navProj(ll,km,pt,a,b){const c=Math.cos(pt[0]*Math.PI/180)*111.32,px=pt[
 // één gps-punt verwerken: n.k = km op de route, n.offD = afstand tot de route. "flip" = je loopt de lus andersom
 function navStep(n,pt,t){const D=n.D,tol=Math.max(.04,(n.acc||0)/1000*1.2),dt=Math.max(0,Math.min(1800,(t-(n.kt||t))/1000)),fw=.25+dt*.005+(n.demo?D*.05:0);
   const w=navProj(n.ll,n.km,pt,n.k-.08,n.k+fw),g=navProj(n.ll,n.km,pt,0,D);n.offD=Math.min(w.d,g.d);
-  if(w.d<=tol){if(w.k>n.k){n.trav+=w.k-n.k;n.k=w.k}n.i=w.i;n.kt=t;n.alt=null}
+  if(w.d<=tol){if(w.k>n.k){n.trav+=w.k-n.k;n.k=w.k}n.i=w.i;n.kt=t;n.alt=null;n.af=null}
+  else if(navAf(n,pt,g,t))return"jump";
   else if(g.d<=Math.min(tol,.05)){const A=n.alt;
     // elders op de route: pas verspringen als je daar echt blijft lopen
     if(A&&Math.abs(g.k-A.k)<.15+dt*.005){A.c++;A.s+=g.k-A.k;A.k=g.k;if(A.c>=6&&Math.abs(A.s)>.03){
         if(A.s<0&&n.loopy&&n.trav<1){if(A.k>D*.5||A.s<-.15)return"flip";return""}n.k=n.k0=A.k;n.i=g.i;n.trav=0;n.kt=t;n.alt=null;return"jump"}}
     else n.alt={k:g.k,c:1,s:0}}
   return""}
+// Een stuk van de lus afgesneden (Jonah, 25/12: "Garmin herpakte zich sneller"): verderop weer op de route en je volgt ze ook echt, dan meteen verder vanaf daar.
+// Eén toevallig punt telt niet: minstens 3 punten en 12 m vooruit langs de lijn, in dezelfde richting. Een ander stuk van de lus kruisen is dus niet genoeg.
+// Ligt de lus daar twee keer (heen en terug over hetzelfde pad), dan telt het stuk waarvan de richting klopt.
+function navAf(n,pt,g,t){const m=Math.max(.018,Math.min(.03,(n.acc||0)/1000*1.5)),H=n.af||[];if(g.d>m){n.af=null;return false}const N=[];
+  for(let a=n.k+.05;a<n.D;a+=.2){const q=navProj(n.ll,n.km,pt,a,Math.min(n.D,a+.2));if(q.d>Math.min(m,g.d+.008)||N.some(x=>Math.abs(x.k-q.k)<.02))continue;
+    const h=H.find(x=>q.k>x.k-.01&&q.k-x.k<.12),mv=h?hav(h.pt,pt):0;N.push(h?{k:q.k,i:q.i,c:h.c+1,s:h.s+q.k-h.k,m:h.m+mv,pt}:{k:q.k,i:q.i,c:1,s:0,m:0,pt})}
+  n.af=N.length?N:null;const z=N.find(x=>x.c>=3&&x.s>=.012&&x.s>=x.m*.85);if(!z)return false;n.k=n.k0=z.k;n.i=z.i;n.trav=0;n.kt=t;n.alt=n.af=null;return true}
+// bochten achter je zijn voorbij: niet meer aankondigen
+const navWas=n=>n.turns.forEach(x=>{if(x.km<n.k)n.said[x.i]=3});
 const navFin=n=>n.k>=n.D-.04&&n.trav>=.5*(n.D-n.k0)&&hav(n.pt,n.ll[n.ll.length-1])<.06;
 // lus andersom lopen: route omkeren, met afslagen, klimmen en waterpunten mee
-function navFlip(n){const D=n.D,r=n.r,q={...r,trk:r.trk.slice().reverse(),km:r.km.slice().reverse().map(k=>D-k),_osm:null};n.r=q;n.ll=q.trk.map(p=>[p[0],p[1]]);n.p=q.trk.map(p=>p[2]);n.km=q.km;n.cls=climbs(q);n.turns=navTurns(q);if(nav===n)navForks(n);n.said={};n.kmSaid=0;n.flip=!n.flip;n.poi=null;
+function navFlip(n){const D=n.D,r=n.r,q={...r,trk:r.trk.slice().reverse(),km:r.km.slice().reverse().map(k=>D-k),_osm:null};n.r=q;n.ll=q.trk.map(p=>[p[0],p[1]]);n.p=q.trk.map(p=>p[2]);n.km=q.km;n.cls=climbs(q);n.turns=navTurns(q);if(nav===n)navForks(n);n.said={};n.kmSaid=0;n.na=n.lk=null;n.af=null;n.flip=!n.flip;n.poi=null;
   n.k=n.k0=n.trav=0;n.i=0;n.alt=null;n.kt=null;try{n.arr&&n.arr.kill()}catch{}n.arr=routeArrows(q.trk,nmap)}
-const NAVK="nav.cur";
-function navKeep(){const n=nav;if(!n||n.demo||n.mode!=="run")return;if(n.finished){store.set(NAVK,null);return}store.set(NAVK,{id:n.r.id,k:+n.k.toFixed(3),k0:n.k0,trav:+n.trav.toFixed(3),t0:n.t0,flip:!!n.flip,at:Date.now(),rid:n.rc&&n.rc.id})}
+const NAVK="nav.cur",NAVW="nav.weg";
+function navKeep(){const n=nav;if(!n||n.demo||n.mode!=="run")return;if(n.finished){store.set(NAVK,null);return}
+  /* de route zelf ook: na een herstart zonder bereik is ze er anders misschien niet */if(!n.snap&&!n.r0.mine){n.snap=1;store.set("nav.r",Object.fromEntries(Object.entries(n.r0).filter(([k,v])=>k[0]!=="_"&&typeof v!=="function")))}
+  store.set(NAVK,{id:n.r.id,k:+n.k.toFixed(3),k0:n.k0,trav:+n.trav.toFixed(3),t0:n.t0,flip:!!n.flip,at:Date.now(),rid:n.rc&&n.rc.id})}
 // je run wordt vanzelf mee opgenomen terwijl je navigeert (Jonah: "fix allemaal", review v91: navigatie en opname samen)
-function navRec(final){const o=nav&&nav.rc;if(!o||o.pts.length<2)return null;const x={id:o.id,route:nav.r.id,name:o.name,t0:o.t0,dist:Math.round(o.dist*1000),dur:Math.round((o.pts[o.pts.length-1][3]-o.t0)/1000),up:Math.round(o.up),pts:o.pts,draft:!final&&!nav.finished/* aangekomen = af: wie de app daar sluit, krijgt later geen "Je opname werd onderbroken" met "Verder navigeren" */,nav:1,upd:Date.now(),strava:null,gi:o.gi,ow:o.ow=o.ow||recOwn()};
+function navRec(final){const o=nav&&nav.rc;if(!o||o.pts.length<2)return null;const x={id:o.id,route:nav.r.id,name:o.name,t0:o.t0,dist:Math.round(o.dist*1000),dur:Math.round((o.pts[o.pts.length-1][3]-o.t0)/1000),up:Math.round(o.up),pts:o.pts,draft:!final&&!nav.finished/* aangekomen = af: wie de app daar sluit, krijgt later geen "Je opname werd onderbroken" met "Verder navigeren" */,nav:1,upd:Date.now(),strava:null,gi:o.gi,hs:o.hs,ow:o.ow=o.ow||recOwn()};
   if(final&&o.dist<.2){recs.del(o.id);return null}return recs.put(x)!==false?x:null}
 const navRc=(n,t)=>({id:"r"+t,name:ownN(n.r),t0:t,pts:[],dist:0,up:0}),navTol=n=>Math.max(.06,Math.min(.1,(n.acc||0)/1000*1.2)),navCum=P=>{const o=[0];for(let i=1;i<P.length;i++)o.push(o[i-1]+hav(P[i-1],P[i]));return o};
 // hoe ver nog naar de start, langs de blauwe lijn: r = km, d = hoe ver je naast die lijn staat, pts = wat er nog te gaan is
@@ -4080,14 +4152,14 @@ function navRest(n,pt){if(!n.tsPath)return{r:hav(pt,n.ll[0]),d:0};const P=n.tsPa
 // Wanneer begint de navigatie? Aan de start, of als je de route echt volgt. Enkel dicht bij de lijn komen is niet genoeg: de weg naar de start
 // loopt vaak over het laatste stuk van de lus, en dan stond je meteen "op 8,3 van 8,6 km" (Jonah, 25/12, op zijn iPhone).
 function navJoin(n,pt,t,rest,c){const D=n.D,tol=navTol(n),/* ernaast lopen (een straat verder) telt niet als de route volgen */tj=Math.max(.03,Math.min(.06,(n.acc||0)/1000*1.5)),first=Math.min(1,D*.3),lp=n.r.loop,s=navProj(n.ll,n.km,pt,0,first);
-  if(s.d<tol&&(hav(pt,n.ll[0])<Math.max(.035,Math.min(.08,(n.acc||0)/1000*1.2))))return s.k<.15?s:{k:0,i:0};
+  if(s.d<tol&&(hav(pt,n.ll[0])<Math.max(.035,Math.min(.08,(n.acc||0)/1000*1.2))))return{k:s.k<.15?s.k:0,i:s.k<.15?s.i:0,/* al minstens een km over de route naar hier gelopen: die run niet weggooien */pre:n.pre&&n.pre.dist>=1?n.pre:null};
   const J=n.jn,dt=J?Math.max(0,Math.min(600,(t-J.t)/1000)):0;let g=J?navProj(n.ll,n.km,pt,J.k-.1-dt*.005,J.k+.1+dt*.005):null;if(!g||g.d>=tj)g=s.d<tj?s:navProj(n.ll,n.km,pt,0,D);
   if(g.d>=tj){if(J&&++J.mis>3)n.jn=null;if(n.pre&&n.pre.dist<.3)n.pre=null;return null}
   if(!J||Math.abs(g.k-J.k)>.15+dt*.005)n.jn={k:g.k,lo:g.k,hi:g.k,t,mis:0,r0:rest.r};else{J.k=g.k;J.lo=Math.min(J.lo,g.k);J.hi=Math.max(J.hi,g.k);J.t=t;J.mis=0}
   /* wat je op de route al liep, telt mee in je opname zodra de navigatie begint */if(c&&c.accuracy<=35&&!rec){n.pre=n.pre||navRc(n,t);trkAdd(n.pre,c,t)}
   const j=n.jn,fwd=j.k-j.lo,back=j.hi-j.k,naar=rest.r<j.r0-.03,at=(k,x)=>({k,i:Math.max(0,n.km.findIndex(q=>q>=k)),pre:n.pre,...x});
   if(j.k<=first&&fwd>=.06)return at(j.k);/* net voorbij de start ingestapt */
-  if(fwd>=.1&&!naar&&(j.k<D*.85||!lp))return at(j.k);/* onderweg ingestapt; op het laatste stuk loop je naar de start (of naar het eindpunt) */
+  if(fwd>=.1&&!naar&&(!lp||D-j.k>Math.max(D*.15,Math.min(2,D*.4)))||fwd>=1&&D-j.k>2.5/* zo ver mee gelopen en nog een heel eind te gaan: je volgt de route */)return at(j.k);/* onderweg ingestapt; op het laatste stuk loop je naar de start (of naar het eindpunt) */
   if(lp&&n.loopy&&back>=.12&&!naar&&j.k>first)return at(D-j.k,{flip:1});/* de lus andersom */
   return null}
 // looprichting op je stip: van de gps zelf als je echt beweegt, anders uit je laatste ~10 m. Sta je stil, dan blijft de laatste richting staan (geen getril)
@@ -4105,9 +4177,9 @@ function onPos(pt,c,t=Date.now()){
       /* onderweg gesloten en nu naast de route: gewoon verder opnemen en de weg terug tonen, niet opnieuw naar de start sturen */
       if(!at&&n.rc&&n.rc.pts.length&&hav(pt,n.rc.pts[n.rc.pts.length-1])<2)at={k:sv.k,i:Math.max(0,n.km.findIndex(q=>q>=sv.k))}}
     if(!at){at=navJoin(n,pt,t,rest,c);if(at&&at.flip){navFlip(n);at.i=Math.max(0,n.km.findIndex(q=>q>=at.k));say("Je loopt de lus andersom. De aanwijzingen zijn omgedraaid.");toast("Je loopt de lus andersom. De aanwijzingen zijn omgedraaid.")}}
-    if(at){n.mode="run";n.k=at.k;n.k0=sv?sv.k0:at.k;n.trav=sv?sv.trav:0;n.i=at.i;n.kt=t;n.t0=sv?sv.t0:t;n.kmSaid=Math.floor(n.k);n.toStart.remove();if(bgOk()&&!n.bgs&&!n.demo)navGps(n,true);beep();
+    if(at){n.mode="run";store.set(NAVW,null);n.k=at.k;n.k0=sv?sv.k0:at.k;n.trav=sv?sv.trav:0;n.i=at.i;n.kt=t;n.t0=sv?sv.t0:t;n.kmSaid=Math.floor(n.k);navWas(n);n.toStart.remove();if(bgOk()&&!n.bgs&&!n.demo)navGps(n,true);beep();
       if(!n.demo){say(sv?"We gaan verder waar je was.":"Navigatie gestart. Volg het oranje spoor.");if(!rec&&!n.rc)n.rc=at.pre||navRc(n,t);if(!sv&&at.pre&&n.rc===at.pre)n.t0=n.rc.t0;if(at.k>.5&&!sv&&!at.flip)toast(`Je stapt in bij km ${nf(at.k)}. De navigatie loopt tot het einde van de route.`);else if(n.rc&&!at.flip)toast("Je run wordt vanzelf mee opgenomen.")}$("ntime").parentElement.classList.toggle("nrc",!!n.rc);n.resume=null}
-    else{n.mode="approach";const dStart=hav(pt,n.ll[0]);
+    else{n.mode="approach";const dStart=hav(pt,n.ll[0]);if(!n.demo&&n.bgs&&Date.now()-(n.kept||0)>8000){n.kept=Date.now();store.set(NAVW,{id:n.r0.id,at:n.kept,pre:n.pre&&n.pre.pts.length>1?{...n.pre,rej:null}:null})}
       // weg naar de start over echte paden (routeserver); rechte lijn alleen zolang dat niet lukt. Ver weg heeft een looproute geen zin
       if(dStart<30&&!n.tsBusy&&(!n.tsFrom||hav(n.tsFrom,pt)>.15||/* een andere straat genomen: meteen de weg vanaf hier, niet eerst terug naar de oude lijn */rest.d>.035&&hav(n.tsFrom,pt)>.025&&Date.now()-n.tsT>4000)){n.tsBusy=1;n.tsFrom=pt;n.tsT=Date.now();padRoute(pt,n.ll[0]).catch(()=>null).then(x=>x||brLoop([pt,n.ll[0]])).then(x=>{n.tsBusy=0;if(nav===n&&n.mode!=="run"&&x&&x.pts&&x.pts.length>1){const p2=n.pt||pt,r1=navRest(n,p2).r;n.tsPath=x.pts.map(q=>[q[0],q[1]]);n.tsKm=navCum(n.tsPath);if(n.jn)n.jn.r0+=navRest(n,p2).r-r1;onPos(p2)}}).catch(()=>{n.tsBusy=0})}
       const q=navRest(n,pt),dTo=q.r;n.toStart.setLatLngs(q.pts||[pt,n.ll[0]]);
@@ -4118,11 +4190,11 @@ function onPos(pt,c,t=Date.now()){
   }
   if(c)n.v=c.speed>=0&&c.speed!=null?c.speed:null;const ev=navStep(n,pt,t);
   if(ev==="flip"){navFlip(n);navStep(n,pt,t);say("Je loopt de lus andersom. De aanwijzingen zijn omgedraaid.");toast("Je loopt de lus andersom. De aanwijzingen zijn omgedraaid.")}
-  else if(ev==="jump"){n.kmSaid=Math.floor(n.k)}
+  else if(ev==="jump"){n.kmSaid=Math.floor(n.k);n.na=n.lk=n.k-.01/* en meteen zeggen wat er nu komt */;navWas(n)}n.gt=t;
   if(n.rc&&c&&c.accuracy<=35){idleTrack(n.rc,c,t);if(nav!==n)return;if(trkAdd(n.rc,c,t)&&(n.rc.pts.length%20===0||Date.now()-(n.sv||0)>45e3)){n.sv=Date.now();navRec(false)}}
   if(!n.demo&&Date.now()-(n.kept||0)>8000){n.kept=Date.now();navKeep()}
   // van de route af: meteen boven 50 m; met goede gps al vanaf 28 m als je zo nog 12 m verder loopt (verkeerd pad op een splitsing)
-  {const ver=n.offD>Math.max(.05,(n.acc||0)/1000*1.2),na=n.offD>Math.max(.028,(n.acc||0)/1000*2.2);if(!na)n.zij=null;else if(!n.zij)n.zij={p:pt,d:n.offD};const z=n.zij&&hav(n.zij.p,pt)>.012&&n.offD>n.zij.d-.004;n.off=ver||z||n.off&&na?n.off+1:0;if(z&&n.off<2)n.off=2}
+  {const ver=n.offD>Math.max(.05,(n.acc||0)/1000*1.2),na=n.offD>Math.max(.028,(n.acc||0)/1000*2.2);if(!na)n.zij=null;else if(!n.zij)n.zij={p:pt,d:n.offD};const z=n.zij&&hav(n.zij.p,pt)>.012&&n.offD>n.zij.d+.006;/* evenwijdig ernaast lopen is geen verkeerd pad: de lijn ligt dan gewoon wat naast het pad */n.off=ver||z||n.off&&na?n.off+1:0;if(z&&n.off<2)n.off=2}
   navBack(n,pt);if(!document.hidden)navPaint(n);
   // aangekomen maar vergeten te stoppen: na 10 minuten gaat de gps uit, de run is dan al bewaard
   if(n.finished&&n.bgs&&Date.now()-n.finAt>6e5&&!(n.rc&&n.rc.anc&&t-n.rc.anc.t<6e5)/* loop je nog verder (naar huis, tweede ronde), dan blijft de opname lopen */){navRec(false);navGpsOff(n);return}
@@ -4149,15 +4221,21 @@ function upd(){
     if(Date.now()-n.alarmAt>15000){n.alarmAt=Date.now();beep();try{navigator.vibrate?.([300,150,300])}catch{}}return}
   if(n.wasOff){n.wasOff=false;say("Je bent terug op de route")}
   nb.classList.remove("alarm");
-  // kilometers aankondigen
-  {const k=Math.floor(km);if(k>n.kmSaid&&k>=1&&!n.finished){n.kmSaid=k;const left=Math.max(0,r.d-km);if(!n.demo||k%2===0)say(`Kilometer ${k}. Nog ${left<10?nf(left):Math.round(left)} kilometer.`)}}
-  // volgende afslag
-  // "Nu" pas bij de bocht zelf (Jonah, 25/12: "hij zegt nu rechtsaf en het is nog 28 meter"): zo'n 4 seconden vooraf, iets ruimer bij onzekere gps
-  const nuM=Math.max(10,Math.min(20,(n.v??2.5)*4))+Math.max(0,Math.min(8,((n.acc||0)-8)*.5));
-  const nt=!n.finished&&n.turns.find(x=>x.km>km+.003||x.km>km-.012&&(n.said[x.i]||0)<3&&n.said[x.i]);if(nt){const dm=(nt.km-km)*1000,lb=nt.t||turnTxt(nt.a,nt.u),st=n.said[nt.i]||0,nu=dm<=nuM;
-    if(dm<=160&&dm>60&&st<1){n.said[nt.i]=1;say(`Over ${Math.round(dm/10)*10} meter ${lb.toLowerCase()}`)}
-    else if(dm<=50&&dm>nuM+8&&st<2){n.said[nt.i]=2;say(`Over ${Math.round(dm/10)*10} meter ${lb.toLowerCase()}`)}
-    if(nu&&st<3){n.said[nt.i]=3;say(`Nu ${lb.toLowerCase()}`);try{navigator.vibrate?.(120)}catch{}}
+  // Zoals Garmin (Jonah, 25/12, beide naast elkaar): één keer kort vooraf, "nu" bijna exact op de bocht, en meteen erna de volgende bocht met de afstand.
+  // Onze stem zei "nu" telkens zo'n 28 meter te vroeg. Een zin duurt een seconde: daarom begint "nu" zo'n 2 seconden vooraf, op 5 tot 12 meter.
+  const nuM=Math.max(5,Math.min(10,(n.v??2.5)*2.2))+Math.max(0,Math.min(2,((n.acc||0)-10)*.2)),lab=x=>x.t||turnTxt(x.a,x.u);
+  const nt=!n.finished&&n.turns.find(x=>x.km>km+.003||x.km>=km-.012&&(n.said[x.i]||0)<3),dm=nt?(nt.km-km)*1000:1e9;
+  // gps even weg en intussen de bocht al voorbij: geen "nu" meer, wel zeggen wat er daarna komt
+  if(!n.finished)for(const x of n.turns)if(x.km<km-.012&&x.km>(n.lk??km)-.013&&(n.said[x.i]||0)<3){n.said[x.i]=3;n.na=x.km}n.lk=km;
+  // Elke zin kapt de vorige af. Wat niet dringend is, wacht dus tot de vorige zin uitgesproken is (zo'n 70 ms per letter)
+  const rust=(n.gt||0)>=(n.zt||0),zeg=(a,b)=>{n.zt=(n.gt||0)+600+70*(a.length+(b?b.length:0));say(a,b)};
+  // de volgende bocht na de vorige
+  if(n.na!=null&&km>n.na+.006&&rust){n.na=null;if(nt&&!n.said[nt.i]&&dm>nuM+8){n.said[nt.i]=dm<90?2:1;zeg(dm<995?`Over ${Math.round(dm/10)*10} meter ${lab(nt).toLowerCase()}`:`Volgende bocht over ${nf(dm/1000)} kilometer`)}}
+  // kilometers: niet door een bocht heen praten
+  else{const k=Math.floor(km);if(k>n.kmSaid&&k>=1&&!n.finished&&dm>70&&n.na==null&&rust){n.kmSaid=k;const left=Math.max(0,r.d-km);if(!n.demo||k%2===0)zeg(`Kilometer ${k}. Nog ${left<10?nf(left):Math.round(left)} kilometer.`)}}
+  if(nt){const lb=lab(nt),st=n.said[nt.i]||0,nu=dm<=nuM;
+    if(dm<=45&&dm>nuM+8&&st<2){n.said[nt.i]=2;zeg(`Over ${Math.round(dm/10)*10} meter ${lb.toLowerCase()}`)}
+    if(nu&&st<3){n.said[nt.i]=3;/* volgt er vlak daarna nog een, dan in één zin */const q=n.turns.find(x=>x.km>nt.km+.003&&x.km<nt.km+.045);if(q){/* bijna samen: de tweede niet nog eens apart, dat zou deze zin afkappen */const kort=(q.km-nt.km)*1000<nuM+8;n.said[q.i]=kort?3:2;n.na=kort?q.km:null;zeg(`Nu ${lb.toLowerCase()}`,`Over ${Math.max(10,Math.round((q.km-nt.km)*100)*10)} meter ${lab(q).toLowerCase()}`)}else{n.na=nt.km;zeg(`Nu ${lb.toLowerCase()}`)}try{navigator.vibrate?.(120)}catch{}}
     if(dm<=300){if(ic)ic.style.transform=`rotate(${Math.max(-150,Math.min(150,nt.a)).toFixed(0)}deg)`;$("nbt").textContent=lb;
       const nx2=n.cls.find(c=>c.b>km);$("nbs").textContent=(nu?"Nu":`over ${Math.round(dm/10)*10} m`)+(nx2&&nx2.a<=km?` · klimmen tot km ${nf(nx2.b)}`:"");return}}
   if(n.finished){$("nbt").textContent="Je bent er!";$("nbs").textContent=n.k0>.5?`${nf(n.rc?n.rc.dist:n.trav)} km, proficiat`:r.nz?`${nf(r.d)} km, proficiat`:`${nf(r.d)} km en ${r.e} hm, proficiat`;return}
@@ -4180,9 +4258,9 @@ function navBack(n,pt){const weg=()=>{if(n.back){n.back.line.remove();n.back=nul
     if(nav!==n||!nmap||!n.off||n.finished||!B||B.m>z.d*5+.4)return;n.back={...B,line:L_line(B.pts)};navBack(n,n.pt);upd()})}
 const L_line=P=>L.polyline(P,{color:"#4ea3ff",weight:5,dashArray:"6 8"}).addTo(nmap);
 const climbTot=p=>p.slice(1).reduce((a,v,i)=>a+Math.max(0,v-p[i]),0);
-function stopNav(){try{speechSynthesis?.cancel()}catch{}$("idle")?.remove();$("hsheet")?.remove();if(nav&&!nav.demo&&!nav.rc&&nav.pre&&nav.pre.dist>=.5)nav.rc=nav.pre;{const x=nav&&!nav.demo&&nav.rc?navRec(true):null;if(x){store.set(NAVK,null);if(!stopNav.q)toast("Je run is bewaard bij Profiel")}else if(nav&&nav.mode==="run"&&!nav.demo)store.set(NAVK,null)}try{if(nav){navGpsOff(nav);clearInterval(nav.tick);clearInterval(nav.demo);clearInterval(nav.alt);try{nav.wl?.release()}catch{}}}catch{}nav=null;if(nmap){const m=nmap;nmap=null;safeRemove(m)}$("nrec").hidden=true}
+function stopNav(){try{speechSynthesis?.cancel()}catch{}$("idle")?.remove();$("hsheet")?.remove();if(nav&&!nav.demo&&!nav.rc&&nav.pre&&nav.pre.dist>=.5)nav.rc=nav.pre;if(!stopNav.los){if(nav&&nav.mode!=="run")store.set(NAVW,null);const x=nav&&!nav.demo&&nav.rc?navRec(true):null;if(x){store.set(NAVK,null);if(!stopNav.q)toast("Je run is bewaard bij Profiel")}else if(nav&&nav.mode==="run"&&!nav.demo)store.set(NAVK,null)}try{if(nav){navGpsOff(nav);clearInterval(nav.tick);clearInterval(nav.demo);clearInterval(nav.alt);try{nav.wl?.release()}catch{}}}catch{}nav=null;if(nmap){const m=nmap;nmap=null;safeRemove(m)}$("nrec").hidden=true}
 // Een kaart opruimen mag nooit de navigatie blokkeren (een fout hier maakte knoppen "dood")
-function safeRemove(m){try{meMaps.delete(m);m.addLayer=()=>m;/* wat nog laadt mag niet meer op een gesloten kaart */m.off();m.remove()}catch(e){try{m.getContainer().innerHTML="";m.getContainer()._leaflet_id=null}catch{}}}
+function safeRemove(m){{/* een gesloten kaart niet in het geheugen houden */const i=MAPS.indexOf(m);if(i>=0)MAPS.splice(i,1)}try{meMaps.delete(m);m.addLayer=()=>m;/* wat nog laadt mag niet meer op een gesloten kaart */m.off();m.remove()}catch(e){try{m.getContainer().innerHTML="";m.getContainer()._leaflet_id=null}catch{}}}
 let nmap=null;
 // de kaart stopt waar het paneel begint: zo staat je stip in het midden van wat je echt ziet, ook op een klein scherm
 if(window.ResizeObserver){const fit=(el,v,m)=>{let k0=0;new ResizeObserver(()=>{const h=el.offsetHeight,w=el.closest(".view");if(!h)return;w.style.setProperty(v,h+"px");if(!m||el._veeg)return;if(v==="--np"&&KO.on)koersPlek();
@@ -4210,9 +4288,10 @@ const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capa
 // Zonder backgroundMessage loopt deze gps enkel zolang de app open in beeld staat. Lukt de plugin niet, dan de locatie van de webweergave.
 if(NATIVE&&CP.BackgroundGeolocation)try{const web=navigator.geolocation,BGG=CP.BackgroundGeolocation,W=new Map();let n=0;const G={
   watchPosition(ok,no,o={}){const k=++n,w={id:null,web:null,on:1,t:0};W.set(k,w);let got=0;if(o.timeout&&isFinite(o.timeout))w.t=setTimeout(()=>{if(w.on&&!got&&w.web==null)no&&no({code:3,message:"timeout"})},o.timeout);
-    BGG.addWatcher({requestPermissions:true,stale:false},(l,e)=>{if(!w.on)return;if(e){if(e.code==="NOT_AUTHORIZED"){clearTimeout(w.t);no&&no({code:1,message:"denied"})}return}
+    let fout=0;const go=()=>{if(!w.on)return;let weg=0;BGG.addWatcher({requestPermissions:true,stale:false},(l,e)=>{if(!w.on||weg)return;if(e){if(e.code==="NOT_AUTHORIZED"||e.code==="BACKGROUND"){/* zie bgWatch: op de achtergrond zegt "geweigerd" niets over je toestemming */weg=1;const id=w.id;w.id=null;if(id)BGG.removeWatcher({id}).catch(()=>{});
+        if(document.hidden){const f=()=>{if(document.hidden)return;document.removeEventListener("visibilitychange",f);go()};document.addEventListener("visibilitychange",f)}else if(++fout<2||e.code==="BACKGROUND"&&fout<6)setTimeout(go,300*fout);else{clearTimeout(w.t);no&&no({code:1,message:"denied"})}}return}
       if(l){got=1;clearTimeout(w.t);ok({coords:{latitude:l.latitude,longitude:l.longitude,accuracy:l.accuracy,altitude:l.altitude,altitudeAccuracy:l.altitudeAccuracy,heading:l.bearing,speed:l.speed},timestamp:l.time||Date.now()})}})
-      .then(id=>{if(w.on)w.id=id;else BGG.removeWatcher({id}).catch(()=>{})}).catch(()=>{if(w.on&&web){clearTimeout(w.t);w.web=web.watchPosition(ok,no,o)}});return k},
+      .then(id=>{if(w.on&&!weg)w.id=id;else BGG.removeWatcher({id}).catch(()=>{})}).catch(()=>{if(w.on&&web){clearTimeout(w.t);w.web=web.watchPosition(ok,no,o)}})};go();return k},
   clearWatch(k){const w=W.get(k);if(!w)return;W.delete(k);w.on=0;clearTimeout(w.t);if(w.id)BGG.removeWatcher({id:w.id}).catch(()=>{});if(w.web!=null)web.clearWatch(w.web)},
   getCurrentPosition(ok,no,o){let k=0,d=0;const f=g=>x=>{if(d)return;d=1;setTimeout(()=>G.clearWatch(k));g&&g(x)};k=G.watchPosition(f(ok),f(no),o)}};
   addEventListener("pagehide",()=>[...W.keys()].forEach(G.clearWatch));Object.defineProperty(navigator,"geolocation",{value:G,configurable:true})}catch{}
@@ -4229,7 +4308,7 @@ async function oauthGo(pr,opts,link){if(!NATIVE)return link?sb.auth.linkIdentity
   const o={...opts,redirectTo:AUTH_CB,skipBrowserRedirect:true},{data,error}=link?await sb.auth.linkIdentity({provider:pr,options:o}):await sb.auth.signInWithOAuth({provider:pr,options:o});if(error||!data?.url)return{error:error||1};
   await CP.Browser.open({url:data.url,presentationStyle:"popover"});return{}}
 // melding als iets klaar is terwijl de app op de achtergrond staat (bv. offline kaart gedownload)
-function notify(title,body){if(!NATIVE||!document.hidden||!CP.LocalNotifications)return;CP.LocalNotifications.schedule({notifications:[{id:Date.now()%2e9|0,title:window.tr?tr(title):title,body:window.tr?tr(body):body}]}).catch(()=>{})}
+function notify(title,body){if(BG.rp||!NATIVE||!document.hidden||!CP.LocalNotifications)return;CP.LocalNotifications.schedule({notifications:[{id:Date.now()%2e9|0,title:window.tr?tr(title):title,body:window.tr?tr(body):body}]}).catch(()=>{})}
 const SB_ON=REMOTE&&SB_KEY.startsWith("sb_publishable_")||(REMOTE&&SB_KEY.startsWith("ey"));
 // welke logins werken, zegt Supabase zelf: zo staat er nooit een knop die niets doet
 const OAUTH_ON=["google"];let oaP=null;const oauthCheck=()=>oaP||(oaP=fetch(SB_URL+"/auth/v1/settings",{headers:{apikey:SB_KEY}}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{let n=0;for(const k of["facebook","apple"])if(j.external&&j.external[k]&&!OAUTH_ON.includes(k)){OAUTH_ON.push(k);n++}return n}).catch(()=>{oaP=null;return 0}));
@@ -4470,7 +4549,7 @@ function ideaSheet(pb){const sh=document.createElement("div");sh.className="shee
    <textarea class="inp" id="idt" rows="5" maxlength="2000" placeholder="${pb?"Wat ging er mis?":"Jouw idee…"}" aria-label="${pb?"Wat ging er mis?":"Jouw idee"}" style="min-height:120px"></textarea>
    <button class="btn p" style="margin:0">Verstuur</button></form>`;
   sh.querySelector("[data-x]").onclick=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)sh.remove()};
-  sh.querySelector("form").onsubmit=async e=>{e.preventDefault();let t=$("idt").value.trim();if(t.length<3){toast(pb?"Schrijf eerst wat er misging":"Schrijf eerst je idee");return}if(pb)t=`[Probleem] ${t.slice(0,1850)}\n(${meldInfo()})`;const b=sh.querySelector(".btn.p");b.disabled=true;
+  sh.querySelector("form").onsubmit=async e=>{e.preventDefault();let t=$("idt").value.trim();if(t.length<3){toast(pb?"Schrijf eerst wat er misging":"Schrijf eerst je idee");return}if(pb){/* de databank neemt hoogstens 2000 tekens aan */const st=`\n(${meldInfo()})\n[${LOGB.txt().slice(0,620)}]`;t=`[Probleem] ${t.slice(0,1980-st.length)}${st}`};const b=sh.querySelector(".btn.p");b.disabled=true;
     try{await sbInit();const {error}=await sb.from("ideas").insert({text:t,lang:window.LANG||"nl",user_id:sbUser?sbUser.id:null});if(error)throw error;sh.remove();toast(pb?"Bedankt! Je melding is verstuurd.":"Bedankt! Je idee is verstuurd.")}
     catch(err){b.disabled=false;toast(/te veel/.test(String(err&&err.message))?pb?"Je stuurde vandaag al veel berichten. Morgen kan het weer.":"Je stuurde vandaag al veel ideeën. Morgen kan het weer.":"Versturen lukte niet. Probeer straks opnieuw.")}}}
 // Jonah 21/12: "als ik ergens op druk ga ik ernaar": lopersprofiel en volgerslijsten
@@ -5009,7 +5088,9 @@ function show(v){
   document.querySelector("nav.tabs").style.display=v==="nav"||v==="rec"||v==="plan"?"none":"";
   const dk=v!=="map"&&v!=="nav"&&v!=="rec"&&v!=="plan";if(document.body.classList.contains("dkp")!==dk){document.body.classList.toggle("dkp",dk);if(innerWidth>=1000&&map)setTimeout(()=>map.invalidateSize({pan:false}),30)}
 }
-function route(){try{route0()}catch(e){console.error("route",e);const h=location.hash.slice(1);try{show(h==="plannen"?"plan":/^opnemen(-|$)/.test(h)?"rec":h.startsWith("route-")?"detail":VIEWS[h]||"map")}catch{}}}
+function route(){try{route0();route.n=0}catch(e){console.error("route",e);store.set("rec.fout",{t:Date.now(),m:String(e&&e.message||e).slice(0,120)});const h=location.hash.slice(1);try{show(h==="plannen"?"plan":/^opnemen(-|$)/.test(h)?"rec":h.startsWith("route-")?"detail":VIEWS[h]||"map")}catch{}
+  /* de kaart van je navigatie of opname wou niet openen, bijvoorbeeld omdat de pagina op de achtergrond herlaadde: je run niet afsluiten, opnieuw proberen */
+  if(/^(nav-|opnemen)/.test(h)&&(route.n=(route.n||0)+1)<8){if(nav){stopNav.los=1;try{stopNav()}catch{}stopNav.los=0}const go=()=>{if(document.hidden){document.addEventListener("visibilitychange",go,{once:true});return}if(location.hash.slice(1)===h&&!nav)route()};setTimeout(go,600)}else if(/^(nav-|opnemen)/.test(h))toast("De kaart wil niet openen. Sluit Sente helemaal en open opnieuw: je run is bewaard.")}}
 function route0(){
   const h=location.hash.slice(1);
   if(/error_description=/.test(h)){store.set("sb.mode","in");accWhy=/otp_expired/.test(h)?"Deze link is verlopen of al gebruikt. Vraag een nieuwe via Wachtwoord vergeten, of log in.":"Inloggen lukte niet. Probeer opnieuw."}
@@ -5122,7 +5203,7 @@ if(NAAM!=="S\u0065nte"&&!NATIVE&&!store.get("naam.uitleg",0)){const oud=store.ge
   if(oud)setTimeout(()=>toast("De app heet nu Sente. Je account, routes en runs blijven gewoon staan."),4500)}
 if("serviceWorker" in navigator&&location.protocol==="https:"&&(PROD||/github\.io$/.test(location.hostname))){
   let had=!!navigator.serviceWorker.controller,done=false,pend=false;
-  const reload=()=>{if(done)return;done=true;location.reload()};
+  const reload=()=>{if(done)return;done=true;LOGB.put("herladen, nieuwe versie");location.reload()};
   navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!had){had=true;return}if(!splashOff&&!nav&&!rec)reload();else pend=true});
   // nieuwe versie terwijl je de app gebruikt: pas herladen als de app op de achtergrond staat
   document.addEventListener("visibilitychange",()=>{if(document.hidden&&pend&&!nav&&!(rec&&rec.state!=="idle"))reload()});

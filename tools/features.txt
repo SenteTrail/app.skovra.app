@@ -260,3 +260,12 @@ function navVolg(|navigatie houdt je plek in beeld, met knop Centreer
 function koers(|looprichting op je stip
 function koersAan(|navigatie: noorden boven of kaart die meedraait
 function navKies(|aanwijzing enkel waar een ander pad aansluit
+recVerder(|na een herstart loopt je opname of navigatie vanzelf verder
+kaartLos|scherm uit tijdens een run: kaarten loslaten (geheugen)
+bgMag|nooit "locatie staat uit" als iOS enkel op de achtergrond weigert
+route.n=|navigatie die niet opent: opnieuw proberen, run niet afsluiten
+n.na=nt.km|na elke bocht meteen de volgende bocht met de afstand
+bgWees|gps van de telefoon uit als niemand de run verderzet
+NAVW|herstart op weg naar de start: navigatie wacht verder
+navAf|stuk van de lus afgesneden: meteen verder waar je de route weer volgt
+lijnVast|lijnen blijven op hun plaats tijdens het zoomen
