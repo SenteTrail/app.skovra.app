@@ -355,8 +355,12 @@ function lpUit(|zonder account staan je runs boven het formulier (Jij)
 const lpOpnieuw=|kaartje van een run komt alsnog als het bereik even weg of traag was
 const lpBio=|je eigen regio, bio en UTMB-index op Jij, tik om aan te passen
 class="sample lpwa"|zonder bereik zegt het bos waarom het leeg is
+function padRuim(|planner: tegels opruimen nooit halverwege een zoektocht (gaf onterecht "Geen pad in de buurt")
+const t1=Math.max(.05|planner: een korte lus mag een halve kilometer schelen voor een mooiere lus
 const VLAK=".sheet|een melding wijkt ook als een paneel er later onder groeit
 const lpBew=|op Jij één rij naar je bewaarde routes, met het aantal
 const ZKW=new Set(|zoekveld begrijpt gewone vragen ("hoe kan ik uitloggen", "kaart downloaden")
 id="sklas"|keuze Klassieke kaart (Instellingen, Hulp en meer), blijft bestaan
 function zkBijna(|zoeken vindt ook iets met een tikfout
+const lpKent=()=>|Lopers/Jij: wacht of geen verbinding, nooit "niemand" zolang de server niet antwoordde
+id="tabdot"|stip op de knop Lopers bij nieuws of een aanvraag

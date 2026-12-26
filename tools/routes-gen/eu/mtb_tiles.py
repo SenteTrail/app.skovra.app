@@ -11,7 +11,10 @@ def flags(w):
   return (int(NF[k]),int(MO[k]),int(MR[k])) if k<len(FI) and FI[k]==w else (0,0,0)
 o=f"/tmp/mtbtiles_{REG}.parquet"
 if not os.path.exists(o):subprocess.run([sys.executable,f"{HERE}/ovx.py","transportation","segment","class,sources,geometry",o],env={**os.environ,"BBOX":BB},check=True,capture_output=True)
-T=pq.read_table(o).to_pylist();Z14=2**14
+T=pq.read_table(o).to_pylist();
+def stuk(g,a,b):# deel van een lijn; Overture geeft between als fractie van de echte lengte in meters, niet in graden
+  k=math.cos(math.radians(g.coords[0][1]));return shapely.transform(shapely.ops.substring(shapely.transform(g,lambda q:q*[k,1]),a,b,normalized=True),lambda q:q/[k,1])
+Z14=2**14
 def tile(lon,lat):
   r=math.radians(lat);return int((lon+180)/360*Z14),int((1-math.log(math.tan(r)+1/math.cos(r))/math.pi)/2*Z14)
 def tbox(x,y):
@@ -28,7 +31,7 @@ for r in T:
     if nf==1 or mo:k.append("v")
     if mr:k.append("m")
     if not k:continue
-    a,b=s.get("between") or (0,1);part=shapely.ops.substring(g,a,b,normalized=True) if (a,b)!=(0,1) else g
+    a,b=s.get("between") or (0,1);part=stuk(g,a,b) if (a,b)!=(0,1) else g
     if part.is_empty or part.geom_type!="LineString":continue
     xs=set(tile(*c) for c in part.coords)
     x0,x1=min(x for x,_ in xs),max(x for x,_ in xs);y0,y1=min(y for _,y in xs),max(y for _,y in xs)

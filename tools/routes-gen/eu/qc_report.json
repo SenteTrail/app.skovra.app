@@ -4844,27 +4844,8 @@
 ]
 },
 "olympus": {
-"checked": 23,
-"removed": [
-{
-"id": "s648396dc15",
-"n": "Petra – Stalamatia 59 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 11580
-},
-{
-"id": "sbe3a20976f",
-"n": "Litochoro – Enipeas 74 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 30760
-},
-{
-"id": "saf0d6f12bb",
-"n": "Agios Dimitrios – Stalamatia 102 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 22360
-}
-]
+"checked": 20,
+"removed": []
 },
 "ordesa-aragon": {
 "checked": 36,
@@ -6080,51 +6061,8 @@
 ]
 },
 "rila-pirin": {
-"checked": 29,
-"removed": [
-{
-"id": "s521642dfe5",
-"n": "Семково – Карааланица 38 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 6480
-},
-{
-"id": "sb69cf32a69",
-"n": "метох Пчелино – Рилска река 55 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 23560
-},
-{
-"id": "s94f798044f",
-"n": "Eleshnitsa – Palatik 34 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 3280
-},
-{
-"id": "sf8b59cf775",
-"n": "Dobrinishche – Disilitsa 48 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 4137
-},
-{
-"id": "s1bb185b6a8",
-"n": "Bania – Bela reka 67 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 5386
-},
-{
-"id": "s2084d5b91d",
-"n": "Dobrinishche – Disilitsa 98 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 7034
-},
-{
-"id": "s07ed0e304f",
-"n": "Razlog – Banderitsa 106 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 8416
-}
-]
+"checked": 22,
+"removed": []
 },
 "romsdal": {
 "checked": 11,
@@ -8392,75 +8330,8 @@
 ]
 },
 "dzukija": {
-"checked": 39,
-"removed": [
-{
-"id": "se2e64ae24b",
-"n": "Musteika – bossen 11 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 2578
-},
-{
-"id": "s28b7d75109",
-"n": "Marcinkonys – Duobupis 13 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 1364
-},
-{
-"id": "s0d2f87acdd",
-"n": "Musteika – bossen 20 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 1785
-},
-{
-"id": "s8d62fbfa7a",
-"n": "Marcinkonys – Duobupis 20 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 6974
-},
-{
-"id": "s345bb777d9",
-"n": "Marcinkonys – Ež. Kastinis 31 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 1374
-},
-{
-"id": "s34c861aebc",
-"n": "Mančiagirė – Ūla 43 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 1050
-},
-{
-"id": "s68ed4ba247",
-"n": "Musteika – Skroblus 54 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 7101
-},
-{
-"id": "se7d2c9cd8a",
-"n": "Kapiniškiai – Ūla 73 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 8958
-},
-{
-"id": "sb159a3ecf9",
-"n": "Pauosupė – Ūla 90 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 11575
-},
-{
-"id": "s4f1c89dac8",
-"n": "Šunupis – Merkys 92 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 3613
-},
-{
-"id": "s2c9d58a3d2",
-"n": "Mergežeris – Ūla 101 km",
-"why": "strikt natuurreservaat (geen toegang)",
-"m": 9033
-}
-]
+"checked": 28,
+"removed": []
 },
 "fulufjallet-salen": {
 "checked": 18,
@@ -12022,39 +11893,8 @@
 "removed": []
 },
 "pirin-bansko": {
-"checked": 12,
-"removed": [
-{
-"id": "s1fce3f4d27",
-"n": "Rila Hills – Biala reka 52 km",
-"why": "militair terrein",
-"m": 297
-},
-{
-"id": "s80ad5d4ae5",
-"n": "Bansko – Banderitsa 26 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 12740
-},
-{
-"id": "s3d6c52dcc0",
-"n": "Bansko – Banderitsa 10 km",
-"why": "minder dan 70% onverhard",
-"m": 69
-},
-{
-"id": "s8871718f7a",
-"n": "Bansko – Demianitsa 44 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 2884
-},
-{
-"id": "safa0a87263",
-"n": "Bansko – Banderitsa 58 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 3712
-}
-]
+"checked": 6,
+"removed": []
 },
 "plitvice-velebit-noord": {
 "checked": 5,
@@ -12362,15 +12202,8 @@
 "removed": []
 },
 "pelion": {
-"checked": 7,
-"removed": [
-{
-"id": "s116c52acb9",
-"n": "Portaria – Kravsidon 57 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 3509
-}
-]
+"checked": 6,
+"removed": []
 },
 "sutjeska-maglic": {
 "checked": 9,
@@ -12619,33 +12452,8 @@
 ]
 },
 "kreta-oost": {
-"checked": 22,
-"removed": [
-{
-"id": "s1c31b2d4ec",
-"n": "Avdou – Aposelemis 39 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 2331
-},
-{
-"id": "sb4a6e45c71",
-"n": "Metaxochori – Psoriaris r. 41 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 11668
-},
-{
-"id": "sd3bae7ffcb",
-"n": "Epano Kera – Aposelemis 45 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 5638
-},
-{
-"id": "s3e001b883a",
-"n": "Agios Nikolaos – Kalos Potamos 56 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 3476
-}
-]
+"checked": 18,
+"removed": []
 },
 "mourne": {
 "checked": 6,
@@ -12891,39 +12699,8 @@
 "removed": []
 },
 "centraal-balkan": {
-"checked": 18,
-"removed": [
-{
-"id": "s7ed59bf2cc",
-"n": "Sopot – Stara reka 28 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 11340
-},
-{
-"id": "se8e6934547",
-"n": "Sopot – Cherni Osam 74 km",
-"why": "geen pad zichtbaar op het terrein",
-"m": 34900
-},
-{
-"id": "s9ae0c545e1",
-"n": "Karlovo – Stara reka 27 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 3007
-},
-{
-"id": "s104de22602",
-"n": "Sopot – Stara reka 57 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 2962
-},
-{
-"id": "s664d994a48",
-"n": "Moskovets – Goliamata Reka 68 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 3053
-}
-]
+"checked": 13,
+"removed": []
 },
 "gorski-kotar": {
 "checked": 4,
@@ -12942,15 +12719,8 @@
 "removed": []
 },
 "rodopen": {
-"checked": 15,
-"removed": [
-{
-"id": "sa768a49287",
-"n": "Shiroka laka – Shirokolashka reka 69 km",
-"why": "lang stuk asfalt aan één stuk",
-"m": 3025
-}
-]
+"checked": 14,
+"removed": []
 },
 "taygetos": {
 "checked": 1,
@@ -12975,6 +12745,104 @@
 },
 "vitosha": {
 "checked": 4,
+"removed": []
+},
+"kopaonik": {
+"checked": 4,
+"removed": []
+},
+"balaton-felvidek": {
+"checked": 27,
+"removed": []
+},
+"beskid-slaski": {
+"checked": 8,
+"removed": [
+{
+"id": "sf7e0bda073",
+"n": "U Stawu – Wolny 78 km",
+"why": "verboden voor voetgangers",
+"m": 40
+}
+]
+},
+"bjelasica": {
+"checked": 16,
+"removed": [
+{
+"id": "s6c88ac79ec",
+"n": "Kurikućki katun – Ševarinsko jezero 13 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 5560
+},
+{
+"id": "sc73e841aa6",
+"n": "Katun Vranjak – Biogradsko jezero 38 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 18000
+},
+{
+"id": "sdb8a3b1e90",
+"n": "Ravna Jelovica – Biogradska rijeka 42 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 20940
+},
+{
+"id": "s5fae9cf4ff",
+"n": "Katun Vragodo – Točilo 53 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 40080
+},
+{
+"id": "sbc156bcc28",
+"n": "Melaja – Pešića jezero 59 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 42000
+},
+{
+"id": "s90f4bb6018",
+"n": "Katunina – Točilo 70 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 45140
+}
+]
+},
+"bjelasnica-igman": {
+"checked": 5,
+"removed": []
+},
+"ceahlau-bicaz": {
+"checked": 4,
+"removed": []
+},
+"gory-stolowe": {
+"checked": 13,
+"removed": [
+{
+"id": "s64e3786632",
+"n": "Karłów – Posna 39 km",
+"why": "lang stuk asfalt aan één stuk",
+"m": 2042
+}
+]
+},
+"llogara-karaburun": {
+"checked": 2,
+"removed": []
+},
+"matra": {
+"checked": 21,
+"removed": [
+{
+"id": "s1c3babfa03",
+"n": "Mátraszentimre – Csörgő-patak 34 km",
+"why": "geen pad zichtbaar op het terrein",
+"m": 8520
+}
+]
+},
+"rodnei": {
+"checked": 8,
 "removed": []
 }
 }

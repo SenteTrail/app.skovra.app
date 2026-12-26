@@ -46,6 +46,7 @@ def main():
     assert enc(t)==p,m['id']
     z=D([q[0] for q in t],[q[1] for q in t]);d=np.abs(z-np.array([q[2] for q in t]))
     if d.max()<=100:continue
+    if min(q[2] for q in t)>5 and .8<klim(t)/m['e']<1.2:continue # past al bij de hoogtemeters: dan zit AWS fout (kloof van Ordesa: Pradera 1320 m, AWS 1450)
     u=[(a,b,round(float(h)) if x>15 else c) for (a,b,c),h,x in zip(t,z,d)];n+=1;print(m['id'],m['w'],int(d.max()),'m,',sum(1 for x,y in zip(t,u) if x[2]!=y[2]),'punten, nog een sprong' if sprong(u) else 'punten')
     a,b=json.dumps(p,ensure_ascii=False),json.dumps(enc(u),ensure_ascii=False);a2=json.dumps(p);b2=json.dumps(enc(u));hit=0
     for f,s in F.items():

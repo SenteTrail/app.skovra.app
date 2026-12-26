@@ -11,6 +11,8 @@ sel=(NF==1)|(MO>0)|(MR>0);FI,NF,MO,MR=FI[sel],NF[sel],MO[sel],MR[sel]
 s3=fs.S3FileSystem(anonymous=True,region="us-west-2",proxy_options=os.environ["HTTPS_PROXY"])
 d=ds.dataset("overturemaps-us-west-2/release/2026-12-16.0/theme=transportation/type=segment/",filesystem=s3,format="parquet")
 f=(pc.field("bbox","xmin")<X1)&(pc.field("bbox","xmax")>X0)&(pc.field("bbox","ymin")<Y1)&(pc.field("bbox","ymax")>Y0)
+def stuk(g,a,b):# deel van een lijn; Overture geeft between als fractie van de echte lengte in meters, niet in graden
+  k=math.cos(math.radians(g.coords[0][1]));return shapely.transform(shapely.ops.substring(shapely.transform(g,lambda q:q*[k,1]),a,b,normalized=True),lambda q:q/[k,1])
 Z14=2**14
 # foot=no op een gewone autoweg = er ligt een apart voet- of fietspad naast; die weg blokkeren we niet
 WEG={"motorway","trunk","primary","secondary","tertiary","unclassified","residential","living_street"}
@@ -41,7 +43,7 @@ for frag in d.get_fragments(filter=f):
     if not hit:continue
     G=shapely.from_wkb(g)
     for (a,b),v,m in hit:
-      part=G if (a,b)==(0,1) else shapely.ops.substring(G,a,b,normalized=True)
+      part=G if (a,b)==(0,1) else stuk(G,a,b)
       if part.is_empty or part.geom_type!="LineString":continue
       xs=[tile(*c) for c in part.coords];xa,xb=min(x for x,_ in xs),max(x for x,_ in xs);ya,yb=min(y for _,y in xs),max(y for _,y in xs)
       for x in range(xa,xb+1):
