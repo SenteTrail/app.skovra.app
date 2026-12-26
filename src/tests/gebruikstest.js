@@ -743,7 +743,7 @@ if(run('herstart'))jobs.push(async()=>{const m=sug[60],T=tr(m),{p,close}=await p
      law='low';await vers();t=await toon(hoog.id);ok(/Weer en lawinegevaar gecheckt/.test(t)&&!/niet nagekeken/.test(t),'bulletin met laag gevaar: nagekeken',t);
      law='high';await vers();t=await toon(hoog.id);ok(/Lawinegevaar 4 \(groot\)/.test(t)&&/Mijd steile/.test(t)&&/Teststreek/.test(t),'groot gevaar staat er, met streek en datum',t)}
    uur=[1];await vers();let t=await toon(laag.id);ok(/Onweer verwacht/.test(t),'onweer binnen het uur op de plek van de route, ook in een andere tijdzone',t);
-   uur=[];await vers();t=await toon(laag.id);ok(/Geen waarschuwingen/.test(t)&&!/lawine/i.test(t),'lage route: enkel het weer',t);
+   uur=[];await vers();t=await toon(laag.id);ok(/Geen weerwaarschuwingen/.test(t)&&!/lawine/i.test(t),'lage route: enkel het weer, geen belofte over steile stukken of het pad',t);
    weer=0;await vers();t=await toon(laag.id);ok(!/Geen w/.test(t),'geen weer binnen: geen groen vinkje',t);await close()});
  // zon op de plek zelf, een pad dat lopers dicht meldden staat bovenaan, en "vinden we niet" enkel als dat ook zo is
  if(run('weer'))jobs.push(async()=>{let st=[];const net=(u,ful)=>{if(/\/rest\/v1\/route_status/.test(u)){ful(JSON.stringify(st));return 1}if(/\/rest\/v1\//.test(u)){ful('[]');return 1}};

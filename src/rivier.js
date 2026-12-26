@@ -35,7 +35,7 @@ function htRijen(r){const O=[],W=(r.wat||[]).filter(w=>!w.f),F=(r.wat||[]).filte
   if((r.gv||[]).length)rij("⚠️","Moeilijk pad","Bergpad vanaf T4, stuk met kabels of pad zonder zichtbaar spoor.",r.gv.map(g=>chip(g[0],stuk(...g))),"g");
   (r.mld||[]).forEach((x,i)=>rij(mkS(x.kind)[0],mkS(x.kind)[1],`<span>Gemeld door lopers</span> · <span>${ago(x.at)}</span>`,[chip(x.k,km(x.k))],"m"+i));
   beek();
-  /* alle steile klimmen op één regel, alle afdalingen op de volgende: anders wordt de lijst op een lange route te lang */const S=htSteil(r);for(const neer of[0,1]){const L=S.filter(c=>c.s<0==neer);if(L.length)rij(neer?"↘":"↗",`${neer?"Steile afdaling":"Steile klim"} tot ${Math.round(Math.max(...L.map(c=>c.st)))}%`,"",L.map(c=>chip(c.a,stuk(c.a,c.b),L.length>1?` · ${Math.round(c.st)}%`:"")))}
+  /* alle steile klimmen op één regel, alle afdalingen op de volgende: anders wordt de lijst op een lange route te lang */const S=htSteil(r);for(const neer of[0,1]){const L=S.filter(c=>c.s<0==neer);if(L.length)rij(neer?"↘":"↗",`${neer?"Steile afdaling":"Steile klim"} tot ${stT(Math.max(...L.map(c=>c.st)))}%`,"",L.map(c=>chip(c.a,stuk(c.a,c.b),L.length>1?` · ${c.st>=ST_MAX?">":""}${Math.round(c.st)}%`:"")))}
   return O}
 const HTX="Volgens de kaart en meldingen van lopers. Niet alles is bekend, dus kijk onderweg altijd zelf.";
 function watBox(r){const nk=r.wat===null?`<div class="alpw cl">We konden niet nakijken of deze route door een rivier gaat. Kijk zelf op de kaart.</div>`:"",O=r.wat===undefined?[]:htRijen(r);return nk+(O.length?`<div class="alpw ht${htErg(r)?"":" cl"}"><h2>Dit kom je tegen</h2>${O.join("")}<p class="sample">${HTX}</p></div>`:"")}

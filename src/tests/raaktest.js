@@ -37,6 +37,8 @@ const S0=[0,0],S1=[500,0],lus=[[700,200],[900,0],[700,-200],S1],steel=[S0,S1,...
 {const u=speel("",jr,[...heen,...lusO,[-300,-200],[-600,-400]],{fout:tJ}),a=AL(u)[0];ok(a&&a.m-tJ<60&&/stuk dat je al had. Keer om/.test(a.s),"op de splitsing de heenweg weer op: binnen 60 m gemeld",st(u));ok(!SP(u).length&&Math.abs(u.eindK-tJ/1000)<.03,"en geen stille sprong terug in de kilometers",u.eindK)}
 {const u=speel("",jr,[...heen,...lusO,[-125,-83],J,...slot]);ok(u.klaar&&!SP(u).length&&/terug op de route/.test(st(u)),"na omkeren gewoon verder tot het einde",st(u))}
 {const u=speel("",jr,jr);ok(/Nu rechtsaf. Dan meteen linksaf/.test(st(u)),"eerst rechts, na 22 m links: allebei gezegd, in de juiste volgorde",st(u))}
+// steel van 1,5 km met een lus eraan: op de splitsing de terugweg van de lus nemen in plaats van de heenweg
+{const st2=[[-1500,0],[0,0]],l=[[300,150],[600,0],[300,-150]],r=[...st2,...l,[0,0],[-1500,0]],u=speel("",r,[...st2,[300,-150],[600,0]],{fout:1500}),a=AL(u)[0];ok(a&&a.m-1500<75&&/andersom/.test(a.s),"na 1,5 km de lus langs de verkeerde kant in: binnen 75 m gemeld",a?a.m-1500:st(u))}
 for(const L of [15,22,35,50,70]){const r=[[400,-130],[60,-20],[0,0],[0,L],[-25,L+8],[-300,L-80],[-600,L-200]],u=speel("",r,r),z=u.ev.filter(e=>/STEM: Nu/.test(e.s)).map(e=>e.s);ok(/Nu rechtsaf/.test(z[0])&&/Nu linksaf/.test(z[1]),`rechtsaf en ${L} m verder linksaf`,z.join(" | "))}
 {const u=speel("",steel,[S0,S1,...lus,[700,200],[900,0]],{fout:1631});ok(AL(u)[0]&&AL(u)[0].m-1631<60,"de lus nog eens in: gemeld",st(u))}
 {const u=speel("",acht,[K,...l1,[200,200],[400,0]],{fout:1131});ok(AL(u)[0]&&AL(u)[0].m-1131<60,"acht, eerste lus opnieuw: gemeld",st(u))}

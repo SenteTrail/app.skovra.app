@@ -53,7 +53,7 @@ document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest
   RCX={w:b.id||"sug",ids:b.id==="list"?lAll.map(r=>r.id):[...b.querySelectorAll(".rc[data-id],.cc[data-cid]")].map(q)}},true);
 const rcAt=()=>RCX?RCX.ids.indexOf(location.hash.replace(/^#route-/,"")):-1;
 function rcPager(r){const i=RCX?RCX.ids.indexOf(r.id):-1;if(i<0||RCX.ids.length<2)return"<span></span>";const n=RCX.ids.length;
-  return`<span class="rcp"><button data-go="rcgo:-1" aria-label="Vorige route" ${i?"":"disabled"}>‹</button><b translate="no">${i+1}<i> / ${n}</i></b><button data-go="rcgo:1" aria-label="Volgende route" ${i<n-1?"":"disabled"}>›</button></span>`}
+  return`<span class="rcp"><button data-go="rcgo:-1" aria-label="Vorige route" ${i?"":"disabled"}>${SWV[0]}</button><b translate="no">${i+1}<i> / ${n}</i></b><button data-go="rcgo:1" aria-label="Volgende route" ${i<n-1?"":"disabled"}>${SWV[1]}</button></span>`}
 const RCO={els:()=>[...document.querySelectorAll("#v-detail>.dhero,#v-detail>.dhead")],has:d=>{const i=rcAt();return i>=0&&!!RCX.ids[i+d]},go:d=>swHash("route-"+RCX.ids[rcAt()+d],1)};
 swOn($("v-detail"),RCO);
 addEventListener("hashchange",()=>{const h=location.hash;if(/^#route-/.test(h)){if(rcAt()>=0&&RCX.ids.length>1){if(RCX.w==="car")selId=h.slice(7);swHint("route","Veeg naar links of rechts voor een andere route",()=>document.querySelector("#v-detail .rcp"))}else RCX=null}
@@ -116,7 +116,7 @@ const nvGo=(la,lo,z=16)=>{if(!nav||!nmap)return;nav.tik=Date.now();navCtr(false)
 const nvAll=P=>{if(!nav||!nmap)return;nav.tik=Date.now();navCtr(false);nmap.fitBounds(L.latLngBounds(P||nav.ll),{...navPad(26),maxZoom:17})};
 const kmAway=k=>k<1?Math.round(k*100)*10+" m":nf(k)+" km";
 const NP=pager(document.querySelector("#v-nav .nbot"),["Overzicht","Hoogte","Wat komt er","Kilometers"],[...document.querySelectorAll("#v-nav .nbot .nstats")],{draw(i,el){const n=nav;if(!i||!n)return;const km=n.finished?n.D:n.k||0,ah=[...n.cls.map((c,j)=>[c,j]),...(n.dal||[]).map((c,j)=>[c,-j-1])].filter(([c])=>c.b>km).sort((x,y)=>x[0].a-y[0].a);let h="";
-  const kl=([c,j])=>`<button type="button" class="rpr" data-go="nvk:${j}"><i>${j<0?"↘":"↗"}</i><b>${j<0?`Afdaling ${-j}`:`Klim ${j+1}`}</b><span><span translate="no">${j<0?"−":"+"}${Math.round(c.up)}\u00a0m · ${kmAway(c.b-c.a).replace(" ","\u00a0")}<s> · ${Math.round(c.st)>=Math.round(c.g)+4?`max\u00a0${Math.round(c.st)}`:nf(c.g,0)}%</s></span></span><em>${c.a<=km?"Nu":"over "+kmAway(c.a-km)}</em></button>`;
+  const kl=([c,j])=>`<button type="button" class="rpr" data-go="nvk:${j}"><i>${j<0?"↘":"↗"}</i><b>${j<0?`Afdaling ${-j}`:`Klim ${j+1}`}</b><span><span translate="no">${j<0?"−":"+"}${Math.round(c.up)}\u00a0m · ${kmAway(c.b-c.a).replace(" ","\u00a0")}<s> · ${Math.round(c.st)>=Math.round(c.g)+4?`max\u00a0${c.st>=ST_MAX?">":""}${Math.round(c.st)}`:nf(c.g,0)}%</s></span></span><em>${c.a<=km?"Nu":"over "+kmAway(c.a-km)}</em></button>`;
   if(i===1){if(n._apk!==n.r){n._apk=n.r;n._ap=altPath(n.km,n.p.map(z=>z||0),n.D)}const x=(km/n.D*600).toFixed(1);
     h=`<svg class="rpa" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">${n.cls.map(c=>`<rect x="${(c.a/n.D*600).toFixed(1)}" width="${((c.b-c.a)/n.D*600).toFixed(1)}" y="0" height="60" fill="#E8743B" opacity=".14"/>`).join("")}<path d="${n._ap}" fill="rgba(244,239,230,.28)"/><rect width="${x}" height="60" fill="rgba(232,116,59,.25)"/><line x1="${x}" x2="${x}" y1="0" y2="60" stroke="#E8743B" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`+(ah.length?ah.map(kl).join(""):`<p class="rpe">Geen grote klim of afdaling meer</p>`)}
   else if(i===2){const P=(n.poi||[]).filter(q=>q.km>km+.05).slice(0,12).map(q=>[q.km,`<button type="button" class="rpr" data-go="nvp:${q.lat},${q.lon}"><i>${POIK[q.k][2]}</i><b>${q.name?`<span translate="no">${esc(q.name)}</span>`:POIK[q.k][0]}</b><span></span><em>over ${kmAway(q.km-km)}</em></button>`]);
@@ -132,8 +132,9 @@ NP.pg[0].appendChild($("nkn"));let npN=null;addEventListener("hashchange",()=>{i
 const RNO={ok:()=>$("rsheet").dataset.blad!=="beheer",els:()=>["rsheld","rskern","racts","rstats"].map($),has:d=>{const i=rnAt();return i>=0&&!!RNO.L[i+d]},go:async d=>{const id=RNO.L[rnAt()+d];await Promise.resolve(recs.get(id)?recSheet(id):runSheet(id));$("rform").scrollTop=0},L:[]};
 const rnAt=()=>RNO.L.indexOf($("rsheet").dataset.id);
 swOn($("rform"),RNO);
+const SWV=["m15 5-7 7 7 7","m9 5 7 7-7 7"].map(d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`);
 function runPager(){const el=$("rspg");if(!el)return;let A=[];try{A=recLive()?[]:myActs().map(a=>a.id)}catch{}RNO.L=A;const i=rnAt(),n=A.length;el.hidden=i<0||n<2;if(el.hidden)return;
-  el.innerHTML=`<button type="button" data-go="rngo:-1" aria-label="Nieuwere run" ${i?"":"disabled"}>‹</button><b><span>Run</span> <span translate="no">${i+1} / ${n}</span></b><button type="button" data-go="rngo:1" aria-label="Oudere run" ${i<n-1?"":"disabled"}>›</button>`}
+  el.innerHTML=`<button type="button" data-go="rngo:-1" aria-label="Nieuwere run" ${i?"":"disabled"}>${SWV[0]}</button><b><span>Run</span> <span translate="no">${i+1} / ${n}</span></b><button type="button" data-go="rngo:1" aria-label="Oudere run" ${i<n-1?"":"disabled"}>${SWV[1]}</button>`}
 
 // --- periode: week, 30 dagen of jaar, met alle runs erin ---
 function perSheet(k,off=0){const day=864e5,o0=x=>{const d=new Date(x);d.setHours(0,0,0,0);return d};let k0=k,sel=-1;
