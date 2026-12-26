@@ -5,8 +5,8 @@
 #     Gewone straten zonder brug-label tellen niet: dat is bijna altijd een vergeten label.
 #  2. gev/<x10>_<y10>.json = {"14_x_y": {"g": [polyline,...]}}: paden met SAC-graad T4 of hoger, via ferrata, of zonder zichtbaar spoor
 #     (trail_visibility horrible/no), voor de planner. Zelfde vorm als mtb/ (zie mtb_tiles_eu.py).
-#     Ook "f": [punten soort 1, soort 2, soort 3] (zelfde schrijfwijze): doorwaadplaatsen en stapstenen uit ford_scan.py, ook op beken. soort 1 = doorwaadplaats, 2 = stapstenen, 3 = doorwaadplaats met een brug tot 25 m ernaast.
-#     In wat.json: naam leeg, brug 0 (doorwaadplaats), 1 (brug ernaast) of 2 (stapstenen), en een zesde waarde 1. Een zevende waarde 1 = rivier die een deel van het jaar droog staat.
+#     Ook "f": [punten soort 1, soort 2, soort 3, soort 4] (zelfde schrijfwijze): doorwaadplaatsen en stapstenen uit ford_scan.py, ook op beken. soort 1 = doorwaadplaats, 2 = stapstenen, 3 = doorwaadplaats met een brug tot 25 m ernaast.
+#     In wat.json: naam leeg, brug 0 (doorwaadplaats), 1 (brug ernaast) of 2 (stapstenen), en een zesde waarde: 2 = zeker een klein beekje (soort 4), 1 = al de rest. Een zevende waarde 1 = rivier die een deel van het jaar droog staat.
 # Gebruik: OSMFLAGS=osmflags.npz FORD=ford.npz python3 water_scan.py <repo-map> <uitvoermap> [w,s,e,n]
 import json,os,sys,math,glob,collections,numpy as np,pyarrow as pa,shapely,shapely.ops,pyarrow.fs as fs,pyarrow.dataset as ds,pyarrow.compute as pc
 from concurrent.futures import ThreadPoolExecutor
@@ -71,7 +71,7 @@ CT=shapely.STRtree([shapely.Point(c[1],c[2]) for c in C]) if C else None
 # 2. wegen: bij die kruisingen (brug of niet) en gevaarlijke paden
 Z=np.load(os.environ["OSMFLAGS"]);sel=(Z["sac"]>=4)|(Z["vf"]>0)|(Z["vis"]>=4);FI=Z["id"][sel];print("gevaarlijke wegen",len(FI),flush=True)
 WEG={"motorway","trunk","primary","secondary","tertiary","unclassified","residential","living_street","service","unknown","pedestrian"}# unknown = niet uit OpenStreetMap: daar weten we niets van
-FZ=np.load(os.environ["FORD"]);FW=FZ["id"];FK=FZ["wk"];q=(FZ["lon"]>X0)&(FZ["lon"]<X1)&(FZ["lat"]>Y0)&(FZ["lat"]<Y1);FP=[(float(a),float(b),int(k)) for a,b,k in zip(FZ["lat"][q],FZ["lon"][q],FZ["k"][q])];BM=[];FW=FW[(FK&3)>0];FK=FK[(FZ["wk"]&3)>0]
+FZ=np.load(os.environ["FORD"]);FW=FZ["id"];FK=FZ["wk"];q=(FZ["lon"]>X0)&(FZ["lon"]<X1)&(FZ["lat"]>Y0)&(FZ["lat"]<Y1);FP=[(float(a),float(b),int(k),0) for a,b,k in zip(FZ["lat"][q],FZ["lon"][q],FZ["k"][q])];BM=[];FW=FW[(FK&3)>0];FK=FK[(FZ["wk"]&3)>0]
 near=collections.defaultdict(list);Z14=2**14
 def tile(lon,lat):
   r=math.radians(max(-85,min(85,lat)));return int((lon+180)/360*Z14),int((1-math.log(math.tan(r)+1/math.cos(r))/math.pi)/2*Z14)
@@ -114,7 +114,7 @@ def seg(t):
     for s in src or []:
       rid=s.get("record_id") or "";w=int(rid[1:].split("@")[0]) if s.get("dataset")=="OpenStreetMap" and rid[:1]=="w" else 0;k=np.searchsorted(FW,w)
       if w and k<len(FW) and FW[k]==w:
-        a,b=s.get("between") or (0,1);p=stuk(g,a,b).interpolate(.5,normalized=True);FP.append((p.y,p.x,2 if FK[k]&2 else 1))
+        a,b=s.get("between") or (0,1);l=stuk(g,a,b);p=l.interpolate(.5,normalized=True);c=l.coords;FP.append((p.y,p.x,2 if FK[k]&2 else 1,sum(m(x,y) for x,y in zip(c,c[1:]))))
   J=np.flatnonzero(pc.fill_null(pc.list_value_length(t["road_flags"]),0).to_numpy(zero_copy_only=False))
   for g,c,fl2 in zip(G[J],t["class"].take(pa.array(J)).to_pylist(),t["road_flags"].take(pa.array(J)).to_pylist()):
     if c in("motorway","trunk"):continue
@@ -140,8 +140,23 @@ def seg(t):
 each(dset("theme=transportation/type=segment"),BOX&(pc.field("subtype")=="road"),["sources","geometry","class","road_flags","level_rules"],seg,3)
 # doorwaadplaatsen: ligt er een brug naast, en welke routes gaan erover
 bt=shapely.STRtree(shapely.points(np.array([b[:2] for b in BM]))) if BM else None;fords=[]
-for la,lo,k in FP:
+# Is het zeker een beekje? OpenStreetMap noemt "stream" wat een volwassene er over kan springen. Enkel als er zo'n lijn (of een gracht) op hooguit 8 m ligt, geen rivier, kanaal
+# of ander water binnen 25 m, geen breedte van 3 m of meer op de kaart, en de doorwaadplaats zelf geen stuk van 12 m of langer is. Al de rest blijft "onbekend": dan vragen we een bevestiging.
+NF=len(FP);PT=np.array([[q[1],q[0]] for q in FP]);pt=shapely.STRtree(shapely.points(PT));KL=np.zeros(NF,bool);GR=np.array([q[3]>=12 for q in FP])
+def breed(st):
+  try:return float(dict(st or []).get("width","0").replace(",",".").split()[0].rstrip("m"))>=3
+  except(ValueError,IndexError):return True
+def beek(t):
+  cl=np.array(t["class"].to_pylist(),dtype=object);G=shapely.from_wkb(t["geometry"].to_numpy(zero_copy_only=False));j=np.flatnonzero(~np.isin(cl,["spring","waterfall","cape","bay","sea","ocean","swimming_pool"]));a,b=pt.query(G[j],predicate="dwithin",distance=.0008)
+  if not len(a):return
+  a=j[a];k=np.cos(np.radians(PT[b,1]));H=G[a];xy,ix=shapely.get_coordinates(H,return_index=True);xy[:,0]*=k[ix]*111320;xy[:,1]*=110570;H=shapely.set_coordinates(H.copy(),xy)
+  d=shapely.distance(H,shapely.points(np.c_[PT[b,0]*k*111320,PT[b,1]*110570]));st=dict(zip((u:=np.unique(a)).tolist(),t["source_tags"].take(pa.array(u)).to_pylist()));lijn=shapely.get_dimensions(H)==1
+  klein=np.array([cl[i] in("stream","ditch","drain") and not breed(st[i]) for i in a.tolist()])&lijn;KL[b[klein&(d<=8)]]=True;GR[b[~klein&(d<=np.where(lijn|(cl[a]=="river"),25,3))]]=True
+each(dset("theme=base/type=water"),BOX,["geometry","class","source_tags"],beek)
+KL&=~GR;print("doorwaadplaats op een beekje",int(KL.sum()),"van",NF,flush=True)
+for (la,lo,k,_),kl in zip(FP,KL.tolist()):
   if k==1 and bt is not None and any(m((lo,la),BM[i][:2])<=25+BM[i][2] for i in bt.query(shapely.Point(lo,la).buffer(.0025))):k=3
+  elif k==1 and kl:k=4
   fords.append((la,lo,k))
 for la,lo,k in {(round(a,5),round(b,5),k) for a,b,k in fords}:
   x,y=tile(lo,la);B[(x>>4,y>>4)][f"14_{x}_{y}"].append((la,lo,k))
@@ -159,12 +174,12 @@ for j,c in enumerate(C):
     elif d<1e-6 and km+m(a,e)*f-b[1]>60:W[R[c[0]][0]].append([round((km+m(a,e)*f)/1000,2),round(c[2],5),round(c[1],5),c[3],int(any(z[1] and z[0]<=25 for z in L))]+c[5])
     km+=m(a,e)
   W[R[c[0]][0]].append([round(b[1]/1000,2),round(c[2],5),round(c[1],5),c[3],int(any(z[1] and z[0]<=25 for z in L))]+c[5])
-for la,lo,k in fords:
+for la,lo,k in sorted(fords,key=lambda q:(1,3,2,4).index(q[2])):# zekere en grote eerst: binnen 40 m telt er maar één
   p=shapely.Point(lo,la);kx=math.cos(math.radians(la))
   for i in tree.query(p.buffer(.0002)):
     P=R[i][1];km=0;b=None
     def klaar(b):
-      if b and not any(abs(x[0]*1000-b[1])<40 for x in W[R[i][0]]):W[R[i][0]].append([round(b[1]/1000,2),round(la,5),round(lo,5),"",{1:0,2:2,3:1}[k],1])
+      if b and not any(abs(x[0]*1000-b[1])<40 for x in W[R[i][0]]):W[R[i][0]].append([round(b[1]/1000,2),round(la,5),round(lo,5),"",{1:0,2:2,3:1,4:0}[k],2 if k==4 else 1])
     for a,e in zip(P,P[1:]):
       dx,dy=(e[0]-a[0])*kx*111320,(e[1]-a[1])*110570;ux,uy=(lo-a[0])*kx*111320,(la-a[1])*110570;l=dx*dx+dy*dy;f=max(0,min(1,(ux*dx+uy*dy)/l)) if l else 0;d=math.hypot(ux-dx*f,uy-dy*f);z=km+math.sqrt(l)*f
       if d<=8:
@@ -181,5 +196,5 @@ json.dump([i for i,_ in R],open(OUT+"/ids.json","w"))# ook de routes zonder over
 json.dump(W,open(OUT+"/wat.json","w"),ensure_ascii=False,separators=(",",":"))
 tot=0
 for (bx,by),T in B.items():
-  fn=f"{OUT}/gev/{bx}_{by}.json";json.dump({k:{**({"g":g} if (g:=[x for x in v if isinstance(x,str)]) else {}),**({"f":[enc(sorted(x[:2] for x in f if x[2]==s)) for s in(1,2,3)]} if (f:=[x for x in v if not isinstance(x,str)]) else {})} for k,v in sorted(T.items())},open(fn,"w"),separators=(",",":"));tot+=os.path.getsize(fn)
+  fn=f"{OUT}/gev/{bx}_{by}.json";json.dump({k:{**({"g":g} if (g:=[x for x in v if isinstance(x,str)]) else {}),**({"f":[enc(sorted(x[:2] for x in f if x[2]==s)) for s in(1,2,3,4)]} if (f:=[x for x in v if not isinstance(x,str)]) else {})} for k,v in sorted(T.items())},open(fn,"w"),separators=(",",":"));tot+=os.path.getsize(fn)
 print("klaar: routes met oversteek",len(W),"oversteken",sum(map(len,W.values())),dict(n),"gev-blokken",len(B),"bytes",tot,flush=True)

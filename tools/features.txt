@@ -359,9 +359,11 @@ function padRuim(|planner: tegels opruimen nooit halverwege een zoektocht (gaf o
 const t1=Math.max(.05|planner: een korte lus mag een halve kilometer schelen voor een mooiere lus
 const VLAK=".sheet|een melding wijkt ook als een paneel er later onder groeit
 const lpBew=|op Jij één rij naar je bewaarde routes, met het aantal
+async function riskWacht(|elke weg naar de start toont eerst wat je tegenkomt, ook doorwaadplaatsen en als nakijken niet lukt
 const ZKW=new Set(|zoekveld begrijpt gewone vragen ("hoe kan ik uitloggen", "kaart downloaden")
 id="sklas"|keuze Klassieke kaart (Instellingen, Hulp en meer), blijft bestaan
 function zkBijna(|zoeken vindt ook iets met een tikfout
 const lpKent=()=>|Lopers/Jij: wacht of geen verbinding, nooit "niemand" zolang de server niet antwoordde
 id="tabdot"|stip op de knop Lopers bij nieuws of een aanvraag
 async function riskWacht(|elke weg naar de start toont eerst wat je tegenkomt, ook doorwaadplaatsen en als nakijken niet lukt
+function beekBij(|klein beekje staat bij elke startknop, zonder extra bevestiging

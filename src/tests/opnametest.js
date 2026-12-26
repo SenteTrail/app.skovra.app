@@ -31,8 +31,9 @@ const maak=(n,s)=>{const R=()=>(s=(s*16807)%2147483647)/2147483647,P=[];let la=4
   await p.evaluate(q=>{__zet(q[3]);__geo(q,5)},[...T[0].slice(0,3),T[0][3]-2000]);await w(450);await p.evaluate(()=>document.getElementById('rgo').click());
   let moet=[],mag=new Set(),i=0,acc=5,rest=0,hid=false;const buf=[];
   const stuur=async(P,a=acc,extra={})=>{if(P.length)await p.evaluate(([P,a,e])=>{if(e.klaar)__zet(P[P.length-1][3]);for(const q of P){if(!e.klaar)__zet(q[3]);__geo(q,a);if(e.dub){__geo(q,a);__geo(q,a)}}},[P,a,extra])};
-  const dood=async nat=>{const st=await p.evaluate(()=>JSON.stringify(localStorage)),t=T[i-1][3],over=nat?T.slice(i,i+30):[];await p.goto(BASE.replace(/[^/]*$/,'')+'robots.txt').catch(()=>{});
-    await p.evaluate(([s,o])=>{localStorage.clear();for(const[k,v]of Object.entries(JSON.parse(s)))localStorage.setItem(k,v);o?localStorage.setItem('T.pts',JSON.stringify(o)):localStorage.removeItem('T.pts')},[st,nat?T.slice(Math.max(0,i-1500),i+30):null]);
+  const dood=async nat=>{/* lang geen punt (stil, geen signaal): de app leefde al die tijd wel en liet dat elke 15 s weten */if(i<M&&moet.length&&T[i-1][3]-moet.at(-1)[3]>6e4){await p.evaluate(t=>__zet(t),T[i-1][3]);await w(1200)}
+    const st=await p.evaluate(()=>JSON.stringify(localStorage)),t=T[i-1][3],over=nat?T.slice(i,i+30):[];await p.goto(BASE.replace(/[^/]*$/,'')+'robots.txt').catch(()=>{});
+    await p.evaluate(([s,o])=>{localStorage.clear();for(const[k,v]of Object.entries(JSON.parse(s)))localStorage.setItem(k,v);if(o){/* na "vol" past dit hulpje van de test er niet bij: op een echte telefoon staan die punten buiten de browser */for(;;)try{localStorage.setItem('T.pts',JSON.stringify(o));break}catch(e){const v=Object.keys(localStorage).filter(k=>/^vol/.test(k)).sort((a,b)=>localStorage[a].length-localStorage[b].length)[0];if(!v)throw e;localStorage.removeItem(v)}}else localStorage.removeItem('T.pts')},[st,nat?T.slice(Math.max(0,i-1500),i+30):null]);
     if(nat){moet.push(...over);i+=over.length}else{/* tien seconden om weer op te starten */while(i<M&&T[i][3]<t+1e4){mag.add(T[i][3]);i++}}
     await p.evaluate(t=>localStorage.setItem('T.off',Math.round(t-Date.now())),T[Math.min(i,M-1)][3]);
     await p.goto(BASE+'#kaart',{waitUntil:'domcontentloaded'});hid=false;if(!await until(()=>window.__run&&__run.rec&&__run.rec.state==='run'&&__gps()>0))fout.push('liep niet vanzelf verder na '+(nat?'doodnat':'dood'));await w(200)};
@@ -64,5 +65,5 @@ const maak=(n,s)=>{const R=()=>(s=(s*16807)%2147483647)/2147483647,P=[];let la=4
      const du=(r.pts.at(-1)[3]-r.pts[0][3])/1000;if(r.dur>du+15)fout.push(`tijd ${r.dur} langer dan de tocht ${Math.round(du)}`);
      if(fout.length)bad++;console.log((fout.length?'✗':'✓')+` ${seed}: ${wat.join(', ')||'zoals het was'} · ${r.d.toFixed(2)} km, ${r.up} hm, ${r.pts.length}/${moet.length} punten`+(process.env.V?' · '+scherm.slice(0,160):'')+(fout.length?' · '+fout.join(' · '):''));await c.close();return}}
   bad++;console.log(`✗ ${seed}: ${wat.join(', ')} · ${fout.join(' · ')}`);await c.close()};
- const Q=Array.from({length:N},(_,i)=>S0+i);await Promise.all([0,1,2].map(async()=>{while(Q.length){const s=Q.shift();try{await speel(s)}catch(e){bad++;console.log(`✗ ${s}: ${String(e.message).slice(0,200)}`)}}}));
+ const Q=[...new Set([/* minuten zonder signaal en dan valt de app weg */...(echt?[]:[9103]),...Array.from({length:N},(_,i)=>S0+i)])];await Promise.all([0,1,2].map(async()=>{while(Q.length){const s=Q.shift();try{await speel(s)}catch(e){bad++;console.log(`✗ ${s}: ${String(e.message).slice(0,200)}`)}}}));
  await b.close();console.log(bad?`✗ opnametest: ${bad} tochten met een fout`:'Opnametest ok');process.exit(bad?1:0)})();
