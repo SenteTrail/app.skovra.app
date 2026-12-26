@@ -2,16 +2,13 @@
 # Kenmerken met een naam (toppen, water, bossen, watervallen, uitkijkpunten, burchten, dorpen) uit Overture voor één gebied,
 # in de vorm die src/naam.js leest. gebruik: naam_feat.py x0,y0,x1,y1 uit.json, of veel gebieden tegelijk via stdin
 import concurrent.futures as cf,json,os,re,sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from latijn import lat
 import pyarrow.compute as pc,pyarrow.dataset as ds,pyarrow.fs as fs,shapely
 REL=os.environ.get("OVERTURE","2026-12-16.0")
 s3=fs.S3FileSystem(anonymous=True,region="us-west-2",**({"proxy_options":os.environ["HTTPS_PROXY"]} if os.environ.get("HTTPS_PROXY") else {}))
 T=[("base","land"),("base","water"),("base","infrastructure"),("base","land_use"),("places","place"),("divisions","division")]
 DS={t:ds.dataset(f"overturemaps-us-west-2/release/{REL}/theme={th}/type={t}/",filesystem=s3,format="parquet") for th,t in T}
-def naam(n):
-  p=n["primary"]
-  if re.search(r"[\u0370-\u03ff\u0400-\u04ff]",p):
-    c=dict(n.get("common") or []);p=c.get("en") or c.get("fr") or c.get("de") or ""
-  return p
 def punt(r):
   g=shapely.from_wkb(r["geometry"])
   if g.geom_type!="Point":r["geometry"]=shapely.to_wkb(g.representative_point())
@@ -23,7 +20,7 @@ def gebied(B,out):
     if extra is not None:f=f&extra
     return DS[typ].to_table(columns=cols,filter=f).to_pylist()
   def add(l,c,s,r,z=None):
-    n=naam(r["names"])
+    n=lat(r["names"]["primary"],sr=X0<22.2)  # ten westen daarvan is Cyrillisch Servisch of Macedonisch
     if not n:return
     g=shapely.from_wkb(r["geometry"])
     if g.length>.002:g=g.simplify(.00005)

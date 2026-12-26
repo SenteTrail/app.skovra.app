@@ -2,21 +2,8 @@
 # cl = [{id,naam,open:[maand_van,maand_tot],why,km}]; de app waarschuwt en verbergt de route buiten het seizoen.
 # Zet ook Griekse en Cyrillische namen om naar Latijns schrift (origineel blijft in veld "no" voor zoeken).
 # Gebruik: python3 closures.py <repo-root>
-import json,math,os,sys,re,unicodedata
-from unidecode import unidecode
-GR=[("ου","ou"),("αυ","av"),("ευ","ev"),("μπ","b"),("γκ","g"),("γγ","ng"),("ντ","nt"),("τσ","ts"),("τζ","tz")]
-GM=dict(zip("αβγδεζηθικλμνξοπρστυφχψως",["a","v","g","d","e","z","i","th","i","k","l","m","n","x","o","p","r","s","t","y","f","ch","ps","o","s"]))
-NL=re.compile(r"[\u0370-\u03ff\u1f00-\u1fff\u0400-\u04ff]")
-def lat(t):
-  if not NL.search(t):return t
-  def word(w):
-    if not NL.search(w):return w
-    if not re.search(r"[\u0370-\u03ff\u1f00-\u1fff]",w):return unidecode(w.replace("ъ","а").replace("Ъ","А"))
-    cap=w[:1].isupper();b="".join(c for c in unicodedata.normalize("NFD",w.lower()) if unicodedata.category(c)!="Mn")
-    for a,r in GR:b=b.replace(a,r)
-    b="".join(GM.get(c,c) for c in b)
-    return b[:1].upper()+b[1:] if cap else b
-  return re.sub(r"\S+",lambda m:word(m.group(0)),t)
+import json,math,os,sys,re
+from latijn import lat,NL
 ROOT=sys.argv[1] if len(sys.argv)>1 else "."
 C=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"closures.json")))
 def dec(p):

@@ -1117,10 +1117,14 @@ const hmT=r=>r.nz?"–":(r.meta&&r.meta.eu?"±":"")+r.e;
 const unkOf=r=>r.sugid&&r.meta&&r.meta.unk>.3?r.meta.unk:0;
 const alpL=(a,l)=>a&&a.g>=5?3:a&&a.g===4?Math.max(l,2):l;
 /*NAAM*/
+/* landnaam in het Nederlands (de vertaling doet de rest) uit wat kaart- en zoekdiensten geven */
+const CTRY_NL={Belgique:"België",Belgien:"België",Belgium:"België",France:"Frankrijk",Deutschland:"Duitsland",Germany:"Duitsland",Luxembourg:"Luxemburg","Lëtzebuerg":"Luxemburg",Nederland:"Nederland",Netherlands:"Nederland",Italia:"Italië",Italy:"Italië","España":"Spanje",Spain:"Spanje",Schweiz:"Zwitserland",Suisse:"Zwitserland",Svizzera:"Zwitserland",Switzerland:"Zwitserland","Österreich":"Oostenrijk",Austria:"Oostenrijk",Slovenija:"Slovenië","Česko":"Tsjechië",Polska:"Polen",Norge:"Noorwegen",Sverige:"Zweden",Danmark:"Denemarken",Suomi:"Finland",Eesti:"Estland",Latvija:"Letland",Lietuva:"Litouwen","Magyarország":"Hongarije",Hrvatska:"Kroatië","România":"Roemenië",Slovensko:"Slowakije","Ísland":"IJsland","Éire":"Ierland",Ireland:"Ierland","United Kingdom":"Verenigd Koninkrijk","Ελλάς":"Griekenland","Ελλάδα":"Griekenland","България":"Bulgarije"};
+/* plaats kort: "Malmedy, België / Belgique / Belgien" wordt "Malmedy, België" */
+const plKort=w=>String(w||"").split(",").map(q=>{q=q.split(" / ")[0].trim();return CTRY_NL[q]||q}).filter((q,i,A)=>q&&A.indexOf(q)===i).join(", ");
 function mk(m,isMine){
   const trk=m.trk,cum=[0];for(let i=1;i<trk.length;i++)cum.push(cum[i-1]+hav(trk[i-1],trk[i]));
   const k=m.d/(cum[cum.length-1]||1);
-  return {id:m.id,...(m.nn?{nn:m.nn}:m.ro?{ro:m.ro}:{}),n:nmTx(m)||String(m.n).replace(/(\d+(?:[.,]\d+)?) km$/,()=>(m.d<10?String(Math.round(m.d*10)/10).replace(".",","):Math.round(m.d))+" km"),w:m.w,c:m.c||"Eigen routes",d:m.d,e:m.e,date:m.date,trk,surf:m.surf,mine:isMine,nz:m.nz?1:0,np:m.np||0,nd:m.nd||0,/* korte routes: 900 m tussen start en einde is dan geen lus */loop:hav(trk[0],trk[trk.length-1])<Math.min(1,Math.max(.15,m.d*.12)),alp:m.alp||null,sacok:m.sacok?1:0,l:alpL(m.alp,level(m.d,m.e)),km:cum.map(x=>x*k)};
+  return {id:m.id,...(m.nn?{nn:m.nn}:m.ro?{ro:m.ro}:{}),n:nmTx(m)||String(m.n).replace(/(\d+(?:[.,]\d+)?) km$/,()=>(m.d<10?String(Math.round(m.d*10)/10).replace(".",","):Math.round(m.d))+" km"),w:plKort(m.w),c:plKort(m.c)||"Eigen routes",d:m.d,e:m.e,date:m.date,trk,surf:m.surf,mine:isMine,nz:m.nz?1:0,np:m.np||0,nd:m.nd||0,/* korte routes: 900 m tussen start en einde is dan geen lus */loop:hav(trk[0],trk[trk.length-1])<Math.min(1,Math.max(.15,m.d*.12)),alp:m.alp||null,sacok:m.sacok?1:0,l:alpL(m.alp,level(m.d,m.e)),km:cum.map(x=>x*k)};
 }
 function build(){R=[...ROUTES.map(m=>mk(m,false)),...commRoutes(),...sugRoutes(),...mine.map(m=>{const r=mk(m,true);/* een verlegde suggestie houdt haar sluitingsperiode en jachtdagen */if(m.cl){r.cl=m.cl;r.shut=clShut(m)?1:0}if(m.van)r.jacht=(SUG.find(x=>x.id===m.van)||m).jacht;return r})]}
 // ---------- Sente-suggesties: automatisch berekende offroad-lussen uit OpenStreetMap (nog niet gecheckt) ----------
@@ -1419,7 +1423,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="215";
+const APPV="216";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -2248,7 +2252,7 @@ function sunT(la,lo,dt=new Date()){const R=Math.PI/180,sn=x=>Math.sin(x*R),n=Mat
 // tijdzone van de plek zelf, uit het land in de plaatsnaam: wie thuis een route in Portugal bekijkt, moet de uren daar zien. Land onbekend = zone van het toestel
 const TZL={"Verenigd Koninkrijk":"Europe/London",Ierland:"Europe/London",Portugal:"Europe/Lisbon",IJsland:"Atlantic/Reykjavik",Finland:"Europe/Helsinki",Estland:"Europe/Helsinki",Letland:"Europe/Helsinki",Litouwen:"Europe/Helsinki",Griekenland:"Europe/Athens",Bulgarije:"Europe/Athens","Roemenië":"Europe/Athens"};
 function tzOf(r){const L=String(r.w||"").split(",").pop().trim(),[la,lo]=r.trk[0];if(la<30&&lo<-13&&lo>-19)return"Atlantic/Canary";if(la<33.5&&lo<-15&&lo>-18)return"Atlantic/Madeira";if(la>36&&la<41&&lo<-24&&lo>-32)return"Atlantic/Azores";
-  return TZL[L]||(/^(België|Nederland|Luxemburg|Frankrijk|Duitsland|Spanje|Italië|Zwitserland|Oostenrijk|Noorwegen|Zweden|Denemarken|Slovenië|Slowakije|Tsjechië|Polen|Kroatië|Montenegro|Andorra|Bosnië|HU|RS|AL|MK)$/.test(L)?"Europe/Brussels":undefined)}
+  return TZL[L]||(/^(België|Nederland|Luxemburg|Frankrijk|Duitsland|Spanje|Italië|Zwitserland|Oostenrijk|Noorwegen|Zweden|Denemarken|Slovenië|Slowakije|Tsjechië|Polen|Kroatië|Montenegro|Andorra|Bosnië|Hongarije|Servië|Albanië|Noord-Macedonië|HU|RS|AL|MK)$/.test(L)?"Europe/Brussels":undefined)}
 // uur en minuut van een moment op de plek van de route, als [h,m]
 function klok(d,r){try{const p=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:tzOf(r)}).format(d).split(":");return[+p[0],+p[1]]}catch{return[d.getHours(),d.getMinutes()]}}
 // "nu" op de plek van de route: een datum waarvan dag en uur die van daar zijn (openingsuren gelden daar, niet op je telefoon thuis)
@@ -3956,7 +3960,7 @@ document.querySelectorAll("[data-hm]").forEach(b=>{b.setAttribute("aria-pressed"
 // Startplaats zoeken (Photon, OpenStreetMap-data); resultaat = meteen start
 let pqT;$("pq").oninput=()=>{clearTimeout(pqT);const q=$("pq").value.trim();if(q.length<3){$("pqr").hidden=true;return}
   pqT=setTimeout(async()=>{const my=$("pq")._s=($("pq")._s||0)+1;try{const c=pmap.getCenter(),j=await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=5&lat=${c.lat.toFixed(3)}&lon=${c.lng.toFixed(3)}`).then(r=>r.json());if(my!==$("pq")._s||$("pq").value.trim()!==q)return;
-    const F=(j.features||[]).filter(f=>f.geometry?.coordinates);$("pqr").innerHTML=F.length?F.map((f,i)=>{const p=f.properties||{};return`<button data-i="${i}"><b>${esc(p.name||p.street||q)}</b><small>${esc([p.city||p.town||p.village,p.state,landNL(p.countrycode,p.country)].filter(Boolean).filter((v,k,a)=>v!==p.name&&a.indexOf(v)===k).join(", "))}</small></button>`}).join(""):`<button disabled>Niets gevonden</button>`;$("pqr").hidden=false;
+    const F=(j.features||[]).filter(f=>f.geometry?.coordinates);$("pqr").innerHTML=F.length?F.map((f,i)=>{const p=f.properties||{};return`<button data-i="${i}"><b>${esc(p.name||p.street||q)}</b><small>${esc([p.city||p.town||p.village,plKort(p.state),landNL(p.countrycode,p.country)].filter(Boolean).filter((v,k,a)=>v!==p.name&&a.indexOf(v)===k).join(", "))}</small></button>`}).join(""):`<button disabled>Niets gevonden</button>`;$("pqr").hidden=false;
     $("pqr").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const f=F[+b.dataset.i],[lo,la]=f.geometry.coordinates;$("pqr").hidden=true;$("pq").value=f.properties.name||q;$("pq").blur();
       pmap.setView([la,lo],14);$("v-plan").classList.remove("srch");stNm={ll:[la,lo],n:f.properties.name||q};if(plan.mode==="disc")discStart([la,lo],stNm.n);else{pmin(true);planStartTo([la,lo])}})}catch{$("pqr").hidden=true;toast("Zoeken lukt nu niet")}},350)};
 
@@ -4081,8 +4085,8 @@ async function genLoops(){disc.op=0;
   // lussen van het toestel hebben nog geen hoogte: die ophalen vóór het rangschikken (hooguit 2,5 s wachten)
   if(own1)await Promise.race([Promise.all(res.map(async x=>{x.el=await demSet(x.pts)})),new Promise(r=>setTimeout(r,2500))]);if(old())return;
   // Trail telt het zwaarst, vlak daarna onverhard pad dat nieuw is voor jou (Jonah, 25/12: daar onderscheiden we ons), dan de afstand (vanaf 3% ernaast kost het) en hoogtemeters
-  res.forEach(x=>{const d=x.d,up=x.el?eleCalc(x.pts,...x.el).up:eleCalc(x.pts).up;x.up=up;x.me=own&&own.size?ownShare(x.pts):null;x.unp=1-x.paved;x.nu=x.me==null?0:nieuwPad(x.pts);x.rt=retrace(x.pts);x.score=x.unp*1.1+x.nu*.8-x.rt*.9-Math.max(0,Math.abs(d-D)/D-.03)*2.5-(x.pts.some(q=>q[2]!=null)?Math.min(1,Math.abs(up/Math.max(d,1)-hmT)/40)*(hmP==="mix"?.12:.4):0)});
-  /* nieuw mag wat trail kosten, maar niet veel (zelfde regel als in pad.js) */if(own&&own.size){const um=Math.max(0,...res.filter(x=>Math.abs(x.d-D)/D<=.05&&x.rt<.12).map(x=>x.unp));res.forEach(x=>x.score-=Math.max(0,um-.18-x.unp)*1.5)}
+  res.forEach(x=>{const d=x.d,up=x.el?eleCalc(x.pts,...x.el).up:eleCalc(x.pts).up;x.up=up;x.me=own&&own.size?ownShare(x.pts):null;x.unp=1-x.paved;x.nu=x.me==null?0:nieuwPad(x.pts);x.rt=retrace(x.pts);x.score=x.unp*1.1+(x.nu<.45?1.4*x.nu:.63+(x.nu-.45)*.8)-x.rt*.9-Math.max(0,x.rt-.05)*1.5-Math.max(0,x.rt-.1)*3-Math.max(0,Math.abs(d-D)/D-.03)*2.5-(x.pts.some(q=>q[2]!=null)?Math.min(1,Math.abs(up/Math.max(d,1)-hmT)/40)*(hmP==="mix"?.12:.4):0)});
+  /* nieuw mag wat trail kosten, maar niet veel (zelfde regel als in pad.js) */if(own&&own.size){const um=Math.max(0,...res.filter(x=>Math.abs(x.d-D)/D<=.05&&x.rt<.12).map(x=>x.unp));res.forEach(x=>x.score-=Math.max(0,um-.25-x.unp)*1.5)}
   const by=(a,b)=>b.score-a.score,near=t=>res.filter(x=>Math.abs(x.d-D)/D<=t&&x.rt<.3).sort(by),cells=x=>{if(!x.cs){x.cs=new Set();kAdd(x.cs,x.pts)}return x.cs};
   // drie echt verschillende lussen: wat voor meer dan 60% over dezelfde paden loopt, is geen keuze
   const same=(x,y)=>{let n=0;cells(x).forEach(k=>{if(cells(y).has(k))n++});return n/Math.max(1,Math.min(cells(x).size,cells(y).size))>.6},O=[],put=x=>{if(x&&O.length<3&&!O.includes(x)&&!O.some(y=>same(x,y)))O.push(x)};
@@ -4111,7 +4115,7 @@ function optCards(){["poprev","ponext"].forEach(k=>$(k).style.visibility=disc.op
 // tegels laden waar de trails liggen en er lussen op zoeken
 async function padLoops(st,D,sig,old,LS){if(!REMOTE)return null;const n=Math.max(12,Math.min(80,Math.round(D*1.9)));let K=[],bad=0;const s=[st[0],st[1]];
   while(K.length<n){const w=await padAsk("grow",[K,s,D,Math.min(12,n-K.length)],sig);if(old())return null;if(!w||!w.length)break;const ok=await padLoad(w);if(old())return null;if(!ok)bad+=w.filter(k=>!padHas.has(k)).length;K.push(...w);/* offline telt enkel wat er op het toestel staat, zolang dat rond de start is */if(navigator.onLine?bad>Math.max(2,K.length*.15):!padHas.has(padXY(...s).map(Math.floor).join("_"))||K.length-bad<3)return null;dLoad("Paden rond je start zoeken…",.05+.45*K.length/n,LS)}
-  dLoad("Lussen vergelijken op trail…",.6,LS);disc.keys=K;const r=await padAsk("loops",[K,s,D,{ms:2500,n:260,top:12,own:ownCells(st,D)}],sig);if(!r)return null;/* alles geladen en toch niets: hier liggen echt geen paden, de routeserver kan dat ook niet oplossen */if(!r.L.length){if(!bad)disc.none=r.no?"pad":"lus";return null}return r.L.map(padLeg)}
+  dLoad("Lussen vergelijken op trail…",.6,LS);disc.keys=K;const r=await padAsk("loops",[K,s,D,{ms:2500,n:600,top:12,own:ownCells(st,D)}],sig);if(!r)return null;/* alles geladen en toch niets: hier liggen echt geen paden, de routeserver kan dat ook niet oplossen */if(!r.L.length){if(!bad)disc.none=r.no?"pad":"lus";return null}return r.L.map(padLeg)}
 // Weinig onverhard rond je start: in de geladen paden echt nagaan of het vanaf een andere plek beter kan, en die aanbieden
 // nieuw = 1: niet zoeken naar meer onverhard maar naar meer onverhard pad dat nieuw is voor jou
 async function padStart(st,D,u0,sig,old,nieuw){const oc=nieuw?ownCells(st,D+12):null,S=await padAsk("starts",[disc.keys,[st[0],st[1]],Math.min(6,Math.max(2,D*.3)),oc],sig);let best=null;for(const c of S||[]){if(old())return;const r=await padAsk("loops",[disc.keys,c.ll,D,{ms:900,n:nieuw?80:30,top:3,own:oc}],sig),x=r&&r.L.find(q=>Math.abs(q.d-D)/D<.08),w=x&&(nieuw?x.u>=.55?x.nu:0:x.u);if(x&&w>=u0+.12&&(!best||w>best.w))best={ll:c.ll,r:c.r,u:x.u,w,nw:nieuw?x.nw:null}}
@@ -5142,7 +5146,6 @@ async function placeOf(la,lo){try{const j=await fetch(`https://photon.komoot.io/
   return{place:p.city||p.town||p.village||p.name||p.county||"",area:p.county||p.state||p.district||"",country:landNL(p.countrycode,p.country)}}catch{const v=mapPlace(la,lo);if(v)return{place:v,area:"",country:""};const n=R.filter(r=>!r.mine&&!r.comm).sort((a,b)=>hav([la,lo],a.trk[0])-hav([la,lo],b.trk[0]))[0];return{place:n&&hav([la,lo],n.trk[0])<20?String(n.w).split(",")[0]:"",area:"",country:n?.c||""}}}
 // landnaam altijd in het Nederlands, de vertaling doet de rest. De zoekdienst geeft soms "België / Belgique / Belgien"
 const landNL=(cc,n="")=>{try{if(/^[a-z]{2}$/i.test(cc||""))return new Intl.DisplayNames(["nl"],{type:"region"}).of(cc.toUpperCase())}catch{}for(const q of String(n||"").split(" / "))if(CTRY_NL[q])return CTRY_NL[q];return String(n||"").split(" / ")[0]};
-const CTRY_NL={Belgique:"België",Belgien:"België",Belgium:"België",France:"Frankrijk",Deutschland:"Duitsland",Germany:"Duitsland",Luxembourg:"Luxemburg",Nederland:"Nederland",Italia:"Italië",España:"Spanje",Schweiz:"Zwitserland",Suisse:"Zwitserland",Österreich:"Oostenrijk",Slovenija:"Slovenië"};
 async function watchCheck(f){const nm=f.name.toLowerCase();let x;
   if(nm.endsWith(".fit"))x=parseFit(await f.arrayBuffer());else if(nm.endsWith(".gpx"))x=parseGpxFull(await f.text());else return{ok:0,why:"Geen GPX- of FIT-bestand"};
   if(!x||x.pts.length<20)return{ok:0,why:"Geen gps-spoor gevonden"};
@@ -5465,7 +5468,7 @@ function qRoutes(q){const t=normS(q),me=gpsPos||(map&&map.getCenter?[map.getCent
   const L=R.filter(r=>matchQ(r,q)).map(r=>[sc(r),me?hav(me,r.trk[0]):0,r]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]),out=L.map(x=>x[2]);out.best=L.length?L[0][0]:9;return out}
 function qRender(rs,pl,rc,q){const H=[];
   if(rs.length)H.push(`<h4>Routes (${rs.length})</h4>`+rs.slice(0,6).map(r=>`<button data-r="${r.id}"><i>🏃</i><span><b>${esc(dispN(r))}</b><small>${esc(r.w)} · ${nf(r.d)} km · ${hmT(r)} hm</small></span></button>`).join(""));
-  if(pl&&pl.length)H.push(`<h4>Plaatsen</h4>`+pl.map((f,i)=>{const p=f.properties||{};return`<button data-p="${i}"><i>📍</i><span><b>${esc(p.name||q)}</b><small>${esc([p.city||p.town||p.village,p.state,landNL(p.countrycode,p.country)].filter(Boolean).filter((v,k,a)=>v!==p.name&&a.indexOf(v)===k).join(", "))}</small></span></button>`}).join(""));
+  if(pl&&pl.length)H.push(`<h4>Plaatsen</h4>`+pl.map((f,i)=>{const p=f.properties||{};return`<button data-p="${i}"><i>📍</i><span><b>${esc(p.name||q)}</b><small>${esc([p.city||p.town||p.village,plKort(p.state),landNL(p.countrycode,p.country)].filter(Boolean).filter((v,k,a)=>v!==p.name&&a.indexOf(v)===k).join(", "))}</small></span></button>`}).join(""));
   if(pl&&pl.length&&rs.length&&rs.best>=2)H.splice(0,2,H[1],H[0]);if(rc.length)H.push(`<h4>Wedstrijden</h4>`+rc.slice(0,4).map(r=>`<button data-c="${RACES.indexOf(r)}"><i>🏁</i><span><b>${esc(r.n)}</b><small>${esc(r.w)} · ${rdate(r.d)}</small></span></button>`).join(""));
   {const Z=zkVind(q),P=zkLopers(q),nu=q.length>2;/* een instelling of loper die je letterlijk typt staat bovenaan: met het toetsenbord open zie je maar enkele rijen */if(P.length)H[nu?"unshift":"push"](zkMens(P));if(Z.length)H[nu&&Z[0][0]<2?"unshift":"push"](zkInst(Z))}
   if(!H.length)H.push(`<h4>Niets gevonden</h4><p class="sample" style="margin:4px 10px 8px">Probeer een plaats, regio (bv. Dolomieten) of land.</p>`);

@@ -1,5 +1,5 @@
 # Bouwt index.html uit src/src.html + src/routes.js. Gebruik: python3 src/build.py [--test]
-import os,sys,json
+import os,re,sys,json
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0,os.path.join(ROOT,'src'));import merk
 def af(t):return merk.woordmerk(merk.zet(t)).replace('/*OUDE_DOMEINEN*/[]',json.dumps(merk.C['oude_domeinen']))  # naam en adressen uit src/merk.json
@@ -8,6 +8,15 @@ s=open(os.path.join(ROOT,'src/src.html')).read();d=open(os.path.join(ROOT,'src/r
 # Elk punt [lat,lon,hoogte] wordt het verschil met het vorige punt (lat/lon op 6 decimalen, hoogte in hele meters), als tekst zoals bij sug.json.
 # namen van de routes (tools/routes-gen/eu/namen.json, gemaakt door namen.sh): plekken die op de route liggen. nn = de plekken los, zodat elke taal haar eigen "en" krijgt; ro = "Rond <plaats>"
 NAMEN=json.load(open(os.path.join(ROOT,'tools/routes-gen/eu/namen.json')))
+LAND={'HU':'Hongarije','RS':'Servië','MK':'Noord-Macedonië','AL':'Albanië','XK':'Kosovo','IS':'IJsland'}
+def plaats(r):
+    # "Nógrád, HU" wordt "Nógrád, Hongarije", "Le Pâquier NE, Zwitserland" wordt "Le Pâquier, Zwitserland"
+    p,_,l=(r.get('w') or '').rpartition(', ')
+    if not p:return False
+    q=re.sub(r' (NE|VD|VS|BE|FR|JU|TI|GR|UR|SZ|OW|NW|GL|ZH|SG|AI|AR|LU|BL|SO)$','',p) if l=='Zwitserland' else p
+    n=q+', '+(LAND.get(l,l) or (r.get('c') or ''))
+    if n==r['w']:return False
+    r['w']=n;return True
 def noem(r):
     v=NAMEN.get(r['id'])
     if not v:return False
@@ -19,7 +28,7 @@ def noem_sug():
     for f in [os.path.join(ROOT,'sug.json')]+sorted(glob.glob(os.path.join(ROOT,'sug/*.json'))):
         if f.endswith('index.json'):continue
         t=open(f).read();A=json.loads(t)
-        if sum([noem(r) for r in A]):open(f,'w').write(json.dumps(A,ensure_ascii=False,separators=(',',':'))+('\n' if t.endswith('\n') else ''))
+        if sum([noem(r)+plaats(r) for r in A]):open(f,'w').write(json.dumps(A,ensure_ascii=False,separators=(',',':'))+('\n' if t.endswith('\n') else ''))
 noem_sug()
 def pak(d):
     i=d.index('const ROUTES=')+13;j=d.index('\n',i);A=json.loads(d[i:j].rstrip(';'))
@@ -34,7 +43,7 @@ def pak(d):
                 o.append(chr(x+63))
             pv=[int(v[0]),int(v[1]),int(v[2])]
         return ''.join(o)
-    for r in A:noem(r);r['p6']=enc(r.pop('trk'))
+    for r in A:noem(r);plaats(r);r['p6']=enc(r.pop('trk'))
     js=json.dumps(A,ensure_ascii=False,separators=(',',':'))
     dec='(r=>{const s=r.p6,o=[],v=[0,0,0];let i=0;while(i<s.length){for(let k=0;k<3;k++){let b,h=0,x=0;do{b=s.charCodeAt(i++)-63;x+=(b&31)*2**h;h+=5}while(b>=32);v[k]+=x%2?-(x+1)/2:x/2}o.push([v[0]/1e6,v[1]/1e6,v[2]])}r.trk=o;delete r.p6;return r})'
     return d[:i]+js+'.map('+dec+');'+d[j:]

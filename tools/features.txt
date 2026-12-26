@@ -343,6 +343,8 @@ function lpZelf(|de run van een vriend zelf lopen, zonder start of einde te verr
 function lpZien(|zelf kiezen wie je runs ziet
 lpUitnUrl(|uitnodigingslink: één tik en jullie volgen elkaar
 function lpRunBlad(|skovs en Zelf lopen op de pagina van een run
+nieuwP=|planner: ook de derde lus na elkaar vooral nieuw, zonder heen en terug
+-Math.max(0,x.rt-.1)*3|planner: heen en terug over hetzelfde pad telt zwaar af
 function lqRond(|Ontdek: een plaatsnaam zonder route toont de routes in de buurt en "Plan hier zelf een route"
 const mineT=|Bewaard: eigen routes bovenaan, nieuwste eerst, met de dag erbij
 disc.vt=vt|planner: je eigen tekening komt terug na even naar Auto

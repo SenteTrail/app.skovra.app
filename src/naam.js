@@ -9,7 +9,18 @@ function naamCore(){
   // soortnamen zonder eigen naam, en dingen die geen plek op een trail zijn
   const GEN=/^(uitkijk(punt|toren)?|belv[ée]d[èe]re|viewpoint|(beau )?point de vue|aussicht(spunkt)?|panorama|mirador|vista|lake|see|[ée]tang|mare|vijver|poel|ven|lac|weiher|teich|speicherteich|pond|lago|laguna|jezero|staw|cascade|waterfall|wasserfall|waterval|cascata|cascada|forest|bos|bois|wald|forêt|picnic|hoek|bassin|tosbecken|beek|bach|rivier|stream|croix|kreuz|cruz|kruis|barre|enfer|chateaux?|dam|barrage|.{0,2})$/i;
   const BAD=/\d|["“”:;|/\\<>=]|\b(parking|parkplatz|bus|hotel|h[ôo]tel|camping|panneau|info|informatie|voies?|shop|kasse|caisse|priv[ée]|private|station|zones?|zonne|wildruhe\w*|biotop\w*|bathing|picnic|view|field|barbecue|toilet\w*|verboden|interdit\w*|[ée]tapes?|trasa|speel\w*|verrekijker|wildscherm|grafkelder|ori[ëe]ntatie\S*|piste|loipe|pipeline|kunstwerk|jeunesse|begraaf\w*|kerkhof|cimeti[èe]re|friedhof|cemetery|crematori\w*|k\.?z\.?|concentratiekamp|slachthuis|stort|afval\w*|d[ée]charge|kl[äa]ranlage|gemeente\w*|vnr|bassin|pla[cçz]a|parkplatz|tosbecken|staatsforst|staatswald)\b|natuurschoon|^p\.|\b\w\.\w\./i;
-  const clean=n=>{n=String(n||"").split(/ \/ | - | – |;/)[0].replace(/\s*[(\[].*?[)\]]/g,"").replace(/\b([dl]['’]) /gi,"$1").replace(/\s+/g," ").trim();
+  // woorden die een voorziening of een kaartnotitie verraden, geen plek (eigen grenzen: \b kent geen letters met accent)
+  const FOUT=new RegExp("(?:^|[\\s'’(-])(?:"+"visvijvers?|forellen\\S*|fischteich|fischweiher|fischzucht|duikvijver|surfplas\\S*|zwembad|blusvijver|badesee|badweiher|badestelle|naturbad|baggersee|l[öo]sch\\S*|beschneiungsteich|speicherteich|absetzteich|klärteich|paddelteich|schweineteich|\\S*rückhaltebecken|rückstau\\S*|hochbehälter|\\S*wassertret\\S*|tretbecken|\\S*kneipp\\S*|bombentrichter\\S*|\\S*schwelle|waterleiding|\\S*waterlossing|waterbuffer|voorbezinkplas|zandwinning|zandafgraving|leemgroeve|keersluis|[ée]cluse|culture|pisciculture|p[êe]cherie|huilerie|fromagerie|didactique|panoramapunt|foto-spot|aussichtsbank|lieblingsbank|gipfelkreuz|eisenbahn|bahnhof|steinbruch|startplatz|parcours|slotgracht|zijbeek|fruitière|mausol\\S*|namenlose|bezimen|fernlenkboote|schwimmbad|brauerei|smotrovaya|techniti|apžvalgos|paddelweiher|dimosio|wehranlage|klettersteig|kasematte|helipuerto|piazzale|table d['’]orientation|comptage|gestion|affleurement|meditationsplats|tivoli|koupaliště|vyhlídk\\S*|vyhlídka|rozhledna|pstruhařství|nápustný|natural caves|tv\\.|waterpond|artificial|vue sur|vue panoramique|blick auf|skats uz|cascate tra|cascade et|sous le|sur le|entrée"+")(?=$|[\\s'’).-])","iu");
+  // grappen en losse notities van kaartenmakers
+  const GRAP=/^(shrek|computer|power paddler|khyberpass|oli and vitek.*|rocky spot|bim fall|chasse aux trésors|nom|nausée|palme|buddha|soup|pavillion|pomp|wadi|kubulus|lawine|prcek|a-panorama|mit bank|knight|limni kati|ennea ßryses|citerne|gros sablons est|ancien etang|citrónek|pignon poteau|puits romain|natuurpark|naturpark blick)$/i;
+  // enkel een soortwoord, eventueel met groot/klein/boven/onder: "Kleiner Wasserfall", "Petite cascade"
+  const SOORT=new RegExp("^(?:(?:grote?|groot|kleine?|oude|nieuwe|grand|petite?|deux|gro(?:ß|ss)e[rs]?|kleine[rs]?|obere[rs]?|untere[rs]?|alte[rs]?|neue[rs]?|the|la|le|el|il|i|lo|sa) )?(?:"+"plas|vijver|ven|bron|grot|waterval|hut|ijskelder|kijktoren|brandtoren|bostoren|rietplas|bosvijver|eendenplas|kleigat|watering|tankval|tankfalle|uitkeik|crêtes?|cuve|batardeau|tannerie|tour|dent|fosse|motte|grottes?|grotta|höhle|lavoir|lavogne|cabane|abris?|abrits|abri-terrasse|arcs|ermitage|éperon|colline|ruelles|chapelle|sources?|ruine|burg|schloss|château|kastel|castello|grad|hrad|slap|slapovi|kaskada|wodospad|vodopád|étangs?|lac|cascades?|bassins?|réservoir|plan d['’]eau|plan d['’]amont|ancienne mine|kanzel|platte|pfeiler|stein|fels|felsen|gipfel|teich|weiher|see|waldsee|bergsee|panoramasee|panoramahöhe|sonnenuhr|sternwarte|waldkapelle|walddusche|wasserf[aä]lle?|stand|barranco|barranquillo|collad[ao]|coll|col|presa|cisterna|mesa|mola|lomo|levada|muro|ribeira|lagoa|laguna|coroa|posta|playita|r[ií]o|torrente?|fiume|cascat[ae]|cascatella|bocchetta|colletto|selletta|foce|forcola|costa|campi|casali|ponticello|serra|piscina|telegraph|telégrafo|staffa|laghetto|bacini|gouille|sedlo|križ|kríž|cairn|edge|nab|ring pond|canal pond|katun|kotel|pont|passo|pass|joch|sattel|cima|punta|pizzo|pas"+")(?: (?:supérieure?s?|inférieure?s?|superiore|inferiore|naturale))?$","iu");
+  const afval=q=>FOUT.test(q)||GRAP.test(q)||SOORT.test(q);
+  // op de Britse eilanden is "Castle" of "Lake" de echte naam, elders is het een vertaling
+  const eng=p=>p&&p[1]<1.8&&p[0]>49.8&&p[0]<61;
+  const clean=(n,p)=>{n=String(n||"").split(/ \/ | - | – |;/)[0].replace(/\s*[(\[].*?[)\]]/g,"").replace(/\b([dl]['’]) /gi,"$1").replace(/\s+/g," ").trim();
+    n=n.replace(/^(ež\.|ez\.|yaz\.|m\.|r\.|loc\.|località|vm\.|vidikovac|uitkijkpunt|uitzichtpunt|boswachterij|rezervat|naturnationalpark|aussichtspunkt) (?=\S{3})/i,"").replace(/ (ež\.|r\.|küla|SSSI|VS|NE|N)$/,"");if(!/Léopold/.test(n))n=n.replace(/ (I{1,3}|IV)$/,"");
+    if(p&&!eng(p))n=n.replace(/^(castle of|lake) (?=\S{3})/i,"").replace(/ (castle|lake)$/i,(m,_,i)=>/ new$/i.test(n.slice(0,i))?m:"");
     n=n.replace(/^(ruisseau|rau|ru) (de la |de l['’]|des |du |de |d['’]|le |la )?(?=\S{3})/i,"").replace(/^(la|le|les|de|het|der|die|das|the) (?=\S{3})/i,"").replace(/^l['’](?=\S{3})/i,"");return n&&n[0].toUpperCase()+n.slice(1)};
   const lc=x=>x.toLowerCase(),zelfde=(a,b)=>{a=lc(a);b=lc(b);if(a.includes(b)||b.includes(a))return true;const w=q=>q.split(/[\s'’-]+/).filter(z=>z.length>4);return w(a).some(z=>w(b).includes(z))};
   // T: spoor [[lat,lon],…]. F: [{l:soort laag,c:klasse,s:subklasse,n:naam,ty:1 punt/2 lijn/3 vlak,z:hoogte,g:[[[lat,lon],…]]}]
@@ -20,7 +31,7 @@ function naamCore(){
     const ok=S.map(q=>!o0.dicht||!o0.dicht(q)),nOk=ok.filter(Boolean).length||1,C=new Map(),L={};
     let y0=90,y1=-90,x0=180,x1=-180;S.forEach(q=>{y0=Math.min(y0,q[0]);y1=Math.max(y1,q[0]);x0=Math.min(x0,q[1]);x1=Math.max(x1,q[1])});
     const put=(n,t,w,at,x)=>{const k=t+lc(n),o=C.get(k);if(!o||o.w<w)C.set(k,{n,t,w,at,...x})};
-    for(const f of F){const raw=f.n;if(!raw||BAD.test(raw)||GEN.test(raw.trim()))continue;const n=clean(raw);if(!n||GEN.test(n)||n.length>28||n.split(" ").length>5)continue;const q0=f.g[0]&&f.g[0][0];if(!q0)continue;
+    for(const f of F){const raw=f.n;if(!raw||BAD.test(raw)||GEN.test(raw.trim())||afval(raw.trim()))continue;const n=clean(raw,f.g[0]&&f.g[0][0]);if(!n||GEN.test(n)||afval(n)||n.length>28||n.split(" ").length>5)continue;const q0=f.g[0]&&f.g[0][0];if(!q0)continue;
       const lang=n.length>20?-1.2:0;let a0=90,a1=-90,b0=180,b1=-180;for(const g of f.g)for(const q of g){a0=Math.min(a0,q[0]);a1=Math.max(a1,q[0]);b0=Math.min(b0,q[1]);b1=Math.max(b1,q[1])}
       if(a1<y0-.004||a0>y1+.004||b1<x0-.006||b0>x1+.006)continue;
       const buiten=(p,m)=>{const v=m/111320,h=v/Math.cos(p[0]*RD);return p[0]<a0-v||p[0]>a1+v||p[1]<b0-h||p[1]>b1+h};
@@ -47,12 +58,16 @@ function naamCore(){
   // alle bruikbare naamparen, beste eerst: [["Warche","Mont"],["Warche"],…]
   function paren(T,F,o={}){const pn=o.plaats!=null?o.plaats:plaats(T[0],F),U=[];let{A}=plekken(T,F,o);if(!A.some(x=>lc(x.n)!==lc(pn||"")))A=plekken(T,F,{...o,ruim:1}).A;
     for(const x of A){if(pn&&(lc(x.n)===lc(pn)||x.t==="dorp"&&zelfde(x.n,pn)))continue;if(!U.some(y=>zelfde(y.n,x.n)))U.push(x);if(U.length>9)break}
-    const P=[];for(let i=0;i<U.length;i++)for(let j=i+1;j<U.length;j++)P.push({p:[U[i].n,U[j].n],w:U[i].w*1.4+U[j].w-(U[i].t===U[j].t&&U[i].t!=="top"?1.5:0)-(U[i].n.length+U[j].n.length>34?3:0)});
+    const P=[];for(let i=0;i<U.length;i++)for(let j=i+1;j<U.length;j++)P.push({p:[U[i].n,U[j].n],w:U[i].w*1.4+U[j].w-(U[i].t===U[j].t&&U[i].t!=="top"?1.5:0)-(U[i].n.length+U[j].n.length>34?3:0)-(U[i].n.length+U[j].n.length>34?20:0)});
     if(U[0]&&!P.length)P.push({p:[U[0].n],w:0});
     return{plaats:pn,U,P:P.sort((a,b)=>b.w-a.w).map(x=>x.p)}}
-  // eerste paar dat nog niet gebruikt is
-  function kies(R,bezet=new Set){const k=p=>[...p].map(lc).sort().join("|");for(const p of R.P)if(!bezet.has(k(p)))return{p,k:k(p)};
-    if(R.U[0]&&R.plaats){const p=[R.U[0].n,R.plaats];if(!zelfde(...p)&&!bezet.has(k(p)))return{p,k:k(p)}}return R.P[0]?{p:R.P[0],k:k(R.P[0]),dub:1}:null}
-  return{plekken,plaats,paren,kies,clean,hv}
+  // eerste paar dat nog niet gebruikt is; past het niet op een kaartje, dan liever één plek voluit
+  function kies(R,bezet=new Set){const k=p=>[...p].map(lc).sort().join("|"),vrij=p=>!bezet.has(k(p))&&{p,k:k(p)},kort=p=>p.join("").length<35;let q;
+    for(const p of R.P)if(kort(p)&&(q=vrij(p)))return q;
+    if(R.P.some(p=>!kort(p)))for(const u of R.U.slice(0,3))if(q=vrij([u.n]))return q;
+    if(R.plaats)for(const u of R.U){const p=[u.n,R.plaats];if(kort(p)&&!zelfde(...p)&&(q=vrij(p)))return q}
+    for(const p of R.P)if(q=vrij(p))return q;
+    return R.P[0]?{p:R.P[0],k:k(R.P[0]),dub:1}:null}
+  return{plekken,plaats,paren,kies,clean,hv,slecht:(q,p)=>BAD.test(q)||GEN.test(q)||afval(q)||clean(q,p)!==q}
 }
 if(typeof module!=="undefined"&&module.exports)module.exports=naamCore;
