@@ -23,7 +23,7 @@ function padCore(){
     const lijnen=(G,ext,fn)=>{p=G[0];let x=0,y=0,L=null;const q=EXT/ext;while(p<G[1]){const h=vi(),n=h>>3,c=h&7;if(c===7)continue;for(let i=0;i<n;i++){x+=zz();y+=zz();if(c===1)fn(L=[]);L.push([Math.round(x*q),Math.round(y*q)])}}};
     each(b.length,(f,e)=>{if(f!==3)return;let nm="",ext=EXT;const K=[],V=[],F=[];
       each(e,(f,e,v)=>{if(f===1)nm=dec.decode(b.subarray(p,e));else if(f===2)F.push([p,e]);else if(f===3)K.push(dec.decode(b.subarray(p,e)));else if(f===4){let s=null;each(e,(f,e2,v)=>{if(f===1)s=dec.decode(b.subarray(p,e2));else if(v!=null)s=v});V.push(s)}else if(f===5)ext=v});
-      if(nm==="waterway"){for(const[a,e]of F){const o={};let ty=0,G=null;p=a;each(e,(f,e,v)=>{if(f===2)while(p<e){const k=K[vi()];o[k]=V[vi()]}else if(f===3)ty=v;else if(f===4)G=[p,e]});if(ty===2&&G&&o.class==="river"&&o.brunnel!=="tunnel")lijnen(G,ext,L=>out.riv.push({L,n:o.name||""}))}return}
+      if(nm==="waterway"){for(const[a,e]of F){const o={};let ty=0,G=null;p=a;each(e,(f,e,v)=>{if(f===2)while(p<e){const k=K[vi()];o[k]=V[vi()]}else if(f===3)ty=v;else if(f===4)G=[p,e]});if(ty===2&&G&&o.class==="river"&&o.brunnel!=="tunnel")lijnen(G,ext,L=>out.riv.push({L,n:o.name||"",d:o.intermittent>0||o.intermittent===true?1:0}))}return}
       if(nm!=="transportation")return;
       for(const[a,e]of F){const o={};let ty=0,G=null;p=a;each(e,(f,e,v)=>{if(f===2)while(p<e){const k=K[vi()];o[k]=V[vi()]}else if(f===3)ty=v;else if(f===4)G=[p,e]});
         if(ty!==2||!G)continue;const t=wayOf(o);if(t==null)continue;const lay=o.brunnel==="bridge"||o.brunnel==="tunnel"||o.layer?1:0;
@@ -42,7 +42,8 @@ function padCore(){
   const kruis=(a,b,c,d)=>{const x=b[0]-a[0],y=b[1]-a[1],u=d[0]-c[0],v=d[1]-c[1],D=x*v-y*u;if(!D)return null;const f=((c[0]-a[0])*v-(c[1]-a[1])*u)/D,g=((c[0]-a[0])*y-(c[1]-a[1])*x)/D;return f<0||f>1||g<0||g>1?null:[a[0]+x*f,a[1]+y*f,f]},
     kruisL=(P,Q,fn)=>{let x0=1e18,x1=-1e18,y0=1e18,y1=-1e18;for(const q of Q){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];if(Math.max(a[0],b[0])<x0||Math.min(a[0],b[0])>x1||Math.max(a[1],b[1])<y0||Math.min(a[1],b[1])>y1)continue;for(let j=1;j<Q.length;j++){const q=kruis(a,b,Q[j-1],Q[j]);if(q)fn(q,i)}}},
     straat=t=>/highway=(residential|service|tertiary|secondary|primary)/.test(TAGS[t]);
-  function natAdd(E,ws,ox,oy){const N=E.nat=[];for(const w of ws){const n0=N.length;for(const r of E.riv)kruisL(w.L.map(z=>[z[0]+ox,z[1]+oy]),r.L,q=>N.push([q[0],q[1],w.lay||!w.f&&straat(w.t)?1:0,r.n]));if(w.f&&N.length===n0){const q=w.L[w.L.length>>1],o=w.L[(w.L.length>>1)-1];N.push([(q[0]+o[0])/2+ox,(q[1]+o[1])/2+oy,0,"",q[0]-o[0],q[1]-o[1]])}}}
+  function natAdd(E,ws,ox,oy){const N=E.nat=[],BR=new Map(),kn=q=>q[0]*8192+q[1],mp=40075016.686/W/Math.cosh(Math.PI*(1-2*oy/W));for(const w of ws)if(w.lay)for(const q of[w.L[0],w.L[w.L.length-1]])BR.set(kn(q),q);
+    /* de kaart vereenvoudigt lijnen: dan kruist een pad de rivier soms een paar meter naast zijn eigen brug. Sluit dit pad tot 10 m verder op een brug aan, dan is het die brug */const aan=(w,x,y)=>[w.L[0],w.L[w.L.length-1]].some(q=>BR.has(kn(q))&&Math.hypot(q[0]-x,q[1]-y)*mp<10);for(const w of ws){const n0=N.length;for(const r of E.riv)kruisL(w.L.map(z=>[z[0]+ox,z[1]+oy]),r.L,q=>N.push([q[0],q[1],w.lay||!w.f&&(straat(w.t)||aan(w,q[0]-ox,q[1]-oy))?1:0,r.n]));if(w.f&&N.length===n0){const q=w.L[w.L.length>>1],o=w.L[(w.L.length>>1)-1];N.push([(q[0]+o[0])/2+ox,(q[1]+o[1])/2+oy,0,"",q[0]-o[0],q[1]-o[1]])}}}
   const tiles=new Map();
   // één tegel: kruispunten vinden en in stukken tussen kruispunten knippen
   function addTile(X,Y,buf){const k=X+"_"+Y;if(tiles.has(k))return;const rd=read(buf),ws=rd.flatMap(clip),C=128,H=new Map(),cell=(x,y)=>x*4099+y;
@@ -59,13 +60,13 @@ function padCore(){
       if(f<=0||f>=1||g<=0||g>=1)continue;const id=s.wi+"_"+s.i+"_"+r.wi+"_"+r.i;if(seen.has(id))continue;seen.add(id);const q=[Math.round(s.a[0]+d1[0]*f),Math.round(s.a[1]+d1[1]*f)];put(s,q,f);put(r,q,g);use.set(key(q),2)}});
     const E=[],ox=X*EXT,oy=Y*EXT;ws.forEach((w,wi)=>{let L=w.L;if(ins[wi].length){ins[wi].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const M=[];let z=0;L.forEach((q,i)=>{while(z<ins[wi].length&&ins[wi][z][0]===i)M.push(ins[wi][z++][2]);M.push(q)});L=M}
       let c=[L[0]];for(let i=1;i<L.length;i++){const q=L[i],p=c[c.length-1];if(p[0]===q[0]&&p[1]===q[1])continue;c.push(q);if(i===L.length-1||use.get(key(q))>1){E.push({t:w.t,p:c.map(z=>[z[0]+ox,z[1]+oy])});c=[q]}}if(c.length>1)E.push({t:w.t,p:c.map(z=>[z[0]+ox,z[1]+oy])})});
-    E.riv=rd.riv.map(r=>({n:r.n,L:r.L.map(z=>[z[0]+ox,z[1]+oy])}));natAdd(E,ws,ox,oy);tiles.set(k,E)}
+    E.riv=rd.riv.map(r=>({n:r.n,d:r.d,L:r.L.map(z=>[z[0]+ox,z[1]+oy])}));natAdd(E,ws,ox,oy);tiles.set(k,E)}
   // ---- netwerk over alle geladen tegels ----
   const NETS=[];
   // Paden die er niet meer zijn (gemeld door de loper zelf, of bevestigd door meer lopers): het stuk tussen twee kruispunten kost dan zo veel dat
   // geen enkele route er nog over gaat, tenzij je er zelf op staat en ervan af moet. WL = lijst met punten [lat,lon]
   let WL=[],WV=0;function zetWeg(L){WL=L||[];WV++;return 1}
-  const dun=g=>{if(g.wv!==WV){g.wv=WV;g.weg=new Set();for(const q of WL){const o=snap(g,q,15,1);if(o)g.weg.add(o.k)}g.no=new Set(g.weg);g.gev=verb(g,GV);g.mtb=verb(g,VB);g.mtb.forEach(e=>g.no.add(e))}return g};
+  const dun=g=>{if(g.wv!==WV){g.wv=WV;g.weg=new Set();for(const q of WL){const o=snap(g,q,15,1);if(o)g.weg.add(o.k)}g.no=new Set(g.weg);if(g.fv!==FV)natNet(g);g.gev=verb(g,GV);g.mtb=verb(g,VB);g.mtb.forEach(e=>g.no.add(e))}return g};
   // Paden waar je te voet niet mag of die enkel voor mountainbikers zijn (mtb/, uit OpenStreetMap), per tegel als lijst van lijnen. De kaarttegels zeggen dat niet.
   // Elk punt van zo'n lijn telt bij het dichtste stuk van het net; ligt een stuk er voor meer dan de helft op, dan kost het zo veel dat we het mijden.
   // Enkel het dichtste: een wandelpad dat er vlak naast loopt of het kruist, blijft gewoon mee doen.
@@ -77,20 +78,26 @@ function padCore(){
         if(e>=0)n.set(e,(n.get(e)||0)+d/m*g.M)}}}
     n.forEach((l,e)=>{if(l>=15&&l>g.E[e].l*.55)uit.add(e)});return uit}
   // Gevaarlijke stukken (gev/: bergpad T4 of hoger, via ferrata, of geen zichtbaar spoor) en wat de loper wil vermijden (mijd: w = rivieren, g = gevaarlijk).
-  const GV=new Map();function zetGevaar(o){for(const k in o)GV.set(k,o[k]);WV++;return 1}
+  // FO = doorwaadplaatsen en stapstenen uit OpenStreetMap (zelfde bestanden, "f": [punten van soort 1, soort 2, soort 3]), want de kaarttegels kennen er maar een deel van.
+  // soort 1 = doorwaadplaats, 2 = stapstenen, 3 = doorwaadplaats met vlak ernaast een brug
+  const GV=new Map(),FO=new Map();let FV=0;function zetGevaar(o){for(const k in o){const z=o[k],f=Array.isArray(z)?0:z.f;GV.set(k,f===0?z:z.g||[]);if(f){FO.set(k,f.flatMap((t,s)=>pl5(t).map(q=>[q[0],q[1],s+1])));FV++}}WV++;return 1}
   const MD={w:0,g:0};function zetMijd(o){MD.w=o.w?1:0;MD.g=o.g?1:0;return 1}
   // Een oversteek zonder brug kost 5 km omweg als je rivieren wil vermijden; anders 60 m, genoeg om de brug te nemen die er vlak naast ligt
-  const natK=()=>MD.w?5000:60,natOp=(g,i,P)=>{let n=0;for(const q of g.nat.get(i)||[]){let m=1e18;for(let z=1;z<P.length;z++){const a=P[z-1],b=P[z],dx=b[0]-a[0],dy=b[1]-a[1],f=Math.max(0,Math.min(1,((q[0]-a[0])*dx+(q[1]-a[1])*dy)/((dx*dx+dy*dy)||1)));m=Math.min(m,Math.hypot(a[0]+dx*f-q[0],a[1]+dy*f-q[1]))}/* een via-punt precies op de oversteek knipt ze in twee: dan telt enkel het stuk dat er echt over gaat */if(m*g.M<1.5&&(P.length>2||Math.hypot(P[0][0]-P[P.length-1][0],P[0][1]-P[P.length-1][1])*g.M>.5))n++}return n};
-  function natNet(g){g.nat=new Map();for(const k of g.keys)for(const q of(tiles.get(k)||{}).nat||[]){if(q[2])continue;let b=1.5/g.M,e=-1;for(const c of g.grid.get(Math.floor(q[0]/g.S)*1e6+Math.floor(q[1]/g.S))||[]){const L=g.E[c].p;for(let y=1;y<L.length;y++){const u=L[y-1],v=L[y],dx=v[0]-u[0],dy=v[1]-u[1],f=Math.max(0,Math.min(1,((q[0]-u[0])*dx+(q[1]-u[1])*dy)/((dx*dx+dy*dy)||1))),h=Math.hypot(u[0]+dx*f-q[0],u[1]+dy*f-q[1]);if(h<b){b=h;e=c}}}
-      if(e<0)continue;const L=g.nat.get(e)||g.nat.set(e,[]).get(e);if(!L.some(z=>Math.hypot(z[0]-q[0],z[1]-q[1])*g.M<30))L.push(q)}return g}
+  // Een doorwaadplaats op een beek telt niet als rivier (het zijn er heel veel, meestal een paar stappen): die kost niets, en 500 m omweg als je wil vermijden
+  const natK=q=>q[6]?MD.w?500:0:MD.w?5000:60,natL=(g,i)=>(g.nat.get(i)||[]).reduce((a,q)=>a+natK(q),0),natOp=(g,i,P,k)=>{let n=0;for(const q of g.nat.get(i)||[]){let m=1e18;for(let z=1;z<P.length;z++){const a=P[z-1],b=P[z],dx=b[0]-a[0],dy=b[1]-a[1],f=Math.max(0,Math.min(1,((q[0]-a[0])*dx+(q[1]-a[1])*dy)/((dx*dx+dy*dy)||1)));m=Math.min(m,Math.hypot(a[0]+dx*f-q[0],a[1]+dy*f-q[1]))}/* een via-punt precies op de oversteek knipt ze in twee: dan telt enkel het stuk dat er echt over gaat */if(m*g.M<1.5&&(P.length>2||Math.hypot(P[0][0]-P[P.length-1][0],P[0][1]-P[P.length-1][1])*g.M>.5))n+=k?natK(q):q[6]?0:1}return n};
+  function natNet(g){g.nat=new Map();g.fv=FV;for(const k of g.keys)for(let q of[...(tiles.get(k)||{}).nat||[],...(FO.get(k)||[]).filter(q=>q[2]!==2).map(q=>[q[0],q[1],0,"",0,0,1])]){if(q[2])continue;const beek=q[6]||q[4]!=null;/* een doorwaadplaats staat op het echte pad, en de tegel tekent dat tot een paar meter ernaast */let b=(q[6]?6:1.5)/g.M,e=-1,op=q;for(const c of g.grid.get(Math.floor(q[0]/g.S)*1e6+Math.floor(q[1]/g.S))||[]){const L=g.E[c].p;for(let y=1;y<L.length;y++){const u=L[y-1],v=L[y],dx=v[0]-u[0],dy=v[1]-u[1],f=Math.max(0,Math.min(1,((q[0]-u[0])*dx+(q[1]-u[1])*dy)/((dx*dx+dy*dy)||1))),h=Math.hypot(u[0]+dx*f-q[0],u[1]+dy*f-q[1]);if(h<b){b=h;e=c;op=beek?[u[0]+dx*f,u[1]+dy*f,0,"",0,0,1]:q}}}
+      if(e<0)continue;q=op;const L=g.nat.get(e)||g.nat.set(e,[]).get(e);if(!L.some(z=>Math.hypot(z[0]-q[0],z[1]-q[1])*g.M<30))L.push(q)}return g}
   const natN=(g,seg)=>{let n=0;for(const[i,P]of seg)if(g.nat.has(i))n+=natOp(g,i,P);return n},gvM=(g,seg)=>{let l=0;for(const[i,P]of seg)if(g.gev.has(i))l+=plen(g,P);return Math.round(l)};
-  // Waar gaat deze route door het water? T = [lat,lon] punten, km = km per punt. Antwoord per plek: k = km, ll, n = naam van de rivier, br = 1 als er tot 25 m ernaast een brug op de kaart staat.
+  // Waar gaat deze route door het water? T = [lat,lon] punten, km = km per punt. Antwoord per plek: k = km, ll, n = naam van de rivier, br = 1 als er tot 25 m ernaast een brug op de kaart staat, 2 = stapstenen, f = 1: doorwaadplaats, meestal op een beek, dr = 1: rivier die een deel van het jaar droog staat.
   // Het pad dat de rivier het dichtst bij die plek kruist, beslist: is dat een brug, dan is er niets aan de hand. Kruist er binnen 30 m geen enkel pad, dan weten we het niet (gps naast de lijn).
   function water(keys,T,km){const X=T.map(p=>[gx(p[1]),gy(p[0])]),R=[],N=[];if(X.length<2)return R;const M=40075016.686/W*Math.cos(T[0][0]*Math.PI/180);for(const k of keys)for(const q of(tiles.get(k)||{}).nat||[])N.push(q);
-    const zet=(q,i,f,nm)=>{const L=N.map(z=>({z,d:Math.hypot(z[0]-q[0],z[1]-q[1])*M})).filter(z=>z.d<=30).sort((a,b)=>a.d-b.d);if(!L.length||L[0].z[2])return;R.push({k:+(km[i-1]+(km[i]-km[i-1])*f).toFixed(3),ll:[+la(q[1]).toFixed(5),+lo(q[0]).toFixed(5)],n:L[0].z[3]||nm||"",br:L.some(z=>z.z[2]&&z.d<=25)?1:0})};
-    for(const k of keys)for(const r of(tiles.get(k)||{}).riv||[])kruisL(X,r.L,(q,i)=>zet(q,i,q[2],r.n));
+    const zet=(q,i,f,nm,dr)=>{const L=N.map(z=>({z,d:Math.hypot(z[0]-q[0],z[1]-q[1])*M})).filter(z=>z.d<=30).sort((a,b)=>a.d-b.d);if(!L.length||L[0].z[2])return;R.push({k:+(km[i-1]+(km[i]-km[i-1])*f).toFixed(3),ll:[+la(q[1]).toFixed(5),+lo(q[0]).toFixed(5)],n:L[0].z[3]||nm||"",br:L.some(z=>z.z[2]&&z.d<=25)?1:0,...(dr?{dr:1}:{})})};
+    for(const k of keys)for(const r of(tiles.get(k)||{}).riv||[])kruisL(X,r.L,(q,i)=>zet(q,i,q[2],r.n,r.d));
     // doorwaadplaats op een beek: geen rivierlijn om te kruisen, wel een plek op de route zelf
-    for(const z of N)if(!z[2]&&!z[3])for(let i=1;i<X.length;i++){const a=X[i-1],b=X[i],dx=b[0]-a[0],dy=b[1]-a[1],f=Math.max(0,Math.min(1,((z[0]-a[0])*dx+(z[1]-a[1])*dy)/((dx*dx+dy*dy)||1)));/* en in de richting van dat pad: soms gaat het onder de brug van een straat door, en wie over de brug loopt blijft droog */const h=Math.abs(dx*z[5]-dy*z[4])/((Math.hypot(dx,dy)*Math.hypot(z[4],z[5]))||1);if(h<.6&&Math.hypot(a[0]+dx*f-z[0],a[1]+dy*f-z[1])*M<4)zet(z,i,f,"")}
+    for(const z of N)if(!z[2]&&!z[3])for(let i=1;i<X.length;i++){const a=X[i-1],b=X[i],dx=b[0]-a[0],dy=b[1]-a[1],f=Math.max(0,Math.min(1,((z[0]-a[0])*dx+(z[1]-a[1])*dy)/((dx*dx+dy*dy)||1)));/* en in de richting van dat pad: soms gaat het onder de brug van een straat door, en wie over de brug loopt blijft droog */const h=Math.abs(dx*z[5]-dy*z[4])/((Math.hypot(dx,dy)*Math.hypot(z[4],z[5]))||1);if(h<.6&&Math.hypot(a[0]+dx*f-z[0],a[1]+dy*f-z[1])*M<4){const n=R.length;zet(z,i,f,"");if(R.length>n)R[n].f=1}}
+    // en die uit OpenStreetMap: elke keer dat de route er binnen 8 m langs komt, één keer. Staat daar al een rivier of doorwaadplaats uit de tegel, dan telt die
+    for(const k of keys)for(const z of FO.get(k)||[]){let b=null;const klaar=()=>{if(b&&!R.some(x=>Math.abs(x.k-b.k)<.04))R.push({k:+b.k.toFixed(3),ll:[+la(z[1]).toFixed(5),+lo(z[0]).toFixed(5)],n:"",br:z[2]===2?2:z[2]===3?1:0,f:1});b=null};
+      for(let i=1;i<X.length;i++){const a=X[i-1],c=X[i],dx=c[0]-a[0],dy=c[1]-a[1],f=Math.max(0,Math.min(1,((z[0]-a[0])*dx+(z[1]-a[1])*dy)/((dx*dx+dy*dy)||1))),d=Math.hypot(a[0]+dx*f-z[0],a[1]+dy*f-z[1])*M;if(d>8)continue;const q=km[i-1]+(km[i]-km[i-1])*f;if(b&&q-b.k>.06)klaar();if(!b||d<b.d)b={d,k:q}}klaar()}
     R.sort((a,b)=>a.k-b.k);return R.filter((x,i)=>!i||x.k-R[i-1].k>.03)}
   // Waar loopt deze route over een moeilijk pad (gev/)? Antwoord: [[van km, tot km], ...]. Enkel waar het spoor er echt over gaat, niet waar het zo'n pad kruist.
   function gevaar(keys,T,km){const M=40075016.686/W*Math.cos(T[0][0]*Math.PI/180),S=60/M,G=new Map(),seen=new Set(),O=[];for(const k of keys)for(const z of GV.get(k)||[]){if(seen.has(z))continue;seen.add(z);const P=pl5(z);for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],s=[a,b];
@@ -101,7 +108,7 @@ function padCore(){
   // Eén stuk van een route verleggen: C = [[begin, einde, km die dan wegvalt], ...] van krap naar ruim. o.w = zonder rivier, o.g = zonder moeilijk pad, o.p = plekken om weg te blijven.
   // Enkel bestaande paden. Antwoord: alle stukken die echt lukken; de app kiest dat wat het minst aan de route verandert.
   function omleg(keys,C,o){const oud={...MD},wl=WL,hv=(a,b)=>Math.hypot((a[0]-b[0])*110570,(a[1]-b[1])*111320*Math.cos(a[0]*Math.PI/180)),p=o.p||[];MD.w=MD.g=1;if(p.length){WL=WL.concat(p);WV++}
-    try{const uit=[];C.forEach(([a,b,weg],i)=>{const r=between1(keys,a,b,60);if(!r||hv(a,r.pts[0])>40||hv(b,r.pts[r.pts.length-1])>40||o.w&&r.nat||o.g&&(r.gv>=25||gevaar(keys,r.pts,r.pts.reduce((c,q,z)=>(z&&c.push(c[z-1]+hv(r.pts[z-1],q)/1000),c),[0])).length))return;
+    try{const uit=[];C.forEach(([a,b,weg],i)=>{const r=between1(keys,a,b,60);if(!r||hv(a,r.pts[0])>40||hv(b,r.pts[r.pts.length-1])>40||o.w&&r.nat||o.f&&water(keys,r.pts,r.pts.reduce((c,q,z)=>(z&&c.push(c[z-1]+hv(r.pts[z-1],q)/1000),c),[0])).some(x=>x.f&&!x.br)||o.g&&(r.gv>=25||gevaar(keys,r.pts,r.pts.reduce((c,q,z)=>(z&&c.push(c[z-1]+hv(r.pts[z-1],q)/1000),c),[0])).length))return;
         for(const q of p)for(let z=1;z<r.pts.length;z++){const A=r.pts[z-1],B=r.pts[z],n=Math.ceil(hv(A,B)/8)||1;for(let y=0;y<=n;y++)if(hv(q,[A[0]+(B[0]-A[0])*y/n,A[1]+(B[1]-A[1])*y/n])<15)return}
         const x=r.len/1000-weg;if(x<5)uit.push({i,x,pts:r.pts})});return uit}finally{Object.assign(MD,oud);if(p.length){WL=wl;WV++}}}
   // hoeveel meter van een route over zo'n pad gaat
@@ -130,15 +137,15 @@ function padCore(){
   function plat(g){if(g.bs)return;const{NX,E,adj}=g,n=NX.length,bs=g.bs=new Int32Array(n+1);for(let v=0;v<n;v++)bs[v+1]=bs[v]+adj[v].length;const bn=g.bn=new Int32Array(bs[n]),be=g.be=new Int32Array(bs[n]);for(let v=0,q=0;v<n;v++)for(const i of adj[v]){be[q]=i;bn[q++]=E[i].a===v?E[i].b:E[i].a}
     g.el=Float64Array.from(E,e=>e.l);g.zm=new Map();g.zn=Int32Array.from(E,e=>{let k=g.zm.get(e.z);if(k==null)g.zm.set(e.z,k=g.zm.size);return k})}
   let HF=new Float64Array(4096),HV=new Int32Array(4096);// wachtrij van de zoeker: afstand en knoop
-  function path(g,A,B,cost,used){plat(g);const pr=prijs(g,cost,used&&used.nw),us=used&&used.s,uz=used&&used.z,{bs,bn,be,el,zn}=g,cm=i=>us&&(us[i]||uz[zn[i]])?pr[i]*3:pr[i],half=(s,b)=>{const e=g.E[s.k];return b?[s.q,...e.p.slice(s.z)]:[s.q,...e.p.slice(0,s.z).reverse()]},nk=natK(),hk=(s,b)=>{const P=half(s,b);return plen(g,P)*cm(s.k)+(g.nat.has(s.k)?natOp(g,s.k,P)*nk:0)};
-    let recht=null;if(A.k===B.k){const e=g.E[A.k],on=s=>plen(g,half(s,0)),f=on(A)<=on(B),P=A.z===B.z?[A.q,B.q]:f?[A.q,...e.p.slice(A.z,B.z),B.q]:[A.q,...e.p.slice(B.z,A.z).reverse(),B.q],w=g.nat.has(A.k)?natOp(g,A.k,P)*nk:0;recht={seg:[[A.k,P]],c:plen(g,P)*cm(A.k)+w};if(!w)return recht}
+  function path(g,A,B,cost,used){plat(g);const pr=prijs(g,cost,used&&used.nw),us=used&&used.s,uz=used&&used.z,{bs,bn,be,el,zn}=g,cm=i=>us&&(us[i]||uz[zn[i]])?pr[i]*3:pr[i],half=(s,b)=>{const e=g.E[s.k];return b?[s.q,...e.p.slice(s.z)]:[s.q,...e.p.slice(0,s.z).reverse()]},hk=(s,b)=>{const P=half(s,b);return plen(g,P)*cm(s.k)+(g.nat.has(s.k)?natOp(g,s.k,P,1):0)};
+    let recht=null;if(A.k===B.k){const e=g.E[A.k],on=s=>plen(g,half(s,0)),f=on(A)<=on(B),P=A.z===B.z?[A.q,B.q]:f?[A.q,...e.p.slice(A.z,B.z),B.q]:[A.q,...e.p.slice(B.z,A.z).reverse(),B.q],w=g.nat.has(A.k)?natOp(g,A.k,P,1):0;recht={seg:[[A.k,P]],c:plen(g,P)*cm(A.k)+w};if(!w)return recht}
     const s=++g.n,{dist,prev,st,cl,NX,NY,E,M,nat}=g,mn=Math.min(...cost)*M,bx=B.q[0],by=B.q[1];let hn=0,pf=0;
     const push=(f,v)=>{if(hn===HF.length){const a=new Float64Array(hn*2),b=new Int32Array(hn*2);a.set(HF);b.set(HV);HF=a;HV=b}let i=hn++;while(i){const p=(i-1)>>1;if(HF[p]<=f)break;HF[i]=HF[p];HV[i]=HV[p];i=p}HF[i]=f;HV[i]=v},
       pop=()=>{const v=HV[0];pf=HF[0];const f=HF[--hn],x=HV[hn];let i=0;for(;;){let c=2*i+1;if(c>=hn)break;if(c+1<hn&&HF[c+1]<HF[c])c++;if(HF[c]>=f)break;HF[i]=HF[c];HV[i]=HV[c];i=c}HF[i]=f;HV[i]=x;return v};
     const set=(v,d,p)=>{if(st[v]!==s||d<dist[v]){st[v]=s;dist[v]=d;prev[v]=p;const x=NX[v]-bx,y=NY[v]-by;push(d+Math.sqrt(x*x+y*y)*mn,v)}};
     const ea=E[A.k],eb=E[B.k];set(ea.b,hk(A,1),-1);set(ea.a,hk(A,0),-1);const fa=hk(B,0),fb=hk(B,1);let best=Infinity,end=-1;
     while(hn){const v=pop();if(pf>=best)break;if(cl[v]===s)continue;cl[v]=s;if(v===eb.a&&dist[v]+fa<best){best=dist[v]+fa;end=v}if(v===eb.b&&dist[v]+fb<best){best=dist[v]+fb;end=v}
-      const d0=dist[v];for(let q=bs[v],z=bs[v+1];q<z;q++){const w=bn[q];if(cl[w]===s)continue;const i=be[q],d=d0+el[i]*cm(i);if(st[w]===s&&d>=dist[w])continue;set(w,d+(nat.has(i)?nat.get(i).length*nk:0),i)}}
+      const d0=dist[v];for(let q=bs[v],z=bs[v+1];q<z;q++){const w=bn[q];if(cl[w]===s)continue;const i=be[q],d=d0+el[i]*cm(i);if(st[w]===s&&d>=dist[w])continue;set(w,d+(nat.has(i)?natL(g,i):0),i)}}
     if(end<0||recht&&recht.c<=best)return recht;const seg=[];let v=end;while(prev[v]>=0){const i=prev[v],e=E[i];seg.push([i,e.b===v?e.p:e.p.slice().reverse()]);v=e.b===v?e.a:e.b}
     seg.reverse();seg.unshift([A.k,half(A,v===ea.b)]);seg.push([B.k,half(B,end===eb.b).reverse()]);return{seg,c:best}}
   const cut=(g,seg)=>{let l=0,u=0;seg.forEach(([i,P])=>{const d=plen(g,P);l+=d;if(UNP[g.E[i].t])u+=d});return{l,u:l?u/l:0}};
@@ -240,7 +247,7 @@ function padCore(){
     const st=Math.max(.004,Math.min(.02,(kb-v)/6)),mid=[];for(let q=v+Math.min(st,(kb-v)/2);q<kb;q+=st)mid.push(op(q));if(!mid.length)mid.push(op((v+kb)/2));if(o.van)mid.length=0;
     for(const q of mid){const s=new Set(g.grid.get(Math.floor(q[0]/g.S)*1e6+Math.floor(q[1]/g.S))||[]);let b=10,j=-1;s.forEach(i=>{const d=ligt(E[i],q);if(d<b){b=d;j=i}});/* naast een splitsing kan het dichtste stuk een zijpad zijn: enkel wat er over minstens drie punten of helemaal op ligt */if(j>=0){const e=E[j],t=mid.filter(z=>ligt(e,z)<6).length;if(t>=Math.min(3,mid.length))ban.add(j)}}
     if(!o.van&&!ban.size&&kb-v>.03)return{no:"route"};
-    const mijd=new Set(o.mijd||[]),W=i=>COST[E[i].t]**.6*(mijd.has(i)?5:1)*(g.no.has(i)||g.gev.has(i)?40:1)+(g.nat.has(i)?(MD.w?5000:500)/Math.max(1,E[i].l):0),dist=new Float64Array(NX.length).fill(Infinity),prev=new Int32Array(NX.length).fill(-1),Q=[];
+    const mijd=new Set(o.mijd||[]),W=i=>COST[E[i].t]**.6*(mijd.has(i)?5:1)*(g.no.has(i)||g.gev.has(i)?40:1)+(g.nat.has(i)?natL(g,i)*(MD.w?1:8)/Math.max(1,E[i].l):0),dist=new Float64Array(NX.length).fill(Infinity),prev=new Int32Array(NX.length).fill(-1),Q=[];
     const push=(f,v)=>{let i=Q.length;Q.push(null);while(i){const p=(i-1)>>1;if(Q[p][0]<=f)break;Q[i]=Q[p];i=p}Q[i]=[f,v]},pop=()=>{const r=Q[0],x=Q.pop();if(Q.length){let i=0;for(;;){let c=2*i+1;if(c>=Q.length)break;if(c+1<Q.length&&Q[c+1][0]<Q[c][0])c++;if(Q[c][0]>=x[0])break;Q[i]=Q[c];i=c}Q[i]=x}return r},set=(v,d,p)=>{if(d<dist[v]){dist[v]=d;prev[v]=p;push(d,v)}};
     const e0=E[A.k],half=b=>b?[A.q,...e0.p.slice(A.z)]:[A.q,...e0.p.slice(0,A.z).reverse()],vrij=[1,1];
     // sta je op het dichte stuk zelf, dan kan je enkel terug

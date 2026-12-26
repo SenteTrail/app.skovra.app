@@ -4,7 +4,7 @@ const S=require("fs").readFileSync(__dirname+"/../src.html","utf8"),tus=(a,b)=>{
 const B=new Function([tus("function navProj(","\nfunction"),tus("// Op een ander stuk van de route dan","// lus andersom lopen: route omkeren"),tus("function navStep(","\n// "),tus("function navTurns(","// Enkel een aanwijzing waar"),
   "function offBlok(n,pt){"+tus("  {const ver=n.offD","\n  navBack(")+"}",tus("function navAfZin(","// van de route af: de weg terug"),
   "function stem(n,km,r,say,nf){const watNu=()=>null/* rivieren: riviertest.js */;const navZeg=(n,a,b)=>{n.zt=(n.gt||0)+600+70*(a.length+(b?b.length:0));say(a,b)};\n"+tus("  const nuM=Math.max(5","    if(dm<=300")+"}}",
-  "return{navProj,navStep,navFin,navTurns,turnTxt,offBlok,stem,navAfZin}"].join("\n"))();
+  "return{navProj,navStep,navFin,navWas,navTurns,turnTxt,offBlok,stem,navAfZin}"].join("\n"))();
 global.hav=(a,b)=>{const t=Math.PI/180,dl=(b[0]-a[0])*t,dn=(b[1]-a[1])*t,h=Math.sin(dl/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(h))};
 global.navigator={};global.navVoorbij=()=>{};global.ic=null;const nf=(x,d=1)=>x.toFixed(d).replace('.',',');
 const LL=p=>[50+p[1]/110570,5+p[0]/(111320*Math.cos(50*Math.PI/180))];
@@ -20,7 +20,7 @@ function speel(naam,routeW,loopW,o={}){
   const zeg=(a,b)=>ev.push({m,t,k:n.k,s:"STEM: "+a+(b?". "+b:"")});
   for(let i=0;i<P.length;i++,t+=1000){/* stilstaan: de telefoon geeft dan geen punten */for(const q of o.stil||[])if(i*(o.v||3)>=q[0]&&!q.k){q.k=1;t+=q[1]*1000}m=i*(o.v||3);const ruis=o.ruis||0,pt=LL([P[i][0]+rnd()*ruis,P[i][1]+rnd()*ruis]);n.pt=pt;const k0=n.k;
     const e=B.navStep(n,pt,t);if(e==="toch"){n.kmSaid=Math.floor(n.k);n.na=n.lk=n.k-.01;ev.push({m,t,k:n.k,s:"TOCH"})}
-    else if(e==="jump"){n.off=n.wacht=0;wasOff=false;n.kmSaid=Math.floor(n.k);n.na=n.lk=n.k-.01;ev.push({m,t,k:n.k,s:`SPRONG van km ${k0.toFixed(2)} naar km ${n.k.toFixed(2)}`})}
+    else if(e==="jump"){n.off=n.wacht=0;wasOff=false;n.kmSaid=Math.floor(n.k);n.na=n.lk=n.k-.01;B.navWas(n);ev.push({m,t,k:n.k,s:`SPRONG van km ${k0.toFixed(2)} naar km ${n.k.toFixed(2)}`})}
     if(e==="flip"){/* zoals navFlip */const q={trk:n.ll.slice().reverse(),km:n.km.slice().reverse().map(k=>D-k)};n.ll=q.trk;n.km=q.km;n.r={d:D,...q};n.turns=B.navTurns(q).map(t=>({...t,u:o.u?1:0}));n.said={};n.kmSaid=0;n.na=n.lk=null;n.af=null;n.k=n.k0=n.trav=0;n.i=0;n.alt=null;n.kt=null;B.navStep(n,pt,t);ev.push({m,t,k:n.k,s:"OMGEDRAAID: 'Je loopt de lus andersom', app nu op km "+n.k.toFixed(2)+" van de omgekeerde route"})}
     {const h=i&&P[i-1];if(h&&(P[i][0]!==h[0]||P[i][1]!==h[1]))n.kh=(Math.atan2(P[i][0]-h[0],P[i][1]-h[1])*180/Math.PI+360)%360}n.gt=t;B.offBlok(n,pt);
     if(!n.finished&&B.navFin(n)){n.finished=true;ev.push({m,t,k:n.k,s:"JE BENT ER"})}
@@ -54,6 +54,8 @@ const T0=[[0,0],[600,0],[800,100],[900,300]],klimlus=[[1100,500],[1300,800],[100
 {const u=speel("",r2,eigen,{v:1.5,stil:[[1300,90],[1500,85],[1550,50],[1600,160]]}),t=st(u),z=SP(u)[0],i=u.ev.indexOf(z),na=u.ev.slice(i+1),tus1=u.ev.slice(u.ev.findIndex(e=>/^ALARM/.test(e.s))+1,i);
   ok(AL(u).length===1&&/stuk dat je al had. Keer om/.test(AL(u)[0].s),"klimlus overgeslagen: eerst gezegd dat je terugloopt",t);ok(z&&SP(u).length===1&&z.k-Number(/km ([\d.]+) naar/.exec(z.s)[1])>1.4,"en verderop weer op de route: de sprong wordt gemeld, niet stil gemaakt",t);
   ok(!tus1.length,"tot dan geen aanwijzingen van de oude plek",JSON.stringify(tus1));ok(u.klaar&&!na.some(e=>/^ALARM/.test(e.s)),"daarna gewoon verder tot het einde",t)}
+// hetzelfde, maar je sluit weer aan net voorbij een bocht en loopt er 15 tot 20 m naast: die bocht nam je nooit, dus "keer om" is daar fout (naspelen van 25/12, 16:52)
+for(const y of [603,606,609,612]){const u=speel("",[[0,0],[600,0],[900,300],[1300,600],[900,900],[300,600],[0,600],[0,1100]],[[0,0],[600,0],[620,20],[300,300],[13,560],[13,y],[20,y+16],[20,y+30],[0,690],[0,1100]],{v:1.2,acc:5});ok(SP(u).length===1&&u.klaar&&!/bocht voorbij/.test(st(u)),"weer aansluiten net na een bocht die je oversloeg: geen vals keer om ("+y+")",st(u))}
 // wie parallel aan de route loopt en weer aansluit, sloeg niets over
 {const u=speel("",[[0,0],[1200,0],[1200,600]],[[0,0],[300,0],[330,45],[800,45],[830,0],[1200,0],[1200,600]],{v:2});ok(!SP(u).length&&u.klaar&&AL(u).length===1,"45 m naast de route en terug: geen overgeslagen stuk",st(u))}
 // de lijn naar het stuk verderop (navVerder): pas na 2 minuten, enkel als het echt dichter is, en niet voor wie aan het terugkeren is

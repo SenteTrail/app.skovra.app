@@ -5,7 +5,7 @@
 # Geometrie = Overture-segmenten (OSM-geometrie), geknipt op het stuk van de OSM-weg (between) en op de tegelrand.
 # Gebruik: MTB=/tmp/tt/mtb.npz python3 mtb_tiles_eu.py <uitvoermap> [w,s,e,n]
 import json,os,sys,math,pickle,collections,numpy as np,shapely,shapely.ops,pyarrow.fs as fs,pyarrow.dataset as ds,pyarrow.compute as pc
-OUT=sys.argv[1];BB=sys.argv[2] if len(sys.argv)>2 else "-25,34,45,72";X0,Y0,X1,Y1=map(float,BB.split(","))
+OUT=sys.argv[1];BB=sys.argv[2] if len(sys.argv)>2 else "-32,27,45,72";X0,Y0,X1,Y1=map(float,BB.split(","))
 Z=np.load(os.environ.get("MTB","/tmp/tt/mtb.npz"));FI=Z["id"];NF=Z["nofoot"];MO=Z["mtbonly"];MR=Z["mtbroute"]
 sel=(NF==1)|(MO>0)|(MR>0);FI,NF,MO,MR=FI[sel],NF[sel],MO[sel],MR[sel]
 s3=fs.S3FileSystem(anonymous=True,region="us-west-2",proxy_options=os.environ["HTTPS_PROXY"])

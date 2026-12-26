@@ -1,4 +1,5 @@
-# Zet de uitkomst van water_scan.py in de suggesties: veld wat = [[km, lat, lon, naam, brug vlak ernaast 0/1], ...], leeg = nagekeken en niets gevonden.
+# Zet de uitkomst van water_scan.py in de suggesties: veld wat = [[km, lat, lon, naam, brug, doorwaadplaats, soms droog], ...], leeg = nagekeken en niets gevonden.
+# brug: 0 = geen, 1 = vlak ernaast, 2 = stapstenen. doorwaadplaats: 1 = staat als doorwaadplaats of stapstenen op de kaart (meestal een beek), 0 of weg bij een rivier. soms droog: 1 = de rivier staat een deel van het jaar droog.
 # Een route zonder dit veld (nieuw, of een ander spoor) rekent de app zelf na op het toestel. Kopieert ook gev/ (gevaarlijke paden voor de planner), enkel gewijzigde blokken.
 # Gebruik: python3 qc_water.py <repo-map> <uitvoermap van water_scan.py>
 import json,os,sys,glob,math,numpy as np,shapely
@@ -21,7 +22,7 @@ def dec5(p):
 def blok(x,y):
   try:J=json.load(open(f"{OUT}/gev/{x}_{y}.json"))
   except FileNotFoundError:return []
-  return [dec5(z) for t in J.values() for z in t["g"]]
+  return [dec5(z) for t in J.values() for z in t.get("g",[])]
 def gv(T):
   Z=2**10;t=lambda la,lo:(int((lo+180)/360*Z),int((1-math.asinh(math.tan(math.radians(la)))/math.pi)/2*Z))
   L=[z for b in sorted({t(q[0]+a,q[1]+c) for q in T[::5]+T[-1:] for a in (-.001,.001) for c in (-.001,.001)}) for z in blok(*b)]

@@ -153,6 +153,10 @@ function zijpad(P,keys,ll,km,van=0){const g=P.net(keys),op=n=>[P.la(g.NY[n]),P.l
       if(!Z)ok(false,'zijpad gevonden om te testen');else{const i1=N.km.findIndex(q=>q>=Z.k);for(let i=N.km.findIndex(q=>q>=N.k);i<=i1;i+=1)await geo(...N.ll[i]);for(const q of Z.L)await geo(...q);
         let kaart='';for(let i=0;i<40&&!kaart;i++){await geo(Z.L[Z.L.length-1][0]+(i%2)*1e-6,Z.L[Z.L.length-1][1]);kaart=await pg.evaluate(()=>document.querySelector('#nomw [data-t]')?document.getElementById('nomw').innerText.replace(/\n+/g,' '):'')}
         ok(/Terug: \d/.test(kaart)&&/Verder: \d/.test(kaart)&&/je slaat/.test(kaart),'van de route af: kiezen tussen terug en verder, met wat je overslaat',kaart);
+        // je stip blijft zichtbaar tussen de balk en het kaartje, ook als je doorloopt (ze schoof eronder)
+        const zicht=()=>pg.evaluate(()=>{const r=document.querySelector('#nmap .me').getBoundingClientRect(),y=r.top+r.height/2;return[Math.round(y),Math.round(document.getElementById('nban').getBoundingClientRect().bottom),Math.round(document.getElementById('nomw').getBoundingClientRect().top)]}),E=Z.L[Z.L.length-1],Y=[];
+        for(const dy of[-260,260]){await pg.evaluate(dy=>{const n=__run.nav,m=SENTE_MAPS.find(m=>m.getContainer().id==='nmap');n.tik=Date.now()+4e4;m.panBy([0,dy],{animate:false})},dy);await geo(...E);await w(400);Y.push(await zicht())}
+        ok(Y.every(q=>q[0]>q[1]&&q[0]<q[2]),'kiezen tussen terug en verder: je stip blijft in beeld',JSON.stringify(Y));
         const D0=await pg.evaluate(()=>__run.nav.D);await pg.evaluate(()=>document.querySelector('#nomw [data-o=ja]')?.click());await w(500);const na=await pg.evaluate(()=>({D:__run.nav.D,off:__run.nav.off,k:__run.nav.k,d:Math.min(...__run.nav.ll.map(q=>Math.hypot((q[0]-__run.nav.pt[0])*111200,(q[1]-__run.nav.pt[1])*69900))),mono:__run.nav.km.every((q,i,a)=>!i||q>=a[i-1]),dicht:document.getElementById('nomw').hidden}));
         ok(na.D!==D0&&!na.off&&na.d<40&&na.mono&&na.dicht,'"Verder" genomen: de route loopt langs het pad waar je op zit en "km te gaan" klopt weer',JSON.stringify([D0,na]))}}
     ok(!fout.length,'geen fouten in de app',fout[0]);await br.close()}

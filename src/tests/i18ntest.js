@@ -24,6 +24,7 @@ const STATES=[
  ['routepagina',pg=>pg.evaluate(()=>location.hash='route-'+(document.querySelector('[data-cid]')?.dataset.cid||''))],
  ['filters',pg=>pg.evaluate(()=>{location.hash='ontdek';setTimeout(()=>document.getElementById('lfbtn').click(),300)})],
 ];
+const fs=require('fs'),path=require('path'),W0=path.join(__dirname,'../..'),DATA=[...['sug.json',...fs.readdirSync(path.join(W0,'sug')).map(f=>'sug/'+f)].filter(f=>f.endsWith('.json')).reduce((m,f)=>{const loop=(o,k)=>{if(typeof o==='string'){if((k==='warn'||k==='why')&&/ /.test(o)&&!/conditional|^Steile afdalingen/.test(o))m.set(o.replace(/\d+([.,:]\d+)*/g,'#'),o)}else if(Array.isArray(o))o.forEach(x=>loop(x,k));else if(o&&typeof o==='object')for(const q in o)loop(o[q],q)};loop(JSON.parse(fs.readFileSync(path.join(W0,f),'utf8')));return m},new Map()).values()];
 (async()=>{const b=await p.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});const miss={};
  const NL=new Set();for(const lang of ['nl','fr','en','de']){const pg=await b.newPage();await pg.setViewport({width:390,height:844,isMobile:true,hasTouch:true});
   await pg.evaluateOnNewDocument(l=>{try{localStorage.setItem('trail.gps.asked','true');localStorage.setItem('trail.lang',JSON.stringify(l))}catch{}},lang);
@@ -37,6 +38,8 @@ const STATES=[
    if(lang==='nl'){t.forEach(x=>NL.add(x));continue}
    for(const x of t){if(!NL.has(x)||names.has(x)||[...names].some(n=>n&&x.includes(n)&&x.length<n.length+20))continue;const ws=x.toLowerCase().split(/[^a-zà-ÿ]+/).filter(Boolean);
     if(ws.filter(v=>NLW.has(v)).length>=(ws.length<=2?1:2)){(miss[x]=miss[x]||new Set()).add(lang+':'+name)}}}
+  // waarschuwingen en afsluitingen die in de routebestanden zelf staan: die komen op geen vast scherm voorbij
+  if(lang!=='nl')for(const x of await pg.evaluate(L=>L.filter(x=>tr(x)===x),DATA))(miss[x]=miss[x]||new Set()).add(lang+':routebestand');
   await pg.close()}
  await b.close();const k=Object.keys(miss);
  if(k.length){console.log('✗ vertaling ontbreekt ('+k.length+'):');k.slice(0,40).forEach(x=>console.log('   "'+x+'"  ['+[...miss[x]].slice(0,3).join(', ')+']'));process.exit(1)}

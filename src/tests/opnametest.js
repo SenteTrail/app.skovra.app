@@ -32,7 +32,7 @@ const maak=(n,s)=>{const R=()=>(s=(s*16807)%2147483647)/2147483647,P=[];let la=4
   let moet=[],mag=new Set(),i=0,acc=5,rest=0,hid=false;const buf=[];
   const stuur=async(P,a=acc,extra={})=>{if(P.length)await p.evaluate(([P,a,e])=>{if(e.klaar)__zet(P[P.length-1][3]);for(const q of P){if(!e.klaar)__zet(q[3]);__geo(q,a);if(e.dub){__geo(q,a);__geo(q,a)}}},[P,a,extra])};
   const dood=async nat=>{const st=await p.evaluate(()=>JSON.stringify(localStorage)),t=T[i-1][3],over=nat?T.slice(i,i+30):[];await p.goto(BASE.replace(/[^/]*$/,'')+'robots.txt').catch(()=>{});
-    await p.evaluate(([s,o])=>{localStorage.clear();for(const[k,v]of Object.entries(JSON.parse(s)))localStorage.setItem(k,v);o?localStorage.setItem('T.pts',JSON.stringify(o)):localStorage.removeItem('T.pts')},[st,nat?T.slice(0,i+30):null]);
+    await p.evaluate(([s,o])=>{localStorage.clear();for(const[k,v]of Object.entries(JSON.parse(s)))localStorage.setItem(k,v);o?localStorage.setItem('T.pts',JSON.stringify(o)):localStorage.removeItem('T.pts')},[st,nat?T.slice(Math.max(0,i-1500),i+30):null]);
     if(nat){moet.push(...over);i+=over.length}else{/* tien seconden om weer op te starten */while(i<M&&T[i][3]<t+1e4){mag.add(T[i][3]);i++}}
     await p.evaluate(t=>localStorage.setItem('T.off',Math.round(t-Date.now())),T[Math.min(i,M-1)][3]);
     await p.goto(BASE+'#kaart',{waitUntil:'domcontentloaded'});hid=false;if(!await until(()=>window.__run&&__run.rec&&__run.rec.state==='run'&&__gps()>0))fout.push('liep niet vanzelf verder na '+(nat?'doodnat':'dood'));await w(200)};
@@ -56,7 +56,7 @@ const maak=(n,s)=>{const R=()=>(s=(s*16807)%2147483647)/2147483647,P=[];let la=4
    const R=await p.evaluate(()=>__run.recs.all().filter(x=>x.dist>50).map(x=>({id:x.id,draft:x.draft,d:x.dist/1000,up:x.up,dur:x.dur,pts:x.pts,gi:x.gi||[],gpx:(__run.samen.gpx(x)+'').split('<trkpt').length-1})));
    if(R.length!==1)fout.push(R.length+' runs in plaats van 1');const r=R[0];if(r){if(r.draft)fout.push('niet bewaard');const H=new Map(r.pts.map(q=>[Math.round(q[3]/1000),q])),IN=new Map([...T].map(q=>[Math.round(q[3]/1000),q]));
      // punten die de app bewust weglaat (minder dan 4 m verder dan het vorige) tellen niet als verloren
-     let mis=[],vorig=null;for(const q of moet.slice(1)){/* het eerste is het startpunt, dat krijgt de tijd van de tik */const h=H.get(Math.round(q[3]/1000))||H.get(Math.round(q[3]/1000)-1)||H.get(Math.round(q[3]/1000)+1);if(h&&hav(h,q)<.003){vorig=h;continue}if(vorig&&hav(vorig,q)<.0043)continue;mis.push(q)}
+     let mis=[],vorig=moet[0];for(const q of moet.slice(1)){/* het eerste is het startpunt, dat krijgt de tijd van de tik */const h=H.get(Math.round(q[3]/1000))||H.get(Math.round(q[3]/1000)-1)||H.get(Math.round(q[3]/1000)+1);if(h&&hav(h,q)<.003){vorig=h;continue}if(vorig&&hav(vorig,q)<.0043)continue;mis.push(q)}
      if(mis.length>(seed?wat.filter(k=>/dood|pauze|sprong|stil|bos/.test(k)).length:0))fout.push(mis.length+' punten kwijt, eerste op '+moet.indexOf(mis[0])+' van '+moet.length);
      const vals=r.pts.slice(1,-1).filter(q=>{const k=Math.round(q[3]/1000),x=[k,k-1,k+1].map(a=>IN.get(a)).filter(Boolean);return!x.some(z=>hav(z,q)<.003)});if(vals.length)fout.push(vals.length+' punten die er nooit waren');
      if(r.pts.some((q,j)=>j&&q[3]<r.pts[j-1][3]))fout.push('tijd loopt terug');let d=0,mx=0;for(let j=1;j<r.pts.length;j++){const x=hav(r.pts[j-1],r.pts[j]);if(!r.gi.includes(j)){d+=x;mx=Math.max(mx,x/((r.pts[j][3]-r.pts[j-1][3])/3.6e6||1e-9))}}

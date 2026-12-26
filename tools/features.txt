@@ -333,6 +333,7 @@ function naamCore(|routenamen uit plekken die op de route liggen
 function nmRun(|vrije opname krijgt een echte naam, zelf getypte namen blijven
 function runHl(|de drie bijzonderste dingen van een run
 function stravaTekst(|tekst onder je run op Strava: drie regels met icoontje en de slotregel
+function watBundel(|pad dat door de bedding slingert: één riviermelding, en doorwaadplaatsen rustig in het overzicht
 function lpLijst(|pagina Lopers: runs van vrienden als lijst met naam, drie bijzondere dingen en kaart
 function lpJij(|knop Jij: eigen runs, cijfers en bos in drie tabbladen
 id="tablop"|Lopers heeft een eigen knop in de balk (vier knoppen, Jonah 25/12)
@@ -354,3 +355,5 @@ function lpUit(|zonder account staan je runs boven het formulier (Jij)
 const lpOpnieuw=|kaartje van een run komt alsnog als het bereik even weg of traag was
 const lpBio=|je eigen regio, bio en UTMB-index op Jij, tik om aan te passen
 class="sample lpwa"|zonder bereik zegt het bos waarom het leeg is
+const VLAK=".sheet|een melding wijkt ook als een paneel er later onder groeit
+const lpBew=|op Jij één rij naar je bewaarde routes, met het aantal
