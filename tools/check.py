@@ -45,12 +45,23 @@ for fp in _g.glob('sug/*.json'):
     if k=='index':continue
     mis={r['id'] for r in _js.load(open(fp))}-_ids.get(k,set())
     if mis:bad.append(f'sug-ids.json mist {len(mis)} routes van {k}: draai python3 src/build.py')
+# routes die om veiligheid geschrapt zijn (mijnenveld, militair, Wit-Rusland, onder water) mogen nooit terugkomen
+_weg=set(json.load(open('tools/routes-gen/eu/streek.json'))['weg']);_terug=[r for v in _ids.values() for r in v if r in _weg]
+if _terug:bad.append(f'geschrapte gevaarlijke routes staan er weer in: {_terug}')
 # partner-API: sug-api.json heeft precies alle suggesties, en nooit eigen runs of wedstrijdparcoursen
 if os.path.exists('sug-api.json'):
     _api={r['id'] for r in _js.load(open('sug-api.json'))['routes']};_sug={r['id'] for r in _js.load(open('sug.json'))}
     for fp in _g.glob('sug/*.json'):
         if not fp.endswith('index.json'):_sug|={r['id'] for r in _js.load(open(fp))}
     if _api!=_sug:bad.append(f'sug-api.json klopt niet met de suggesties ({len(_api)} / {len(_sug)}): draai python3 src/build.py')
+    # kent de API elke soort waarschuwing, elk land en elk veld? Anders ziet een winkel Nederlandse tekst, geen land, of mist ze iets (Jonah 26/12: de API gaat mee met elke update).
+    import hashlib;sys.path.insert(0,'tools');import api_index as _ai
+    _ts=open('src/supabase/routes-api-function.ts').read();_pat=[re.compile(x) for x in re.findall(r'^  \[/(\^.*?)/, "',_ts,re.M)];_ar=_js.load(open('sug-api.json'))['routes']
+    _onb=sorted({re.sub(r'[\d.]+','#',w) for r in _ar for w in r['warn'] if not any(q.search(w) for q in _pat)}|{r['c'] for r in _ar if f'"{r["c"]}": "' not in _ts})
+    if _onb:bad.append(f'partner-API kent deze waarschuwing of dit land niet, vul src/supabase/routes-api-function.ts aan: {_onb}')
+    _vld=_ai.onbekend([r for fp in ['sug.json']+_g.glob('sug/*.json') if not fp.endswith('index.json') for r in _js.load(open(fp))])
+    if _vld:bad.append(f'nieuw veld in de suggesties dat de partner-API niet kent, zie BEKEND in tools/api_index.py: {_vld}')
+    if hashlib.sha256(_ts.encode()).hexdigest()!=open('src/supabase/routes-api-live.txt').read().split()[0]:print('⚠ partner-API: routes-api-function.ts is anders dan wat op de server staat. Vraag Jonahs ja, zet ze online en werk src/supabase/routes-api-live.txt bij (RELEASE.md).')
 else:bad.append('sug-api.json ontbreekt (partner-API)')
 # Jonah (22/12): geen "loopje" in de app, het heet overal "run"
 _lp=re.findall(r'.{0,30}[Ll]oopje.{0,20}',h)

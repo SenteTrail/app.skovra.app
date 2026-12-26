@@ -1,4 +1,4 @@
--- Sente: profielfoto's. Eén keer uitvoeren in Supabase > SQL Editor. Veilig om opnieuw te draaien.
+-- Skovra: profielfoto's. Eén keer uitvoeren in Supabase > SQL Editor. Veilig om opnieuw te draaien.
 alter table public.profiles add column if not exists avatar_url text;
 alter table public.profiles drop constraint if exists profiles_avatar_https;
 alter table public.profiles add constraint profiles_avatar_https check (avatar_url is null or avatar_url ~ '^https://');

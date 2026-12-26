@@ -1,6 +1,6 @@
 -- Pagina Lopers (Jonah 25/12, kaart "Ja, reacties iets later"): duimen, zelf kiezen wie je runs ziet, de drie bijzonderste dingen van een run, en een uitnodigingslink.
 -- 1) kudos: een duim op een run die je mag zien. Dezelfde regel als de run zelf: wie de run niet ziet, ziet ook de duimen niet.
--- 2) profiles.runs_zien: jij, je volgers of iedereen op Sente. Standaard je volgers, dus voor bestaande lopers verandert er niets.
+-- 2) profiles.runs_zien: jij, je volgers of iedereen op Skovra. Standaard je volgers, dus voor bestaande lopers verandert er niets.
 -- 3) runs.hl: hoogstens drie dingen als [{"k":soort,"n":naam,"v":getal}], zonder taal en zonder plaats op de kaart.
 -- 4) invites: jouw link. Wie erop tikt en ja zegt: jullie volgen elkaar. 30 dagen geldig, hoogstens 20 lopers.
 -- Wist geen gegevens. Mag voor of na de app-update, en mag opnieuw. Vereist: supabase-meldingen, -blokkeren, -strava-review en -volgverzoeken.

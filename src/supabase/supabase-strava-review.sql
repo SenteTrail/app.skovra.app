@@ -1,4 +1,4 @@
--- Sente: Strava API-regels (API Policy 2026) afdwingen in de database. Eén keer uitvoeren in Supabase > SQL Editor. Veilig om opnieuw te draaien.
+-- Skovra: Strava API-regels (API Policy 2026) afdwingen in de database. Eén keer uitvoeren in Supabase > SQL Editor. Veilig om opnieuw te draaien.
 -- 1) Runs die via de Strava API binnenkomen krijgen een vlag. Ze zijn altijd privé (enkel de loper zelf ziet ze, §2.3/§6.1)
 --    en blijven hoogstens 7 dagen bewaard (cache-regel §6.2 en §5.7).
 alter table public.runs add column if not exists strava_api boolean not null default false;

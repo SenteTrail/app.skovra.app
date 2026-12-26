@@ -1,7 +1,7 @@
 // Routes op het hoofdscherm (Jonah 2026-12-25): "Ik wil ze wel zien lopen. Maar misschien maximum 3", "minder kriskras door elkaar",
 // "afhankelijk van hoe je uitgezoomd bent en wat je filters zijn".
 // Gebruik: node src/tests/kaartroutestest.js (test.html op poort 8777)
-const {chromium}=require(process.env.PW||'playwright');const BASE=process.env.BASE||'http://localhost:8777/test.html';
+const {chromium}=require(process.env.PW||'playwright');const BASE=process.env.BASE||process.argv[2]||'http://localhost:8777/test.html';
 let fout=0;const ok=(c,t,x)=>{if(!c){fout++;console.log('✗',t,x===undefined?'':JSON.stringify(x).slice(0,300))}},w=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
  for(const remote of [0,1]){const pg=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const T=remote?'vloeiende kaart':'lichte kaart';
@@ -10,7 +10,7 @@ let fout=0;const ok=(c,t,x)=>{if(!c){fout++;console.log('✗',t,x===undefined?''
   await pg.route(/test\.html/,async r=>{const x=await r.fetch();let t=await x.text();const i=t.lastIndexOf('window.__t78=');t=t.slice(0,i)+'window.__kr={vers:()=>{carKey="";renderCarousel()},ids:()=>[...trackIds()],fel:felId,stuk:krStukken,over:krOver,r:id=>R.find(r=>r.id===id),kaart:()=>{const c=map.getCenter();return{z:map.getZoom(),la:c.lat,lo:c.lng}}};'+t.slice(i);r.fulfill({response:x,body:t})});
   await pg.addInitScript(()=>{localStorage.setItem('trail.gps.asked','true');localStorage.setItem('trail.lang','"nl"')});
   await pg.goto(BASE+(remote?'?remote':''),{waitUntil:'domcontentloaded'});await w(remote?6000:3500);
-  const zet=async(a,o,z)=>{await pg.evaluate(([a,o,z])=>__t78.view(a,o,z),[a,o,z]);await w(remote?1600:900)},
+  const zet=async(a,o,z)=>{await pg.evaluate(([a,o,z])=>void __t78.view(a,o,z),[a,o,z]);await w(remote?1600:900)},
    st=()=>pg.evaluate(()=>{const ids=__kr.ids(),f=__kr.fel(),c=[...document.querySelectorAll('#car [data-cid]')],m=document.getElementById('car').getBoundingClientRect(),mid=c.map(e=>{const r=e.getBoundingClientRect();return[Math.abs(r.left+r.width/2-m.left-m.width/2),e.dataset.cid]}).sort((x,y)=>x[0]-y[0])[0];return{ids,f,sel:c.filter(e=>e.classList.contains('sel')).map(e=>e.dataset.cid),kaart:c.map(e=>e.dataset.cid),mid:mid&&mid[1],zicht:!!document.getElementById('car').offsetHeight,d:ids.map(i=>__kr.r(i).d)}});
   await zet(50.435,6.035,8);let s=await st();ok(s.ids.length===0&&!s.zicht,T+': ver uitgezoomd enkel bollen',s);
   await zet(50.435,6.035,12.4);s=await st();ok(s.ids.length>=2&&s.ids.length<=3,T+': dichtbij 2 of 3 routes',s.ids);ok(s.f===s.kaart[0]&&s.sel[0]===s.f&&s.sel.length===1,T+': felle route is het eerste kaartje',s);
@@ -36,5 +36,13 @@ let fout=0;const ok=(c,t,x)=>{if(!c){fout++;console.log('✗',t,x===undefined?''
   ok(gezien>=6,T+': ook iets verder uitgezoomd zie je routes lopen',gezien);
   // nooit een lege kaart zonder uitleg: een route, een bel of "Geen routes hier" (in Saksen lag er enkel een route achter de zoekbalk)
   for(const q of [[51.05,14.2,12.5],[46.36,14,12],[43,-.5,12]]){await zet(...q);await w(2500);const l=await pg.evaluate(()=>({n:__kr.ids().length,leeg:!!document.querySelector('#car .cempty'),kaart:document.querySelectorAll('#car .cc').length}));ok(l.n?l.kaart>0&&!l.leeg:l.leeg&&!l.kaart,T+': leeg stuk kaart zegt dat er geen routes zijn',[q,l])}
+  // Jonah, 26/12: "op basis waarvan staan die er?" Eén regel met de reden, uitleg achter een tik, en wat je al liep staat niet meer vooraan
+  {await zet(50.435,6.035,12.4);await w(1200);const A=await st(),W=()=>pg.evaluate(()=>{const e=document.getElementById('waarom'),r=e.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return{t:e.innerText.replace(/\n/g,', '),raak:!!h&&e.contains(h),over:['#plnbig','#fab button','#car .cc','#map .maplibregl-ctrl-attrib'].filter(q=>[...document.querySelectorAll(q)].some(x=>{const o=x.getBoundingClientRect();return o.width&&o.left<r.right&&o.right>r.left&&o.top<r.bottom&&o.bottom>r.top}))}}),x=await W();
+   ok(x.raak&&!x.over.length&&/In dit gebied|Dichtbij jou/.test(x.t),T+': de regel zegt waarom deze routes er staan en ligt nergens over',x);
+   const id=A.kaart[0];await pg.evaluate(id=>{const t=__kr.r(id).trk,t0=Date.now()-864e5;localStorage.setItem('trail.sente.recs',JSON.stringify([{id:'w1',name:'Test',t0,dist:9000,dur:4e6,up:100,upd:t0,pts:t.map((q,i)=>[q[0],q[1],100,t0+i*4000])}]))},id);
+   await zet(50.2,5.6,12.4);await zet(50.435,6.035,12.4);await w(1200);const B=await st(),y=await W();ok(B.kaart[0]!==id&&B.kaart.indexOf(id)!==1&&B.kaart.length>2,T+': een route die je al liep staat niet meer vooraan',[id,B.kaart.slice(0,4)]);
+   await pg.evaluate(()=>document.getElementById('waarom').click());await w(500);const u=await pg.evaluate(()=>{const s=document.getElementById('wrs');return s&&s.innerText});ok(/Wat je al liep, staat achteraan/.test(u||''),T+': een tik geeft uitleg',u);await pg.evaluate(()=>{document.getElementById('wrx').click();localStorage.removeItem('trail.sente.recs')})}
+  // v223-kandidaat bewaarde van elke route in Europa een spoor om de 20 m: 80 MB extra vanaf de start (gemeten 26/12). Nu enkel de laatste 40
+  {const m=await pg.evaluate(()=>[__run.krN(),Math.round(Math.max(...[1,2,3].map(()=>__run.krT())))]);ok(m[0]<=40&&m[1]<250,T+': hooguit 40 fijne sporen in het geheugen',m)}
   ok(n>10&&naast>0,T+': routes gezien, ook stukken naast elkaar',[n,naast]);await pg.close()}
  await b.close();if(fout)process.exit(1);console.log('Routes op de kaart ok: hooguit 3, één fel, naast elkaar op gedeelde paden, vegen en filters')})();

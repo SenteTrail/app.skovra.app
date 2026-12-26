@@ -2,19 +2,20 @@
 // Eén regel voor de hele app: links of rechts = het vorige of volgende van hetzelfde, omhoog = meer, omlaag = minder of sluiten.
 // Elke veeg heeft ook een zichtbare knop. Kaarten, schuifbalken, grafieken en rijen die zelf opzij schuiven houden hun eigen beweging,
 // en de rand van het scherm blijft vrij voor de terugveeg van de telefoon.
-const SW={busy:0,on:0},swLess=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+// in de iPhone-app bestaat die terugveeg niet: daar mag je ook dicht bij de rand beginnen, waar je duim ligt (Jonah 26/12)
+const SW={busy:0,on:0,rand:window.Capacitor&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==="ios"?6:24},swLess=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
 function swBlocked(t,root){for(let e=t;e&&e.nodeType===1;e=e.parentElement){
-  if(e.matches("input,textarea,select,.prof,[data-nosw]")||e.matches(".leaflet-container,.maplibregl-map")&&!(e.id==="rsmap"&&!e.closest(".xl,.toon")))return true;
+  if(e.matches("input:not([type=search]),textarea,select,.prof,[data-nosw]")||e.matches("input[type=search]")&&e===document.activeElement||e.matches(".leaflet-container,.maplibregl-map")&&!(e.id==="rsmap"&&!e.closest(".xl,.toon")))return true;
   if(e===root)return false;if(e.classList.contains("sheet"))return true;
   if(e.scrollWidth>e.clientWidth+2&&/auto|scroll/.test(getComputedStyle(e).overflowX))return true}
   return false}
 // o: ok() mag het nu, els() wat meebeweegt, has(d) is er een buur (d=1 volgende, -1 vorige), go(d) erheen, y(d) omhoog (-1) of omlaag (1)
 function swOn(root,o){let S=null;
-  root.addEventListener("touchstart",e=>{S=null;const t=e.touches[0];if(e.touches.length>1||SW.busy||innerWidth>=1000||t.clientX<24||t.clientX>innerWidth-24||swBlocked(e.target,root)||o.ok&&!o.ok(e))return;
+  root.addEventListener("touchstart",e=>{S=null;const t=e.touches[0];if(e.touches.length>1||SW.busy||innerWidth>=1000||t.clientX<SW.rand||t.clientX>innerWidth-SW.rand||swBlocked(e.target,root)||o.ok&&!o.ok(e))return;
     S={x:t.clientX,y:t.clientY,t:Date.now(),dx:0,dy:0,ax:"",tg:e.target,els:[],nx:o.nx&&o.nx(e)}},{passive:true});
   root.addEventListener("touchmove",e=>{if(!S)return;if(e.touches.length>1){stop();return}const t=e.touches[0],dx=S.dx=t.clientX-S.x,dy=S.dy=t.clientY-S.y;
-    if(!S.ax){if(Math.max(Math.abs(dx),Math.abs(dy))<10)return;
-      if(o.go&&!S.nx&&Math.abs(dx)>1.4*Math.abs(dy)&&e.cancelable){S.ax="x";S.els=o.els().filter(Boolean);SW.on=1}
+    if(!S.ax){if(Math.max(Math.abs(dx),Math.abs(dy))<8)return;
+      if(o.go&&!S.nx&&Math.abs(dx)>1.2*Math.abs(dy)&&e.cancelable){S.ax="x";S.els=o.els().filter(Boolean);SW.on=1}
       else if(o.y&&Math.abs(dy)>1.4*Math.abs(dx)&&!swScrolls(S.tg,root)){S.ax="y";S.t=Date.now();o.sleep&&o.sleep(0,0)}else{S=null;return}}
     if(e.cancelable)e.preventDefault();
     if(S.ax==="y"&&o.sleep){S.v=(dy-(S.vy??dy))/Math.max(1,Date.now()-(S.vt||0));S.vy=dy;S.vt=Date.now();o.sleep(dy,1)}
@@ -24,7 +25,7 @@ function swOn(root,o){let S=null;
   root.addEventListener("touchend",()=>{if(!S)return;const s=S,v=Date.now()-s.t<350;
     if(s.ax==="y"&&o.sleep){S=null;o.los(Date.now()-(s.vt||0)<90?s.v||0:0,s.dy);return}
     if(s.ax==="y"){S=null;if(Math.abs(s.dy)>(v?32:60))o.y(s.dy>0?1:-1,s.tg);return}
-    const d=s.dx<0?1:-1;if(s.ax!=="x"||Math.abs(s.dx)<(v?36:innerWidth*.28)||!o.has(d)){stop();return}
+    const d=s.dx<0?1:-1;if(s.ax!=="x"||Math.abs(s.dx)<(v?36:innerWidth*.2)||!o.has(d)){stop();return}
     S=null;SW.on=0;swGo(o,d,s.els,s.dx)})}
 function swScrolls(t,root){for(let e=t;e&&e!==root.parentElement;e=e.parentElement)if(e.scrollHeight>e.clientHeight+2&&/auto|scroll/.test(getComputedStyle(e).overflowY))return true;return false}
 // oude inhoud schuift weg, de nieuwe schuift binnen; ook gebruikt door de knoppen ‹ en ›
@@ -61,7 +62,7 @@ addEventListener("hashchange",()=>{const h=location.hash;if(/^#route-/.test(h)){
 // kaartje op de kaart omhoog vegen = de route openen
 swOn($("car"),{ok:e=>!!e.target.closest(".cc[data-cid]"),y:(d,t)=>{const c=t.closest(".cc[data-cid]");if(d<0&&c){RCX={w:"car",ids:[...$("car").querySelectorAll("[data-cid]")].map(x=>x.dataset.cid)};location.hash="route-"+c.dataset.cid}}});
 // hart op een routekaartje: bewaren zonder de route te openen. In Bewaard blijft het kaartje staan tot je weggaat, zo kan je het meteen terugzetten.
-const HEART=on=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="${on?"#E8743B":"none"}" stroke="${on?"#E8743B":"currentColor"}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>`;
+const HEART=on=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="${on?"#F4EFE6":"none"}" stroke="${on?"#F4EFE6":"currentColor"}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>`;
 const favBtn=r=>{if(r.mine)return"";/* eigen route: staat al bij Bewaard */const on=favs.includes(r.id);return`<span class="favb${on?" on":""}" role="button" tabindex="0" aria-label="Bewaar route" aria-pressed="${on}" data-go="fav:${esc(r.id)}" data-fav="${esc(r.id)}">${HEART(on)}</span>`};
 let favLate=0;addEventListener("hashchange",()=>{if(favLate){favLate=0;renderList()}});
 
@@ -73,9 +74,9 @@ function hiShow(){const r=curR(),svg=$("psvg");if(!r||!svg)return;const p=r.trk.
 let klHl=[];function klimShow(i,b){const r=curR(),c=r&&(i<0?climbs(r,-1)[-i-1]:climbs(r)[i]),was=b.getAttribute("aria-pressed")==="true",svg=$("psvg");
   klHl.forEach(x=>x.remove());klHl=[];document.querySelectorAll(".climb").forEach(x=>x.setAttribute("aria-pressed",x===b&&!was));
   const all=()=>dmap&&dmap.fitBounds(L.latLngBounds(r.trk.map(q=>[q[0],q[1]])),{paddingTopLeft:[24,66],paddingBottomRight:[24,82]});if(!c)return;if(was){all();return}
-  const t=r.km[r.km.length-1]||1,e=document.createElementNS("http://www.w3.org/2000/svg","rect"),A={x:c.a/t*600,width:(c.b-c.a)/t*600,y:0,height:148,fill:"#ffd23f",opacity:.28};for(const k in A)e.setAttribute(k,A[k]);
+  const t=r.km[r.km.length-1]||1,e=document.createElementNS("http://www.w3.org/2000/svg","rect"),A={x:c.a/t*600,width:(c.b-c.a)/t*600,y:0,height:148,fill:KL.kies,opacity:.28};for(const k in A)e.setAttribute(k,A[k]);
   if(svg){svg.insertBefore(e,svg.querySelector("polygon"));klHl.push(e)}
-  if(dmap){const P=r.trk.filter((q,j)=>r.km[j]>=c.a&&r.km[j]<=c.b).map(q=>[q[0],q[1]]);if(P.length>1){klHl.push(L.polyline(P,{color:"#ffd23f",weight:8}).addTo(dmap));dmap.fitBounds(L.latLngBounds(P),{paddingTopLeft:[40,80],paddingBottomRight:[40,96],maxZoom:15});$("v-detail").querySelector(".dhero").scrollIntoView({behavior:"smooth"})}}}
+  if(dmap){const P=r.trk.filter((q,j)=>r.km[j]>=c.a&&r.km[j]<=c.b).map(q=>[q[0],q[1]]);if(P.length>1){klHl.push(L.polyline(P,{color:KL.kies,weight:9}).addTo(dmap));dmap.fitBounds(L.latLngBounds(P),{paddingTopLeft:[40,80],paddingBottomRight:[40,96],maxZoom:15});$("v-detail").querySelector(".dhero").scrollIntoView({behavior:"smooth"})}}}
 
 // --- planner: op het paneel vegen = vorige of volgende lus ---
 {const n=()=>disc.opts.length,O={ok:()=>plan&&plan.mode==="disc"&&n()>1,els:()=>[document.querySelector("#v-plan .phas")],has:()=>n()>1,go:d=>pickOpt(((disc.cur||0)+d+n())%n())};
@@ -129,7 +130,7 @@ NP.pg[0].appendChild($("nkn"));let npN=null;addEventListener("hashchange",()=>{i
 [["rtime","rp:1"],["rpace","rp:1"],["rup","rp:2"],["rdist","rall"],["rgps","racc"],["rroute","rall"],["ndone","np:3"],["nleft","nvall"],["nup","np:1"],["ntime","np:3"],["npace","np:3"],["nacc","np:2"],["nban","nvban"],["nprog","nvall"]].forEach(([id,go])=>{const e=$(id);(e.tagName==="B"||e.tagName==="I"?e.parentElement:e).dataset.go=go});
 
 // --- run: vorige of volgende run ---
-const RNO={ok:()=>$("rsheet").dataset.blad!=="beheer",els:()=>["rsheld","rskern","racts","rstats"].map($),has:d=>{const i=rnAt();return i>=0&&!!RNO.L[i+d]},go:async d=>{const id=RNO.L[rnAt()+d];await Promise.resolve(recs.get(id)?recSheet(id):runSheet(id));$("rform").scrollTop=0},L:[]};
+const RNO={ok:()=>$("rsheet").dataset.blad!=="beheer",els:()=>["rsheld","rskern","rsprof","racts","rstats"].map($),has:d=>{const i=rnAt();return i>=0&&!!RNO.L[i+d]},go:async d=>{const id=RNO.L[rnAt()+d];await Promise.resolve(recs.get(id)?recSheet(id):runSheet(id));$("rform").scrollTop=0},L:[]};
 const rnAt=()=>RNO.L.indexOf($("rsheet").dataset.id);
 swOn($("rform"),RNO);
 const SWV=["m15 5-7 7 7 7","m9 5 7 7-7 7"].map(d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`);

@@ -1,6 +1,6 @@
--- Sente: de 49 ingebouwde routes (Jonah's eigen Strava-trailruns) aan Jonah's account koppelen.
+-- Skovra: de 49 ingebouwde routes (Jonah's eigen Strava-trailruns) aan Jonah's account koppelen.
 -- Eén keer uitvoeren in Supabase > SQL Editor. Veilig om opnieuw te draaien (geen dubbels).
--- Aanname: Jonah is de eerste gebruiker die zich in Sente registreerde (oudste account in auth.users).
+-- Aanname: Jonah is de eerste gebruiker die zich in Skovra registreerde (oudste account in auth.users).
 alter table public.profiles add column if not exists founder boolean not null default false;
 do $$
 declare uid uuid;

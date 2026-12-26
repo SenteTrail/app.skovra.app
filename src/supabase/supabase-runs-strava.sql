@@ -1,4 +1,4 @@
--- Sente: eigen opnames + Strava-koppeling. Eén keer uitvoeren in Supabase > SQL Editor.
+-- Skovra: eigen opnames + Strava-koppeling. Eén keer uitvoeren in Supabase > SQL Editor.
 alter table public.runs alter column route_id drop not null;
 alter table public.runs add column if not exists title text;
 alter table public.runs add column if not exists distance_m integer;

@@ -243,7 +243,7 @@ Deno.serve(async (req) => {
         row = { ...row, access_token: t.access_token };
       }
       const fd = new FormData();
-      fd.append("file", new Blob([body.gpx], { type: "application/gpx+xml" }), "sente.gpx");
+      fd.append("file", new Blob([body.gpx], { type: "application/gpx+xml" }), "skovra.gpx");
       fd.append("data_type", "gpx");
       // trailrun, wandeling of hike: de loper kiest in de app. Oudere app-versies sturen niets mee.
       const sport = ["TrailRun", "Walk", "Hike"].includes(body.sport) ? body.sport : "TrailRun";

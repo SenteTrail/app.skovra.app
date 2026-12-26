@@ -1,4 +1,4 @@
--- Sente: 2 extra ingebouwde routes (Strava "Run" maar offroad) aan Jonah's account koppelen. Veilig om opnieuw te draaien.
+-- Skovra: 2 extra ingebouwde routes (Strava "Run" maar offroad) aan Jonah's account koppelen. Veilig om opnieuw te draaien.
 do $$
 declare uid uuid;
 begin

@@ -1,4 +1,4 @@
--- Sente: SOS-meldingen (knop en valdetectie). Eén keer uitvoeren in Supabase > SQL Editor, VOOR de nieuwe versie van de functie "safety" online gaat.
+-- Skovra: SOS-meldingen (knop en valdetectie). Eén keer uitvoeren in Supabase > SQL Editor, VOOR de nieuwe versie van de functie "safety" online gaat.
 -- Alleen de functie "safety" schrijft hierin. De loper kan zijn eigen meldingen lezen. Na 30 dagen wist de functie ze (actie cron).
 create table if not exists public.sos_alerts (
   id uuid primary key,

@@ -409,7 +409,7 @@ async function notify(admin: any, id: number, kind: string, title: string, detai
       ? `Een gebruiker heeft een mens nodig (ticket #${id}). Beantwoord in de app: Profiel > Hulp en contact > Inbox.\n\nOnderwerp: ${title}`
       : `${details}\n\n---\nTicket #${id} · app ${ctx.appv || "?"} · ${String(ctx.ua || "").slice(0, 120)}\n_Automatisch aangemaakt door de Skovra-assistent._`;
     const r = await fetch("https://api.github.com/repos/SenteTrail/sente/issues", {
-      method: "POST", headers: { Authorization: "Bearer " + gh, Accept: "application/vnd.github+json", "User-Agent": "sente-support" },
+      method: "POST", headers: { Authorization: "Bearer " + gh, Accept: "application/vnd.github+json", "User-Agent": "skovra-support" },
       body: JSON.stringify({ title: (kind === "mens" ? "[mens] " : kind === "kennis" ? "[kennis] " : "") + title.slice(0, 120), body: issueBody, labels: ["klantenservice", kind] }),
     }).catch(() => null);
     if (r?.ok) { const j = await r.json(); await admin.from("support_tickets").update({ github_url: j.html_url }).eq("id", id); }

@@ -1,4 +1,4 @@
--- Sente: Jonah's eigen routes (Garmin-opnames) kunnen nooit als Strava-API-data gemarkeerd worden en dus nooit door de 7-dagen-opruiming of ontkoppelen gewist.
+-- Skovra: Jonah's eigen routes (Garmin-opnames) kunnen nooit als Strava-API-data gemarkeerd worden en dus nooit door de 7-dagen-opruiming of ontkoppelen gewist.
 -- Strava-API-runs hebben altijd een eigen spoor (track); Jonah's ingebouwde runs hebben track = null. Veilig om opnieuw te draaien.
 alter table public.runs drop constraint if exists runs_strava_api_track;
 alter table public.runs add constraint runs_strava_api_track check (not strava_api or track is not null);

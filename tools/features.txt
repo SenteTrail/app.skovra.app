@@ -303,7 +303,9 @@ function navVoorbij(|navigatie: bocht voorbijgelopen wordt meteen gezegd
 const rInfo=|run "in je account" pas als de server ja zei
 function safeNiet(|veilig terug wordt nooit stil opgegeven
 const eleRec=|hoogtemeters onderweg gelijk aan erna
-function rsHeld(|runpagina: je klim groot, kaart klein, de rest achter één tik
+function rsHeld(|runpagina: afstand groot, dan tijd, klim en tempo, kaart, de rest achter één tik
+function rsProf(|runpagina: hoogteprofiel met meters en kilometers erbij
+function naRun(|de vraag over de route komt pas als je je run gesloten hebt
 function rsBlad(|runpagina: bladen Alle cijfers en Run aanpassen
 function hrPast(|hartslag uit een horlogebestand op tijd aan een opname hangen
 dal:climbs(r,-1)|afdalingen even duidelijk als klimmen (navigatie en routepagina)
@@ -366,21 +368,45 @@ function zkBijna(|zoeken vindt ook iets met een tikfout
 const lpKent=()=>|Lopers/Jij: wacht of geen verbinding, nooit "niemand" zolang de server niet antwoordde
 id="tabdot"|stip op de knop Lopers bij nieuws of een aanvraag
 async function riskWacht(|elke weg naar de start toont eerst wat je tegenkomt, ook doorwaadplaatsen en als nakijken niet lukt
+function lpBadge(|elke badge opent hetzelfde blad
+function beekBij(|klein beekje staat bij elke startknop, zonder extra bevestiging
+function bewerkNa(|bewerkscherm na het stoppen: naam, foto's, soort, wie het ziet, Strava
+async function routeKeur(|publieke route: altijd zonder begin en einde
+const pubKan=|vraag over je trails op de kaart, enkel als de server niet zegt wie en wanneer
+async function lpNog(|loop deze route: een run opnieuw lopen met één knop
+async function lpLoop(|de run van een vriend lopen met één tik
+async function lpTagHaal(|samen gelopen: tag pas zichtbaar na een ja, verborgen zolang de tabel er niet is
 function krStukken(|hoofdscherm: hooguit 3 routes, één fel, naast elkaar op gedeelde paden
 function racesRij(|Alle routes: wedstrijden achter één rij, filters op één plek
-function beekBij(|klein beekje staat bij elke startknop, zonder extra bevestiging
 const BERG=(|deelbeeld: echt landschap in 3D
 const FILM=(|deelbeeld: film op het toestel zelf
 function shRustig(|deelbeeld: rustige eigen foto en landschap
 function lcVol(|noodcontact: landcode kiezen met vlag en land, bestaand nummer verandert nooit
 function filtTerug(|Filters uit is altijd terug te draaien
-function lpBadge(|elke badge opent hetzelfde blad
+const lpTrail=|run van een vriend: eerst wat er trail aan was, dan de cijfers
 function poiZet(|punten op de kaart uit is ook echt weg, op beide kaartmotoren
 html:has(.sheet.on){overflow:hidden}|met een blad open schuift de pagina erachter niet mee
-function lcVol(|noodcontact: landcode kiezen met vlag en land, bestaand nummer verandert nooit
-function filtTerug(|Filters uit is altijd terug te draaien
+function ptGroep(|punten verdringen elkaar niet: één icoon per plek met een teller, tik = lijst
+function ptPins(|water en eten langs een route vallen nooit stil weg
 function inWerkt(|Koppelingen toont wat al werkt: horloge, runs, hartslag, Instagram
 const BERG=(|deelbeeld: echt landschap in 3D
 const FILM=(|deelbeeld: film op het toestel zelf
 function shRustig(|deelbeeld: rustige eigen foto en landschap
+--knop:#f4efe6|knoppen zijn crème, oranje is enkel het pad en de opname (Jonah 26/12)
 function belGo(|tik op een bel zoomt altijd zichtbaar in
+const KL={|alle kleuren van kaart en grafieken op één plek
+function lijnHeel(|de hele route blijft staan tijdens knijpen, slepen en zoomen
+function wrRegel(|regel bij de kaartjes die zegt waarom deze routes er staan
+function padVol(|alle paden zichtbaar vanaf zoom 14 in planner en op de kaart
+function legende(|legende van de tekenkaart noemt enkel wat er staat, met Al gelopen
+done.length<60&&!genoeg()|planner: op een traag toestel zoeken tot er drie lussen op afstand zijn
+id="pmeer"|planner: "Meer hieronder" boven de vaste knoppen zolang er nog iets onder staat
+const laad=async w=>|planner: kaartstukken die te laat kwamen worden nog eens gevraagd voor de lussen berekend worden
+function prTerug(|planner: op en neer vegen op de afstandsbalk bladert, de afstand blijft staan
+const ptWeg=|kaart: één blad per punt, ook na geheugenverlies
+function dubbelTik(|dubbeltik zoomt in op elke kaart, twee vingers tikken zoomt uit
+const nkF=m=>|navigatie: lijnen worden samen smaller als je uitzoomt, het stuk voor je hooguit 1,3 keer zo breed
+class="kno"|navigatie: kompasknop blijft altijd staan en toont N of meedraaien
+id:"vrij",type:"symbol"|navigatie: plaatsnamen wijken voor de route
+function ctrKnop(|navigatie: Centreer ook als je zelf uitzoomt
+function goedWeg(|pad melden: ook goed begaanbaar, wist nooit een afsluiting van een ander

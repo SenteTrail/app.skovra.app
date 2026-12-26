@@ -83,8 +83,9 @@ pl=pq.read_table(D+"/pl.parquet").to_pylist()
 for r in pl:
   if r["basic_category"] in("restaurant","cafe","bar","casual_eatery","food_and_beverage_store","bakery","grocery_store","supermarket","sporting_goods_store") and (r["confidence"] or 0)>0.6 and r.get("operating_status") in (None,"open"):
     g=shapely.from_wkb(r["geometry"]);feat["food" if r["basic_category"]!="sporting_goods_store" else "sportshop"].append((g.x,g.y,(r.get("names") or {}).get("primary")))
-  elif r["basic_category"] in("lodging","campground","mountain_hut") and (r["confidence"] or 0)>0.5:
-    g=shapely.from_wkb(r["geometry"]);feat["hut"].append((g.x,g.y,(r.get("names") or {}).get("primary")))
+  elif r["basic_category"] in("campground","mountain_hut") and (r["confidence"] or 0)>0.5:
+    # enkel echte berghutten en campings; een vakantiehuisje of appartement (lodging) is geen openbaar startpunt ("Flora Apartman")
+    g=shapely.from_wkb(r["geometry"]);feat["hut" if r["basic_category"]=="mountain_hut" else "camp_site"].append((g.x,g.y,(r.get("names") or {}).get("primary")))
 div=pq.read_table(D+"/div.parquet").to_pylist()
 for r in div:
   if r["subtype"] in("locality","neighborhood","microhood","localadmin") :

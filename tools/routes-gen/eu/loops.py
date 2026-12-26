@@ -98,6 +98,7 @@ def gen(s,D,tries=10,seed=0):
       if abs(st["L"]-D)/D<0.1:break
       sc*=D/st["L"]
     if e is None or abs(st["L"]-D)/D>0.12:continue
+    if st["L"]<8000:continue# Jonah: lussen van 8 tot 100 km (4-8 km wacht op zijn keuze); de marge van 12% gaf lussen van 7,2 km
     Dk=D/1000
     if st["off"]<0.7 or st["reuse"]>0.04 or st["busy"]>100+2.5*Dk or st["tert"]>max(800,25*Dk) or st["pav"]>max(2000,40*Dk):continue
     out.append((e,st))

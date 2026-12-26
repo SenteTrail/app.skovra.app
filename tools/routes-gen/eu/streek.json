@@ -1,0 +1,3867 @@
+{
+"_": "Gemeten op 26/12/2026 met Overture 2026-12-16.0 (landsgrenzen, pistes, meren) en de OSM-planeet (hazard, winter_road, tunnel). land = landen waar de route meer dan 50 m komt, de rest in km. weg = routes die eruit moeten.",
+"weg": {
+"s5aabe78d03": [
+"mijnenveld volgens de kaart (Kroatië is sinds 1 maart 2026 mijnenvrij verklaard; terugzetten zodra de kaart dat bevestigt)",
+8700
+],
+"sf98db36027": [
+"mijnenveld volgens de kaart (Kroatië is sinds 1 maart 2026 mijnenvrij verklaard; terugzetten zodra de kaart dat bevestigt)",
+6420
+],
+"sa692768f5d": [
+"mijnenveld volgens de kaart (Kroatië is sinds 1 maart 2026 mijnenvrij verklaard; terugzetten zodra de kaart dat bevestigt)",
+5340
+],
+"s59d524e6df": [
+"ligt volledig in Wit-Rusland",
+22757
+],
+"s4e33a49875": [
+"militair terrein",
+4159
+],
+"s454a3a3bb3": [
+"militair terrein",
+3380
+],
+"s29a9e36602": [
+"militair terrein (marinebasis)",
+979
+],
+"s451b6a8107": [
+"pad onder water in het stuwmeer van de Gileppe",
+560
+],
+"s266e0c5f21": [
+"pad onder water in het stuwmeer van de Gileppe",
+520
+]
+},
+"routes": {
+"se9e89a348e": {
+"land": [
+"BE",
+"FR"
+]
+},
+"s727ae2aeba": {
+"land": [
+"BE",
+"LU"
+]
+},
+"s8a4634d77d": {
+"land": [
+"LU",
+"BE"
+]
+},
+"sef0ca61e82": {
+"land": [
+"BE",
+"FR"
+]
+},
+"saeca1debf8": {
+"land": [
+"BE",
+"FR"
+]
+},
+"s90892ee303": {
+"land": [
+"FR",
+"BE"
+]
+},
+"sd9919a105d": {
+"land": [
+"LU",
+"BE"
+]
+},
+"se3b6c337dd": {
+"land": [
+"DE",
+"LU",
+"BE"
+]
+},
+"s02c0ba25a7": {
+"land": [
+"DE",
+"BE"
+]
+},
+"se017802b44": {
+"land": [
+"FR",
+"BE"
+]
+},
+"s229ee502db": {
+"land": [
+"BE",
+"FR"
+]
+},
+"se0a66e71e9": {
+"land": [
+"LU",
+"BE"
+]
+},
+"seafd38458a": {
+"land": [
+"LU",
+"BE"
+]
+},
+"s536e699911": {
+"land": [
+"FR",
+"BE"
+]
+},
+"s09b7058c27": {
+"land": [
+"FR",
+"BE"
+]
+},
+"s7336d89295": {
+"land": [
+"BE",
+"FR"
+]
+},
+"sbb7c603828": {
+"land": [
+"BE",
+"FR"
+]
+},
+"see8bbd7fe0": {
+"land": [
+"BE",
+"FR"
+]
+},
+"s849d3730c6": {
+"land": [
+"BE",
+"DE"
+]
+},
+"s57f34c43d3": {
+"land": [
+"BE",
+"FR"
+]
+},
+"s486dba4726": {
+"land": [
+"BE",
+"LU"
+]
+},
+"s406181c3f2": {
+"land": [
+"BE",
+"FR"
+]
+},
+"sd95a84367a": {
+"land": [
+"BE",
+"FR"
+]
+},
+"s337ff03c9a": {
+"land": [
+"BE",
+"FR"
+]
+},
+"s8e04811d66": {
+"land": [
+"LU",
+"DE"
+]
+},
+"sec276e1196": {
+"land": [
+"FR",
+"BE"
+]
+},
+"sb8bb86a902": {
+"land": [
+"LU",
+"DE"
+]
+},
+"sa1f97b8e5c": {
+"land": [
+"LU",
+"FR"
+]
+},
+"sb56becd459": {
+"land": [
+"DE",
+"LU"
+]
+},
+"sf3bc33c46d": {
+"land": [
+"FR",
+"BE"
+]
+},
+"s65d147d790": {
+"land": [
+"BE",
+"FR"
+]
+},
+"s493ae64051": {
+"land": [
+"DE",
+"LU"
+]
+},
+"s922db267a4": {
+"land": [
+"DE",
+"LU"
+]
+},
+"s3373abe8c3": {
+"land": [
+"LU",
+"FR"
+]
+},
+"s379f3e2f03": {
+"land": [
+"BE",
+"FR"
+]
+},
+"s0912e8100b": {
+"land": [
+"FR",
+"LU"
+]
+},
+"s6b98fd3225": {
+"land": [
+"BE",
+"FR"
+]
+},
+"s708e0503d4": {
+"land": [
+"BE",
+"FR"
+]
+},
+"sfbae0151df": {
+"land": [
+"FR",
+"BE"
+]
+},
+"s13a6d90e7e": {
+"land": [
+"FR",
+"BE"
+]
+},
+"s4b30c75996": {
+"land": [
+"FR",
+"BE"
+]
+},
+"sae8310d97e": {
+"land": [
+"FR",
+"BE"
+]
+},
+"s984c23a905": {
+"land": [
+"BE",
+"FR"
+]
+},
+"s30b78f8902": {
+"land": [
+"FR",
+"BE"
+]
+},
+"scddaaef48f": {
+"land": [
+"FR",
+"BE"
+]
+},
+"s4dc83e97ae": {
+"land": [
+"BE",
+"FR"
+]
+},
+"s7b5f2bad71": {
+"land": [
+"LU",
+"BE"
+]
+},
+"sa6bb6d5d0b": {
+"land": [
+"BE",
+"FR"
+]
+},
+"sf49b426b9c": {
+"land": [
+"BE",
+"FR"
+]
+},
+"s73e749d4dc": {
+"land": [
+"FR",
+"LU",
+"BE"
+]
+},
+"s2da8650c27": {
+"land": [
+"FR",
+"BE"
+]
+},
+"sf9ea3b6c13": {
+"land": [
+"NO",
+"SE"
+]
+},
+"sd95d5b4e75": {
+"winter": 0.2
+},
+"s406bf8b9df": {
+"winter": 2.4
+},
+"s6c52f2ab71": {
+"winter": 7.9
+},
+"s4038cb4cdb": {
+"winter": 1.7
+},
+"sce6922a722": {
+"land": [
+"SE",
+"NO"
+]
+},
+"s70add8bd25": {
+"land": [
+"SE",
+"NO"
+],
+"winter": 5.7
+},
+"see67879731": {
+"winter": 3.0
+},
+"sf97390a728": {
+"winter": 2.6
+},
+"s9133542d5d": {
+"winter": 1.7
+},
+"s9708d3f26a": {
+"winter": 3.7
+},
+"secc30db064": {
+"land": [
+"SE",
+"NO"
+]
+},
+"s6c02084720": {
+"winter": 3.7
+},
+"s774accb513": {
+"winter": 3.7
+},
+"s17f84763de": {
+"land": [
+"AT",
+"DE"
+]
+},
+"s7fc63138cf": {
+"land": [
+"DE",
+"AT"
+]
+},
+"s4bf1589575": {
+"land": [
+"AT",
+"DE"
+]
+},
+"s1de93d513c": {
+"land": [
+"DE",
+"AT"
+]
+},
+"s2f32b2161d": {
+"land": [
+"DE",
+"AT"
+]
+},
+"s95aa80e042": {
+"land": [
+"DE",
+"AT"
+]
+},
+"s2e6128c6b4": {
+"land": [
+"DE",
+"AT"
+]
+},
+"sa4d98115b5": {
+"land": [
+"DE",
+"AT"
+]
+},
+"scc9a2e82db": {
+"land": [
+"DE",
+"AT"
+]
+},
+"s185c714ff3": {
+"land": [
+"DE",
+"AT"
+]
+},
+"s8a679188ca": {
+"land": [
+"DE",
+"AT"
+]
+},
+"see596d6fd6": {
+"ski": 1.3
+},
+"s63e044003c": {
+"ski": 2.0
+},
+"s3976ccbf98": {
+"ski": 0.3
+},
+"s63fbba5b10": {
+"ski": 0.3
+},
+"s26fc961769": {
+"ski": 6.1
+},
+"sa8854aea8d": {
+"ski": 1.3
+},
+"sd6b7791006": {
+"ski": 9.2
+},
+"s025c902ec5": {
+"ski": 0.2
+},
+"s11e4d43f42": {
+"ski": 1.6
+},
+"sb9d7dbb2d9": {
+"ski": 0.2
+},
+"s392451a00c": {
+"tunnel": 0.5
+},
+"s87bfa13d7b": {
+"tunnel": 0.3
+},
+"s5c5cc3ecea": {
+"ski": 0.6
+},
+"scb3f082495": {
+"ski": 0.6
+},
+"sc5169d0bf0": {
+"ski": 0.9
+},
+"sc614ee0788": {
+"ski": 0.3
+},
+"s5b309def49": {
+"ski": 0.3
+},
+"sd968837247": {
+"ski": 0.1
+},
+"sdf667ab791": {
+"ski": 0.1
+},
+"s0f24217a7f": {
+"ski": 0.3
+},
+"sa6043664e7": {
+"ski": 0.1
+},
+"s31ba6d79d7": {
+"ski": 0.1
+},
+"s1d67824d41": {
+"ski": 0.1
+},
+"sde88b70007": {
+"tunnel": 1.2
+},
+"s438f8bcb87": {
+"tunnel": 0.5
+},
+"sfb299e4da0": {
+"land": [
+"SK",
+"PL"
+]
+},
+"s0479bb1521": {
+"land": [
+"PL",
+"SK"
+]
+},
+"s7cac801c5a": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"sc980b10fb6": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"sb0a2b35127": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"seacb403668": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s62d572ae99": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"sf3e13afcfe": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"sf0c4a7a993": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s77add750d0": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s6658ed921f": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"sb867ce66bf": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s21c3ad2270": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"sbb1b80a33a": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s688e5dca6d": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"sd9be1454e5": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s4cd1b14313": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"sfd270d919b": {
+"land": [
+"CZ",
+"DE"
+]
+},
+"sc60a7197b3": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"sc13c23b540": {
+"ski": 0.1
+},
+"s1d18eb877b": {
+"land": [
+"DE",
+"AT"
+],
+"steen": 0.1
+},
+"s68e48b1049": {
+"land": [
+"DE",
+"AT"
+]
+},
+"s05a57f34d1": {
+"land": [
+"DE",
+"AT"
+]
+},
+"s17e1ffbd47": {
+"land": [
+"DE",
+"AT"
+]
+},
+"s1a52de3fde": {
+"land": [
+"DE",
+"AT"
+]
+},
+"s7bcbdcb2e3": {
+"land": [
+"DE",
+"AT"
+]
+},
+"s8b80f81894": {
+"land": [
+"DE",
+"AT"
+]
+},
+"s82e047e26a": {
+"tunnel": 0.4
+},
+"s4d06934966": {
+"ski": 6.5
+},
+"sa728733966": {
+"ski": 0.7
+},
+"s3e8682be28": {
+"ski": 1.6
+},
+"s7852b1f9d7": {
+"ski": 5.1
+},
+"s37bfab9dd1": {
+"ski": 0.7
+},
+"s0efcf784bf": {
+"ski": 1.0
+},
+"sff9a9f1d0c": {
+"land": [
+"PL",
+"SK"
+]
+},
+"s731eac4dac": {
+"land": [
+"SK",
+"PL"
+]
+},
+"s1ed4817f95": {
+"land": [
+"SK",
+"PL",
+"UA"
+]
+},
+"s462082fbfe": {
+"land": [
+"SK",
+"PL"
+]
+},
+"s63a32cd16f": {
+"land": [
+"PL",
+"SK",
+"UA"
+]
+},
+"s043496458a": {
+"land": [
+"PL",
+"SK",
+"UA"
+]
+},
+"se12e4e007d": {
+"land": [
+"BA"
+]
+},
+"sf7e6dac66a": {
+"land": [
+"BA"
+]
+},
+"s6a37e052cd": {
+"land": [
+"BA"
+]
+},
+"s792cb8069e": {
+"ski": 0.2,
+"land": [
+"BA"
+]
+},
+"s9a98261a09": {
+"land": [
+"BA"
+]
+},
+"s275d974bbf": {
+"land": [
+"HU",
+"SK"
+]
+},
+"s2837693eb5": {
+"land": [
+"NL",
+"BE"
+]
+},
+"s798dff0d77": {
+"land": [
+"NL",
+"BE"
+]
+},
+"s617f8bc303": {
+"land": [
+"BE",
+"NL"
+]
+},
+"s78d62d4fe9": {
+"ski": 2.2
+},
+"scfa4672495": {
+"ski": 0.9
+},
+"sd82ee0ad44": {
+"ski": 0.2
+},
+"sf2ea7111fc": {
+"tunnel": 0.5
+},
+"s9b4833db33": {
+"tunnel": 0.5
+},
+"s09ce9cfdae": {
+"tunnel": 1.3
+},
+"se8516f9b74": {
+"tunnel": 0.5
+},
+"s93e2d17e84": {
+"tunnel": 0.5
+},
+"sc45c6e903b": {
+"tunnel": 1.4
+},
+"s4dc244253c": {
+"tunnel": 1.3
+},
+"sda3c07f237": {
+"ski": 0.6
+},
+"s88d485210d": {
+"ski": 0.7
+},
+"sdfb984c566": {
+"ski": 1.4
+},
+"sfe74d0c355": {
+"ski": 1.0
+},
+"sf3c82adb05": {
+"ski": 0.2
+},
+"s06cc717049": {
+"steen": 0.2
+},
+"s5a49cd75ad": {
+"ski": 0.6
+},
+"s692c125042": {
+"ski": 0.4
+},
+"s3d660b3403": {
+"ski": 3.0
+},
+"s52d184b45b": {
+"ski": 1.6
+},
+"s933774ee00": {
+"ski": 4.0
+},
+"se721005009": {
+"steen": 0.7
+},
+"s25ca7ca557": {
+"ski": 5.7
+},
+"s107f89cd10": {
+"ski": 4.4,
+"land": [
+"FR",
+"CH"
+]
+},
+"sf64fc39c99": {
+"ski": 9.1
+},
+"s2b3e5fd7ae": {
+"ski": 0.9,
+"land": [
+"FR",
+"CH"
+]
+},
+"seca22accf3": {
+"ski": 0.1,
+"land": [
+"FR",
+"CH"
+]
+},
+"s55c4cbbaf1": {
+"ski": 2.1
+},
+"s6f7fe8bf84": {
+"ski": 10.7
+},
+"s245291525e": {
+"steen": 0.3
+},
+"s5ebc510569": {
+"steen": 0.4
+},
+"sd623b1b73e": {
+"ski": 0.6
+},
+"s8e55bcff35": {
+"ski": 7.5
+},
+"s0bd811ea49": {
+"ski": 0.7,
+"land": [
+"CH",
+"FR"
+]
+},
+"sb6ccdd8c91": {
+"land": [
+"IT",
+"CH"
+]
+},
+"sa351072d81": {
+"land": [
+"IT",
+"CH"
+]
+},
+"se61f4d538b": {
+"tunnel": 0.3
+},
+"s8de8495eb4": {
+"ski": 0.4,
+"steen": 0.2
+},
+"s3415cf902f": {
+"ski": 0.4
+},
+"s11ce12162f": {
+"land": [
+"IT",
+"CH"
+]
+},
+"sd350ce6474": {
+"ski": 0.8
+},
+"sff23059f7f": {
+"ski": 1.4
+},
+"sb02430ad8a": {
+"ski": 0.3
+},
+"s4aba4257f8": {
+"land": [
+"IT",
+"AT"
+]
+},
+"sd3f74283ac": {
+"ski": 0.6,
+"land": [
+"IT",
+"AT"
+]
+},
+"s5279ab0256": {
+"ski": 0.4
+},
+"sbccde6387e": {
+"ski": 0.3
+},
+"sf8b9e2db48": {
+"ski": 0.4
+},
+"s1a710251bc": {
+"ski": 1.7
+},
+"sce59bf2a94": {
+"ski": 0.4
+},
+"s72c190a64d": {
+"ski": 1.4
+},
+"sa3f6bbe119": {
+"ski": 0.3
+},
+"s20bab55207": {
+"ski": 0.3
+},
+"sf4d4fd247b": {
+"ski": 0.9
+},
+"s12e278451e": {
+"ski": 0.4
+},
+"s4c553971d2": {
+"ski": 1.2
+},
+"s5abee3e631": {
+"ski": 0.6
+},
+"s73e46ffecb": {
+"ski": 0.5
+},
+"s9ca47d4e1f": {
+"ski": 1.0
+},
+"sbffb110f8f": {
+"ski": 0.6
+},
+"s69082109cd": {
+"steen": 0.4
+},
+"s844848348c": {
+"ski": 4.3
+},
+"sde7dd45455": {
+"ski": 0.9
+},
+"sc6a73d83fa": {
+"ski": 0.8
+},
+"s1664eba611": {
+"ski": 0.7
+},
+"s95250f309e": {
+"ski": 0.5
+},
+"s1eb95a39cf": {
+"ski": 1.7
+},
+"s950f0ea4c2": {
+"ski": 0.5,
+"land": [
+"IT",
+"AT"
+]
+},
+"s3632ee8000": {
+"ski": 0.9
+},
+"s6d06cce3d0": {
+"ski": 0.7
+},
+"s90015919e1": {
+"ski": 0.5
+},
+"s81ceb294c2": {
+"ski": 1.6
+},
+"sd50f5977ad": {
+"droogmeer": 0.6
+},
+"sb7ac97d9f5": {
+"ski": 1.3
+},
+"s969b70ccad": {
+"ski": 2.9
+},
+"s87cfa2b103": {
+"ski": 3.0
+},
+"se22ad5063f": {
+"ski": 6.8
+},
+"s49722c6827": {
+"ski": 2.1
+},
+"sb84346069e": {
+"ski": 0.3
+},
+"s73ce53c752": {
+"ski": 3.5
+},
+"sf6f98d48e7": {
+"ski": 0.4
+},
+"s56832a2743": {
+"ski": 3.6
+},
+"sd61fdedad4": {
+"ski": 1.0
+},
+"s17831d3149": {
+"ski": 2.6,
+"land": [
+"FR",
+"IT"
+]
+},
+"sc36e13a3bb": {
+"ski": 0.4,
+"land": [
+"FR",
+"IT"
+]
+},
+"s493d5fbb44": {
+"ski": 2.4
+},
+"sdda9a734d3": {
+"ski": 1.0
+},
+"scf33cbc046": {
+"ski": 4.6
+},
+"s80f7ecbe09": {
+"ski": 1.0
+},
+"s90b66145a0": {
+"ski": 1.0
+},
+"s636a8136ae": {
+"ski": 2.4
+},
+"s6aeed78eec": {
+"land": [
+"DE",
+"BE"
+]
+},
+"s0be9401782": {
+"land": [
+"DE",
+"BE"
+]
+},
+"s11256a1c3a": {
+"land": [
+"DE",
+"BE"
+]
+},
+"s0eda5e91ba": {
+"land": [
+"BE",
+"DE"
+]
+},
+"s913cf2ea1c": {
+"land": [
+"CZ",
+"DE"
+]
+},
+"s23e7167be6": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s9ca5aa7e62": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s46e9ae487c": {
+"land": [
+"CZ",
+"DE"
+]
+},
+"sd53bad8f18": {
+"land": [
+"CZ",
+"DE"
+]
+},
+"s6741ffaee7": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s4c44e9c80b": {
+"land": [
+"CH",
+"IT"
+]
+},
+"s465c33c155": {
+"ski": 0.7,
+"land": [
+"CH",
+"IT"
+]
+},
+"sc586fd484b": {
+"ski": 0.7,
+"land": [
+"CH",
+"IT"
+]
+},
+"sa6cf25acc5": {
+"land": [
+"CH",
+"IT"
+]
+},
+"s56de7f287a": {
+"ski": 1.5
+},
+"s8ef0e64f59": {
+"ski": 0.9,
+"land": [
+"CH",
+"IT"
+]
+},
+"sc01be8745c": {
+"ski": 2.2
+},
+"sea699fb648": {
+"land": [
+"NO",
+"SE"
+]
+},
+"s1a552c827d": {
+"ski": 0.8
+},
+"sc95c582a10": {
+"ski": 1.5
+},
+"s902ee0c1d9": {
+"ski": 0.8
+},
+"s5ea6599728": {
+"land": [
+"NO",
+"SE"
+]
+},
+"s5455493f4d": {
+"ski": 1.5
+},
+"sc4c4d9c7e6": {
+"land": [
+"CZ",
+"PL"
+]
+},
+"s9960cff993": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"s4361875055": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"sde115f3d3e": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"s59a87177dd": {
+"tunnel": 0.3
+},
+"s0c1fd229bb": {
+"ski": 0.5
+},
+"sf099512a5d": {
+"ski": 1.7,
+"steen": 2.5
+},
+"s666cc080e4": {
+"ski": 0.6
+},
+"se9ff84dbd6": {
+"ski": 1.5
+},
+"scf66f6c7d6": {
+"ski": 2.9,
+"steen": 2.5
+},
+"s3d1e7ffd4b": {
+"ski": 1.7
+},
+"s00ac022e5f": {
+"ski": 0.2
+},
+"s974abf009d": {
+"land": [
+"NL",
+"DE"
+]
+},
+"sd613f477ba": {
+"land": [
+"NL",
+"DE"
+]
+},
+"sd180235939": {
+"land": [
+"NL",
+"DE"
+]
+},
+"s57b7d6412c": {
+"land": [
+"NL",
+"DE"
+]
+},
+"s0da2de7442": {
+"ski": 0.6
+},
+"sdfe78c28e1": {
+"ski": 1.5
+},
+"sc9cf062077": {
+"ski": 0.6
+},
+"se47be51718": {
+"land": [
+"PL",
+"SK"
+]
+},
+"s00a123e234": {
+"land": [
+"SK",
+"PL"
+]
+},
+"sb37927275c": {
+"ski": 1.6
+},
+"s256cac658a": {
+"land": [
+"PL",
+"SK"
+],
+"tunnel": 0.3
+},
+"s2083c9d55d": {
+"land": [
+"PL",
+"SK"
+]
+},
+"s46feee36fa": {
+"steen": 0.1
+},
+"s269874447a": {
+"ski": 0.3,
+"land": [
+"SK",
+"PL"
+]
+},
+"sb04e8362cb": {
+"land": [
+"SK",
+"PL"
+]
+},
+"sde7ea98658": {
+"land": [
+"SK",
+"PL"
+]
+},
+"s39c8eb609b": {
+"land": [
+"DE",
+"BE"
+]
+},
+"s587c3c759f": {
+"land": [
+"DE",
+"BE"
+]
+},
+"s067ccaef7a": {
+"land": [
+"DE",
+"BE"
+]
+},
+"s1cdf9da30e": {
+"land": [
+"BE",
+"DE"
+]
+},
+"sc285e84045": {
+"land": [
+"DE",
+"BE"
+]
+},
+"sc3f61c59a9": {
+"land": [
+"DE",
+"BE"
+]
+},
+"s7a44ce0540": {
+"ski": 2.9
+},
+"sd3f03b2856": {
+"ski": 3.3
+},
+"s8452ab66e8": {
+"ski": 0.7,
+"winter": 0.1
+},
+"s7924466370": {
+"winter": 0.2
+},
+"s61af7f89bc": {
+"ski": 0.3
+},
+"s6476c030a9": {
+"ski": 0.4
+},
+"s2597d204b6": {
+"ski": 1.5
+},
+"s0b9af9e2b1": {
+"ski": 1.9
+},
+"sd54b98f764": {
+"ski": 2.1
+},
+"sdcb27d1865": {
+"ski": 1.8
+},
+"s05a4884ab7": {
+"ski": 1.3
+},
+"s8a665f329d": {
+"land": [
+"SI",
+"IT"
+]
+},
+"s61207710b8": {
+"land": [
+"SI",
+"AT"
+]
+},
+"s8a9088c916": {
+"land": [
+"AT",
+"SI"
+]
+},
+"s0e4a9897b7": {
+"land": [
+"IT",
+"SI"
+]
+},
+"s45351fae0f": {
+"land": [
+"AT",
+"SI"
+]
+},
+"sd9059b4f84": {
+"land": [
+"SI",
+"AT"
+]
+},
+"s197340c74d": {
+"land": [
+"SI",
+"AT"
+]
+},
+"s8512a07931": {
+"ski": 1.3
+},
+"s7f36d2a599": {
+"land": [
+"SI",
+"AT"
+]
+},
+"s0506b415ec": {
+"land": [
+"IT",
+"SI"
+]
+},
+"s352bed987a": {
+"land": [
+"AT",
+"SI"
+]
+},
+"s518b5b3544": {
+"land": [
+"AT",
+"SI"
+]
+},
+"s1f79193765": {
+"land": [
+"SI",
+"IT"
+]
+},
+"s7d68d8a921": {
+"land": [
+"SI",
+"AT"
+]
+},
+"se95abde20f": {
+"land": [
+"SI",
+"AT"
+]
+},
+"s4d54dc2654": {
+"ski": 1.3
+},
+"s7404123dcf": {
+"land": [
+"AT",
+"SI"
+]
+},
+"s8903b3cad4": {
+"land": [
+"SI",
+"IT"
+]
+},
+"s5f105b0c6e": {
+"land": [
+"SI",
+"IT"
+]
+},
+"s5e45bf3a9e": {
+"land": [
+"SI",
+"AT"
+]
+},
+"s52ea8327cd": {
+"ski": 1.6,
+"land": [
+"SI",
+"IT"
+]
+},
+"sbe0111196b": {
+"land": [
+"SI",
+"IT",
+"AT"
+]
+},
+"sefa95d905e": {
+"land": [
+"SI",
+"AT"
+]
+},
+"sd713c29e99": {
+"land": [
+"CH",
+"FR"
+]
+},
+"s0e93b27722": {
+"land": [
+"CH",
+"FR"
+]
+},
+"s12372dfa78": {
+"land": [
+"CH",
+"FR"
+]
+},
+"sf16d2c117d": {
+"land": [
+"CH",
+"FR"
+]
+},
+"s796a8ed501": {
+"land": [
+"CH",
+"FR"
+]
+},
+"s905c0b4617": {
+"land": [
+"FR",
+"CH"
+]
+},
+"sb5c7e943aa": {
+"land": [
+"CH",
+"FR"
+]
+},
+"s3d71ad2a75": {
+"land": [
+"CH",
+"FR"
+]
+},
+"s958de5f384": {
+"land": [
+"CH",
+"FR"
+]
+},
+"s1551e65d31": {
+"land": [
+"CH",
+"FR"
+]
+},
+"s4004b51bfe": {
+"land": [
+"CH",
+"FR"
+]
+},
+"scdba6add5f": {
+"ski": 0.4,
+"land": [
+"CH",
+"FR"
+]
+},
+"s012a98e393": {
+"land": [
+"FR",
+"CH"
+]
+},
+"sa93c076006": {
+"land": [
+"FR",
+"CH"
+]
+},
+"sfcbfb1eaf5": {
+"ski": 0.4,
+"land": [
+"FR",
+"CH"
+]
+},
+"s3f330c76dc": {
+"ski": 0.8,
+"land": [
+"CH",
+"FR"
+]
+},
+"s6a76f51eb0": {
+"land": [
+"CH",
+"FR"
+]
+},
+"sf0ce637ee9": {
+"land": [
+"FR",
+"CH"
+]
+},
+"s606dd6f545": {
+"land": [
+"FR",
+"CH"
+]
+},
+"s989b441b13": {
+"ski": 1.7
+},
+"saf7ab2f1c2": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"s7dae519ad9": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"s0facc3281c": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"s89fa9ad0f0": {
+"land": [
+"DE",
+"NL"
+]
+},
+"s45b7f91a68": {
+"land": [
+"DE",
+"NL"
+]
+},
+"s3f2838f0d8": {
+"land": [
+"DE",
+"NL"
+]
+},
+"sf2d34f6298": {
+"land": [
+"NL",
+"DE"
+]
+},
+"s35ec4015d5": {
+"land": [
+"DE",
+"NL"
+]
+},
+"se676030dfe": {
+"land": [
+"DE",
+"NL"
+]
+},
+"s5998370347": {
+"land": [
+"NL",
+"DE"
+]
+},
+"s0c979e5004": {
+"land": [
+"NL",
+"DE"
+]
+},
+"s51aa7affc3": {
+"land": [
+"NL",
+"DE"
+]
+},
+"s9230b3c4a5": {
+"land": [
+"NL",
+"DE"
+]
+},
+"s1acdea144e": {
+"land": [
+"DE",
+"NL"
+]
+},
+"sf557bf7508": {
+"land": [
+"DE",
+"NL"
+]
+},
+"s9f61929179": {
+"land": [
+"DE",
+"NL"
+]
+},
+"s02bab973b2": {
+"land": [
+"NL",
+"DE"
+]
+},
+"sab5685b077": {
+"land": [
+"DE",
+"NL"
+]
+},
+"scd300ba91f": {
+"land": [
+"DE",
+"NL"
+]
+},
+"s098661d0be": {
+"land": [
+"DE",
+"NL"
+]
+},
+"s02fae44926": {
+"land": [
+"DE",
+"NL"
+]
+},
+"s30e20f6268": {
+"land": [
+"DE",
+"NL"
+]
+},
+"s568ed5bae9": {
+"land": [
+"NL",
+"DE"
+]
+},
+"sca8fb6f23c": {
+"land": [
+"NL",
+"DE"
+]
+},
+"s5e28ba7ad6": {
+"land": [
+"NL",
+"DE"
+]
+},
+"s901ff2b2e9": {
+"land": [
+"NL",
+"DE"
+]
+},
+"sb45ef30d86": {
+"land": [
+"DE",
+"NL"
+]
+},
+"sa39861d660": {
+"land": [
+"DE",
+"NL"
+]
+},
+"sc8d0bd9127": {
+"land": [
+"DE",
+"NL"
+]
+},
+"s2680732b8b": {
+"land": [
+"NL",
+"DE"
+]
+},
+"s147fa3d626": {
+"ski": 0.7
+},
+"sc15c717c58": {
+"ski": 2.7
+},
+"s66b14c04ff": {
+"ski": 2.4,
+"land": [
+"RS",
+"XK"
+]
+},
+"s3dcd7ca1ce": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"s6019c088bf": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"s96d87b9e1b": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"s33ad31b3d4": {
+"land": [
+"CZ",
+"PL"
+]
+},
+"s1f36adfc79": {
+"land": [
+"CZ",
+"PL"
+]
+},
+"s8cc2e6da87": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"s7b4fd44477": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"s2523e31c00": {
+"land": [
+"CZ",
+"PL"
+]
+},
+"s0318a30ee1": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"s7707af9090": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"s87748ac46b": {
+"land": [
+"CZ",
+"PL"
+]
+},
+"s093df65768": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"s7a5cb14e51": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"sbc55d2e152": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"s29c6ebe04d": {
+"land": [
+"CZ",
+"PL"
+]
+},
+"s3e55c6f531": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"s0760febd85": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"sff4f3b50ed": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"s2f21c64761": {
+"land": [
+"CZ",
+"PL"
+]
+},
+"s5b34d5e8ca": {
+"land": [
+"CZ",
+"PL"
+]
+},
+"sbf9c91cdbe": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"sc61b9903fc": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"sd7ec3326a5": {
+"ski": 0.2,
+"land": [
+"CZ",
+"PL"
+]
+},
+"s84201e7a63": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"s8b408027a7": {
+"ski": 0.2,
+"land": [
+"CZ",
+"PL"
+]
+},
+"s82f58d5f78": {
+"land": [
+"CZ",
+"PL"
+]
+},
+"s7c7fd41296": {
+"ski": 1.7,
+"land": [
+"CZ",
+"PL"
+]
+},
+"s3c716b2b55": {
+"land": [
+"CZ",
+"PL"
+]
+},
+"scc23c5be24": {
+"ski": 1.7,
+"land": [
+"CZ",
+"PL"
+]
+},
+"sab916c8ddb": {
+"land": [
+"CZ",
+"PL"
+]
+},
+"sea79c29372": {
+"land": [
+"PL",
+"CZ"
+]
+},
+"sd3ceccaf3a": {
+"ski": 1.0,
+"land": [
+"CZ",
+"PL"
+]
+},
+"s2c9b652f04": {
+"winter": 0.8
+},
+"s59acafe7b3": {
+"winter": 1.9
+},
+"s1138872a39": {
+"steen": 0.4
+},
+"sadbede3b8a": {
+"steen": 0.3
+},
+"sadeab53e5c": {
+"steen": 0.3
+},
+"sa7cfff6d0c": {
+"steen": 0.4
+},
+"s955d86c5ac": {
+"steen": 7.2
+},
+"s4b588153ec": {
+"land": [
+"BE",
+"LU"
+]
+},
+"s48ae0d6aea": {
+"land": [
+"LU",
+"BE"
+]
+},
+"s245fbd9142": {
+"land": [
+"FR",
+"LU"
+]
+},
+"s118a684503": {
+"land": [
+"LU",
+"FR"
+]
+},
+"scef82565f8": {
+"land": [
+"LU",
+"FR"
+]
+},
+"sbcfd3f7382": {
+"land": [
+"DE",
+"LU"
+]
+},
+"s31ca9e896f": {
+"land": [
+"DE",
+"LU"
+]
+},
+"sff31552f21": {
+"land": [
+"FR",
+"LU"
+]
+},
+"s8c36cb11a7": {
+"tunnel": 0.7
+},
+"s077e235f7d": {
+"steen": 0.5
+},
+"sd4d9710440": {
+"tunnel": 0.9
+},
+"s83114fad1b": {
+"tunnel": 1.4
+},
+"s190e3d738a": {
+"ski": 0.3
+},
+"s833a4b2e3c": {
+"land": [
+"MK",
+"XK"
+]
+},
+"sf8ed145f26": {
+"land": [
+"IT",
+"FR"
+]
+},
+"s8c34aa6d85": {
+"land": [
+"IT",
+"FR"
+]
+},
+"sdbc5894dc6": {
+"land": [
+"FR",
+"IT"
+],
+"steen": 0.1
+},
+"s3c99c9df9b": {
+"land": [
+"IT",
+"FR"
+]
+},
+"s52f0dd28b4": {
+"land": [
+"IT",
+"FR"
+]
+},
+"sab403b754a": {
+"steen": 0.1
+},
+"sc7e1b3ab18": {
+"land": [
+"IT",
+"FR"
+]
+},
+"sd659339e46": {
+"land": [
+"IT",
+"FR"
+]
+},
+"sebdd6db398": {
+"land": [
+"FR",
+"IT"
+]
+},
+"s4357865906": {
+"land": [
+"IT",
+"FR"
+]
+},
+"sa491b9d1ba": {
+"land": [
+"FR",
+"IT"
+]
+},
+"s915b25b4c2": {
+"land": [
+"FR",
+"IT"
+]
+},
+"se599e877d9": {
+"land": [
+"FR",
+"IT"
+]
+},
+"se971cb2f80": {
+"land": [
+"IT",
+"FR"
+],
+"steen": 1.2
+},
+"s27ee45761e": {
+"land": [
+"FR",
+"IT"
+]
+},
+"s2c9941fb77": {
+"ski": 3.5
+},
+"s7e343d2fba": {
+"ski": 1.8
+},
+"s8c0010df52": {
+"ski": 0.8
+},
+"s650c43bf21": {
+"ski": 3.6
+},
+"se37c8a77cc": {
+"ski": 0.5
+},
+"sfc6adf9f65": {
+"ski": 3.3
+},
+"s79e97ba6f9": {
+"ski": 0.7
+},
+"s59853c4218": {
+"ski": 3.4
+},
+"s881c64bbbc": {
+"ski": 1.2
+},
+"sb426520668": {
+"ski": 3.3
+},
+"s605c908964": {
+"ski": 4.0
+},
+"s1e9f3bcc93": {
+"ski": 3.5
+},
+"s6c2345d124": {
+"ski": 0.5
+},
+"sc045d82f45": {
+"land": [
+"BE",
+"NL"
+]
+},
+"s61f96bb064": {
+"land": [
+"BE",
+"NL"
+]
+},
+"se496b72d4a": {
+"land": [
+"NL",
+"BE"
+]
+},
+"sfe8b211ab7": {
+"land": [
+"BE",
+"NL"
+]
+},
+"se32ffa1b56": {
+"land": [
+"NL",
+"BE"
+]
+},
+"s54993db0f9": {
+"land": [
+"BE",
+"NL"
+]
+},
+"scf53779e51": {
+"land": [
+"BE",
+"NL"
+]
+},
+"s411d7090a1": {
+"land": [
+"BE",
+"NL"
+]
+},
+"s9acc07b861": {
+"land": [
+"BE",
+"NL"
+]
+},
+"s3419f72d79": {
+"land": [
+"NL",
+"BE"
+]
+},
+"se3bc8a33f0": {
+"land": [
+"NL",
+"BE"
+]
+},
+"sc9088559b9": {
+"land": [
+"BE",
+"NL"
+]
+},
+"sdcd499d395": {
+"land": [
+"NL",
+"BE"
+]
+},
+"sab6ee32877": {
+"land": [
+"BE",
+"NL"
+]
+},
+"s370c510df0": {
+"land": [
+"NL",
+"BE"
+]
+},
+"s8afdb82257": {
+"land": [
+"NL",
+"BE"
+]
+},
+"se8f2b6fa4d": {
+"land": [
+"BE",
+"NL"
+]
+},
+"sce07a003e0": {
+"land": [
+"BE",
+"NL"
+]
+},
+"s8391c5e119": {
+"land": [
+"NL",
+"BE"
+]
+},
+"s990370fba7": {
+"land": [
+"BE",
+"NL"
+]
+},
+"saa7a7406c9": {
+"land": [
+"NL",
+"BE"
+]
+},
+"s0e948bf948": {
+"land": [
+"NL",
+"BE"
+]
+},
+"s41beaafd55": {
+"tunnel": 0.4
+},
+"s381e9a423c": {
+"land": [
+"FR",
+"ES"
+]
+},
+"sd81df0eba6": {
+"land": [
+"FR",
+"ES"
+]
+},
+"sb5097ce186": {
+"land": [
+"ES",
+"FR"
+]
+},
+"s61b46c911a": {
+"land": [
+"FR",
+"ES"
+]
+},
+"s02e9de8f43": {
+"land": [
+"ES",
+"FR"
+]
+},
+"s7a2b5542d4": {
+"land": [
+"ES",
+"FR"
+]
+},
+"s3b6e393de5": {
+"ski": 0.2
+},
+"sa125750ca6": {
+"ski": 0.6,
+"winter": 0.5
+},
+"s68bb8fa90d": {
+"winter": 2.8
+},
+"s0e03080e5f": {
+"land": [
+"FR",
+"ES"
+]
+},
+"see84f2401c": {
+"land": [
+"ES",
+"FR"
+]
+},
+"see25091bb3": {
+"land": [
+"FR",
+"ES"
+]
+},
+"sce79d81eb3": {
+"land": [
+"ES",
+"FR"
+]
+},
+"s9fa6927a9c": {
+"land": [
+"FR",
+"ES"
+]
+},
+"sbfc7e468bf": {
+"land": [
+"ES",
+"FR"
+]
+},
+"s5ac6742d56": {
+"land": [
+"ES",
+"FR"
+]
+},
+"sa506804931": {
+"land": [
+"ES",
+"FR"
+]
+},
+"s568738ecbe": {
+"land": [
+"ES",
+"FR"
+]
+},
+"s138a806b51": {
+"land": [
+"FR",
+"ES"
+]
+},
+"s708e9dfa76": {
+"land": [
+"ES",
+"FR"
+]
+},
+"s2f75cd1008": {
+"land": [
+"ES",
+"FR"
+]
+},
+"sc9d74fe2fc": {
+"land": [
+"ES",
+"FR"
+]
+},
+"s76dec8b271": {
+"land": [
+"FR",
+"ES"
+]
+},
+"s7abea8fdf7": {
+"tunnel": 0.5
+},
+"s664665c836": {
+"tunnel": 0.5
+},
+"s5a00a8f4c1": {
+"ski": 1.1
+},
+"s815fe9c07e": {
+"land": [
+"AT",
+"SI"
+]
+},
+"s9a72b4e272": {
+"ski": 1.6,
+"land": [
+"SI",
+"AT"
+]
+},
+"sa5c1c2dd46": {
+"land": [
+"SI",
+"AT"
+]
+},
+"s28f32ed08f": {
+"land": [
+"SI",
+"AT"
+]
+},
+"s4d3d2a4184": {
+"land": [
+"SI",
+"AT"
+]
+},
+"s2501d44007": {
+"ski": 0.7
+},
+"s6673551202": {
+"ski": 0.1
+},
+"sc95a9f7b69": {
+"land": [
+"AT",
+"SI"
+]
+},
+"s5621468c1c": {
+"land": [
+"AT",
+"SI"
+]
+},
+"s5e989a2218": {
+"ski": 0.1,
+"land": [
+"SI",
+"AT"
+]
+},
+"s75af32e709": {
+"land": [
+"SI",
+"AT"
+]
+},
+"scf7fd9dbaf": {
+"land": [
+"SI",
+"AT"
+]
+},
+"s918e55213a": {
+"land": [
+"SI",
+"AT"
+]
+},
+"sc357a88362": {
+"land": [
+"ME",
+"AL"
+]
+},
+"sa6d5ecf66d": {
+"land": [
+"AL",
+"ME"
+]
+},
+"safd995fe1b": {
+"land": [
+"ME",
+"AL"
+]
+},
+"s3f909b2673": {
+"land": [
+"ME",
+"AL"
+]
+},
+"sd94b3f3609": {
+"land": [
+"ME",
+"AL"
+]
+},
+"s7177eca3c3": {
+"land": [
+"ME",
+"AL"
+]
+},
+"sfa84a87517": {
+"land": [
+"AL",
+"ME"
+]
+},
+"se26fff974c": {
+"land": [
+"AL",
+"ME"
+]
+},
+"s0a10db2f29": {
+"land": [
+"ME",
+"AL"
+]
+},
+"s259b517838": {
+"land": [
+"AL",
+"ME"
+]
+},
+"saaede7d20a": {
+"land": [
+"ES",
+"AD"
+]
+},
+"s14c6eeb998": {
+"ski": 4.0
+},
+"s605759f166": {
+"land": [
+"ES",
+"AD"
+]
+},
+"scedebdc97c": {
+"ski": 3.9
+},
+"sfacf1b6a54": {
+"land": [
+"ES",
+"FR"
+]
+},
+"s4c14805ea8": {
+"ski": 2.9
+},
+"sd2b5e85eb8": {
+"land": [
+"ES",
+"FR"
+]
+},
+"sd8f0647ea5": {
+"land": [
+"FR",
+"ES"
+]
+},
+"s8ca9877a79": {
+"land": [
+"ES",
+"AD"
+]
+},
+"sde955aec12": {
+"ski": 2.7,
+"land": [
+"AD",
+"ES",
+"FR"
+]
+},
+"s6aa81b1af9": {
+"land": [
+"FR",
+"ES"
+]
+},
+"sdd9e0fb918": {
+"ski": 0.2,
+"land": [
+"ES",
+"FR"
+]
+},
+"s533001121e": {
+"land": [
+"ES",
+"FR"
+]
+},
+"s4701d76022": {
+"land": [
+"FR",
+"ES"
+]
+},
+"s4beaa6189b": {
+"land": [
+"FR",
+"AD"
+]
+},
+"sd56617a113": {
+"land": [
+"ES",
+"AD"
+]
+},
+"sc3da788ba7": {
+"land": [
+"ES",
+"AD"
+]
+},
+"sd883344fa5": {
+"ski": 1.1
+},
+"sfa97e64494": {
+"land": [
+"ES",
+"FR"
+]
+},
+"s77d34db1c1": {
+"land": [
+"ES",
+"FR"
+]
+},
+"s55d34f8ebc": {
+"land": [
+"ES",
+"FR"
+]
+},
+"sbe03c291a1": {
+"land": [
+"FR",
+"ES"
+]
+},
+"s603b825323": {
+"land": [
+"FR",
+"AD"
+]
+},
+"sd776be8ca9": {
+"land": [
+"AD",
+"ES"
+]
+},
+"s0f40c27fc6": {
+"land": [
+"AD",
+"ES"
+]
+},
+"sf54bedc4cf": {
+"ski": 0.8,
+"land": [
+"ES",
+"AD",
+"FR"
+]
+},
+"s5d8d311775": {
+"ski": 1.3
+},
+"sec58202354": {
+"land": [
+"AD",
+"ES"
+]
+},
+"sff3b37ef99": {
+"land": [
+"ES",
+"FR"
+]
+},
+"sd029571a1f": {
+"land": [
+"ES",
+"AD"
+]
+},
+"sd1031690aa": {
+"land": [
+"FR",
+"ES"
+]
+},
+"sa64821980c": {
+"land": [
+"FR",
+"ES"
+]
+},
+"s90b50fc1e3": {
+"land": [
+"FR",
+"ES"
+]
+},
+"s75f508d91c": {
+"land": [
+"ES",
+"FR"
+]
+},
+"s5d21251cea": {
+"land": [
+"ES",
+"FR"
+]
+},
+"s214a2f94d6": {
+"ski": 0.6
+},
+"s71c74429a6": {
+"ski": 2.0
+},
+"se3939cfc1f": {
+"ski": 2.0
+},
+"sdd8fea2615": {
+"land": [
+"FR",
+"IT"
+]
+},
+"s038ab9e48f": {
+"ski": 0.1
+},
+"s5e8f8b33d5": {
+"land": [
+"FR",
+"IT"
+]
+},
+"s01c30e8363": {
+"land": [
+"FR",
+"IT"
+]
+},
+"s5fb1f19666": {
+"ski": 1.3
+},
+"scb1b8954f7": {
+"droogmeer": 1.0
+},
+"s5fe2936bff": {
+"droogmeer": 1.1
+},
+"s76881ce096": {
+"ski": 0.4
+},
+"sd5fa9d4b68": {
+"ski": 0.4
+},
+"sc517495d41": {
+"land": [
+"CZ",
+"DE"
+]
+},
+"s7d83701928": {
+"land": [
+"CZ",
+"DE"
+]
+},
+"sc4663dc69d": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s7dce888507": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s46b2bc4838": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s2ce39090f2": {
+"land": [
+"CZ",
+"DE"
+]
+},
+"s6d524c72c2": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"sad83d5a302": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s1fac60ae45": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"sae5f00b391": {
+"land": [
+"CZ",
+"DE"
+]
+},
+"sdad210649d": {
+"land": [
+"CZ",
+"DE"
+]
+},
+"s08b65c8fe4": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"scccbc10a0a": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s5dca5572f8": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"sb32fcddc7b": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"sa284ae691c": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"sd48a93e489": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"sbe9c07a058": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s7d88410c8c": {
+"ski": 0.4
+},
+"s5abf0eb5ac": {
+"ski": 0.9
+},
+"s9318fc68fc": {
+"ski": 0.8
+},
+"s02a2697a43": {
+"ski": 0.1
+},
+"s57a2fcdba2": {
+"ski": 0.4
+},
+"s1e2c499b49": {
+"ski": 0.3
+},
+"s59b0629f6c": {
+"ski": 0.2
+},
+"s94a78d3d26": {
+"ski": 0.2
+},
+"s7bf6409421": {
+"ski": 0.6
+},
+"s44e966cb53": {
+"ski": 0.2
+},
+"s0db54b95fd": {
+"ski": 0.1
+},
+"s554ebcd224": {
+"steen": 0.3
+},
+"s1d55f56948": {
+"ski": 0.2
+},
+"sd1319a6c88": {
+"steen": 0.2
+},
+"sdd463136f1": {
+"getij": 2.6
+},
+"sa18d98e202": {
+"ski": 0.2
+},
+"s519ded3ae0": {
+"ski": 0.3
+},
+"s2b7c36d8dc": {
+"land": [
+"AT",
+"IT"
+]
+},
+"s8a1187aaaa": {
+"ski": 1.1
+},
+"se282266f0e": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s433de39eeb": {
+"land": [
+"CZ",
+"DE"
+]
+},
+"sebf6eea20e": {
+"land": [
+"CZ",
+"DE"
+]
+},
+"sb64198478c": {
+"land": [
+"CZ",
+"DE"
+]
+},
+"sf264267482": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s70dafade35": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s5f36869e0f": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s0bee875d58": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"sfe7a08ab78": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s3997fe1845": {
+"land": [
+"CZ",
+"DE"
+]
+},
+"sb026e36190": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"scf4c0a9a38": {
+"land": [
+"CZ",
+"DE"
+]
+},
+"sa0ea3e4846": {
+"land": [
+"CZ",
+"DE"
+]
+},
+"s6007f82c96": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s38703b98dd": {
+"land": [
+"CZ",
+"DE"
+]
+},
+"s1c9abd862a": {
+"land": [
+"CZ",
+"DE"
+]
+},
+"s9e2f22054c": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"s0ed7a55c88": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"sc436963f85": {
+"land": [
+"DE",
+"CZ"
+]
+},
+"sb1090ac7fc": {
+"land": [
+"CZ",
+"DE"
+]
+},
+"s47de4f7243": {
+"land": [
+"ME",
+"BA"
+]
+},
+"s8f81ef3ae8": {
+"land": [
+"BA"
+]
+},
+"scb5f4e0992": {
+"land": [
+"ME",
+"BA"
+]
+},
+"sf500918272": {
+"land": [
+"ME",
+"BA"
+]
+},
+"s3e12656a2a": {
+"land": [
+"ME",
+"BA"
+]
+},
+"sd8a7adbadc": {
+"land": [
+"ME",
+"BA"
+]
+},
+"sd58717e420": {
+"land": [
+"BA",
+"ME"
+]
+},
+"s29f2239f6d": {
+"land": [
+"RS",
+"BA"
+]
+},
+"s608accf5e3": {
+"land": [
+"PL",
+"SK"
+],
+"tunnel": 0.3
+},
+"se7ff70779e": {
+"tunnel": 0.3
+},
+"s25fafbd7d6": {
+"land": [
+"PL",
+"SK"
+],
+"tunnel": 0.3
+},
+"s2297ca598b": {
+"steen": 0.3
+},
+"saea43e5164": {
+"steen": 1.0
+},
+"s95249907af": {
+"ski": 1.1
+},
+"s79b720bca7": {
+"steen": 1.5,
+"tunnel": 0.4
+},
+"s28e3ca65e8": {
+"steen": 0.9
+},
+"se6eb74bda3": {
+"ski": 0.5
+},
+"sbb042938e6": {
+"ski": 0.1
+},
+"s8b94693411": {
+"ski": 0.1
+},
+"se37b52beb0": {
+"ski": 1.0
+},
+"s454a8e5686": {
+"ski": 0.3
+},
+"s89f561bd9c": {
+"ski": 0.4
+},
+"sa977009c36": {
+"steen": 1.5,
+"tunnel": 0.5
+},
+"s30681399e9": {
+"ski": 1.4
+},
+"s48ec370f65": {
+"ski": 0.4
+},
+"sd4bacf211e": {
+"ski": 2.5
+},
+"sb4b13b948b": {
+"ski": 1.1
+},
+"s9fd35c1c42": {
+"land": [
+"AT",
+"DE"
+]
+},
+"s0fa0728e68": {
+"ski": 0.3
+},
+"s428ef91c78": {
+"land": [
+"AT",
+"DE"
+]
+},
+"sf0018699f7": {
+"ski": 0.6
+},
+"sf61f162fe5": {
+"land": [
+"AT",
+"DE"
+]
+},
+"s6d88a1b993": {
+"steen": 0.1
+},
+"s3614645fed": {
+"land": [
+"AT",
+"DE"
+]
+},
+"seb35a321fb": {
+"land": [
+"AT",
+"DE"
+]
+},
+"sadfa9261fe": {
+"land": [
+"IT",
+"CH"
+]
+},
+"sa7cf41bf21": {
+"ski": 0.1
+},
+"s97dbe43c08": {
+"ski": 0.9
+},
+"se700c9b87f": {
+"ski": 0.1
+},
+"s8aa59ea2a2": {
+"ski": 2.2
+},
+"s3386999e65": {
+"ski": 3.4
+},
+"s6f890f680d": {
+"ski": 3.0
+},
+"s4128a46bec": {
+"ski": 0.3
+},
+"se5955acfed": {
+"ski": 0.8
+},
+"s1d856cf733": {
+"ski": 5.0
+},
+"s174ea2c1cd": {
+"ski": 3.9
+},
+"s7d7a127e20": {
+"ski": 2.8
+},
+"s33b36498fb": {
+"ski": 1.3
+},
+"s678c382867": {
+"ski": 2.5
+},
+"s33a12126dc": {
+"ski": 1.7
+},
+"s4096cc9d96": {
+"ski": 3.1
+},
+"saa4165fd3c": {
+"ski": 5.0
+},
+"sa7a039db1d": {
+"ski": 0.8
+},
+"s08c749b8be": {
+"ski": 3.4
+},
+"sd377c07268": {
+"ski": 4.0
+},
+"sf304c1c277": {
+"ski": 0.2
+},
+"s274087a216": {
+"ski": 1.7
+},
+"s0d2ed46351": {
+"ski": 0.5
+},
+"s30a34b8f3b": {
+"ski": 5.3
+},
+"s72e80c4e8d": {
+"ski": 2.1
+},
+"sf9434a5f0e": {
+"ski": 1.6
+},
+"sf66e3e39ed": {
+"ski": 5.2
+},
+"s750a2f9f8e": {
+"ski": 0.3
+},
+"s2ef5e5ef09": {
+"ski": 4.9
+},
+"s530013368d": {
+"ski": 0.8
+},
+"s0e8ccba26a": {
+"ski": 0.8
+},
+"sd761885086": {
+"steen": 0.3
+},
+"sc1e1f0d5cf": {
+"steen": 0.1
+},
+"sc4f809b39b": {
+"ski": 0.2
+},
+"s6226329ff2": {
+"steen": 0.3
+},
+"sc991137726": {
+"steen": 0.1
+},
+"s07e6f0ed90": {
+"steen": 0.1
+},
+"s3e1dc98283": {
+"steen": 0.2
+},
+"s4c60431d86": {
+"steen": 0.2
+},
+"s76484a88dc": {
+"ski": 0.1
+},
+"s2743936e69": {
+"land": [
+"IT",
+"CH"
+]
+},
+"sd9e5a74531": {
+"ski": 2.3
+},
+"s454b1b18fd": {
+"ski": 1.6
+},
+"s8eb8088304": {
+"land": [
+"DE",
+"AT"
+]
+},
+"s3c37e10b9e": {
+"steen": 0.9
+},
+"s63c73eba92": {
+"land": [
+"DE",
+"AT"
+]
+},
+"sf616df7cd7": {
+"ski": 1.0,
+"land": [
+"DE",
+"AT"
+]
+},
+"s6c27744fb5": {
+"land": [
+"DE",
+"AT"
+]
+},
+"sba7deb16b5": {
+"land": [
+"NL",
+"DE"
+]
+},
+"s2d1bd3b5d3": {
+"land": [
+"DE",
+"NL"
+]
+},
+"s13a48dd676": {
+"land": [
+"DE",
+"NL"
+]
+},
+"s7cbe3f91e7": {
+"land": [
+"DE",
+"NL"
+]
+},
+"s2fdb554154": {
+"land": [
+"NL",
+"DE"
+]
+},
+"se546dacc7c": {
+"land": [
+"NL",
+"DE"
+]
+},
+"sa1f35dc1b0": {
+"land": [
+"NL",
+"DE"
+]
+},
+"s0a15ff534e": {
+"land": [
+"DE",
+"NL"
+]
+},
+"sb075ea6b3f": {
+"land": [
+"DE",
+"NL"
+]
+},
+"sc08903e2b3": {
+"land": [
+"NL",
+"DE"
+]
+},
+"s32a45e99a2": {
+"land": [
+"NL",
+"DE"
+]
+},
+"s1ab6b0ae67": {
+"land": [
+"DE",
+"NL"
+]
+},
+"s1fab7518bd": {
+"land": [
+"NL",
+"DE"
+]
+},
+"s80ed46708b": {
+"land": [
+"NL",
+"DE"
+]
+},
+"s02516399ec": {
+"land": [
+"DE",
+"NL"
+]
+},
+"sa35cd3f34a": {
+"land": [
+"DE",
+"NL"
+]
+},
+"s45d8344775": {
+"land": [
+"NL",
+"BE"
+]
+},
+"s29a4e6aaf4": {
+"land": [
+"NL",
+"DE"
+]
+},
+"s152e1e8a2a": {
+"land": [
+"DE",
+"NL"
+]
+},
+"s320814b8d6": {
+"land": [
+"BE",
+"NL"
+]
+},
+"sc55199188c": {
+"land": [
+"DE",
+"NL"
+]
+},
+"s15d9ea0b64": {
+"land": [
+"NL",
+"DE"
+]
+},
+"sbe32f56fa5": {
+"land": [
+"BE",
+"NL"
+]
+},
+"sd5229197d8": {
+"land": [
+"NL",
+"BE"
+]
+},
+"s296168460b": {
+"land": [
+"BE",
+"NL"
+]
+},
+"s602c84b33c": {
+"land": [
+"NL",
+"BE"
+]
+},
+"se57806f1c6": {
+"land": [
+"NL",
+"BE"
+]
+},
+"se4d1b5461c": {
+"land": [
+"NL",
+"DE",
+"BE"
+]
+},
+"sf1770da6e1": {
+"land": [
+"NL",
+"BE"
+]
+},
+"sb547acc2e3": {
+"land": [
+"NL",
+"BE"
+]
+},
+"s6aa8a25f14": {
+"land": [
+"BE",
+"NL"
+]
+},
+"sb432b72e90": {
+"land": [
+"NL",
+"BE"
+]
+},
+"s6a3369e015": {
+"land": [
+"NL",
+"DE",
+"BE"
+]
+},
+"sc68445cebb": {
+"land": [
+"NL",
+"DE",
+"BE"
+]
+},
+"s855801d97f": {
+"land": [
+"NL",
+"BE",
+"DE"
+]
+},
+"s6b3056241c": {
+"land": [
+"NL",
+"DE"
+]
+},
+"sf3b1d43595": {
+"land": [
+"NL",
+"BE",
+"DE"
+]
+},
+"seb7770f0df": {
+"land": [
+"NL",
+"BE"
+]
+},
+"s5dbc1f6cb4": {
+"land": [
+"BE",
+"NL"
+]
+},
+"s2f10702f7f": {
+"land": [
+"NL",
+"BE"
+]
+},
+"s2c39a4bf06": {
+"land": [
+"NL",
+"DE"
+]
+},
+"s7d03ec0a16": {
+"land": [
+"NL",
+"BE"
+]
+},
+"sede4229539": {
+"land": [
+"NL",
+"DE"
+]
+},
+"sa23b07bf79": {
+"land": [
+"NL",
+"BE"
+]
+},
+"sdc31777eff": {
+"land": [
+"NL",
+"BE"
+]
+},
+"s41cae81c72": {
+"land": [
+"NL",
+"BE"
+]
+},
+"s07ba9127fd": {
+"land": [
+"NL",
+"DE"
+]
+}
+}
+}

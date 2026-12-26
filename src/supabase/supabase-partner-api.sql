@@ -1,4 +1,4 @@
--- Sente: partner-API (Edge Function "routes-api"). Sleutels, limieten en intrekken. Eén keer uitvoeren, veilig om te herhalen.
+-- Skovra: partner-API (Edge Function "routes-api"). Sleutels, limieten en intrekken. Eén keer uitvoeren, veilig om te herhalen.
 -- Raakt geen bestaande tabellen of gegevens. Niemand buiten de Edge Function (service_role) kan hier iets lezen of schrijven.
 -- Van een sleutel bewaren we alleen een hash. Van het gebruik alleen het aantal aanvragen per dag, geen IP-adressen of bezoekers.
 create table if not exists public.api_keys (
@@ -51,7 +51,7 @@ begin
   return json_build_object('ok', true, 'limit', k.per_day, 'remaining', k.per_day - coalesce(used, 0) - 1);
 end $$;
 
--- Welke suggesties verborg of checkte Sente, en over welke meldden lopers onlangs een probleem?
+-- Welke suggesties verborg of checkte Skovra, en over welke meldden lopers onlangs een probleem?
 -- Enkel route-id's: geen loper, geen datum, geen tekst.
 create or replace function public.api_route_flags() returns json language sql stable security definer set search_path = public as $$
   select json_build_object(

@@ -1,4 +1,4 @@
--- Sente: beveiliging aanscherpen (Jonah akkoord 22/12, kaart "Ja, voer uit"). Enkel dit, geen gegevens gewist:
+-- Skovra: beveiliging aanscherpen (Jonah akkoord 22/12, kaart "Ja, voer uit"). Enkel dit, geen gegevens gewist:
 -- 1. niemand kan zichzelf oprichter, Premium of pionier maken, ook niet door een nieuw profiel aan te maken
 -- 2. niemand kan nepmeldingen aanmaken (ev_add enkel nog via de triggers)
 -- 3. "nieuw deze week" telt op de aanmaakdatum van het profiel

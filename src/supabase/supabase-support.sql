@@ -1,4 +1,4 @@
--- Sente klantenservice (AI-assistent). Eén keer uitvoeren in Supabase > SQL Editor.
+-- Skovra klantenservice (AI-assistent). Eén keer uitvoeren in Supabase > SQL Editor.
 -- Alleen de Edge Function "support" (service role) leest en schrijft deze tabellen. Gebruikers kunnen er niet rechtstreeks aan.
 
 create table if not exists public.support_conversations (

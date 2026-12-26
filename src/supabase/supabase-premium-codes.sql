@@ -1,4 +1,4 @@
--- Sente: Gratis/Premium (proef, pioniers), club- en influencercodes, routelabels.
+-- Skovra: Gratis/Premium (proef, pioniers), club- en influencercodes, routelabels.
 -- Eén keer uitvoeren in Supabase > SQL Editor. Veilig om opnieuw te draaien.
 
 -- 1. Premium op het profiel. Alleen de server zet dit (gebruikers kunnen deze kolommen niet zelf wijzigen).

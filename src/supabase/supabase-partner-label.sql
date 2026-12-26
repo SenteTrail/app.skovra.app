@@ -1,4 +1,4 @@
--- Sente: partnertoegang. Wist niets. Veilig om opnieuw te draaien. Uitvoeren in Supabase > SQL Editor, na supabase-premium-codes.sql en supabase-beveiliging.sql.
+-- Skovra: partnertoegang. Wist niets. Veilig om opnieuw te draaien. Uitvoeren in Supabase > SQL Editor, na supabase-premium-codes.sql en supabase-beveiliging.sql.
 -- 1. label "Partner" op het profiel van het team van een partner (teamcode), niet bij klanten met een klantencode
 -- 2. een code gaat niet meer verloren als het profiel nog niet af is (login via Google, Facebook of Apple)
 -- 3. niemand kan het label of een code zelf op zijn profiel zetten

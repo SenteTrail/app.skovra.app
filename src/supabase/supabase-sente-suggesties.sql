@@ -1,4 +1,4 @@
--- Sente-suggesties: status per automatisch berekende route (sug.json in de repo).
+-- Skovra-suggesties: status per automatisch berekende route (sug.json in de repo).
 -- 'suggestie' = nog niet gecheckt, 'gecheckt' = Jonah liep/keurde hem, 'verborgen' = slecht, niet tonen.
 -- De routes zelf staan in sug.json (offline, snel); hier enkel de status, zodat Jonah zonder release kan checken of verbergen.
 -- Eén keer uitvoeren in Supabase > SQL Editor. Veilig om opnieuw te draaien.

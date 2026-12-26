@@ -271,6 +271,18 @@
 "n": "Redu – Houille 103 km",
 "why": "verboden voor voetgangers",
 "m": 1600
+},
+{
+"id": "sd89602e494",
+"n": "Cascatelles en Bernister",
+"why": "verboden voor voetgangers",
+"m": 9600
+},
+{
+"id": "sd89602e494",
+"n": "Cascatelles en Bernister",
+"why": "verboden voor voetgangers",
+"m": 9600
 }
 ]
 },
@@ -2439,6 +2451,18 @@
 "n": "Moena – Lago Juribrutto 101 km",
 "why": "verboden voor voetgangers",
 "m": 80
+},
+{
+"id": "sa6d3e4140e",
+"n": "Schönjöchl en Palmschoß",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "sa6d3e4140e",
+"n": "Schönjöchl en Palmschoß",
+"why": "verboden voor voetgangers",
+"m": 40
 }
 ]
 },
@@ -2736,6 +2760,12 @@
 "n": "Lutzerath – Ueßbach 100 km",
 "why": "verboden voor voetgangers",
 "m": 120
+},
+{
+"id": "s266e0c5f21",
+"n": "Lac de la Gileppe en Weser",
+"why": "pad onder water in het stuwmeer van de Gileppe",
+"m": 520
 }
 ]
 },
@@ -4037,6 +4067,18 @@
 "n": "Llano Molino – Barranco Hondo de Nogales 54 km",
 "why": "verboden voor voetgangers",
 "m": 100
+},
+{
+"id": "sc1dc1cb7b7",
+"n": "Morro Pinos Gachos en Time",
+"why": "verboden voor voetgangers",
+"m": 80
+},
+{
+"id": "sc1dc1cb7b7",
+"n": "Morro Pinos Gachos en Time",
+"why": "verboden voor voetgangers",
+"m": 80
 }
 ]
 },
@@ -4604,6 +4646,18 @@
 "n": "Montbrun-les-Bains – Toulourenc 76 km",
 "why": "verboden voor voetgangers",
 "m": 100
+},
+{
+"id": "sf526841365",
+"n": "Cirque de Barriès en Dôa",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "sf526841365",
+"n": "Cirque de Barriès en Dôa",
+"why": "verboden voor voetgangers",
+"m": 40
 }
 ]
 },
@@ -7459,6 +7513,18 @@
 "n": "Rinn – Voldertalbach 40 km",
 "why": "verboden voor voetgangers",
 "m": 980
+},
+{
+"id": "s18bcc235c6",
+"n": "Zäunlkopf en Partnachwasserfall",
+"why": "verboden voor voetgangers",
+"m": 100
+},
+{
+"id": "s18bcc235c6",
+"n": "Zäunlkopf en Partnachwasserfall",
+"why": "verboden voor voetgangers",
+"m": 100
 }
 ]
 },
@@ -7563,6 +7629,24 @@
 "n": "Tribanj – bossen 20 km",
 "why": "geen pad zichtbaar op het terrein",
 "m": 5300
+},
+{
+"id": "sa692768f5d",
+"n": "Babin kuk en Mali Vlaškograd",
+"why": "mijnenveld volgens de kaart (Kroatië is sinds 1 maart 2026 mijnenvrij verklaard; terugzetten zodra de kaart dat bevestigt)",
+"m": 5340
+},
+{
+"id": "s5aabe78d03",
+"n": "Vaganski vrh en Babin kuk",
+"why": "mijnenveld volgens de kaart (Kroatië is sinds 1 maart 2026 mijnenvrij verklaard; terugzetten zodra de kaart dat bevestigt)",
+"m": 8700
+},
+{
+"id": "sf98db36027",
+"n": "Mali Vlaškograd en Babino jezero",
+"why": "mijnenveld volgens de kaart (Kroatië is sinds 1 maart 2026 mijnenvrij verklaard; terugzetten zodra de kaart dat bevestigt)",
+"m": 6420
 }
 ]
 },
@@ -7890,6 +7974,18 @@
 "n": "La Bresse – Lac de Gérardmer 73 km",
 "why": "verboden voor voetgangers",
 "m": 280
+},
+{
+"id": "s9e42f26bce",
+"n": "Lac de Lispach en Cascade du Kleinrunz",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "s9e42f26bce",
+"n": "Lac de Lispach en Cascade du Kleinrunz",
+"why": "verboden voor voetgangers",
+"m": 40
 }
 ]
 },
@@ -8133,6 +8229,42 @@
 "n": "Eygelshoven – Strabeek 94 km",
 "why": "verboden voor voetgangers",
 "m": 80
+},
+{
+"id": "s8961cddb86",
+"n": "Hoeve Delle en Vrijenberger Spreng",
+"why": "verboden voor voetgangers",
+"m": 500
+},
+{
+"id": "s8c0d1ae457",
+"n": "Muntberg en 't Koepeltje",
+"why": "verboden voor voetgangers",
+"m": 200
+},
+{
+"id": "s04b6bf987f",
+"n": "Preekstoel en Meiberg",
+"why": "verboden voor voetgangers",
+"m": 200
+},
+{
+"id": "s8961cddb86",
+"n": "Hoeve Delle en Vrijenberger Spreng",
+"why": "verboden voor voetgangers",
+"m": 500
+},
+{
+"id": "s8c0d1ae457",
+"n": "Muntberg en 't Koepeltje",
+"why": "verboden voor voetgangers",
+"m": 200
+},
+{
+"id": "s04b6bf987f",
+"n": "Preekstoel en Meiberg",
+"why": "verboden voor voetgangers",
+"m": 200
 }
 ]
 },
@@ -8150,6 +8282,12 @@
 "n": "Fløysvik – Frøylandsvatnet 18 km",
 "why": "lang stuk asfalt aan één stuk",
 "m": 2856
+},
+{
+"id": "s29a9e36602",
+"n": "Hålandsvannet en Store Stokkavatn",
+"why": "militair terrein (marinebasis)",
+"m": 979
 }
 ]
 },
@@ -8231,6 +8369,18 @@
 "n": "Åre – Ullån 42 km",
 "why": "verboden voor voetgangers",
 "m": 100
+},
+{
+"id": "s831bafc13a",
+"n": "Åresjön en Åreskutan",
+"why": "verboden voor voetgangers",
+"m": 40
+},
+{
+"id": "s831bafc13a",
+"n": "Åresjön en Åreskutan",
+"why": "verboden voor voetgangers",
+"m": 40
 }
 ]
 },
@@ -8331,7 +8481,14 @@
 },
 "dzukija": {
 "checked": 28,
-"removed": []
+"removed": [
+{
+"id": "s59d524e6df",
+"n": "Rond Senovė",
+"why": "ligt volledig in Wit-Rusland",
+"m": 22757
+}
+]
 },
 "fulufjallet-salen": {
 "checked": 18,
@@ -10432,6 +10589,12 @@
 "n": "Ternell – Perlenbachtalsperre 91 km",
 "why": "verboden voor voetgangers",
 "m": 1540
+},
+{
+"id": "s451b6a8107",
+"n": "Lac de la Gileppe en Konzener Venn",
+"why": "pad onder water in het stuwmeer van de Gileppe",
+"m": 560
 }
 ]
 },
@@ -12691,6 +12854,18 @@
 "n": "La Hulpe – Voer 89 km",
 "why": "verboden voor voetgangers",
 "m": 3340
+},
+{
+"id": "s689bf96095",
+"n": "Langerodevijver en Kapelanevijver",
+"why": "verboden voor voetgangers",
+"m": 920
+},
+{
+"id": "s689bf96095",
+"n": "Langerodevijver en Kapelanevijver",
+"why": "verboden voor voetgangers",
+"m": 920
 }
 ]
 },
@@ -12753,7 +12928,20 @@
 },
 "balaton-felvidek": {
 "checked": 27,
-"removed": []
+"removed": [
+{
+"id": "s454a3a3bb3",
+"n": "Monostorapáti-víztározó en Sáska",
+"why": "militair terrein",
+"m": 3380
+},
+{
+"id": "s4e33a49875",
+"n": "Kopácsi-hegy en Szent Mihály-domb",
+"why": "militair terrein",
+"m": 4159
+}
+]
 },
 "beskid-slaski": {
 "checked": 8,

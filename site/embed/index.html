@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Skovra: routes op je website</title>
+<link rel="icon" href="../icon.svg">
+<style>
+:root{--bg:#f4efe6;--card:#fffdf8;--ink:#1b2620;--mute:#59625b;--line:#ddd5c4;--green:#1F3A2E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#0b1410;color:#F4EFE6}
+header>div,main{max-width:1160px;margin:0 auto;padding:0 20px}
+header>div{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+header img{display:block;height:24px}
+main{padding-block:32px 64px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+.in{margin:0 0 28px;color:var(--mute);max-width:62ch}
+.g{display:grid;gap:28px;align-items:start}
+@media(min-width:900px){.g{grid-template-columns:400px minmax(0,1fr)}.r{position:sticky;top:20px}}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+h2{font-size:17px;margin:0 0 12px}
+label,.lb{display:block;font-size:14px}
+.f{margin-top:12px}.f>label,.f>.lb{color:var(--mute);margin-bottom:4px}
+input[type=text],input[type=number],select{width:100%;min-height:44px;font:inherit;padding:8px 12px;border:1px solid #b9b09c;border-radius:10px;background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:#e9e1d1;border-radius:12px;padding:4px}
+.seg label{position:relative;text-align:center;border-radius:9px;min-height:40px;display:grid;place-items:center;cursor:pointer;padding:4px 8px}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg label:has(:checked){background:#fff;font-weight:650;box-shadow:0 1px 2px #0002}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
+.ch label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer;font-size:15px}
+.ch input{width:20px;height:20px;accent-color:var(--green);flex:none}
+.vast{border-top:1px solid var(--line);margin-top:10px;padding-top:12px;font-size:14px;color:var(--mute)}
+.vast b{color:var(--ink)}
+.kl{display:flex;gap:10px;align-items:center}
+input[type=color]{width:52px;height:44px;padding:4px;border:1px solid #b9b09c;border-radius:10px;background:#fff}
+button{font:inherit;font-weight:650;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--green);color:#F4EFE6;cursor:pointer}
+button.t{background:none;color:var(--ink);text-decoration:underline;padding:0 6px;font-weight:500}
+pre{margin:0 0 12px;background:#0b1410;color:#F4EFE6;border-radius:10px;padding:14px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.n{font-size:14px;color:var(--mute);margin:10px 0 0}
+.err{color:#a3241b;font-size:14px;margin:6px 0 0}
+.voor{padding:18px;border-radius:14px;border:1px dashed #b9b09c;margin-bottom:14px}
+.voor.dk{background:#1a2420}
+.voor h2{margin-bottom:4px}.voor .n{margin:0 0 14px}.voor.dk h2,.voor.dk .n{color:#F4EFE6}
+[hidden]{display:none!important}
+:focus-visible,.seg label:has(:focus-visible){outline:3px solid #E8743B;outline-offset:2px}
+header select{width:auto;background:#16261e;color:#F4EFE6;border-color:#3b5144}
+</style>
+</head>
+<body>
+<header><div><a href="https://skovra.app/" aria-label="Skovra"><img src="../woordmerk.svg" alt="Skovra"></a><select id="ui" aria-label="Taal"><option value="nl">Nederlands</option><option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option></select></div></header>
+<main>
+<h1 data-t="h1"></h1><p class="in" data-t="in"></p>
+<div class="g"><form id="f" onsubmit="return false">
+<section><h2 data-t="s1"></h2>
+ <div class="seg"><label><input type="radio" name="wat" value="een" checked><span data-t="een"></span></label><label><input type="radio" name="wat" value="veel"><span data-t="veel"></span></label></div>
+ <div data-een><div class="f"><label for="route" data-t="route"></label><input type="text" id="route" placeholder="https://app.skovra.app/#route-s…" autocomplete="off"><p class="err" id="rerr" data-t="rerr" hidden></p></div></div>
+ <div data-veel hidden>
+  <p class="n" data-t="mee"></p>
+  <div class="f"><label for="region" data-t="region"></label><select id="region"></select></div>
+  <div class="f two"><div><label for="min" data-t="min"></label><input type="number" id="min" min="0" max="200" inputmode="numeric"></div><div><label for="max" data-t="max"></label><input type="number" id="max" min="1" max="200" inputmode="numeric"></div></div>
+  <div class="f two"><div><label for="level" data-t="level"></label><select id="level"><option value="" data-t="alle"></option><option value="beginner">Beginner</option><option value="beginner,trail">Beginner + Trail</option><option value="trail">Trail</option><option value="expert">Expert</option></select></div><div><label for="limit" data-t="limit"></label><select id="limit"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>6</option></select></div></div>
+  <div class="f"><span class="lb" data-t="niet"></span><div class="ch" id="avoid"></div></div>
+ </div>
+</section>
+<section><h2 data-t="s2"></h2><div class="ch" id="show"></div><p class="vast" data-t="vast"></p></section>
+<section><h2 data-t="s3"></h2>
+ <div class="two"><div><label for="lang" data-t="taal"></label><select id="lang"><option value="nl">Nederlands</option><option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option></select></div>
+ <div><label for="theme" data-t="stijl"></label><select id="theme"><option value="" data-t="licht"></option><option value="dark" data-t="donker"></option></select></div></div>
+ <div class="f"><label for="color" data-t="kleur"></label><div class="kl"><input type="color" id="color" value="#1f3a2e"><button type="button" class="t" id="reset" data-t="reset" hidden></button></div></div>
+ <div class="f" data-een><label for="photo" data-t="foto"></label><input type="text" id="photo" placeholder="https://…" autocomplete="off"></div>
+</section>
+</form>
+<div class="r">
+<div class="voor" id="voor"><h2 data-t="vb"></h2><p class="n" data-t="vbn"></p><div id="blok"></div></div>
+<section><h2 data-t="s4"></h2><pre id="code"></pre><button type="button" id="kopie" data-t="kopie"></button><p class="n" data-t="sleutel"></p></section>
+</div></div>
+</main>
+<script>
+const T={
+nl:{h1:"Zet trailroutes op je website",in:"Kies wat je wil tonen, kijk hoe het eruitziet en kopieer de code. Niets kiezen mag ook: de standaard is goed voor de meeste winkels.",s1:"1. Welke routes?",een:"Eén route",veel:"Meerdere routes",route:"Link van de route in Skovra",rerr:"Dit is geen link van een Skovra-route. Open de route in Skovra en kopieer de link.",mee:"De lijst past zich vanzelf aan als er routes bijkomen of sluiten.",region:"Streek",heel:"Heel Europa",min:"Vanaf (km)",max:"Tot (km)",level:"Niveau",alle:"Alle",limit:"Aantal routes",niet:"Liever geen routes met",s2:"2. Wat toon je?",vast:"<b>Altijd erbij:</b> waarschuwingen, status van de route, eigen risico en de bronnen van de kaart. Zo weet elke loper waar die aan begint.",s3:"3. Hoe ziet het eruit?",taal:"Taal",stijl:"Achtergrond",licht:"Licht",donker:"Donker",kleur:"Kleur van knop en lijn",reset:"Terug naar standaard",foto:"Eigen foto (adres van de foto, mag leeg blijven)",vb:"Voorbeeld",vbn:"Met voorbeeldroutes. Op je website komen de routes die jij kiest.",s4:"4. Kopieer de code",kopie:"Kopieer de code",ok:"Gekopieerd",sleutel:"Plak dit in een HTML-blok op je pagina en vervang JOUW_SLEUTEL door de sleutel die je van ons kreeg. Nog geen sleutel? Mail naar hallo@skovra.app met je webadres.",key:"JOUW_SLEUTEL",
+ d:{map:"Vorm van de route",profile:"Hoogteprofiel",distance:"Afstand",climb:"Hoogtemeters",unpaved:"Onverhard",level:"Niveau",place:"Plaats",water:"Drinkwater",food:"Eten en drinken"},a:{river:"Rivier zonder brug",ford:"Doorwaadplaats",difficult:"Moeilijke stukken",private_road:"Privéweg",mountain_bikes:"Mountainbikers",access_fee:"Toegangsprijs",closed:"Nu gesloten"}},
+fr:{h1:"Des itinéraires trail sur votre site",in:"Choisissez ce que vous affichez, regardez le résultat et copiez le code. Vous pouvez aussi ne rien choisir : les réglages de base conviennent à la plupart des magasins.",s1:"1. Quels itinéraires ?",een:"Un itinéraire",veel:"Plusieurs itinéraires",route:"Lien de l'itinéraire dans Skovra",rerr:"Ce n'est pas un lien d'itinéraire Skovra. Ouvrez l'itinéraire dans Skovra et copiez le lien.",mee:"La liste s'adapte toute seule quand des itinéraires s'ajoutent ou ferment.",region:"Région",heel:"Toute l'Europe",min:"À partir de (km)",max:"Jusqu'à (km)",level:"Niveau",alle:"Tous",limit:"Nombre d'itinéraires",niet:"Éviter les itinéraires avec",s2:"2. Que montrez-vous ?",vast:"<b>Toujours affiché :</b> avertissements, statut de l'itinéraire, risque propre et sources de la carte. Ainsi, chacun sait à quoi s'attendre.",s3:"3. Quelle apparence ?",taal:"Langue",stijl:"Fond",licht:"Clair",donker:"Sombre",kleur:"Couleur du bouton et du tracé",reset:"Couleur de base",foto:"Votre photo (adresse de la photo, facultatif)",vb:"Aperçu",vbn:"Avec des itinéraires d'exemple. Votre site affichera ceux que vous choisissez.",s4:"4. Copiez le code",kopie:"Copier le code",ok:"Copié",sleutel:"Collez-le dans un bloc HTML de votre page et remplacez VOTRE_CLE par la clé reçue de notre part. Pas encore de clé ? Écrivez à hallo@skovra.app avec l'adresse de votre site.",key:"VOTRE_CLE",
+ d:{map:"Tracé",profile:"Profil altimétrique",distance:"Distance",climb:"Dénivelé",unpaved:"Non revêtu",level:"Niveau",place:"Lieu",water:"Eau potable",food:"Ravitaillement"},a:{river:"Rivière sans pont",ford:"Passage à gué",difficult:"Passages difficiles",private_road:"Chemin privé",mountain_bikes:"Vététistes",access_fee:"Entrée payante",closed:"Fermé actuellement"}},
+en:{h1:"Put trail routes on your website",in:"Choose what to show, see how it looks and copy the code. You don't have to choose anything: the default suits most shops.",s1:"1. Which routes?",een:"One route",veel:"Several routes",route:"Link to the route in Skovra",rerr:"This is not a link to a Skovra route. Open the route in Skovra and copy the link.",mee:"The list updates itself when routes are added or closed.",region:"Region",heel:"All of Europe",min:"From (km)",max:"Up to (km)",level:"Level",alle:"All",limit:"Number of routes",niet:"Leave out routes with",s2:"2. What do you show?",vast:"<b>Always included:</b> warnings, the status of the route, own risk and the map sources. That way every runner knows what to expect.",s3:"3. How does it look?",taal:"Language",stijl:"Background",licht:"Light",donker:"Dark",kleur:"Colour of button and line",reset:"Back to default",foto:"Your own photo (address of the photo, optional)",vb:"Preview",vbn:"With example routes. Your website will show the routes you choose.",s4:"4. Copy the code",kopie:"Copy the code",ok:"Copied",sleutel:"Paste this into an HTML block on your page and replace YOUR_KEY with the key you got from us. No key yet? Email hallo@skovra.app with your web address.",key:"YOUR_KEY",
+ d:{map:"Shape of the route",profile:"Elevation profile",distance:"Distance",climb:"Climb",unpaved:"Unpaved",level:"Level",place:"Place",water:"Drinking water",food:"Food and drink"},a:{river:"River without a bridge",ford:"Ford",difficult:"Difficult sections",private_road:"Private road",mountain_bikes:"Mountain bikers",access_fee:"Entry fee",closed:"Closed now"}},
+de:{h1:"Trailrouten auf deiner Website",in:"Wähle, was du zeigst, sieh dir das Ergebnis an und kopiere den Code. Du musst nichts auswählen: Der Standard passt für die meisten Geschäfte.",s1:"1. Welche Routen?",een:"Eine Route",veel:"Mehrere Routen",route:"Link der Route in Skovra",rerr:"Das ist kein Link einer Skovra-Route. Öffne die Route in Skovra und kopiere den Link.",mee:"Die Liste passt sich von selbst an, wenn Routen dazukommen oder gesperrt werden.",region:"Region",heel:"Ganz Europa",min:"Ab (km)",max:"Bis (km)",level:"Niveau",alle:"Alle",limit:"Anzahl Routen",niet:"Lieber keine Routen mit",s2:"2. Was zeigst du?",vast:"<b>Immer dabei:</b> Warnungen, Status der Route, eigene Gefahr und die Kartenquellen. So weiß jeder, worauf er sich einlässt.",s3:"3. Wie sieht es aus?",taal:"Sprache",stijl:"Hintergrund",licht:"Hell",donker:"Dunkel",kleur:"Farbe von Knopf und Linie",reset:"Zurück zum Standard",foto:"Eigenes Foto (Adresse des Fotos, freiwillig)",vb:"Vorschau",vbn:"Mit Beispielrouten. Auf deiner Website stehen die Routen, die du wählst.",s4:"4. Code kopieren",kopie:"Code kopieren",ok:"Kopiert",sleutel:"Füge ihn in einen HTML-Block deiner Seite ein und ersetze DEIN_SCHLUESSEL durch den Schlüssel, den du von uns bekommen hast. Noch keinen? Schreib an hallo@skovra.app mit deiner Webadresse.",key:"DEIN_SCHLUESSEL",
+ d:{map:"Form der Route",profile:"Höhenprofil",distance:"Distanz",climb:"Höhenmeter",unpaved:"Unbefestigt",level:"Niveau",place:"Ort",water:"Trinkwasser",food:"Essen und Trinken"},a:{river:"Fluss ohne Brücke",ford:"Furt",difficult:"Schwierige Abschnitte",private_road:"Privatweg",mountain_bikes:"Mountainbiker",access_fee:"Eintritt",closed:"Zurzeit gesperrt"}}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],STD=["map","profile","distance","climb","unpaved","level"],esc=s=>s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+let ui=T[new URLSearchParams(location.search).get("lang")||""]?new URLSearchParams(location.search).get("lang"):T[(navigator.language||"").slice(0,2)]?navigator.language.slice(0,2):"en",kl="",VB=null,ST=[],tm;
+// de voorbeeldkaartjes komen uit voorbeeld.json, dus zonder sleutel en zonder de server te belasten
+const echt=window.fetch;window.fetch=(u,o)=>{if(!String(u).startsWith("https://voorbeeld.invalid/"))return echt(u,o);const q=new URL(u),g=k=>q.searchParams.get(k)||"",A=VB[g("lang")],W={river:"river_crossing",difficult:"difficult_path"},F=A.filter(r=>(!g("min_km")||r.distance_km>=+g("min_km"))&&(!g("max_km")||r.distance_km<=+g("max_km"))&&!g("avoid").split(",").some(a=>r.warnings.some(w=>w.code===(W[a]||a)))),R=F.length?F:A,d=/\/embed$/.test(q.pathname)?{total:R.length,routes:R.slice(0,+q.searchParams.get("limit")||3),attribution:R[0].attribution}:R[0];return Promise.resolve(new Response(JSON.stringify(d)))};
+const veel=()=>$("[name=wat]:checked").value==="veel",rid=()=>($("#route").value.trim().match(/(?:^|#route-)(s[0-9a-f]{10})(?![0-9a-f])/)||[])[1];
+const gekozen=id=>$$("#"+id+" :checked").map(x=>x.value);
+function attrs(){const A=[],zet=(k,v)=>v&&A.push(["data-skovra-"+k,v]);
+ if(veel()){A.push(["data-skovra-list",""]);zet("region",$("#region").value);zet("min-km",$("#min").value);zet("max-km",$("#max").value);zet("level",$("#level").value);zet("avoid",gekozen("avoid").join());if($("#limit").value!=="3")zet("limit",$("#limit").value)}
+ else A.push(["data-skovra-route",rid()||"s…"]);
+ A.push(["data-skovra-key",T[ui].key]);zet("lang",$("#lang").value);const s=gekozen("show");if(s.join()!==STD.join())zet("show",s.join()||"distance");zet("theme",$("#theme").value);zet("color",kl);if(!veel())zet("photo",$("#photo").value.trim());return A}
+function toon(){const A=attrs();$$("[data-een]").forEach(e=>e.hidden=veel());$$("[data-veel]").forEach(e=>e.hidden=!veel());$("#rerr").hidden=veel()||!$("#route").value.trim()||!!rid();$("#reset").hidden=!kl;
+ $("#code").textContent="<div "+A.map(([k,v])=>v?`${k}="${esc(v)}"`:k).join("\n     ")+'></div>\n<script async src="https://skovra.app/embed/v1.js"><\/script>';
+ if(!VB||!window.SkovraRoute)return;const d=document.createElement("div");A.forEach(([k,v])=>d.setAttribute(k,v));$("#voor").classList.toggle("dk",$("#theme").value==="dark");$("#blok").replaceChildren(d);SkovraRoute.scan()}
+function taal(){const t=T[ui],s=gekozen("show"),a=gekozen("avoid"),r=$("#region").value,eerst=!$("#show").children.length;document.documentElement.lang=ui;document.title="Skovra: "+t.h1;$("#ui").value=ui;
+ $$("[data-t]").forEach(e=>{e[e.dataset.t==="vast"?"innerHTML":"textContent"]=t[e.dataset.t]});
+ const vink=(id,o,aan)=>{$("#"+id).innerHTML=Object.entries(o).map(([k,v])=>`<label><input type="checkbox" value="${k}"${aan.includes(k)?" checked":""}><span>${v}</span></label>`).join("")};vink("show",t.d,eerst?STD:s);vink("avoid",t.a,eerst?["closed"]:a);
+ const n=x=>ui==="nl"||!x.t?x.n:x.t[["fr","en","de"].indexOf(ui)];$("#region").innerHTML=`<option value="">${t.heel}</option>`+ST.map(x=>[x.id,n(x)]).sort((p,q)=>p[1].localeCompare(q[1],ui)).map(([i,v])=>`<option value="${i}">${esc(v)}</option>`).join("");$("#region").value=r;toon()}
+$("#ui").onchange=e=>{ui=e.target.value;$("#lang").value=ui;taal()};
+$("#f").addEventListener("input",e=>{if(e.target.id==="color")kl=e.target.value;clearTimeout(tm);tm=setTimeout(toon,120)});
+$("#reset").onclick=()=>{kl="";$("#color").value="#1f3a2e";toon()};
+$("#kopie").onclick=async()=>{const b=$("#kopie");if(!veel()&&!rid()){$("#rerr").hidden=false;$("#route").focus();return}try{await navigator.clipboard.writeText($("#code").textContent);b.textContent=T[ui].ok;setTimeout(()=>b.textContent=T[ui].kopie,1800)}catch{getSelection().selectAllChildren($("#code"))}};
+$("#lang").value=ui;taal();
+Promise.all(["voorbeeld.json","streken.json"].map(f=>echt(f).then(r=>r.json()))).then(([v,s])=>{VB=v;ST=s;taal()});
+</script>
+<script src="v1.js" data-api="https://voorbeeld.invalid" onload="toon()"></script>
+</body>
+</html>

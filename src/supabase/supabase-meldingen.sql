@@ -1,4 +1,4 @@
--- Sente: meldingen (v121). Jonah 21/12: "van alles wat er gebeurt een melding", lopers krijgen een melding bij een nieuwe volger,
+-- Skovra: meldingen (v121). Jonah 21/12: "van alles wat er gebeurt een melding", lopers krijgen een melding bij een nieuwe volger,
 -- en een knop "Idee of suggestie". Eén keer uitvoeren in de Supabase SQL-editor. Veilig om opnieuw te draaien.
 
 -- 1. Gebeurtenissen. Geen inhoud of locatie van privéloopjes: enkel soort, wie, en een korte neutrale tekst.

@@ -57,7 +57,7 @@ for f in F:
     if why:out.append(dict(id=r["id"],n=r["n"],why=why,m=max(acc["nf"],acc["pr"],acc["mo"])));tot[why]=tot.get(why,0)+1;continue
     sf=r.get("safe") if isinstance(r.get("safe"),dict) else {};wl=[x for x in sf.get("warn",[]) if not str(x[1]).startswith((TXT,PTXT))];r.pop("mtb",None);r.pop("prive",None)
     if acc["pr"]>=PR:
-      m=int(round(acc["pr"]*sc,-1));r["prive"]=m;wl.append([1,f"{PTXT} over ongeveer {m} m (volgens OpenStreetMap). Of je er te voet mag, hangt af van de eigenaar en de plaatselijke regels: volg de borden ter plaatse."])
+      m=int(round(acc["pr"]*sc*1000,-1));r["prive"]=m;wl.append([1,f"{PTXT} over ongeveer {m} m (volgens OpenStreetMap). Of je er te voet mag, hangt af van de eigenaar en de plaatselijke regels: volg de borden ter plaatse."])
     if acc["mr"]>=500:
       km=round(acc["mr"]*sc,1);r["mtb"]=km;wl.append([0,f"{TXT} (bewegwijzerde mtb-route over {km} km)"]);nm+=1
     if wl or sf.get("warn"):sf["warn"]=wl;r["safe"]=sf

@@ -1,4 +1,4 @@
--- Sente: routestatus door lopers + veilig onderweg (noodcontacten). Eén keer uitvoeren in Supabase > SQL Editor.
+-- Skovra: routestatus door lopers + veilig onderweg (noodcontacten). Eén keer uitvoeren in Supabase > SQL Editor.
 
 -- 1) Routestatus: iedereen kan lezen (ook zonder account), ingelogde lopers kunnen melden.
 create table if not exists public.route_status (

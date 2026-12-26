@@ -1,4 +1,4 @@
--- Sente: publieke routes van lopers (uit Sente-opnames of eigen GPX), enkel na offroad-check in de app.
+-- Skovra: publieke routes van lopers (uit Skovra-opnames of eigen GPX), enkel na offroad-check in de app.
 -- Strava-imports komen hier nooit in (Strava API-voorwaarden). Eén keer uitvoeren in Supabase > SQL Editor.
 create table if not exists public.community_routes (
   id bigint generated always as identity primary key,

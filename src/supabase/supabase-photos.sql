@@ -1,4 +1,4 @@
--- Sente: foto's en korte video's (max 60 s, 50 MB) bij opnames. Eén keer uitvoeren in Supabase > SQL Editor. Veilig om opnieuw te draaien.
+-- Skovra: foto's en korte video's (max 60 s, 50 MB) bij opnames. Eén keer uitvoeren in Supabase > SQL Editor. Veilig om opnieuw te draaien.
 alter table public.runs add column if not exists photos jsonb;
 
 -- Bucket "photos": bekijken via (niet te raden) link, schrijven enkel in je eigen map (<jouw id>/...).

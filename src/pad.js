@@ -19,14 +19,14 @@ function padCore(){
   // vectortegel lezen: enkel de laag met wegen
   function read(b){let p=0;const vi=()=>{let r=0,m=1,c;do{c=b[p++];r+=(c&127)*m;m*=128}while(c&128);return r},out=[];
     const each=(end,fn)=>{while(p<end){const t=vi(),w=t&7;if(w===2){const e=vi()+p;fn(t>>3,e);p=e}else if(w===0)fn(t>>3,0,vi());else p+=w===5?4:8}};
-    const zz=()=>{const q=vi();return q%2?-(q+1)/2:q/2};out.riv=[];
+    const zz=()=>{const q=vi();return q%2?-(q+1)/2:q/2};out.riv=[];out.dicht=[];
     const lijnen=(G,ext,fn)=>{p=G[0];let x=0,y=0,L=null;const q=EXT/ext;while(p<G[1]){const h=vi(),n=h>>3,c=h&7;if(c===7)continue;for(let i=0;i<n;i++){x+=zz();y+=zz();if(c===1)fn(L=[]);L.push([Math.round(x*q),Math.round(y*q)])}}};
     each(b.length,(f,e)=>{if(f!==3)return;let nm="",ext=EXT;const K=[],V=[],F=[];
       each(e,(f,e,v)=>{if(f===1)nm=dec.decode(b.subarray(p,e));else if(f===2)F.push([p,e]);else if(f===3)K.push(dec.decode(b.subarray(p,e)));else if(f===4){let s=null;each(e,(f,e2,v)=>{if(f===1)s=dec.decode(b.subarray(p,e2));else if(v!=null)s=v});V.push(s)}else if(f===5)ext=v});
       if(nm==="waterway"){for(const[a,e]of F){const o={};let ty=0,G=null;p=a;each(e,(f,e,v)=>{if(f===2)while(p<e){const k=K[vi()];o[k]=V[vi()]}else if(f===3)ty=v;else if(f===4)G=[p,e]});if(ty===2&&G&&o.class==="river"&&o.brunnel!=="tunnel")lijnen(G,ext,L=>out.riv.push({L,n:o.name||"",d:o.intermittent>0||o.intermittent===true?1:0}))}return}
       if(nm!=="transportation")return;
       for(const[a,e]of F){const o={};let ty=0,G=null;p=a;each(e,(f,e,v)=>{if(f===2)while(p<e){const k=K[vi()];o[k]=V[vi()]}else if(f===3)ty=v;else if(f===4)G=[p,e]});
-        if(ty!==2||!G)continue;const t=wayOf(o);if(t==null)continue;const lay=o.brunnel==="bridge"||o.brunnel==="tunnel"||o.layer?1:0;
+        if(ty!==2||!G)continue;const t=wayOf(o);if(t==null){/* verboden of privé: nooit een route, maar je ziet het pad wel liggen. Voor de afslagen telt het als splitsing (Jonah, 26/12, 12:51) */if(o.class==="path"||o.class==="track")lijnen(G,ext,L=>out.dicht.push(L));continue}const lay=o.brunnel==="bridge"||o.brunnel==="tunnel"||o.layer?1:0;
         const f=o.brunnel==="ford"?1:0;lijnen(G,ext,L=>out.push({t,lay,f,L}))}});return out}
   // tegelrand: precies op de rand afknippen, zodat het stuk in de buurtegel erop aansluit
   function clip(w){const R=[];let c=null;const inn=q=>q[0]>=0&&q[0]<=EXT&&q[1]>=0&&q[1]<=EXT;
@@ -60,7 +60,7 @@ function padCore(){
       if(f<=0||f>=1||g<=0||g>=1)continue;const id=s.wi+"_"+s.i+"_"+r.wi+"_"+r.i;if(seen.has(id))continue;seen.add(id);const q=[Math.round(s.a[0]+d1[0]*f),Math.round(s.a[1]+d1[1]*f)];put(s,q,f);put(r,q,g);use.set(key(q),2)}});
     const E=[],ox=X*EXT,oy=Y*EXT;ws.forEach((w,wi)=>{let L=w.L;if(ins[wi].length){ins[wi].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const M=[];let z=0;L.forEach((q,i)=>{while(z<ins[wi].length&&ins[wi][z][0]===i)M.push(ins[wi][z++][2]);M.push(q)});L=M}
       let c=[L[0]];for(let i=1;i<L.length;i++){const q=L[i],p=c[c.length-1];if(p[0]===q[0]&&p[1]===q[1])continue;c.push(q);if(i===L.length-1||use.get(key(q))>1){E.push({t:w.t,p:c.map(z=>[z[0]+ox,z[1]+oy])});c=[q]}}if(c.length>1)E.push({t:w.t,p:c.map(z=>[z[0]+ox,z[1]+oy])})});
-    E.riv=rd.riv.map(r=>({n:r.n,d:r.d,L:r.L.map(z=>[z[0]+ox,z[1]+oy])}));natAdd(E,ws,ox,oy);tiles.set(k,E)}
+    E.riv=rd.riv.map(r=>({n:r.n,d:r.d,L:r.L.map(z=>[z[0]+ox,z[1]+oy])}));natAdd(E,ws,ox,oy);E.dicht=rd.dicht.map(L=>L.map(z=>[z[0]+ox,z[1]+oy]));tiles.set(k,E);/* een net dat gemaakt werd toen deze tegel nog ontbrak, klopt niet meer */for(let i=NETS.length;i--;)if(NETS[i].keys.includes(k))NETS.splice(i,1)}
   // ---- netwerk over alle geladen tegels ----
   const NETS=[];
   // Paden die er niet meer zijn (gemeld door de loper zelf, of bevestigd door meer lopers): het stuk tussen twee kruispunten kost dan zo veel dat
@@ -197,10 +197,14 @@ function padCore(){
     const t0=Date.now(),lim=o.ms||2500,N=o.n||70;
     let tk=Date.now();const go=async v=>{if(o.tick&&Date.now()-tk>50){if(await o.tick()===false)throw 0;tk=Date.now()}if(!v)return null;const V=order(v),x=loopOf(g,V,cost,WK*[1,.5,1,0][done.length%4]);if(!x)return null;ks.push(x.l/air(V));kk=ks.slice().sort((a,b)=>a-b)[ks.length>>1];x.s=score(x);if(Math.abs(x.l-D)/D<=.05&&x.rt<.12)um=Math.max(um,x.u);x.nr=done.length;done.push(x);return x};
     const fresh=()=>{let b=null,bs=9;for(let t=0;t<40;t++){const nv=NV-Math.floor(rnd()*3)||1,v=[pin(draw())];let c=0;while(v.length<Math.max(2,nv)&&c++<20){const q=pin(draw());if(v.every(z=>ds(z,q)>D*.05))v.push(q)}const e=Math.abs(air(order(v))*kk-D)/D;if(e<bs){bs=e;b=v}if(e<.06)break}return b};
-    for(let i=0;i<N*.5&&Date.now()-t0<lim*.55;i++)await go(fresh());
     const LK=new Map(),lijkt=(a,b)=>{const p=a.nr<b.nr?a.nr*1e5+b.nr:b.nr*1e5+a.nr;let r=LK.get(p);if(r==null){let l=0;a.used.forEach((_,k)=>{if(b.used.has(k))l+=g.E[k].l});LK.set(p,r=l/1000/Math.min(a.l,b.l))}return r};
+    // traag toestel (26/12, iPhone-simulator: 50 km gaf maar één lus, van 59 km): is de tijd op en zijn er nog geen drie verschillende lussen op afstand, dan zoekt hij
+    // verder tot o.max. Na 60 lussen niet meer: dan ligt het aan de paden en niet aan de tijd
+    const max=Math.max(lim,o.max||0);let gk=-1,gn=0;const genoeg=()=>{if(gk!==done.length){gk=done.length;/* zelfde keuze als op het einde */const G=[];for(const x of done.slice().sort((a,b)=>sc(b)-sc(a)))if(G.every(y=>lijkt(x,y)<=.6))G.push(x);gn=G.filter(x=>Math.abs(x.l-D)/D<=.1&&x.rt<.3).length}return gn>2},
+      tijd=f=>{const t=Date.now()-t0;return t<lim*f||t<max*f&&done.length<60&&!genoeg()};
+    for(let i=0;i<N*.5&&tijd(.55);i++)await go(fresh());
     // de beste lussen verfijnen: telkens één punt verleggen. Bijna dezelfde lus telt maar één keer mee, anders blijft het zoeken in één hoek hangen
-    for(let i=0;i<N&&Date.now()-t0<lim&&done.length;i++){const P=[];for(const y of done.slice().sort((a,b)=>sc(b)-sc(a)).slice(0,40)){if(P.length>7)break;if(P.every(z=>lijkt(y,z)<.6))P.push(y)}const x=P[i%P.length],v=x.V.filter(q=>q!==s),j=Math.floor(rnd()*v.length),w=v.slice();
+    for(let i=0;i<N&&tijd(1)&&done.length;i++){const P=[];for(const y of done.slice().sort((a,b)=>sc(b)-sc(a)).slice(0,40)){if(P.length>7)break;if(P.every(z=>lijkt(y,z)<.6))P.push(y)}const x=P[i%P.length],v=x.V.filter(q=>q!==s),j=Math.floor(rnd()*v.length),w=v.slice();
       if(x.l>D*1.05&&v.length>2&&rnd()<.3)w.splice(j,1);else{let q=null,bb=9;/* om de beurt een heel andere plek, of een plek vlak bij de huidige */const bij=i&1?hub.filter(h=>Math.hypot(h.x-v[j].q[0],h.y-v[j].q[1])*g.M<D*90):[];for(let t=0;t<12;t++){const c=pin(bij.length>3?bij[Math.floor(rnd()*bij.length)]:draw()),y=v.slice();y[j]=c;const e=Math.abs(air(order(y))*x.l/air(x.V)-D)/D+(rnd()*.05);if(e<bb){bb=e;q=c}}w[j]=q}await go(w)}
     // echt verschillende lussen teruggeven
     const R=[],same=(a,b)=>{let l=0;a.used.forEach((_,k)=>{if(b.used.has(k))l+=g.E[k].l});return l/1000/Math.min(a.l,b.l)};
@@ -232,6 +236,13 @@ function padCore(){
     const E1=km[km.length-1];hit.forEach((Q,n)=>Q.forEach(q=>{if(q.k<.015||E1-q.k<.015)return;const c=[g.NX[n],g.NY[n]],p0=op(q.k),A=op(Math.max(0,q.k-.022)),B=op(Math.min(E1,q.k+.022)),inn=br(A,p0),a=nd(br(p0,B)-inn),o=[];
       for(const i of g.adj[n]){const e=g.E[i];if(e.a===e.b)continue;const z=arm(e,n);if(!z)continue;/* ligt dat pad op de route zelf (waar je vandaan komt of heen gaat), dan is het geen keuze */let w=1e9;for(let m=-.03;m<=.0301;m+=.003){const r=op(Math.max(0,Math.min(E1,q.k+m)));w=Math.min(w,Math.hypot(r[0]-z[0],r[1]-z[1])*g.M)}if(w<8)continue;const h=nd(br(c,z)-inn);if(Math.abs(h)>160)continue;o.push(Math.round(h))}
       if(o.length)R.push({k:q.k,a:Math.round(a),o})}));
+    // paden waar je niet in mag: enkel om een bocht van de route zelf als afslag te herkennen (z = 1), nooit om er een bij te maken
+    const nabij=(q,l)=>{let b=null;for(let i=1;i<X.length;i++){const u=X[i-1],v=X[i],dx=v[0]-u[0],dy=v[1]-u[1],L=dx*dx+dy*dy;if(Math.min(u[0],v[0])-l>q[0]||Math.max(u[0],v[0])+l<q[0]||Math.min(u[1],v[1])-l>q[1]||Math.max(u[1],v[1])+l<q[1])continue;const f=L?Math.max(0,Math.min(1,((q[0]-u[0])*dx+(q[1]-u[1])*dy)/L)):0,d=Math.hypot(u[0]+dx*f-q[0],u[1]+dy*f-q[1]);if(d<=l&&(!b||d<b.d-1e-9))b={d,k:km[i-1]+(km[i]-km[i-1])*f}}return b};
+    for(const key of keys)for(const P of(tiles.get(key)||{}).dicht||[]){let j=-1,b=null;P.forEach((q,i)=>{const z=nabij(q,lim);if(z&&(!b||z.d<b.d)){b=z;j=i}});if(!b||b.k<.015||E1-b.k<.015)continue;const o=[],c=op(b.k),inn=br(op(Math.max(0,b.k-.022)),c);
+      for(const st of[-1,1]){let l=0,z=null;for(let i=j+st;i>=0&&i<P.length;i+=st){l+=Math.hypot(P[i][0]-P[i-st][0],P[i][1]-P[i-st][1])*g.M;z=P[i];if(l>=20)break}if(l<15)continue;const w=nabij(z,8/g.M);if(w&&Math.abs(w.k-b.k)<.06)continue;const h=nd(br(P[j],z)-inn);if(Math.abs(h)<=160)o.push(Math.round(h))}
+      if(o.length)R.push({k:b.k,a:0,o,z:1})}
+    /* ligt de route hier op geen enkel pad dat we kennen (gpx die ernaast ligt, of een pad dat nog niet op de kaart staat), dan weten we niet of je kan kiezen: een echte bocht zeggen we dan wel */
+    for(let k=.03;k<E1-.03;k+=.01){const c=op(k);if(Math.abs(nd(br(c,op(k+.022))-br(op(k-.022),c)))>=45&&!snap(g,[la(c[1]),lo(c[0])],14))R.push({k,a:0,o:[0],z:1})}
     return R.sort((a,b)=>a.k-b.k)}
   // Pad geblokkeerd: een omweg over bestaande paden naar een punt verderop op de route (Jonah, 25/12: een obstakel op de weg).
   // Dicht = het stuk route vlak voor je tot de volgende splitsing. pt = waar je staat, k = km op de route, T en km = de route.

@@ -1,0 +1,452 @@
+{
+ "uitleg": "zie tools/eigen/regels.md: trail = waaraan zie je het (of nvt), lijkt_op = niets of welke app en waarom, oordeel = goed of aanpassen",
+ "versie": "223",
+ "afdruk": "1f0bdff0b4a9b19c",
+ "schermen": {
+  "delen": {
+   "trail": "deelbeeld met klim en spoor, trail eerst",
+   "lijkt_op": "niets: eigen deelstijl, Strava enkel als kleine eigen tegel",
+   "oordeel": "goed"
+  },
+  "inst-mijd": {
+   "trail": "rivieren en gevaarlijke stukken vermijden",
+   "lijkt_op": "niets: bestaat niet bij Strava of Komoot in deze vorm",
+   "oordeel": "goed"
+  },
+  "opname-bewerk": {
+   "trail": "onverhard en klim bovenaan, Trailrun/Wandeling/Hike",
+   "lijkt_op": "niets: eigen vraag, crème knoppen",
+   "oordeel": "goed"
+  },
+  "opname-klaar": {
+   "trail": "onverhard % en klim onder de afstand, hoogteprofiel, Loop deze route",
+   "lijkt_op": "niets: geen kudos-kaartje, crème knoppen",
+   "oordeel": "goed"
+  },
+  "periode": {
+   "trail": "hm en km per jaar, trailruns",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "samen-gelopen": {
+   "trail": "samen gelopen op een trail",
+   "lijkt_op": "niets: eigen woorden",
+   "oordeel": "goed"
+  },
+  "route-horloge": {
+   "trail": "koers met hoogteprofiel naar het horloge",
+   "lijkt_op": "niets; Meld-lipje over COROS opgelost in latere commit",
+   "oordeel": "goed"
+  },
+  "route-toestand": {
+   "trail": "staat van het pad: modder, boom, water, jacht",
+   "lijkt_op": "niets: bestaat zo niet bij Strava",
+   "oordeel": "goed"
+  },
+  "liep-je-mee": {
+   "trail": "vraag of je mee liep, route op de kaart",
+   "lijkt_op": "niets: eigen vraag, geen tag-scherm",
+   "oordeel": "goed"
+  },
+  "opname-bewerk-tweede": {
+   "trail": "soort tocht trail eerst",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "opname-bewerk-nee": {
+   "trail": "soort tocht trail eerst",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "planner-veeg": {
+   "trail": "onverhard %, nieuw voor jou",
+   "lijkt_op": "niets: eigen lussenkaartjes",
+   "oordeel": "goed"
+  },
+  "planner-lussen": {
+   "trail": "Meest trail en Meest nieuw, % nieuw voor jou, legende met straat op je route",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "lopers": {
+   "trail": "klim eerst, rivierregel 2x door de Ourthe, Skov",
+   "lijkt_op": "niets: geen foto-feed of duim",
+   "oordeel": "goed"
+  },
+  "navigatie": {
+   "trail": "hm te klimmen, trailspoor; N-knop, legende weg",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "code": {
+   "trail": "nvt, code invullen; crème knop",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "partner-profiel": {
+   "trail": "vraag mee gelopen boven, rivierregel, klim eerst, kaart met spoor",
+   "lijkt_op": "niets: Skov en Zelf lopen in plaats van kudos",
+   "oordeel": "goed"
+  },
+  "idee": {
+   "trail": "nvt; crème knop",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "probleem": {
+   "trail": "nvt; crème knop",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "taal": {
+   "trail": "nvt; gekozen taal crème",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "kaart": {
+   "trail": "rustige kaart, Skovra-suggestie, extreem, jacht, dichtbij nieuw pad",
+   "lijkt_op": "niets: geen Komoot-groen of foto-lijst",
+   "oordeel": "goed"
+  },
+  "offline-kaart": {
+   "trail": "melding geen internet, trailroutes, jacht",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "opname-kort": {
+   "trail": "korte opname met hm en tijd",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "horloge-import": {
+   "trail": "GPX/FIT van trailruns, 60% paden check",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "ontdek-niets": {
+   "trail": "trailroutes met hm en moeilijkheid; zoekterm zzqx niet toegepast in de beeldtest (testmoment, met focus werkt het)",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "partner-welkom": {
+   "trail": "nvt; crème knop",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "bronnen": {
+   "trail": "nvt, bronnen",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "kaart-uit": {
+   "trail": "clusters over Europa, groene bollen",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "volgers": {
+   "trail": "nvt, lijst volgers",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "route-boom": {
+   "trail": "eigen route met ondergrond en punten",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "val-vraag": {
+   "trail": "ben je gevallen, aftellen",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "partner-route": {
+   "trail": "Door een rivier, jacht, trailkleuren op het spoor",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "route-suggestie": {
+   "trail": "beekje zonder brug in de startknop, ondergrondkleuren",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "kaart-gekozen": {
+   "trail": "gekozen route groot, rivier, Skovra-suggestie, jacht",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "route-alpien": {
+   "trail": "Extreem, 1448 hm, hoogste punt",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "offline-route": {
+   "trail": "hm, hoogste punt, gecheckt",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "route": {
+   "trail": "hm, hoogste punt, Gecheckt door Skovra, natuurlijke ondergrondkleuren",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "route-open": {
+   "trail": "zelfde als route",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "route-top": {
+   "trail": "zelfde als route",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "route-eigen": {
+   "trail": "eigen route met ondergrond",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "problemen-lezen": {
+   "trail": "nvt",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "lopers-leeg": {
+   "trail": "vrienden die trails lopen",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "probleem-beeld": {
+   "trail": "nvt",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "noodcontacten": {
+   "trail": "nvt, noodcontacten",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "check": {
+   "trail": "alles oké op deze route, padtoestand",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "veiligheid": {
+   "trail": "veilig onderweg met terugkeertijd",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "sos": {
+   "trail": "SOS met coördinaten en hoogte",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "sos-route": {
+   "trail": "SOS met coördinaten en hoogte",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "profiel-leeg": {
+   "trail": "je eerste trail, klims en paden",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "loper-leeg": {
+   "trail": "nvt",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "meldingen-leeg": {
+   "trail": "nvt",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "kaart-leeg": {
+   "trail": "geen routes hier, maak lussen",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "codes": {
+   "trail": "nvt, codes beheren",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "partner-codes": {
+   "trail": "nvt, codes beheren",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "bewerk-profiel": {
+   "trail": "nvt, profielvelden; crème knop",
+   "lijkt_op": "niets: eigen woorden, geen Strava-profielkop",
+   "oordeel": "goed"
+  },
+  "planner-lussen-open": {
+   "trail": "% nieuw, hm, legende met al gelopen",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "wedstrijd": {
+   "trail": "UTMB index, trainen in de buurt met afstand",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "tempo": {
+   "trail": "tijd voor 10 km trail met 250 hm",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "planner-tekenen": {
+   "trail": "paden in kleur bij het tekenen, ongedaan",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "planner-ondergrond": {
+   "trail": "soort weg en ondergrond in natuurlijke kleuren",
+   "lijkt_op": "niets: eigen palet",
+   "oordeel": "goed"
+  },
+  "eerste-start": {
+   "trail": "rustige kaart, groene clusters, dichtbij uitleg",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "opname-start": {
+   "trail": "hm in de cijfers, crème start",
+   "lijkt_op": "niets: geen oranje Strava-startknop meer",
+   "oordeel": "goed"
+  },
+  "opname-pauze": {
+   "trail": "hm in de cijfers; lange rechte lijn is de nep-gps van de test",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "route-toevoegen": {
+   "trail": "GPX uit Komoot of horloge",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "kaart-lagen": {
+   "trail": "drinkwater, schuilhut, paden in kleur",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "premium": {
+   "trail": "ontdekmodus, offline, horloge",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "planner": {
+   "trail": "lussen met hm en % onverhard, nieuw voor jou",
+   "lijkt_op": "niets: eigen lussenkaartjes, geen Komoot-indeling",
+   "oordeel": "goed"
+  },
+  "planner-getekend": {
+   "trail": "straat op je route, al gelopen",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "login-in": {
+   "trail": "trailkaart, toppen en klims",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "login-nieuw": {
+   "trail": "trailkaart, toppen en klims",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "navigatie-open": {
+   "trail": "klim over x m met % en hm te klimmen, N-knop",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "profiel": {
+   "trail": "klim eerst",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "navigatie-hoogte": {
+   "trail": "klims en afdalingen vooruit",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "navigatie-straks": {
+   "trail": "wat komt er: klims en afdalingen",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "partner": {
+   "trail": "trailroutes van de partner",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "offline-planner": {
+   "trail": "offline uitleg, melding geen internet",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "meldingen": {
+   "trail": "gemelde padtoestand, route gecheckt",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "opname-loopt": {
+   "trail": "hm in de cijfers",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "loper": {
+   "trail": "klim eerst, kaart onder het spoor, Loop deze route",
+   "lijkt_op": "niets: Skov in plaats van kudos",
+   "oordeel": "goed"
+  },
+  "navigatie-loopt": {
+   "trail": "hm te klimmen, N-knop",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "navigatie-ver": {
+   "trail": "naar de start, km en hm te gaan; N-knop en schaal",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "support": {
+   "trail": "nvt",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "ontdek-zoek": {
+   "trail": "zoekresultaat bohinj: hm, moeilijkheid, T6 afgeraden en T4 alpien duidelijk",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "inst-uitgelogd": {
+   "trail": "rivieren en gevaarlijk vermijden bovenaan",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "instellingen": {
+   "trail": "rivieren en gevaarlijk vermijden bovenaan",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "ontdek": {
+   "trail": "hm, moeilijkheid, gecheckt",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "partner-ontdek": {
+   "trail": "hm, moeilijkheid, gecheckt",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "bewaard": {
+   "trail": "eigen routes met hm en onverhard",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  },
+  "profiel-cijfers": {
+   "trail": "meter geklommen eerst",
+   "lijkt_op": "niets",
+   "oordeel": "goed"
+  }
+ }
+}

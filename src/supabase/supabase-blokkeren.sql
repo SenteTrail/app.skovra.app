@@ -1,4 +1,4 @@
--- Sente: lopers blokkeren en ongepaste woorden weren (eis van Apple 1.2 en Google Play voor apps met inhoud van gebruikers).
+-- Skovra: lopers blokkeren en ongepaste woorden weren (eis van Apple 1.2 en Google Play voor apps met inhoud van gebruikers).
 -- Wist geen gegevens. Veilig om opnieuw te draaien. Uitvoeren in Supabase > SQL Editor.
 
 -- 1. Wie blokkeert wie. Enkel de blokkeerder ziet zijn eigen lijst.

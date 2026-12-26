@@ -1,4 +1,4 @@
--- Sente: profiel uitbreiden (bio, regio, UTMB-link). Eén keer uitvoeren in Supabase > SQL Editor.
+-- Skovra: profiel uitbreiden (bio, regio, UTMB-link). Eén keer uitvoeren in Supabase > SQL Editor.
 alter table public.profiles add column if not exists bio text check (char_length(bio) <= 160);
 alter table public.profiles add column if not exists region text check (char_length(region) <= 60);
 alter table public.profiles add column if not exists utmb_url text check (utmb_url is null or utmb_url ~ '^https://([a-z]+\.)?utmb\.world/');

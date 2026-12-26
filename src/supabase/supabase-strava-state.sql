@@ -1,4 +1,4 @@
--- Sente: Strava-koppeling die ook werkt als Strava terugkeert in Safari i.p.v. de beginschermapp.
+-- Skovra: Strava-koppeling die ook werkt als Strava terugkeert in Safari i.p.v. de beginschermapp.
 -- Eén keer uitvoeren in Supabase > SQL Editor. Alleen de Edge Function (service role) mag aan deze tabel.
 create table if not exists public.strava_states (
   state text primary key,

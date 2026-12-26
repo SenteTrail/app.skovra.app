@@ -1,4 +1,4 @@
--- Sente: neutrale routenamen (plaats – gebied afstand) voor Jonah's ingebouwde routes. Veilig om opnieuw te draaien.
+-- Skovra: neutrale routenamen (plaats – gebied afstand) voor Jonah's ingebouwde routes. Veilig om opnieuw te draaien.
 update public.runs set title = 'Bouillon – Semois en Dohan 50 km' where route_id = '21154598578' and track is null;
 update public.runs set title = 'Middelkerke – duinen en strand 14 km' where route_id = '20984456463' and track is null;
 update public.runs set title = 'Houffalize – Ourthevallei 26 km' where route_id = '20817761139' and track is null;
