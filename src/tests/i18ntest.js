@@ -15,14 +15,14 @@ const STATES=[
  ['lagenmenu',pg=>pg.evaluate(()=>{location.hash='kaart';setTimeout(()=>document.getElementById('lbtn')?.click(),300)})],
  ['ontdek',pg=>pg.evaluate(()=>location.hash='ontdek')],
  ['bewaard',pg=>pg.evaluate(()=>location.hash='bewaard')],
- ['profiel',pg=>pg.evaluate(()=>location.hash='lopers')],
+ ['profiel',pg=>pg.evaluate(()=>location.hash='lopers')],['jij',pg=>pg.evaluate(()=>location.hash='jij')],
  ['planner',async pg=>{await pg.evaluate(()=>location.hash='plannen');await w(500);await pg.evaluate(()=>document.getElementById('pm-disc')?.click())}],
  ['tekenen',async pg=>{await pg.evaluate(()=>location.hash='plannen');await w(500);await pg.evaluate(()=>document.getElementById('pm-draw')?.click())}],
  ['loopprofiel',pg=>pg.evaluate(()=>{__pace.paceSet({man:null,mp:null});__pace.paceSheet();document.querySelector('#tsheet details').open=true})],
  ['tempovraag',pg=>pg.evaluate(()=>__pace.paceOnb())],
  ['opnemen',pg=>pg.evaluate(()=>location.hash='opnemen')],
  ['routepagina',pg=>pg.evaluate(()=>location.hash='route-'+(document.querySelector('[data-cid]')?.dataset.cid||''))],
- ['filters',pg=>pg.evaluate(()=>{location.hash='kaart';setTimeout(()=>[...document.querySelectorAll('#chips button')].pop()?.click(),300)})],
+ ['filters',pg=>pg.evaluate(()=>{location.hash='ontdek';setTimeout(()=>document.getElementById('lfbtn').click(),300)})],
 ];
 (async()=>{const b=await p.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});const miss={};
  const NL=new Set();for(const lang of ['nl','fr','en','de']){const pg=await b.newPage();await pg.setViewport({width:390,height:844,isMobile:true,hasTouch:true});

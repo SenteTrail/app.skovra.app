@@ -3,7 +3,7 @@
 // Gebruik: node tests/taptest.js [http://localhost:8765/test.html]   (puppeteer-core + Chrome nodig)
 const p=require(process.env.PP||'puppeteer-core');
 const BASE=process.argv[2]||'http://localhost:8765/test.html';
-const SCREENS=['kaart','ontdek','bewaard','lopers','plannen','opnemen'];
+const SCREENS=['kaart','ontdek','bewaard','lopers','jij','plannen','opnemen'];
 (async()=>{const b=await p.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});
  const pg=await b.newPage();await pg.setViewport({width:390,height:844,isMobile:true,hasTouch:true});
  const errs=[];pg.on('pageerror',e=>errs.push(String(e.stack||e.message).split('\n').slice(0,12).join(' < ')));
@@ -34,20 +34,20 @@ const SCREENS=['kaart','ontdek','bewaard','lopers','plannen','opnemen'];
    for(let i=0;i<n;i++){await open();await w(500);const ok=await pg.evaluate(i=>{const g=[...document.querySelectorAll('.view.on [data-go]')].filter(e=>e.offsetParent&&!/^(photo|privacy|settings|acts|watch)/.test(e.dataset.go))[i];if(!g)return true;const b=window.__goN||0;g.click();return (window.__goN||0)>b},i);if(!ok)dead++}
    if(dead){bad+=dead;console.log('✗',lbl,dead,'waarden reageren niet')}else console.log('✓ tik-op-wat-je-ziet',lbl,'('+n+')')};
  await goCheck('routepagina',async()=>{await pg.evaluate(()=>location.hash='route-'+document.querySelector('[data-cid]')?.dataset.cid||'')},['.dhead .big > div:nth-child(1)','.dhead .big > div:nth-child(2)','.dhead .big > div:nth-child(3)','.dhead .big > div:nth-child(4)','.dhead .where','.dhead .lvl']);
- await goCheck('profiel',async()=>{await pg.evaluate(()=>{location.hash='lopers'});await w(700);await pg.evaluate(()=>{const p={id:'u1',name:'Test',created_at:'2026-01-01'};__profTest({id:'u1',identities:[]},p,{profiles:[p],follows:[],runs:[],myRuns:[]})})},['.hdr .avl','.hdr h2','.hdr .meta','.fol span','.stg']);
+ await goCheck('profiel',async()=>{await pg.evaluate(()=>{location.hash='lopers'});await w(700);await pg.evaluate(()=>{const p={id:'u1',name:'Test',created_at:'2026-01-01'};__profTest({id:'u1',identities:[]},p,{profiles:[p],follows:[],runs:[],myRuns:[]});document.querySelector('[data-pt="act"]').click()})},['.lpik .avl','.lpik [data-go="fols:in"]','.lpik [data-go="fols:out"]','#pset']);
  // Jonah: "als ik ergens op druk ga ik ernaar": getallen, namen, foto's en labels moeten in iets aantikbaars zitten
  const TAPPABLE='button,a,[data-go],[data-f],[data-u],[data-fl],[data-rt],[data-rec],[data-pt],[onclick],summary,label';
  const deadCheck=async(lbl,sels)=>{const r=await pg.evaluate((S,T)=>{const out=[];S.forEach(q=>document.querySelectorAll(q).forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||e.closest('[hidden]'))return;if(!e.closest(T))out.push(q+': '+(e.textContent||'').trim().slice(0,24))}));return out},sels,TAPPABLE);
    if(r.length){bad+=r.length;console.log('✗ niets gebeurt bij tikken op',lbl,r)}else console.log('✓ alles aantikbaar op',lbl)};
- await pg.evaluate(()=>{const p={id:'u1',name:'Test',created_at:'2026-01-01'},q={id:'u2',name:'Adam',created_at:'2026-12-20'};__profTest({id:'u1',identities:[]},p,{profiles:[p,q],follows:[{follower:'u1',followee:'u2'}],runs:[],myRuns:[{id:9,title:'Korte opname',distance_m:154,duration_s:50,elev_gain_m:3,started_at:'2026-12-20T10:00:00Z',ran_on:'2026-12-20',track:[[51.1,4.3],[51.101,4.301]]}]})});await w(500);
+ await pg.evaluate(()=>{const p={id:'u1',name:'Test',created_at:'2026-01-01'},q={id:'u2',name:'Adam',created_at:'2026-12-20'};__profTest({id:'u1',identities:[]},p,{profiles:[p,q],follows:[{follower:'u1',followee:'u2'}],runs:[],myRuns:[{id:9,title:'Korte opname',distance_m:154,duration_s:50,elev_gain_m:3,started_at:'2026-12-20T10:00:00Z',ran_on:'2026-12-20',track:[[51.1,4.3],[51.101,4.301]]}]});document.querySelector('[data-pt="act"]').click()});await w(500);
  // Jonah 22/12: offline bewaarde route moet openen
  {const ok=await pg.evaluate(async()=>{location.hash='ontdek';await new Promise(r=>setTimeout(r,600));const id=(document.querySelector('.rc[data-id]')||document.querySelector('[data-cid]'))?.dataset.id||document.querySelector('[data-cid]')?.dataset.cid;if(!id)return 'geen route gevonden';localStorage.setItem('trail.offline',JSON.stringify([id]));location.hash='kaart';await new Promise(r=>setTimeout(r,300));location.hash='bewaard';await new Promise(r=>setTimeout(r,600));const b=document.querySelector('#offlist [data-offo]');if(!b)return 'geen offline kaartje';b.click();await new Promise(r=>setTimeout(r,400));const r=location.hash==='#route-'+id;localStorage.setItem('trail.offline','[]');location.hash='';return r?'':'offline route opent niet'});if(ok){bad++;console.log('✗',ok)}else console.log('✓ offline route opent')}
  // Jonah 22/12: korte opname (run zonder route) moet openen
- {const ok=await pg.evaluate(async()=>{const b=document.querySelector('.rcard[data-cr]');if(!b)return 'geen kaartje voor de run';b.click();await new Promise(r=>setTimeout(r,300));const sh=[...document.querySelectorAll('.sheet.on')].find(x=>x.querySelector('[data-del]'));if(!sh)return 'run opent niet';if(sh.id)sh.classList.remove('on');else sh.remove();return ''});if(ok){bad++;console.log('✗',ok)}else console.log('✓ korte opname opent')}
- await deadCheck('profiel',['.pf .fol span','.pf .stg > div','.pf .chips2 > span','.pf .avl','.pf h2','.badges .bdg']);
- await pg.evaluate(()=>document.querySelector('[data-pt="feed"]')?.click());await w(500);
- await deadCheck('lopers',['#ptab .rn .av','#ptab .rn .tx b','#ptab .rn .tx small']);
- await pg.evaluate(()=>document.querySelector('.pf [data-go="fols:out"]')?.click());await w(400);
+ {const ok=await pg.evaluate(async()=>{const b=document.querySelector('.ljt[data-cr]');if(!b)return 'geen kaartje voor de run';b.click();await new Promise(r=>setTimeout(r,300));const sh=[...document.querySelectorAll('.sheet.on')].find(x=>x.querySelector('[data-del]'));if(!sh)return 'run opent niet';if(sh.id)sh.classList.remove('on');else sh.remove();return ''});if(ok){bad++;console.log('✗',ok)}else console.log('✓ korte opname opent')}
+ await deadCheck('profiel',['.lpik small span','.lpik .avl','.lpt h2','.lpr .lpm','.lpgr b','.lpc.vol b','.lppn span']);
+ await pg.evaluate(()=>document.querySelector('[data-pt="feed"]')?.click());await w(300);await pg.evaluate(()=>document.querySelector('[data-go=lpzoek]').click());await w(500);
+ await deadCheck('lopers',['#lpzl .rn .av','#lpzl .rn .tx b','#lpzl .rn .tx small']);
+ await pg.evaluate(()=>{document.getElementById('lpzoek').remove();document.querySelector('[data-pt="act"]').click();document.querySelector('.lpik [data-go="fols:out"]')?.click()});await w(400);
  if(!await pg.evaluate(()=>!!document.querySelector('#flsheet [data-u]'))){bad++;console.log('✗ volgend-lijst opent niet')}else{await pg.evaluate(()=>document.querySelector('#flsheet [data-u]').click());await w(300);
    if(!await pg.evaluate(()=>!!document.querySelector('#rnsheet'))){bad++;console.log('✗ lopersprofiel opent niet')}else console.log('✓ volgend-lijst en lopersprofiel openen');
    // v127: klasse .rpin botste met de wedstrijdmarker en de pagina viel uit elkaar; hier ook: Melden of blokkeren ligt boven de pagina

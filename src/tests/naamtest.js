@@ -14,7 +14,7 @@ const srv=https.createServer({key:fs.readFileSync(T+'/k'),cert:fs.readFileSync(T
   if(h==='cdnjs.cloudflare.com')p='lf/'+path.basename(p).replace('.min','');else if(h.endsWith('github.io'))p=p.replace(/^sente\//,'');else if(h==='sentetrail.com'||h===A.site)p='site/'+p;else if(h!=='app.sentetrail.com'&&h!==A.app)return r.writeHead(503).end();
   if(p.includes('..'))return r.writeHead(400).end();
   let b=null;if(!nieuw&&/^(index\.html|sw\.js|manifest)/.test(p))b=old(p);else try{b=fs.readFileSync(path.join(ROOT,p))}catch{}
-  if(!b)return r.writeHead(404).end();r.writeHead(200,{'content-type':TY[p.split('.').pop()]||'application/octet-stream','cache-control':'no-store'}).end(b)});
+  if(!b)return r.writeHead(404).end();r.writeHead(200,{'content-type':TY[p.split('.').pop()]||'application/octet-stream','cache-control':'no-store','access-control-allow-origin':'*'}).end(b)});
 (async()=>{await new Promise(r=>srv.listen(8443,'127.0.0.1',r));
   // elke verbinding van de browser, naar welk adres ook, komt op de server hierboven uit
   const px=require('http').createServer((q,r)=>r.writeHead(503).end()).on('connect',(q,s)=>{const u=require('net').connect(8443,'127.0.0.1',()=>{s.write('HTTP/1.1 200 OK\r\n\r\n');u.pipe(s);s.pipe(u)});u.on('error',()=>s.destroy());s.on('error',()=>u.destroy())});await new Promise(r=>px.listen(8442,'127.0.0.1',r));

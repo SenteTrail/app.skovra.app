@@ -21,7 +21,7 @@ const REC={id:'t1',name:'Testrun',t0:Date.now()-864e5,dist:5200,dur:1900,up:120,
   const st={'gps.asked':true,lang:'nl','ses.n':1,'ibar.until':9e15,'pace.ask':{no:3,t:9e15},'me.lvl':2,'sente.recs':[REC],...(kend?{'sb.last':UID}:{})};
   await(PW?p.addInitScript(INIT,[st,null]):p.evaluateOnNewDocument(INIT,[st,null]));
   // eerste keer laden om de sleutel van de login te kennen, dan de verlopen login klaarzetten en opnieuw openen (zoals na weken)
-  await p.goto(BASE+'?remote=1#lopers',{waitUntil:'domcontentloaded'});await w(1500);
+  await p.goto(BASE+'?remote=1#jij',{waitUntil:'domcontentloaded'});await w(1500);
   if(kend){await p.evaluate(s=>{const m=(document.documentElement.innerHTML.match(/https:\/\/([a-z0-9]+)\.supabase\.co/)||[])[1];localStorage.setItem('sb-'+m+'-auth-token',JSON.stringify(s))},SES);await p.reload({waitUntil:'domcontentloaded'})}
   await w(7000);return{p,F,c}};
  const lees=p=>p.evaluate(()=>{const v=document.querySelector('.view.on'),g=s=>v.querySelector(s);return{uitleg:(g('.accw')||{}).textContent||'',tab:(g('[role=tab][aria-selected=true]')||{dataset:{}}).dataset.m||'',kop:(g('form.acc h2')||{}).textContent||'',runs:/Testrun/.test(v.innerText),sessie:Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}});
@@ -31,5 +31,5 @@ const REC={id:'t1',name:'Testrun',t0:Date.now()-864e5,dist:5200,dur:1900,up:120,
   await p.evaluate(()=>document.querySelector('.view.on [data-m=in]').click());await w(400);await p.evaluate(()=>{document.getElementById('sbe').value='loper@example.com';document.getElementById('sbp').value='foutwachtwoord1';const f=document.getElementById('sbe').closest('form');f.requestSubmit?f.requestSubmit():f.querySelector('button.btn').click()});await w(1500);
   const t=await p.evaluate(()=>[...document.querySelectorAll('.toast,#toast')].filter(e=>e.offsetHeight).map(e=>e.textContent).join(' '));ok(t.length>5&&!/undefined|\[object/.test(t),'weigert de server het inloggen, dan staat er een melding',t);
   ok(!F.length,'geen JavaScript-fout',F.slice(0,3));await c.close()}
- { const {p,F,c}=await open(0);const s=await lees(p);ok(s.tab==='new'&&!s.uitleg,'nooit een account gehad: gewoon "Nieuw account", zonder uitleg',s);ok(!F.length,'geen JavaScript-fout (nieuw)',F.slice(0,3));await c.close()}
+ { const {p,F,c}=await open(0);const s=await lees(p);ok(s.tab==='new'&&!s.uitleg,'nooit een account gehad: gewoon "Nieuw account", zonder uitleg',s);ok(await p.evaluate(()=>{const d=document.querySelector('.view.on .lpuit'),f=document.querySelector('.view.on form.acc');return!!d&&!!f&&d.getBoundingClientRect().top<f.getBoundingClientRect().top&&/Testrun/.test(d.innerText)}),'zonder account staan je runs boven het formulier');ok(!F.length,'geen JavaScript-fout (nieuw)',F.slice(0,3));await c.close()}
  await b.close();console.log(bad?`✗ login-test: ${bad} fout(en)`:'Login-test ok: verlopen login geeft uitleg en Inloggen');process.exit(bad?1:0)})();

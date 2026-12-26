@@ -17,6 +17,8 @@ const lipTop=(x,y)=>document.elementsFromPoint(x,y).find(e=>e!==LIP.el&&!LIP.el.
 // ronde knop: overal eronder en 6 px errond enkel kaart. Punten die geen tik aannemen (je locatie, een melding onderaan) ziet elementsFromPoint niet: die meten we zelf.
 function lipVrijRond(x,y){const D=LIP.D,m=6,live=runLive();
   for(const e of document.querySelectorAll(".me,#toast.on"+(live?"":",.leaflet-marker-icon,.maplibregl-marker"))){const r=e.getBoundingClientRect();if(r.width&&r.right>x-m&&r.left<x+D+m&&r.bottom>y-m&&r.top<y+D+m)return false}
+  /* de namen naast het tekengereedschap zijn opmaak (::before), die ziet elementsFromPoint ook niet */
+  const G=document.querySelector("#v-plan.on .ptools.lbl");if(G){const r=G.getBoundingClientRect();if(r.width&&r.right>x-m&&r.left-160<x+D+m&&r.bottom>y-m&&r.top<y+D+m)return false}
   for(let i=0;i<=5;i++)for(let j=0;j<=5;j++){const px=x-m+i*(D+2*m)/5,py=y-m+j*(D+2*m)/5,e=lipTop(Math.max(1,Math.min(innerWidth-1,px)),py);
     const k=e&&e.closest(LIPKAART);if(!k||k.clientHeight<innerHeight*.6||e.closest(".leaflet-control,.leaflet-popup,.maplibregl-ctrl,.maplibregl-popup"))return false;/* onderweg schuift de kaart vanzelf: niet voor elk kaartpunt opzij springen */if(e.closest(live?LIPKN:LIPTIK))return false}
   return true}

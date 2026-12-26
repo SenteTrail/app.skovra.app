@@ -78,13 +78,8 @@ function watZin(w,m){const a=m<18?"Nu een rivier":`Over ${Math.round(m/10)*10} m
 const mijdNu=()=>({w:0,g:0,...(store.get("plan.mijd",null)||{})});
 const mijdTx=()=>{const m=mijdNu();return m.w&&m.g?"rivieren en gevaarlijke stukken":m.w?"rivieren":m.g?"gevaarlijke stukken":"niets"};
 function mijdKnop(){const b=$("pmjt");if(b)b.textContent=mijdTx()}
-function mijdSheet(){const m=mijdNu(),sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px"><div class="row"><h2 style="margin:0">Vermijden</h2><button type="button" class="pill" data-x>Klaar</button></div>
-    <label class="tgl"><span><b>Rivieren zonder brug</b><small>We zoeken een weg over een brug, ook als dat langer is.</small></span><input type="checkbox" data-m="w"${m.w?" checked":""}></label>
-    <label class="tgl"><span><b>Gevaarlijke stukken</b><small>Bergpaden vanaf T4, stukken met kabels en paden zonder zichtbaar spoor.</small></span><input type="checkbox" data-m="g"${m.g?" checked":""}></label>
-    <p class="sample" style="margin:0">Dit werkt met wat er op de kaart staat. Niet elke oversteek of moeilijke plek staat erop, dus kijk ter plaatse altijd zelf.</p></div>`;document.body.appendChild(sh);const oud=JSON.stringify(m);
-  sh.addEventListener("change",e=>{const i=e.target.closest("[data-m]");if(!i)return;m[i.dataset.m]=i.checked?1:0;store.set("plan.mijd",m);mijdKnop();padAsk("zetMijd",[m])});
-  /* pas opnieuw rekenen als je klaar bent, ook als je het blad wegveegt */const mo=new MutationObserver(()=>{if(sh.isConnected)return;mo.disconnect();if(JSON.stringify(m)!==oud)mijdOpnieuw()});mo.observe(document.body,{childList:true});
-  sh.onclick=e=>{if(e.target===sh||e.target.closest("[data-x]"))sh.remove()}}
+// de keuze zelf staat als twee tegels bij Instellingen (src/instel.js)
+function mijdSheet(){instSheet("mijd")}
 // één tik in de planner: aanzetten en meteen opnieuw rekenen
 function mijdAan(k){const m=mijdNu();m[k]=1;store.set("plan.mijd",m);mijdKnop();padAsk("zetMijd",[m]);mijdOpnieuw()}
 function mijdOpnieuw(){const p=plan;if(!p||!$("v-plan").classList.contains("on"))return;if(p.mode==="disc"){if(disc.start&&disc.opts&&disc.opts.length){disc.seed=0;genLoops()}return}if(p.legs.every(l=>l.off))return;

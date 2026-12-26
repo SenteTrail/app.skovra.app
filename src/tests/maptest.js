@@ -18,7 +18,7 @@ const MINSTYLE=JSON.stringify({version:8,sources:{},layers:[{id:'bg',type:'backg
   const ml=await pg.evaluate(()=>!!(window.__ml&&__ml().ml));if(mode==='3D'&&!ml){console.log('  (3D-kaart niet beschikbaar in deze browser, overgeslagen)');await pg.close();continue}
   const places=(await pg.evaluate(()=>__t78.places())).slice(0,18);let n=0,maxSeen=0;
   for(const [la,lo] of places)for(const z of ZOOMS){await pg.evaluate((a,b2,z)=>__t78.view(a,b2,z),la,lo,z);await w(mode==='3D'?1600:650);n++;
-   const chk=()=>pg.evaluate(()=>{const t=__t78.trk();const U=[...document.querySelectorAll('#fab button,#plnbig,#car .cc,#car .cempty,.topbar .sbar,#chips')].map(e=>e.getBoundingClientRect()).filter(x=>x.width);
+   const chk=()=>pg.evaluate(()=>{const t=__t78.trk();const U=[...document.querySelectorAll('#fab button,#plnbig,#car .cc,#car .cempty,.topbar .sbar,#kinst,#fuit')].map(e=>e.getBoundingClientRect()).filter(x=>x.width);
      const live=[...document.querySelectorAll('#map .clu')].filter(e=>!e.classList.contains('mkout')&&!e.closest('.mkout')).map(e=>e.getBoundingClientRect()).filter(x=>x.width&&x.bottom>0&&x.top<innerHeight&&x.right>0&&x.left<innerWidth);
      // bellen zijn rond: vergelijk middelpunten (rechthoeken van schuin naast elkaar liggende cirkels raken elkaar wel, de cirkels niet)
      const C=r=>({x:r.left+r.width/2,y:r.top+r.height/2,r:r.width/2}),cc=(a,c)=>{a=C(a);c=C(c);return Math.hypot(a.x-c.x,a.y-c.y)<a.r+c.r-2},

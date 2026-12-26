@@ -39,12 +39,12 @@ const swHash=(h,rep)=>new Promise(ok=>{let n=0;const f=()=>{if(n++)return;remove
 const swHint=(k,t,el)=>{if(store.get("swh."+k,0)||!("ontouchstart" in window))return;store.set("swh."+k,1);setTimeout(()=>{const e=el&&el();if(!e){toast(t);return}
   try{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;e.animate([{transform:"none"},{transform:"translateX(-9px)"},{transform:"translateX(9px)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:900,easing:"ease-in-out"})}catch{}},900)};
 
-// --- hoofdschermen: Kaart · Ontdek · Bewaard · Profiel (Jij, Lopers) ---
-{const T=["kaart","ontdek","bewaard","lopers"],V=["list","fav","run"];
- V.forEach((v,i)=>{const s=$("v-"+v),prof=()=>v==="run"&&sbUser&&document.querySelector("#runv [data-pt]");
+// --- hoofdschermen: naar rechts vegen gaat terug naar de kaart; bij Jij veeg je eerst door Runs, Cijfers en Bos ---
+{const V=["list","fav","run"],T=["runs","cijf","bos"];
+ V.forEach(v=>{const s=$("v-"+v),buur=d=>v==="run"&&location.hash==="#jij"&&sbUser&&$("ptab")?T[T.indexOf(LP.sub)+d]:null;
    swOn(s,{els:()=>{const on=document.querySelector(".view.on");return on&&on.id!=="v-map"?[SW.sub?$("ptab"):on.querySelector(".wrap")]:[]},
-     has:d=>{const p=prof();SW.sub=!!p&&(d>0?profTab==="act":profTab==="feed");return SW.sub||!!T[i+1+d]},
-     go:d=>{if(SW.sub){profTab=d>0?"feed":"act";profRender($("runv"));return}return swHash(T[i+1+d])}})})}
+     has:d=>{SW.sub=buur(d);return!!SW.sub||d<0},
+     go:d=>{if(SW.sub){lpTab(SW.sub);return}return swHash("kaart")}})})}
 
 // --- routepagina: vegen naar de vorige of volgende route van de lijst waar je vandaan komt ---
 let RCX=null;
@@ -62,7 +62,7 @@ addEventListener("hashchange",()=>{const h=location.hash;if(/^#route-/.test(h)){
 swOn($("car"),{ok:e=>!!e.target.closest(".cc[data-cid]"),y:(d,t)=>{const c=t.closest(".cc[data-cid]");if(d<0&&c){RCX={w:"car",ids:[...$("car").querySelectorAll("[data-cid]")].map(x=>x.dataset.cid)};location.hash="route-"+c.dataset.cid}}});
 // hart op een routekaartje: bewaren zonder de route te openen. In Bewaard blijft het kaartje staan tot je weggaat, zo kan je het meteen terugzetten.
 const HEART=on=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="${on?"#E8743B":"none"}" stroke="${on?"#E8743B":"currentColor"}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>`;
-const favBtn=r=>{const on=favs.includes(r.id);return`<span class="favb${on?" on":""}" role="button" tabindex="0" aria-label="Bewaar route" aria-pressed="${on}" data-go="fav:${esc(r.id)}" data-fav="${esc(r.id)}">${HEART(on)}</span>`};
+const favBtn=r=>{if(r.mine)return"";/* eigen route: staat al bij Bewaard */const on=favs.includes(r.id);return`<span class="favb${on?" on":""}" role="button" tabindex="0" aria-label="Bewaar route" aria-pressed="${on}" data-go="fav:${esc(r.id)}" data-fav="${esc(r.id)}">${HEART(on)}</span>`};
 let favLate=0;addEventListener("hashchange",()=>{if(favLate){favLate=0;renderList()}});
 
 // --- stuk van de route aanwijzen in het hoogteprofiel en op de kaart ---
@@ -96,7 +96,7 @@ function pager(box,names,first,o){const wrap=document.createElement("div"),tabs=
     klap=on=>{if(on===box.classList.contains("mini")&&!G)return;if(document.hidden||swLess()){if(G)klaar(on);else P.mini(on);return}pak();glij(on)};
   const P={i:0,pg,set(i){P.i=i;pg.forEach((p,k)=>p.classList.toggle("on",k===i));[...tabs.children].forEach((b,k)=>b.setAttribute("aria-selected",k===i));o.draw(i,pg[i])},
     to(i){if(i===P.i)return;if(box.classList.contains("mini"))P.mini(false);const d=i>P.i?1:-1;return swGo({els:()=>[pg[P.i]],has:()=>true,go:()=>P.set(i)},d)},
-    mini(on){box.classList.toggle("mini",on);if(on&&P.i)P.set(0)},tick(){if(P.i)o.draw(P.i,pg[P.i])},tabs(on){if(tabs.hidden===!on)return;tabs.hidden=!on;if(!on&&P.i)P.set(0)}};
+    mini(on){if(!on&&OMW.uit&&box.closest("#v-nav"))omWeg();/* paneel open: de uitleg bij de kaart gaat dicht */box.classList.toggle("mini",on);/* de knoppen op de kaart meteen mee verplaatsen: anders rekent een melding nog met hun oude plek */if(box.offsetHeight)box.closest(".view").style.setProperty(box.id==="rbot"?"--rp":"--np",box.offsetHeight+"px");if(on&&P.i)P.set(0)},tick(){if(P.i)o.draw(P.i,pg[P.i])},tabs(on){if(tabs.hidden===!on)return;tabs.hidden=!on;if(!on&&P.i)P.set(0)}};
   swOn(box,{ok:()=>!tabs.hidden,nx:e=>e.target.closest(".rbtns,.nact"),els:()=>[pg[P.i]],has:d=>!!pg[P.i+d]&&!box.classList.contains("mini"),go:d=>P.set(P.i+d),y:d=>klap(d>0),sleep:(dy,m)=>{if(!m){pak();G.f0=G.f;return}if(G)zet(G.f0+dy/G.H)},los:(v,dy=0)=>{if(G)glij(Math.abs(v)>.35?v>0:G.f>(dy>0?.35:.65))}});P.set(0);return P}
 // tussentijden per kilometer uit de punten zelf; een pauze telt niet mee (o.gi = punten waar je na een pauze verderging)
 function kmSplits(o){const P=o.pts;let c=o._sp;if(!c||P.length<c.i)c=o._sp={L:[],a:0,i:1,d:0,k:0,u:0,z:null};const gp=i=>(o.gi||[]).includes(i)||P[i][3]-P[i-1][3]>12e4;
@@ -116,7 +116,7 @@ const nvGo=(la,lo,z=16)=>{if(!nav||!nmap)return;nav.tik=Date.now();navCtr(false)
 const nvAll=P=>{if(!nav||!nmap)return;nav.tik=Date.now();navCtr(false);nmap.fitBounds(L.latLngBounds(P||nav.ll),{...navPad(26),maxZoom:17})};
 const kmAway=k=>k<1?Math.round(k*100)*10+" m":nf(k)+" km";
 const NP=pager(document.querySelector("#v-nav .nbot"),["Overzicht","Hoogte","Wat komt er","Kilometers"],[...document.querySelectorAll("#v-nav .nbot .nstats")],{draw(i,el){const n=nav;if(!i||!n)return;const km=n.finished?n.D:n.k||0,ah=[...n.cls.map((c,j)=>[c,j]),...(n.dal||[]).map((c,j)=>[c,-j-1])].filter(([c])=>c.b>km).sort((x,y)=>x[0].a-y[0].a);let h="";
-  const kl=([c,j])=>`<button type="button" class="rpr" data-go="nvk:${j}"><i>${j<0?"↘":"↗"}</i><b>${j<0?`Afdaling ${-j}`:`Klim ${j+1}`}</b><span><span translate="no">${j<0?"−":"+"}${Math.round(c.up)} m · ${kmAway(c.b-c.a)} · ${Math.round(c.st)>=Math.round(c.g)+4?`max ${Math.round(c.st)}`:nf(c.g,0)}%</span></span><em>${c.a<=km?"Nu":"over "+kmAway(c.a-km)}</em></button>`;
+  const kl=([c,j])=>`<button type="button" class="rpr" data-go="nvk:${j}"><i>${j<0?"↘":"↗"}</i><b>${j<0?`Afdaling ${-j}`:`Klim ${j+1}`}</b><span><span translate="no">${j<0?"−":"+"}${Math.round(c.up)}\u00a0m · ${kmAway(c.b-c.a).replace(" ","\u00a0")} · ${Math.round(c.st)>=Math.round(c.g)+4?`max\u00a0${Math.round(c.st)}`:nf(c.g,0)}%</span></span><em>${c.a<=km?"Nu":"over "+kmAway(c.a-km)}</em></button>`;
   if(i===1){if(n._apk!==n.r){n._apk=n.r;n._ap=altPath(n.km,n.p.map(z=>z||0),n.D)}const x=(km/n.D*600).toFixed(1);
     h=`<svg class="rpa" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">${n.cls.map(c=>`<rect x="${(c.a/n.D*600).toFixed(1)}" width="${((c.b-c.a)/n.D*600).toFixed(1)}" y="0" height="60" fill="#E8743B" opacity=".14"/>`).join("")}<path d="${n._ap}" fill="rgba(244,239,230,.28)"/><rect width="${x}" height="60" fill="rgba(232,116,59,.25)"/><line x1="${x}" x2="${x}" y1="0" y2="60" stroke="#E8743B" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`+(ah.length?ah.map(kl).join(""):`<p class="rpe">Geen grote klim of afdaling meer</p>`)}
   else if(i===2){const P=(n.poi||[]).filter(q=>q.km>km+.05).slice(0,12).map(q=>[q.km,`<button type="button" class="rpr" data-go="nvp:${q.lat},${q.lon}"><i>${POIK[q.k][2]}</i><b>${q.name?`<span translate="no">${esc(q.name)}</span>`:POIK[q.k][0]}</b><span></span><em>over ${kmAway(q.km-km)}</em></button>`]);
@@ -124,7 +124,7 @@ const NP=pager(document.querySelector("#v-nav .nbot"),["Overzicht","Hoogte","Wat
   else h=kmHtml(n.rc);
   if(el._h!==h){const y=el.scrollTop;el.innerHTML=el._h=h;el.scrollTop=y}}});
 setInterval(()=>{if(rec&&/^#opnemen/.test(location.hash)){RP.tabs(rec.state!=="idle");if(rec.state==="run")RP.tick()}if(nav)NP.tick()},1000);
-let npN=null;addEventListener("hashchange",()=>{if(/^#nav-/.test(location.hash)){if(npN!==location.hash){npN=location.hash;if(NP.i)NP.set(0);NP.mini(false)}}else npN=null;if(/^#opnemen/.test(location.hash))RP.tabs(!!rec&&rec.state!=="idle")});
+NP.pg[0].appendChild($("nkn"));let npN=null;addEventListener("hashchange",()=>{if(/^#nav-/.test(location.hash)){if(npN!==location.hash){npN=location.hash;if(NP.i)NP.set(0);/* begint klein: drie cijfers, Stop en SOS, en veel kaart. Omhoog vegen toont de rest */NP.mini(true)}}else npN=null;if(/^#opnemen/.test(location.hash))RP.tabs(!!rec&&rec.state!=="idle")});
 // elk getal is een snelkoppeling naar het scherm dat erbij hoort; nooit naar iets dat je opname kan stoppen
 [["rtime","rp:1"],["rpace","rp:1"],["rup","rp:2"],["rdist","rall"],["rgps","racc"],["rroute","rall"],["ndone","np:3"],["nleft","nvall"],["nup","np:1"],["ntime","np:3"],["npace","np:3"],["nacc","np:2"],["nban","nvban"],["nprog","nvall"]].forEach(([id,go])=>{const e=$(id);(e.tagName==="B"||e.tagName==="I"?e.parentElement:e).dataset.go=go});
 

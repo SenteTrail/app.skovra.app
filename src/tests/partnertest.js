@@ -57,7 +57,7 @@ const sess=(uid,prov,name)=>({access_token:b64({alg:'HS256',typ:'JWT'})+'.'+b64(
  // 2. nieuw account met e-mail via de link
  pg=await open({uid:U(2),hash:'#code-'+T});const wel=await pg.evaluate(()=>document.querySelector('.sheet.on')?.textContent||'');ok(/Welkom via/.test(wel)&&/Testwinkel/.test(wel)&&/12 maanden/.test(wel),'welkomstscherm via de link');if(NW)ok(/label Partner/.test(wel),'welkomstscherm meldt het label vooraf');await shot(pg,'welkom');
  await pg.evaluate(()=>document.querySelector('.sheet.on [data-a]').click());await w(1500);await pg.fill('#sbn','Eva Test');await pg.fill('#sbe','eva@example.com');await pg.fill('#sbp','langgenoeg1');await pg.check('#sb16');await pg.click('#sbf .btn.p');await w(4500);
- let p=P(U(2));ok(p&&p.via_code===T&&mnd(p)>14.5,'e-mailaccount: Premium '+mnd(p)+' maanden (3 proef + 12)');if(NW){ok(p.partner===true,'label in de database');ok(await pg.evaluate(()=>!!document.querySelector('#runv .ptc')),'label meteen zichtbaar op eigen profiel');await shot(pg,'profiel')}
+ let p=P(U(2));ok(p&&p.via_code===T&&mnd(p)>14.5,'e-mailaccount: Premium '+mnd(p)+' maanden (3 proef + 12)');if(NW){ok(p.partner===true,'label in de database');await pg.evaluate(()=>document.querySelector('[data-pt=act]').click());ok(await pg.evaluate(()=>!!document.querySelector('#runv .ptc')),'label meteen zichtbaar op eigen profiel');await shot(pg,'profiel')}
  // 3. Google-login: profiel moet eerst afgemaakt worden
  pg=await open({ses:sess(U(3),'google','Gus Test'),hash:'#code-'+T});await pg.evaluate(()=>{location.hash='lopers'});await w(1500);
  await pg.check('#sb16');await pg.click('#sbf .btn.p');await w(4500);p=P(U(3));ok(p&&p.via_code===T&&mnd(p)>14.5,'Google-account: Premium '+mnd(p)+' maanden, code '+(p&&p.via_code));

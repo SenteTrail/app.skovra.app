@@ -26,10 +26,10 @@ document.addEventListener("click",e=>{if(e.target.closest?.("[data-apple]")){e.p
 var BLK=new Set(store.get("blk",[])||[]);
 async function blkLoad(){if(!sb||!sbUser)return;const {data,error}=await sb.from("blocks").select("blocked").eq("blocker",sbUser.id);if(error||!data)return;BLK=new Set(data.map(x=>x.blocked));store.set("blk",[...BLK])}
 function blkFilter(d){if(!BLK.size)return d;const ok=id=>!BLK.has(id);return{...d,profiles:d.profiles.filter(x=>ok(x.id)),runs:d.runs.filter(x=>ok(x.user_id)),follows:d.follows.filter(x=>ok(x.follower)&&ok(x.followee))}}
-async function blkRedraw(){await sbRefresh();build();renderCountries();renderList();if(map)drawRoutes();if(location.hash==="#lopers")renderRunners()}
+async function blkRedraw(){await sbRefresh();build();renderCountries();renderList();if(map)drawRoutes();if(opLop())renderRunners()}
 const MODR=["Spam of nep","Beledigend of haatdragend","Naakt of schokkend","Gevaarlijke of foute route","Iets anders"];
 // uid = loper, ref = route-id of "" , what = wat er gemeld wordt
-function modSheet(uid,ref){if(!sbUser){toast("Log eerst in om iets te melden");location.hash="lopers";return}
+function modSheet(uid,ref){if(!sbUser){toast("Log eerst in om iets te melden");location.hash="jij";return}
   const sh=document.createElement("div");sh.className="sheet on";sh.id="modsheet";sh.style.zIndex=1310;document.body.appendChild(sh);
   sh.innerHTML=`<div class="rsum" style="display:grid;gap:10px;max-height:88vh;overflow:auto"><div class="row"><h2 style="margin:0">Melden of blokkeren</h2><button class="pill" data-x>Sluiten</button></div>
    <p class="sample" style="margin:0">Wat is er mis? We bekijken je melding binnen 24 uur. De loper ziet niet wie het meldde.</p>
@@ -50,4 +50,4 @@ async function blkSheet(){const sh=document.createElement("div");sh.className="s
     const {error}=await sb.from("blocks").delete().eq("blocker",sbUser.id).eq("blocked",u.dataset.ub);if(error){u.disabled=false;toast("Deblokkeren lukte niet. Probeer opnieuw.");return}
     BLK.delete(u.dataset.ub);store.set("blk",[...BLK]);draw();blkRedraw()}}
 Object.assign(GO,{mod:a=>{const [uid,ref]=a.split(":");modSheet(uid,ref||"")},blocks:()=>blkSheet()});
-if(location.hostname==="localhost")window.__store={GO,modSheet,blkSheet,runnerSheet,login:async()=>{const u=sbUser;sbUser=null;await sbRender($("runv"));sbUser=u},setSb:x=>{sb=x},state:()=>[[...BLK],sbData.profiles.length,sbData.runs.length,sbData.follows.length]};
+if(location.hostname==="localhost")window.__store={GO,modSheet,blkSheet,runnerSheet,login:async()=>{const u=sbUser;sbUser=null;await sbRender($("runv"));sbUser=u},setSb:x=>{sb=x},vers:()=>sbRefresh().then(()=>renderRunners()),state:()=>[[...BLK],sbData.profiles.length,sbData.runs.length,sbData.follows.length]};

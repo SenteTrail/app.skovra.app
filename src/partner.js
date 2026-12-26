@@ -9,7 +9,7 @@ const PVTAG=`<span class="pvt">Voorbeeld</span>`;
 const partnerChip=pv=>`<span data-go="toast:${pv?"Voorbeeld: zo ziet het label eruit bij het team van een partner.":"Deze loper hoort bij een partner van Sente."}" class="ptc">🤝 Partner${pv?" · Voorbeeld":""}</span>`;
 const labName=L=>L.k==="maker"?"@"+L.n.replace(/^@/,""):L.n;
 // alles hertekenen waar een label kan staan
-function labRedraw(){try{renderList()}catch{}const h=location.hash;if(h.startsWith("#route-"))try{renderDetail(h.slice(7))}catch{}if(h==="#lopers")try{renderRunners()}catch{}}
+function labRedraw(){try{renderList()}catch{}const h=location.hash;if(h.startsWith("#route-"))try{renderDetail(h.slice(7))}catch{}if(opLop())try{renderRunners()}catch{}}
 // routesNeed keert meteen terug als een streek al aan het laden is: daarom wachten tot de routes er echt zijn
 async function labNeed(ids){try{await routesNeed(ids)}catch{}const t0=Date.now();while(ids.some(i=>!R.some(r=>r.id===i))&&Date.now()-t0<8000)await new Promise(r=>setTimeout(r,250))}
 async function labSheet(id){const L0=labOf(id);if(!L0)return;const pv=!!L0.pv,ids=pv?PV.r:Object.keys(LABS).filter(k=>LABS[k].k===L0.k&&LABS[k].n===L0.n);
@@ -23,7 +23,7 @@ async function labSheet(id){const L0=labOf(id);if(!L0)return;const pv=!!L0.pv,id
    ${pv?`<div class="pvb"><b>Dit is een voorbeeld</b><p class="sample" style="margin:0">Alleen jij ziet dit, op dit toestel. Er is nog geen samenwerking.</p><button class="btn s" data-pw>Welkomstscherm voor klanten</button><button class="btn s" data-pp>Label op een profiel</button><button class="btn s" data-ps>Voorbeeld stoppen</button></div>`:""}</div>`;
     sh.querySelector("[data-x]").onclick=()=>pageOut(sh);sh.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{sh.remove();location.hash="route-"+b.dataset.rt});
     if(pv){sh.querySelector("[data-pw]").onclick=()=>welcomeSheet({kind:"partner",name:PV.n,months:12},1);
-      sh.querySelector("[data-pp]").onclick=()=>{sh.remove();profTab="act";if(location.hash==="#lopers")renderRunners();else location.hash="lopers"};
+      sh.querySelector("[data-pp]").onclick=()=>{sh.remove();if(location.hash==="#jij")renderRunners();else location.hash="jij"};
       sh.querySelector("[data-ps]").onclick=()=>{PV=null;store.set("pv",null);sh.remove();labRedraw();toast("Voorbeeld gestopt")}}};
   let sx=null,sy=0;sh.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});sh.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=Math.abs(e.changedTouches[0].clientY-sy);if(dx>80&&dy<60)pageOut(sh);sx=null},{passive:true});
   draw(1);await labNeed(ids);if(sh.isConnected)draw(0)}
