@@ -17,7 +17,16 @@ const sosAge=p=>{const s=Math.max(0,(Date.now()-p.t)/1000);return s<20?"nu":s<90
 function sosText(){const p=sosPos(),T=x=>window.tr?tr(x):x,o=[T("Ik heb hulp nodig.")];
   if(p){o.push(`${T("Mijn plek:")} https://maps.google.com/?q=${p.la.toFixed(5)},${p.lo.toFixed(5)}`);const d=new Date(p.t);o.push(`(${sosLL(p)}${p.acc?`, ±${Math.round(p.acc)} m`:""}, ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")})`)}
   if(safe)o.push(`${T("Volg mij hier:")} ${location.origin+location.pathname}#volg-${safe.tok}`);return o.join(" ")}
-function smsUrl(ph,msg){const n=ph.map(x=>x.replace(/[^\d+]/g,"")).filter(Boolean),b=encodeURIComponent(msg);
+// Een nummer zoals de telefoon het moet draaien. "+32 (0)470" en "+32 0470": die nul hoort er met landcode niet bij.
+// TEL0: landen waar een nummer ook met landcode met 0 kan beginnen (Italië, San Marino, Ivoorkust, Benin...), daar blijft ze staan.
+// Zo komen ook nummers juist aan die al fout bewaard zijn. Zelfde regels in src/supabase/safety-function.ts; sostest-server.mjs vergelijkt ze.
+const TEL0=/^\+(39|378|379|22[5679]|24[12]|250|267|676|992)/;
+function telNet(p){const s=String(p||"").split(/[;,]/)[0];let x=s.replace(/[^\d+]/g,"").replace(/^00/,"+").replace(/(\d)\+.*/,"$1");
+  /* een Italiaanse gsm begint met 3: enkel daar is de nul tussen haakjes te veel */if(/^[^(]*\(\s*0\s*\)/.test(s))x=x.replace(/^\+390(3\d{9})$/,"+39$1");
+  if(x[0]!=="+"||TEL0.test(x))return x;
+  return x.replace(/^\+3606/,"+36").replace(/^\+(1|7|2[07]|3[0-469]|4[013-9]|5[1-8]|6[0-6]|8[1246]|9[0-58]|2[1-689]\d|3[578]\d|42\d|5[09]\d|6[7-9]\d|8[0578]\d|9[679]\d)0/,"+$1")}
+const telOk=p=>/^\+[1-9]\d{7,14}$/.test(telNet(p));
+function smsUrl(ph,msg){const n=ph.map(telNet).filter(Boolean),b=encodeURIComponent(msg);
   if(/iPhone|iPad|Macintosh/.test(navigator.userAgent))return n.length>1?`sms:/open?addresses=${n.join(",")}&body=${b}`:`sms:${n[0]||""}&body=${b}`;return`sms:${n.join(",")}?body=${b}`}
 
 // ---- hoorbaar noodsignaal: het alpiene signaal, zes keer per minuut en dan een minuut pauze ----
@@ -40,7 +49,7 @@ async function sosCall(body,auth){await sbInit();let tok=SB_KEY;if(auth){const {
 async function sosCaps(){if(!SB_ON||!navigator.onLine||!sbUser||sbProv)return;if(sosCap&&Date.now()-sosCap.t<(sosCap.email||sosCap.sms?36e5:3e4))return; /* "kan niets" niet onthouden: anders ontbreekt de knop tot een uur nadat het wel kan */try{const j=await sosCall({action:"caps"});if(j.ok||j.st===400){sosCap={email:!!(j.ok&&j.email),sms:!!(j.ok&&j.sms),t:Date.now()};store.set("sos.caps",sosCap)}}catch{}}
 setTimeout(()=>{sosCaps();if(sbUser)ecLoad()},9000);
 // welke contacten bereikt de server echt? Sms enkel met landcode, mail enkel met een adres
-const sosReach=L=>!recOwn()||!sosCap?[]:L.filter(c=>!String(c.id).startsWith("l")&&(sosCap.sms&&/^\s*(\+|00)/.test(c.phone||"")||sosCap.email&&c.email)).slice(0,5);
+const sosReach=L=>!recOwn()||!sosCap?[]:L.filter(c=>!String(c.id).startsWith("l")&&(sosCap.sms&&telOk(c.phone)||sosCap.email&&c.email)).slice(0,5);
 function sosStart(kind){if(sosQ&&!sosQ.off)return;const p=sosPos();sosQ={id:crypto.randomUUID?crypto.randomUUID():rndTok().slice(0,32).replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,"$1-$2-$3-$4-$5"),kind,at:Date.now(),p,done:0};store.set("sos.q",sosQ);sosTry()}
 async function sosTry(){const q=sosQ;if(!q||q.done||sosBusy)return;if(Date.now()-q.at>SOSMAX){sosQ=null;store.set("sos.q",null);return}
   sosBusy=1;q.try=Date.now();sosDraw();try{const p=sosPos()||q.p,j=await sosCall(q.off?{action:"sos_ok",id:q.id,lang:window.LANG||"nl"}:{action:"sos",id:q.id,kind:q.kind,at:q.at,lat:p&&p.la,lon:p&&p.lo,acc:p&&p.acc,seen:p&&p.t,lang:window.LANG||"nl",trip:safe&&safe.tok},true);
@@ -165,5 +174,35 @@ async function fallSheet(){const sh=document.createElement("div");sh.className="
       if(on&&!fallNat()&&typeof DeviceMotionEvent.requestPermission==="function"){let p="denied";try{p=await DeviceMotionEvent.requestPermission()}catch{}if(p!=="granted"){e.target.checked=false;toast("Zonder toegang tot beweging werkt valdetectie niet. Sluit de app, open ze opnieuw en kies Sta toe.");return}}
       FD.on=on;store.set("fall.on",on);fallSync();toast(on?"Valdetectie staat aan":"Valdetectie staat uit")}};
   draw(ecKnown());await sosCaps();const L=await ecLoad();if(sh.isConnected)draw(L)}
-if(location.hostname==="localhost")window.__sos={fallDet,FALL,FD,sosText,smsUrl,sosStart,sosOk,sosReach,fallAsk,fallTick,fallSync,get fall(){return fall},get q(){return sosQ},caps:c=>{sosCap={t:Date.now(),...c}},ready:()=>sbInit().then(()=>1),user:u=>{sbUser=u;sbProv=0},prov:()=>sbProv,pos:p=>{sosGps=p},ec:L=>{ecCache=L},call:f=>{sosCall=f},siren:sirOn};
+if(location.hostname==="localhost")window.__sos={telNet,telOk,lcVol,fallDet,FALL,FD,sosText,smsUrl,sosStart,sosOk,sosReach,fallAsk,fallTick,fallSync,get fall(){return fall},get q(){return sosQ},caps:c=>{sosCap={t:Date.now(),...c}},ready:()=>sbInit().then(()=>1),user:u=>{sbUser=u;sbProv=0},prov:()=>sbProv,pos:p=>{sosGps=p},ec:L=>{ecCache=L},call:f=>{sosCall=f},siren:sirOn};
 document.querySelectorAll("[data-sos]").forEach(b=>b.onclick=()=>sosSheet());
+
+// ---- gsm-nummer met landcode: kies je land uit een lijst, de code komt er vanzelf voor ----
+// Europa eerst, dan de rest. Een code die meer landen delen (+44, +39, +1, +7) hoort bij het eerste in de lijst.
+const LC_EU="BE32 NL31 LU352 FR33 DE49 GB44 IE353 ES34 PT351 IT39 CH41 AT43 DK45 NO47 SE46 FI358 IS354 PL48 CZ420 SK421 HU36 SI386 HR385 BA387 RS381 ME382 MK389 XK383 AL355 GR30 BG359 RO40 MD373 UA380 BY375 RU7 EE372 LV371 LT370 MT356 CY357 TR90 AD376 MC377 SM378 LI423 VA39 GI350 FO298 GG44 JE44 IM44",
+  LC_W="US1 CA1 MX52 BR55 AR54 CL56 CO57 PE51 EC593 BO591 PY595 UY598 VE58 GY592 SR597 GF594 PA507 CR506 NI505 HN504 SV503 GT502 BZ501 CU53 HT509 DO1 JM1 TT1 BS1 BB1 PR1 GP590 MQ596 CW599 AW297 GL299 PM508 MA212 DZ213 TN216 LY218 EG20 SD249 SS211 ET251 ER291 DJ253 SO252 KE254 UG256 TZ255 RW250 BI257 CD243 CG242 GA241 GQ240 CM237 CF236 TD235 NE227 NG234 BJ229 TG228 GH233 CI225 BF226 ML223 SN221 GM220 GW245 GN224 SL232 LR231 MR222 CV238 ST239 AO244 ZM260 ZW263 MW265 MZ258 BW267 NA264 ZA27 LS266 SZ268 MG261 MU230 SC248 KM269 RE262 YT262 GE995 AM374 AZ994 KZ7 UZ998 TM993 TJ992 KG996 AF93 PK92 IN91 LK94 MV960 NP977 BT975 BD880 MM95 TH66 LA856 KH855 VN84 MY60 SG65 ID62 BN673 TL670 PH63 CN86 HK852 MO853 TW886 JP81 KR82 KP850 MN976 IL972 PS970 JO962 LB961 SY963 IQ964 IR98 KW965 BH973 QA974 AE971 OM968 SA966 YE967 AU61 NZ64 FJ679 PG675 SB677 VU678 NC687 PF689 WS685 TO676",
+  LCL=(LC_EU+" "+LC_W).split(" ").map(x=>[x.slice(0,2),x.slice(2)]),LCC=Object.fromEntries(LCL),
+  LCZ={"Europe/Brussels":"BE","Europe/Amsterdam":"NL","Europe/Luxembourg":"LU","Europe/Paris":"FR","Europe/Monaco":"MC","Europe/Berlin":"DE","Europe/Busingen":"DE","Europe/Vienna":"AT","Europe/Vaduz":"LI","Europe/Zurich":"CH","Europe/Rome":"IT","Europe/San_Marino":"SM","Europe/Vatican":"VA","Europe/Madrid":"ES","Africa/Ceuta":"ES","Atlantic/Canary":"ES","Europe/Andorra":"AD","Europe/Gibraltar":"GI","Europe/Lisbon":"PT","Atlantic/Madeira":"PT","Atlantic/Azores":"PT","Europe/London":"GB","Europe/Belfast":"GB","Europe/Jersey":"JE","Europe/Guernsey":"GG","Europe/Isle_of_Man":"IM","Europe/Dublin":"IE","Atlantic/Reykjavik":"IS","Atlantic/Faroe":"FO","Europe/Oslo":"NO","Europe/Stockholm":"SE","Europe/Copenhagen":"DK","Europe/Helsinki":"FI","Europe/Mariehamn":"FI","Europe/Tallinn":"EE","Europe/Riga":"LV","Europe/Vilnius":"LT","Europe/Warsaw":"PL","Europe/Prague":"CZ","Europe/Bratislava":"SK","Europe/Budapest":"HU","Europe/Ljubljana":"SI","Europe/Zagreb":"HR","Europe/Sarajevo":"BA","Europe/Belgrade":"RS","Europe/Podgorica":"ME","Europe/Skopje":"MK","Europe/Tirane":"AL","Europe/Athens":"GR","Europe/Sofia":"BG","Europe/Bucharest":"RO","Europe/Chisinau":"MD","Europe/Kiev":"UA","Europe/Kyiv":"UA","Europe/Minsk":"BY","Europe/Moscow":"RU","Europe/Istanbul":"TR","Asia/Nicosia":"CY","Europe/Malta":"MT"},
+  /* hoeveel cijfers na de landcode: enkel waar dat vastligt, en enkel om te waarschuwen */LCN={BE:[8,9],NL:[9,9],FR:[9,9],CH:[9,9],ES:[9,9],PT:[9,9],DK:[8,8],NO:[8,8],PL:[9,9],CZ:[9,9],US:[10,10],CA:[10,10]};
+const lcVlag=c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)));
+const lcNaam=c=>{try{return new Intl.DisplayNames([window.LANG||"nl"],{type:"region"}).of(c)}catch{return c}};
+// het land achter een nummer dat al met + of 00 begint; "nu" wint als de code bij meer landen hoort
+function lcLand(n,nu){const x=String(n||"").replace(/[^\d+]/g,"").replace(/^00/,"+");if(x[0]!=="+")return null;if(nu&&x.startsWith("+"+LCC[nu]))return nu;
+  for(let k=4;k>1;k--){const f=LCL.find(t=>t[1]===x.slice(1,k));if(f)return f[0]}return null}
+// zelf raden, zonder je plek te vragen: het land van je andere contacten, dan waar je toestel nu staat (tijdzone), dan de taal van je toestel
+function lcRaad(L){for(const c of L||[]){const l=lcLand(c.phone);if(l)return l}
+  let z=null;try{z=LCZ[Intl.DateTimeFormat().resolvedOptions().timeZone]}catch{}const r=(/-([A-Z]{2})\b/.exec(navigator.language||"")||[])[1];return z||(LCC[r]?r:"BE")}
+// het volledige nummer. Wie zelf + of 00 typt, houdt precies dat; anders valt de nul van het binnenland weg (in Italië hoort die er net bij)
+function lcVol(n,land){n=String(n||"").trim();if(!/\d/.test(n))return"";if(/^(\+|00)/.test(n))return TEL0.test(telNet(n))?n:n.replace(/^((?:\+|00)[^(]*)\(0\)\s*/,"$1");
+  n=n.replace(/^\(0\)\s*/,"");if(land==="HU")n=n.replace(/^06[\s/-]*/,"");else if(land==="RU"||land==="KZ")n=n.replace(/^8[\s-]*(?=(?:[\s()-]*\d){10}\s*$)/,"");else if(!TEL0.test("+"+LCC[land]))n=n.replace(/^\(?0/,m=>m[0]==="("?"(":"").trim();
+  return`+${LCC[land]} ${n}`}
+// klopt de lengte? null = in orde
+function lcFout(v){const l=lcLand(v),d=v.replace(/\D/g,"").replace(/^00/,"");if(d.length<8)return"kort";if(d.length>15)return"lang";if(!l||!LCN[l])return null;const k=d.length-LCC[l].length;return k<LCN[l][0]?"kort":k>LCN[l][1]?"lang":null}
+const lcKeuze=land=>{const o=t=>t.split(" ").map(x=>x.slice(0,2)).map(c=>[c,lcNaam(c)]).sort((a,b)=>a[1].localeCompare(b[1],window.LANG||"nl")).map(([c,n])=>`<option value="${c}"${c===land?" selected":""}>${lcVlag(c)} ${esc(n)} +${LCC[c]}</option>`).join(""),T=x=>window.tr?tr(x):x;
+  return`<span class="tlk"><span class="inp" id="ecv" translate="no" aria-hidden="true"></span><select id="ecl" aria-label="Land" translate="no"><optgroup label="${T("Europa")}">${o(LC_EU)}</optgroup><optgroup label="${T("Rest van de wereld")}">${o(LC_W)}</optgroup></select></span>`};
+// het veld levend maken: vlag en code volgen je keuze of wat je typt, en eronder staat het nummer zoals het bewaard wordt
+function lcVeld(){const s=$("ecl"),i=$("ecp"),v=$("ecv"),h=$("ech");let was=s.value;
+  const toon=()=>{const l=lcLand(i.value,s.value);if(l)s.value=was=l;v.textContent=`${lcVlag(s.value)} +${LCC[s.value]}`;const n=lcVol(i.value,s.value),f=n&&lcFout(n);
+    h.innerHTML=n?`<span>${f==="kort"?"Dit nummer lijkt te kort:":f==="lang"?"Dit nummer lijkt te lang:":"Volledig nummer:"}</span> <b translate="no">${esc(n)}</b>`:"";h.classList.toggle("ecw",!!f)};
+  s.onchange=()=>{/* een ander land bij een nummer dat al een code had: enkel de code wisselt */if(lcLand(i.value,was)===was){const re=new RegExp("^\\s*(?:\\+|00)\\s*"+[...LCC[was]].join("\\s*")+"\\s*");i.value=i.value.replace(re,`+${LCC[s.value]} `)}was=s.value;toon()};
+  i.oninput=toon;toon()}

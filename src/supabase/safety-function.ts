@@ -15,7 +15,17 @@ const APP = Deno.env.get("APP_URL") || "https://app.skovra.app/";
 const env = (k: string) => (Deno.env.get(k) || "").trim();
 const canMail = () => !!(env("RESEND_API_KEY") && env("MAIL_DOMAIN"));
 const canSms = () => !!(env("TWILIO_SID") && env("TWILIO_TOKEN") && env("TWILIO_FROM"));
-const e164 = (p: string | null) => { const x = (p || "").replace(/[^\d+]/g, "").replace(/^00/, "+").replace(/(\+\d+)\+.*/, "$1"); return /^\+[1-9]\d{7,14}$/.test(x) ? x : null; };
+// "+32 (0)470" en "+32 0470": die nul hoort er met landcode niet bij. TEL0: landen waar ze wel blijft (Italië, Ivoorkust, Benin...).
+// Zelfde regels als telNet in src/sos.js; src/tests/sostest-server.mjs vergelijkt ze.
+const TEL0 = /^\+(39|378|379|22[5679]|24[12]|250|267|676|992)/;
+function telNet(p: string | null) {
+  const s = String(p || "").split(/[;,]/)[0];
+  let x = s.replace(/[^\d+]/g, "").replace(/^00/, "+").replace(/(\d)\+.*/, "$1");
+  if (/^[^(]*\(\s*0\s*\)/.test(s)) x = x.replace(/^\+390(3\d{9})$/, "+39$1"); // een Italiaanse gsm begint met 3
+  if (x[0] !== "+" || TEL0.test(x)) return x;
+  return x.replace(/^\+3606/, "+36").replace(/^\+(1|7|2[07]|3[0-469]|4[013-9]|5[1-8]|6[0-6]|8[1246]|9[0-58]|2[1-689]\d|3[578]\d|42\d|5[09]\d|6[7-9]\d|8[0578]\d|9[679]\d)0/, "+$1");
+}
+const e164 = (p: string | null) => { const x = telNet(p); return /^\+[1-9]\d{7,14}$/.test(x) ? x : null; };
 type Txt = { knop: string; val: string; place: (l: string) => string; noplace: string; live: (l: string) => string; call: string; ok: string; subj: string; oksubj: string };
 const TX: Record<string, Txt> = {
   nl: { knop: "SOS: # vraagt om hulp.", val: "SOS: # is misschien gevallen en reageert niet.", place: (l) => `Plek: ${l}`, noplace: "Plek nog onbekend.", live: (l) => `Volg: ${l}`, call: "Bel eerst zelf. Geen antwoord? Bel 112.", ok: "# laat weten: alles is oké.", subj: "SOS van #", oksubj: "# is oké" },

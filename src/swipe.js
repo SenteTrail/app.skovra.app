@@ -156,11 +156,8 @@ function perSheet(k,off=0){const day=864e5,o0=x=>{const d=new Date(x);d.setHours
   sh.onclick=e=>{const g=q=>e.target.closest(q);if(e.target===sh||g("[data-x]")){sh.remove();return}let b;if(b=g("[data-pk]")){k0=b.dataset.pk;off=0;sel=-1;draw()}else if(b=g("[data-pd]"))swGo(O,+b.dataset.pd);
     else if(b=g("[data-pb]")){sel=sel===+b.dataset.pb?-1:+b.dataset.pb;draw()}else if(b=g("[data-rec]"))recSheet(b.dataset.rec);else if(b=g("[data-cr]"))runSheet(b.dataset.cr)}}
 addEventListener("hashchange",()=>$("persheet")?.remove());
-// badge: behaald = de run waarmee je hem haalde
-function badgeGo(i){const A=myActs().slice().reverse(),f=[()=>true,a=>a.km>=10,a=>a.up>=1000,a=>a.km>=42.2][i];if(f){const a=A.find(f);if(a)recs.get(a.id)?recSheet(a.id):runSheet(a.id);return}
-  if(i===4)perSheet("y");else if(i===5)location.hash="bewaard";else if(i===6)perSheet("w")}
 Object.assign(GO,{rcgo:d=>swGo(RCO,+d),rngo:d=>swGo(RNO,+d),fav:(id,b)=>{const on=!favs.includes(id);setFav(id,on);favLate=1;document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(x=>{x.innerHTML=HEART(on);x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)})},
-  hi:()=>hiShow(),klim:(i,b)=>klimShow(+i,b),per:k=>perSheet(k),badge:i=>badgeGo(+i),rp:i=>{if(rec&&rec.state!=="idle")RP.to(+i)},np:i=>NP.to(+i),
+  hi:()=>hiShow(),klim:(i,b)=>klimShow(+i,b),per:k=>perSheet(k),rp:i=>{if(rec&&rec.state!=="idle")RP.to(+i)},np:i=>NP.to(+i),
   rall:()=>{if(!rec||!rmap)return;const r=rec.route&&R.find(x=>x.id===rec.route),P=[...rec.pts.map(p=>[p[0],p[1]]),...(r?r.trk.map(p=>[p[0],p[1]]):[])];if(P.length<2)return;rec.follow=false;$("rctr").hidden=false;rmap.fitBounds(L.latLngBounds(P),{padding:[40,40],maxZoom:17})},
   racc:()=>toast("Nauwkeurigheid van je gps. Onder 10 m is goed. In een diep dal of dicht bos ligt ze hoger."),
   nvall:()=>nvAll(),nvp:a=>{const[la,lo]=a.split(",").map(Number);nvGo(la,lo)},nvk:i=>{const c=nav&&(+i<0?nav.dal[-i-1]:nav.cls[+i]);if(c)nvAll(nav.ll.filter((q,j)=>nav.km[j]>=c.a&&nav.km[j]<=c.b))},

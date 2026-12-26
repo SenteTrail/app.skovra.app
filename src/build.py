@@ -9,17 +9,26 @@ s=open(os.path.join(ROOT,'src/src.html')).read();d=open(os.path.join(ROOT,'src/r
 # namen van de routes (tools/routes-gen/eu/namen.json, gemaakt door namen.sh): plekken die op de route liggen. nn = de plekken los, zodat elke taal haar eigen "en" krijgt; ro = "Rond <plaats>"
 NAMEN=json.load(open(os.path.join(ROOT,'tools/routes-gen/eu/namen.json')))
 LAND={'HU':'Hongarije','RS':'Servië','MK':'Noord-Macedonië','AL':'Albanië','XK':'Kosovo','IS':'IJsland'}
+# plaatsen die geen dorp zijn (hut, berg, camping) of verkeerd omgezet uit het Cyrillisch: het dichtste echte dorp of de juiste spelling
+PLAATS=json.load(open(os.path.join(ROOT,'tools/routes-gen/eu/plaatsen.json')))
+def dorp(p,l):
+    # "Le Pâquier NE" wordt "Le Pâquier", "Eru küla" wordt "Eru"; "Orgòsolo/Orgosolo" wordt de Italiaanse naam, elders de eerste
+    p=PLAATS.get(p,p)
+    if l=='Zwitserland':p=re.sub(r' (NE|VD|VS|BE|FR|JU|TI|GR|UR|SZ|OW|NW|GL|ZH|SG|AI|AR|LU|BL|SO)$','',p)
+    if l=='Estland':p=re.sub(r' (küla|alevik|alev|linn)$','',p)
+    if '/' in p:p=p.split('/')[-1 if l=='Italië' else 0].strip()
+    return p
 def plaats(r):
-    # "Nógrád, HU" wordt "Nógrád, Hongarije", "Le Pâquier NE, Zwitserland" wordt "Le Pâquier, Zwitserland"
+    # "Nógrád, HU" wordt "Nógrád, Hongarije"
     p,_,l=(r.get('w') or '').rpartition(', ')
     if not p:return False
-    q=re.sub(r' (NE|VD|VS|BE|FR|JU|TI|GR|UR|SZ|OW|NW|GL|ZH|SG|AI|AR|LU|BL|SO)$','',p) if l=='Zwitserland' else p
-    n=q+', '+(LAND.get(l,l) or (r.get('c') or ''))
+    l=LAND.get(l,l) or (r.get('c') or '');n=dorp(p,l)+', '+l
     if n==r['w']:return False
     r['w']=n;return True
 def noem(r):
     v=NAMEN.get(r['id'])
     if not v:return False
+    if isinstance(v,str):v=dorp(v,(r.get('w') or '').rpartition(', ')[2])
     n=' en '.join(v) if isinstance(v,list) else 'Rond '+v
     if r.get('n')==n and (r.get('nn')==v or r.get('ro')==v):return False
     r.pop('nn',None);r.pop('ro',None);r['n']=n;r['nn' if isinstance(v,list) else 'ro']=v;return True
@@ -48,7 +57,7 @@ def pak(d):
     dec='(r=>{const s=r.p6,o=[],v=[0,0,0];let i=0;while(i<s.length){for(let k=0;k<3;k++){let b,h=0,x=0;do{b=s.charCodeAt(i++)-63;x+=(b&31)*2**h;h+=5}while(b>=32);v[k]+=x%2?-(x+1)/2:x/2}o.push([v[0]/1e6,v[1]/1e6,v[2]])}r.trk=o;delete r.p6;return r})'
     return d[:i]+js+'.map('+dec+');'+d[j:]
 d=pak(d)
-out=s.replace('/*ROUTES*/',d).replace('/*I18N*/',open(os.path.join(ROOT,'src/i18n.js')).read()).replace('/*INSTEL*/',open(os.path.join(ROOT,'src/instel.js')).read()).replace('/*ZOEK*/',open(os.path.join(ROOT,'src/zoek.js')).read()).replace('/*NAAM*/',open(os.path.join(ROOT,'src/naam.js')).read()+open(os.path.join(ROOT,'src/naamapp.js')).read()).replace('/*PAD*/',open(os.path.join(ROOT,'src/pad.js')).read()).replace('/*RIVIER*/',open(os.path.join(ROOT,'src/rivier.js')).read()).replace('/*NAVKAART*/',open(os.path.join(ROOT,'src/navkaart.js')).read()).replace('/*DEEL*/',open(os.path.join(ROOT,'src/deel.js')).read()).replace('/*PARTNER*/',open(os.path.join(ROOT,'src/partner.js')).read()).replace('/*SOS*/',open(os.path.join(ROOT,'src/sos.js')).read()).replace('/*LOPERS*/',open(os.path.join(ROOT,'src/lopers.js')).read()).replace('/*SWIPE*/',open(os.path.join(ROOT,'src/swipe.js')).read()).replace('/*MELD*/',open(os.path.join(ROOT,'src/meld.js')).read()).replace('/*STORE*/',open(os.path.join(ROOT,'src/store.js')).read())
+out=s.replace('/*ROUTES*/',d).replace('/*I18N*/',open(os.path.join(ROOT,'src/i18n.js')).read()).replace('/*INSTEL*/',open(os.path.join(ROOT,'src/instel.js')).read()).replace('/*KAARTROUTES*/',open(os.path.join(ROOT,'src/kaartroutes.js')).read()).replace('/*ZOEK*/',open(os.path.join(ROOT,'src/zoek.js')).read()).replace('/*NAAM*/',open(os.path.join(ROOT,'src/naam.js')).read()+open(os.path.join(ROOT,'src/naamapp.js')).read()).replace('/*PAD*/',open(os.path.join(ROOT,'src/pad.js')).read()).replace('/*RIVIER*/',open(os.path.join(ROOT,'src/rivier.js')).read()).replace('/*NAVKAART*/',open(os.path.join(ROOT,'src/navkaart.js')).read()).replace('/*DEEL*/',open(os.path.join(ROOT,'src/berg.js')).read()+open(os.path.join(ROOT,'src/film.js')).read()+open(os.path.join(ROOT,'src/deel.js')).read()).replace('/*PARTNER*/',open(os.path.join(ROOT,'src/partner.js')).read()).replace('/*SOS*/',open(os.path.join(ROOT,'src/sos.js')).read()).replace('/*LOPERS*/',open(os.path.join(ROOT,'src/lopers.js')).read()).replace('/*SWIPE*/',open(os.path.join(ROOT,'src/swipe.js')).read()).replace('/*MELD*/',open(os.path.join(ROOT,'src/meld.js')).read()).replace('/*STORE*/',open(os.path.join(ROOT,'src/store.js')).read())
 if '--test' in sys.argv:
     open(os.path.join(ROOT,'test.html'),'w').write(af(out).replace('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css','lf/leaflet.css').replace('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js','lf/leaflet.js'))
 site=out.replace('<title>Sente</title>','<title>Sente</title>\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<link rel="icon" href="icon-192.png">\n<meta name="theme-color" content="#0b1210">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="Sente">')

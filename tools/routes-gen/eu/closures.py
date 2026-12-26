@@ -34,12 +34,13 @@ tot=0
 for f in files:
   fp=os.path.join(ROOT,f);x=json.load(open(fp));ch=False
   for r in x:
+    sr=bool(r.get("p")) and dec(r["p"])[0][1]<22.2 # Servisch en Macedonisch: eigen Latijns schrift
     if r.get("no"):
-      if r["n"]!=lat(r["no"]):r["n"]=lat(r["no"]);ch=True
+      if r["n"]!=lat(r["no"],sr):r["n"]=lat(r["no"],sr);ch=True
     for k in("n","w"):
       if NL.search(r.get(k) or ""):
         if k=="n":r["no"]=r["n"]
-        r[k]=lat(r[k]);ch=True
+        r[k]=lat(r[k],sr);ch=True
     if "p" not in r:continue
     t=dec(r["p"]);old=r.pop("cl",None);cl=[c for c in (old or []) if str(c.get("id","")).startswith("osm")]
     for c in C:

@@ -179,6 +179,7 @@ function padCore(){
     for(let i=0;i<V.length;i++){const r=path(g,V[i],V[(i+1)%V.length],cost,used);if(!r)return null;for(const s of r.seg){s[2]=i;alle.push(s)}r.seg.forEach(s=>merk(s[0]))}
     const seg=snoei(g,alle);let l=0,u=0,big=0,dup=0,nu=0,n=0,leg=-1,E1=[];used.clear();used.s.fill(0);used.z.fill(0);
     for(const s of seg){if(s[2]!==leg){E1.forEach(merk);E1=[];leg=s[2]}const d=plen(g,s[1]),t=g.E[s[0]].t,f=g.oud?1-g.oud[s[0]]:0;l+=d;n+=d*f;if(UNP[t]){u+=d;nu+=d*f}if(COST[t]>=12)big+=d;if(used.s[s[0]]||used.z[g.zn[s[0]]])dup+=d;E1.push(s[0])}E1.forEach(merk);
+    /* alles was heen en terug: na het snoeien blijft er geen lus over */if(l<100)return null;
     return{seg,V,vb:vbM(g,seg),nat:natN(g,seg),gv:gvM(g,seg),l:l/1000,u:l?u/l:0,rt:l?dup/l:0,big:l?big/l:0,nu:l?nu/l:0,nw:l?n/l:0,used:(used.s=used.z=null,used)}}
   // o.tick: tussendoor even plaats maken voor andere vragen (tekenen gaat altijd voor)
   async function loops(keys,st,D,o={}){const g=net(keys);rs=o.seed||Math.floor(Math.random()*1e9)+1;const s=snap(g,st,600);if(!s)return{L:[],km:0,no:1};g.main=g.comp[g.E[s.k].a];g.den=null;oudNet(g,o.own);

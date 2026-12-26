@@ -16,7 +16,7 @@ id="lgrab"|lagenmenu als sheet (v70)
 id="chippaths"|paden in kleur
 function pathStyle|padenlaag
 function matchQ|zoeken op plaats/regio (v65)
-id="chiprace"|wedstrijden
+function racesZet(|wedstrijden
 STRAVA_IMPORT|Strava-instelling (v73)
 Powered by Strava|Strava-merkregels (v72)
 id="offarea"|offline gebied
@@ -67,7 +67,7 @@ function ml3dGuard
 function wayInfo
 function srfShow
 function planSurfSheet
-id="sugbox"
+data-src="sug"
 function runMatch
 function checkAsk
 function placeAll
@@ -96,7 +96,7 @@ const NATIVE=|app-versie (Capacitor) achtergrond-gps en inloggen via systeembrow
 async function oauthGo(|inloggen in de app via systeembrowser
 function navTurns(|afslagen in navigatie
 function say(|gesproken aanwijzingen
-const rcol=r=>TRC[|eigen kleur per route op de kaart
+const rcol=r=>{|eigen kleur per route op de kaart
 function chkBox(|routes checken op routepagina
 function recResumeCheck(|onderbroken opname verder zetten
 function qRoutes(|zoeken: beste routematch eerst, dan dichtbij (review v112)
@@ -366,4 +366,21 @@ function zkBijna(|zoeken vindt ook iets met een tikfout
 const lpKent=()=>|Lopers/Jij: wacht of geen verbinding, nooit "niemand" zolang de server niet antwoordde
 id="tabdot"|stip op de knop Lopers bij nieuws of een aanvraag
 async function riskWacht(|elke weg naar de start toont eerst wat je tegenkomt, ook doorwaadplaatsen en als nakijken niet lukt
+function krStukken(|hoofdscherm: hooguit 3 routes, één fel, naast elkaar op gedeelde paden
+function racesRij(|Alle routes: wedstrijden achter één rij, filters op één plek
 function beekBij(|klein beekje staat bij elke startknop, zonder extra bevestiging
+const BERG=(|deelbeeld: echt landschap in 3D
+const FILM=(|deelbeeld: film op het toestel zelf
+function shRustig(|deelbeeld: rustige eigen foto en landschap
+function lcVol(|noodcontact: landcode kiezen met vlag en land, bestaand nummer verandert nooit
+function filtTerug(|Filters uit is altijd terug te draaien
+function lpBadge(|elke badge opent hetzelfde blad
+function poiZet(|punten op de kaart uit is ook echt weg, op beide kaartmotoren
+html:has(.sheet.on){overflow:hidden}|met een blad open schuift de pagina erachter niet mee
+function lcVol(|noodcontact: landcode kiezen met vlag en land, bestaand nummer verandert nooit
+function filtTerug(|Filters uit is altijd terug te draaien
+function inWerkt(|Koppelingen toont wat al werkt: horloge, runs, hartslag, Instagram
+const BERG=(|deelbeeld: echt landschap in 3D
+const FILM=(|deelbeeld: film op het toestel zelf
+function shRustig(|deelbeeld: rustige eigen foto en landschap
+function belGo(|tik op een bel zoomt altijd zichtbaar in

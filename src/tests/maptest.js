@@ -1,12 +1,12 @@
-// Sente kaarttest (Jonah 2026-12-20: "max 6 routes in beeld, overal, op elk zoomniveau" en "niks mag over niks komen").
+// Sente kaarttest (Jonah 2026-12-20: eerst "max 6 routes", op 2026-12-25: "maar misschien maximum 3" en "niks mag over niks komen").
 // Bezoekt veel plekken in Europa op veel zoomniveaus, met de lichte kaart (Leaflet) en de 3D-kaart (MapLibre).
-// Faalt als er meer dan 6 sporen (+ de gekozen route) tegelijk getoond worden, als bellen elkaar of de knoppen overlappen,
+// Faalt als er meer dan 3 routes tegelijk getoond worden, als bellen elkaar of de knoppen overlappen,
 // als een tik op de grootste bel tot een kluwen sporen leidt, of als een tik op een route niet de hele route mooi in beeld brengt.
 // Gebruik: node src/tests/maptest.js http://localhost:8777/test.html
 const p=require(process.env.PP||'puppeteer-core');
 const BASE=process.argv[2]||'http://localhost:8777/test.html';
 const w=ms=>new Promise(r=>setTimeout(r,ms));
-const ZOOMS=[5,7,9,11,12,13,15];const MAXT=7;
+const ZOOMS=[5,7,9,11,12,13,15];const MAXT=3;
 const MINSTYLE=JSON.stringify({version:8,sources:{},layers:[{id:'bg',type:'background',paint:{'background-color':'#0f1b15'}}]});
 (async()=>{const b=await p.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});let bad=[];
  for(const mode of ['licht','3D']){const pg=await b.newPage();
@@ -42,4 +42,4 @@ const MINSTYLE=JSON.stringify({version:8,sources:{},layers:[{id:'bg',type:'backg
    const f=await pg.evaluate(id=>__t78.fill(id),id);if(!f.inv||f.fr<.45)bad.push(`${mode} tik op route ${id}: niet mooi in beeld (vult ${Math.round(f.fr*100)}%)`)
    await pg.evaluate(()=>{selId=null})}
   console.log(`  ${mode}${ml?' (MapLibre)':''}: ${n} standen bekeken, max ${maxSeen} sporen tegelijk`);await pg.close()}
- await b.close();if(bad.length){console.log('✗ kaarttest faalt:\n   '+[...new Set(bad)].slice(0,15).join('\n   '));process.exit(1)}console.log('Kaart ok: max 6 sporen, elk een eigen kleur, geen bellen over elkaar, tik op route toont hele route')})();
+ await b.close();if(bad.length){console.log('✗ kaarttest faalt:\n   '+[...new Set(bad)].slice(0,15).join('\n   '));process.exit(1)}console.log('Kaart ok: max 3 routes, elk een eigen kleur, geen bellen over elkaar, tik op route toont hele route')})();
