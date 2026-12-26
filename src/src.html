@@ -98,7 +98,7 @@ body:not(.karts) #car{display:none}body:not(.karts) .plnbig{left:16px;right:16px
 .cc .th{background:#181c19;display:block}
 .cc .th svg{display:block;width:100%;height:100%}
 .cc .bd{padding:10px 12px;display:grid;gap:3px}
-.cc h3{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc h3{font-size:17px;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 .where{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stats{display:flex;gap:12px;flex-wrap:wrap;font-weight:700;font-size:15px}
 .stats small{font-weight:500;color:var(--mute);margin-inline-start:2px}
@@ -754,6 +754,9 @@ button.climb{width:100%;color:inherit;font:inherit;font-size:15px;text-align:sta
 #mlb:empty{display:none}.mlimg{display:block;margin:0 auto;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}.mlimg img{display:block;max-height:30vh;max-width:100%;width:auto}.mlimg.xl img{max-height:none;width:100%}
 .mlk{display:flex;gap:10px;align-items:center;margin-top:10px}.mlk .sample{margin:0;flex:1}.mlk .pill{flex:none}.mlr{border-top:1px solid var(--line);padding:10px 0}.mlr time{color:var(--mute);font-size:12px}.mlr p{margin:4px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
 #ligt{display:none;position:fixed;inset:0;z-index:5000;background:var(--bg);color:var(--ink,#F4EFE6);flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center}html.ligt #ligt{display:flex}#ligt svg{width:54px;height:54px}#ligt b{font-size:18px}#ligt span{font-size:14px;color:var(--mute);max-width:360px}
+/* kleine knoppen: het raakvlak is groter dan wat je ziet. De schuif naast − en + blijft vrij */
+.pkr>button,.pmj,.pmode button,.pnav{position:relative}.pkr>button::after,.pmj::after,.pmode button::after,.pnav::after{content:"";position:absolute;inset:-7px 0}.pnav::after{inset:-7px 0 -7px -7px}.pkr>button:first-child::after{inset:-7px 0 -7px -10px}.pkr>button:last-child::after{inset:-7px 0 -7px -8px}
+a[data-go=raceadd],#park a,#park [id=pkgo],.where[data-go]{display:inline-block;padding:8px 0;margin:-8px 0}.where[data-go]{display:block}.cempty button{min-height:40px}
 </style>
 </head>
 <body><div class="stcover" aria-hidden="true"></div>
@@ -812,7 +815,7 @@ button.climb{width:100%;color:inherit;font:inherit;font-size:15px;text-align:sta
 <!-- BEWAARD -->
 <section class="view page" id="v-fav">
   <div class="wrap">
-    <div class="ph"><button type="button" class="pill tkaart" data-go="kaart" aria-label="Terug naar de kaart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg><span>Kaart</span></button><h1>Bewaard</h1></div>
+    <div class="ph"><button type="button" class="pill tkaart" data-go="kaart" aria-label="Terug naar de kaart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg><span>Kaart</span></button><h1>Bewaarde routes</h1></div>
     <p class="sub" id="favsub">Routes die je wil lopen.</p>
     <div class="list" id="favlist"></div>
     <div id="offlist"></div>
@@ -932,7 +935,7 @@ button.climb{width:100%;color:inherit;font:inherit;font-size:15px;text-align:sta
 </form></div>
 
 <div class="sheet" id="sheet"><form id="rep">
-  <h2>Probleem melden</h2>
+  <h2>Probleem met deze route</h2>
   <p class="sample" id="repr" style="margin:0"></p>
   <select id="rept" aria-label="Soort probleem"><option>Pad afgesloten of omgeleid</option><option>Bewegwijzering ontbreekt</option><option>Modder of overstroming</option><option>Omgevallen bomen</option><option>Iets anders</option></select>
   <textarea id="repm" placeholder="Wat zag je, en waar ongeveer?" aria-label="Beschrijving"></textarea>
@@ -963,7 +966,8 @@ button.climb{width:100%;color:inherit;font:inherit;font-size:15px;text-align:sta
 <div class="toast" id="toast" role="status"></div>
 <div class="ibar" id="ibar" hidden><span><b>Sente als app</b></span><button class="go" id="ibgo">Installeer</button><button class="x" id="ibx" aria-label="Sluiten">✕</button></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous"></script>
+<script>/* een beweging die nog liep toen de kaart al dicht was, gaf "undefined is not an object (_leaflet_pos)" */if(window.L&&L.Map)L.Map.include({_getMapPanePos(){return this._mapPane?L.DomUtil.getPosition(this._mapPane)||L.point(0,0):L.point(0,0)}});</script>
 <script>
 // Strava-terugkeer meteen vastleggen, vóór iets anders (bv. de login-bibliotheek) de URL aanpast
 const STRAVA_RET=(()=>{const u=new URL(location.href),st=u.searchParams.get("state")||"";if(!(st.startsWith("s-")||st==="sente-strava"))return null;
@@ -1175,10 +1179,16 @@ function alpInfo(r){const g=alpG(r),a=r.alp||(r.meta&&r.meta.alp),X=alpX(r),J=ja
    ${J.length?`<div class="alpw ${jachtToday(r)?"":"cl"}">🦌 <b>${jachtToday(r)?"Vandaag gesloten wegens jacht.":"Gesloten wegens jacht op:"}</b> ${J.slice(0,8).map(fdd).join(", ").replace(/\.$/,"")}${J.length>8?" …":"."} <span class="sample" style="margin:0">Bron: Service public de Wallonie (DNF). Ook op andere dagen kan er gejaagd worden: volg ter plaatse de borden.</span></div>`:""}
    ${a?`<div class="sec"><h2>Moeilijkheid bergpaden</h2><dl class="info long">${rows}${X.vf>0?`<div><dt>Via ferrata</dt><dd>${nf(X.vf)} km klimwerk aan kabels</dd></div>`:""}${a.onb>0?`<div><dt>Graad onbekend</dt><dd>${nf(+a.onb)} km bergpad zonder officiële graad. Reken op moeilijk terrein.</dd></div>`:""}${!rows&&!(a.onb>0)?`<div><dt>Graad</dt><dd>Geen alpiene stukken bekend (T3 of lager).</dd></div>`:""}</dl><p class="sample" style="margin:6px 0 0">Graad volgens de SAC-schaal van OpenStreetMap.</p></div>`:""}`}
 // T6 of gesloten: eerst bevestigen voor navigatie of export
-function riskGate(r,go){/* rivieren en meldingen nog aan het nakijken: daar heel even op wachten */if((r.wat===undefined||!r.mld)&&!r._wg&&REMOTE){r._wg=1;watWacht(r,2000).then(()=>riskGate(r,go));return}r._wg=0;
-  const g=alpG(r),X=alpX(r),jt=jachtToday(r),sq=sacOnb(r),ht=htErg(r),zwaar=g>=6||r.shut||X.vf||jt||sq;if(!zwaar&&!ht){go();return}
-  const sh=document.createElement("div");sh.className="sheet on";sh.innerHTML=`<div class="rsum"><h2 style="margin:0">${!zwaar?"Dit kom je tegen":r.shut||jt?"Deze route is nu gesloten":g>=6||X.vf?"Afgeraden route":"Bergpaden niet nagekeken"}</h2>${zwaar?`<p style="margin:0">${jt?"Vandaag is er een jachtsluiting op deze route. Lopen is verboden in het afgesloten gebied.":r.shut?"Een deel van deze route is in deze periode gesloten. Loop ze alleen als de toegang ter plaatse open is.":g>=6?"Deze route bevat T6-stukken: klimwerk, vaak zonder pad. Lopen is daar wellicht niet mogelijk.":X.vf?"Deze route bevat via ferrata: klimwerk aan kabels. Lopen is daar niet mogelijk.":"We konden niet nakijken of er alpien klimwerk (T4 tot T6) op deze route ligt. Kijk zelf op een bergkaart voor je vertrekt."} Je gaat verder op eigen risico.</p>`:""}${ht?`<div class="ht">${zwaar?"<h2>Dit kom je tegen</h2>":""}${htRijen(r).join("")}<p class="sample">${HTX}</p></div>`:""}<button class="btn p" data-ok style="margin:0">Ik begrijp het, ga verder</button><button class="btn s" data-x style="margin:0">Annuleer</button></div>`;
-  document.body.appendChild(sh);sh.onclick=e=>{if(e.target===sh||e.target.closest("[data-x]")){sh.remove();return}if(e.target.closest("[data-ok]")){sh.remove();go()}}}
+// Elke weg naar de start (routepagina, planner, opname op een route, run van een vriend, horloge) gaat hierlangs: eerst zien wat je tegenkomt, dan pas vertrekken.
+// Is het nakijken na 8 s niet klaar of lukte het niet, dan zeggen we dat. Nooit stil doorgaan.
+async function riskWacht(r){if(!REMOTE||r.wat&&r.mld)return;const t=setTimeout(()=>toast("Even nakijken wat je tegenkomt…"),500);
+  await Promise.all([Promise.race([watRoute(r),new Promise(k=>setTimeout(k,8e3))]),Promise.race([htMeld(r),new Promise(k=>setTimeout(k,2e3))])]).catch(()=>{});clearTimeout(t)}
+const riskZwaar=r=>alpG(r)>=6||r.shut||alpX(r).vf||jachtToday(r)||sacOnb(r),riskVraag=r=>!!(riskZwaar(r)||htVraag(r)||REMOTE&&htOnb(r));
+let riskBz=0;async function riskGate(r,go){if(riskBz)return;riskBz=1;const h=location.hash;try{await riskWacht(r)}finally{riskBz=0}/* intussen ergens anders naartoe: niet alsnog vertrekken */if(location.hash!==h)return;
+  if(!riskVraag(r)){go();return}const g=alpG(r),X=alpX(r),jt=jachtToday(r),zwaar=riskZwaar(r),
+  sh=document.createElement("div");sh.className="sheet on";const teken=()=>{const ht=htVraag(r),nk=REMOTE?htOnb(r):"";sh.innerHTML=`<div class="rsum"><h2 style="margin:0">${!zwaar?ht?"Dit kom je tegen":"Niet alles nagekeken":r.shut||jt?"Deze route is nu gesloten":g>=6||X.vf?"Afgeraden route":"Bergpaden niet nagekeken"}</h2>${zwaar?`<p style="margin:0">${jt?"Vandaag is er een jachtsluiting op deze route. Lopen is verboden in het afgesloten gebied.":r.shut?"Een deel van deze route is in deze periode gesloten. Loop ze alleen als de toegang ter plaatse open is.":g>=6?"Deze route bevat T6-stukken: klimwerk, vaak zonder pad. Lopen is daar wellicht niet mogelijk.":X.vf?"Deze route bevat via ferrata: klimwerk aan kabels. Lopen is daar niet mogelijk.":"We konden niet nakijken of er alpien klimwerk (T4 tot T6) op deze route ligt. Kijk zelf op een bergkaart voor je vertrekt."} Je gaat verder op eigen risico.</p>`:""}${nk?`<p style="margin:0">${nk}</p>`:""}${ht?`<div class="ht">${zwaar?"<h2>Dit kom je tegen</h2>":""}${htRijen(r).join("")}<p class="sample">${HTX}</p></div>`:""}<button class="btn p" data-ok style="margin:0">Ik begrijp het, ga verder</button><button class="btn s" data-x style="margin:0">Annuleer</button></div>`};
+  teken();document.body.appendChild(sh);/* komt het antwoord toch nog binnen, dan staat het er meteen bij */if(REMOTE&&r._wq)r._wq.then(()=>{if(sh.isConnected&&r.wat)teken()});
+  sh.onclick=e=>{if(e.target===sh||e.target.closest("[data-x]")){sh.remove();return}if(e.target.closest("[data-ok]")){sh.remove();go()}}}
 const clShut=m=>(m.cl||[]).some(c=>{const mo=new Date().getMonth()+1,[a,b]=c.open;return a<=b?(mo<a||mo>b):(mo<a&&mo>b)});
 const clMon=n=>new Date(2026,n-1,15).toLocaleDateString(window.DLC||"nl-BE",{month:"long"});
 const RACEJA=[],raceDicht=()=>window.Capacitor?.getPlatform?.()==="ios",raceMag=m=>!m.race||!raceDicht()||RACEJA.includes(m.race.org)||RACEJA.includes(m.race.ev);
@@ -1424,7 +1434,7 @@ const BASES={
 };
 let baseMode=(()=>{try{return localStorage.getItem("sente.base")||"donker"}catch{return"donker"}})();
 if(!BASES[baseMode])baseMode="donker";
-const APPV="219";
+const APPV="220";
 const MAPS=[];window.SENTE_MAPS=MAPS;
 
 // Trail-lagen: rivieren, beken, meren, paden, bospaden en nuttige punten (OpenStreetMap via Overture, vooraf in vakjes van 0,1°)
@@ -2022,7 +2032,7 @@ function locOnb(){if(STRAVA_RET&&STRAVA_RET.app)return;if($("locob")||$("lvob")|
 try{const ask=()=>{if(store.get("gps.ok",false)){gpsStart(startHere);return}if(store.get("gps.asked",false))return;mapReady.then(()=>setTimeout(locOnb,900))};
   if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:"geolocation"}).then(p=>{if(p.state==="granted")gpsStart(startHere);else if(p.state==="prompt")ask()}).catch(ask);else ask()}catch{}
 // Locatie geweigerd: exacte stappen voor dit toestel en deze browser (een browser kan zijn instellingen niet zelf openen)
-function locHelp(code){const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua),mac=/Macintosh/.test(ua)&&!ios,win=/Windows/.test(ua),
+function locHelp(code){$("toast").classList.remove("on");/* "Locatie zoeken…" bleef boven deze uitleg staan */const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua),mac=/Macintosh/.test(ua)&&!ios,win=/Windows/.test(ua),
     edge=/Edg\//.test(ua),ff=/Firefox\//.test(ua),chr=/Chrome\//.test(ua)&&!edge,saf=/Safari\//.test(ua)&&!chr&&!edge&&!ff,app=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
   let t,st=[];
   if(ios){t="iPhone";st=["Open <b>Instellingen</b> op je iPhone","<b>Privacy en beveiliging</b> → <b>Locatievoorzieningen</b> (moet aan staan)",app?"Scroll naar <b>Safari-websites</b> en kies <b>Bij gebruik van de app</b>":"Kies <b>Safari-websites</b> → <b>Bij gebruik van de app</b>","Kom terug naar Sente en tik opnieuw op de locatieknop"];if(!app)st.splice(3,0,"Of in Safari: tik op <b>aA</b> links in de adresbalk → <b>Website-instellingen</b> → <b>Locatie</b> → <b>Sta toe</b>")}
@@ -2093,14 +2103,14 @@ function renderDetail(id){
    <span data-go="lvl:${r.l}">${lvl(r)}</span> ${srcTag(r)} <span id="alpb">${alpBadge(r)}</span><span id="watb">${watBadge(r)}</span>${r.mine?`<h1 id="rnaam" role="button" tabindex="0" aria-label="Naam aanpassen"><span>${esc(dispN(r))}</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg></h1>`:`<h1>${esc(dispN(r))}</h1>`}<div class="where" style="font-size:15px" data-go="onmap:${r.id}">${esc(r.w)} ›</div>
    <div class="big"><div data-go="scroll:dmap"><b>${nf(r.d)}</b><small>km</small></div><div data-go="scroll:prof"><b>${hmT(r)}</b><small>hm</small></div><div data-go="pace"><b>${tspan(r.d,r.e)}</b><small data-tl>${tlab()}</small></div><div data-go="hi"><b>${r.nz?"–":Math.round(Math.max(...p))}</b><small>hoogste punt</small></div></div>
    ${r.np>=30?`<p class="alpw cl">Let op: <b>${r.np<1000?Math.round(r.np/10)*10+" m":nf(r.np/1000)+" km"}</b> van deze route is een rechte lijn, geen bekend pad. Kijk ter plaatse of je er door kan.</p>`:""}
-   <div class="dacts"><button class="dact" id="watch">${DIC("⌚")}<span>Horloge</span></button><button class="dact" id="offl2">${DIC(isOff(r.id)?"✓":"⬇")}<span>${isOff(r.id)?"Offline":"Offline"}</span></button><a class="dact" href="#opnemen-${r.id}">${DIC("●")}<span>Opnemen</span></a><button class="dact" id="ran">${DIC(ranIt(r.id)?"✓":"＋")}<span>${ranIt(r.id)?"Gelopen":"Gelopen?"}</span></button></div>${paceNudge()/* onder de knoppen: op een kleine iPhone duwde deze vraag Horloge/Offline/Opnemen uit beeld */}
+   <div class="dacts"><button class="dact" id="watch">${DIC("⌚")}<span>Horloge</span></button><button class="dact" id="offl2">${DIC(isOff(r.id)?"✓":"⬇")}<span>${isOff(r.id)?"Offline":"Offline"}</span></button><a class="dact" id="dopn" href="#opnemen-${r.id}">${DIC("●")}<span>Opnemen</span></a><button class="dact" id="ran">${DIC(ranIt(r.id)?"✓":"＋")}<span>${ranIt(r.id)?"Gelopen":"Gelopen?"}</span></button></div>${paceNudge()/* onder de knoppen: op een kleine iPhone duwde deze vraag Horloge/Offline/Opnemen uit beeld */}
    ${r.race?raceInfo(r):""}<div id="watx">${watBox(r)}</div><div id="alpx">${alpInfo(r)}</div>${r.sugid?sugSafety(r):""}<div class="sec" id="stnu" style="margin-top:8px" hidden></div><div class="sec" id="alrt" style="margin-top:8px"></div>
    <div class="sec"><h2>Hoogteprofiel</h2>${r.nz?`<p class="sample" style="margin:0">De hoogte van deze route is nog niet bekend. Ze volgt zodra er internet is.</p>`:""}<div class="prof" id="prof"${r.nz?" hidden":""}><div class="ptip" id="ptip">Schuif over het profiel</div>${profSvg(r)}</div>
      ${cls.length||dal.length?`<div class="climbs">${[...cls,...dal].map(c=>{const d=c.s<0,i=(d?dal:cls).indexOf(c),t=Math.round(c.st)>=Math.round(c.g)+4;return`<button type="button" class="climb" data-go="klim:${d?-i-1:i}" aria-pressed="false"><span><span>${d?"Afdaling":"Klim"} ${i+1} · km ${nf(c.a)} tot ${nf(c.b)}</span>${t?`<small>steilste stuk ${stT(c.st)}%</small>`:""}</span><span><b>${d?"−":"+"}${Math.round(c.up)} m</b> · ${nf(c.g,0)}%</span></button>`}).join("")}</div>`:""}</div>
    <div class="sec"><h2>Ondergrond</h2><div id="surf" class="info" style="padding:12px 14px"><p class="sample" style="margin:0">Ondergrond laden…</p></div></div>
    <details class="dsec" data-k="onder"><summary><h2>Onderweg</h2></summary><h3>Water en bevoorrading</h3><div id="water"><p class="sample" style="margin:0">Waterpunten en bevoorrading zoeken…</p></div><h3>Let op onderweg</h3><div id="warn" class="gear"><p class="sample" style="margin:0">Laden…</p></div></details>
    <details class="dsec" data-k="weer"><summary><h2>Weer, drukte en uitrusting</h2></summary><h3>Weer aan de start</h3><div id="wx" class="wx"><p class="sample" style="margin:0">Weer laden…</p></div><div id="crowdsec"><h3>Drukte</h3><div id="crowd"></div></div><h3>Seizoenstips</h3><div id="season"></div><h3>Aangeraden uitrusting</h3><div id="gear" class="gear"></div><p class="sample" style="margin-top:8px">Op basis van afstand, hoogtemeters, ondergrond, water en het weer.</p></details>
-   <details class="dsec" data-k="lopers"><summary><h2>Lopers en reviews</h2></summary>${chkBox(r)}<h3>Staat van het pad</h3><div id="rstat"><p class="sample" style="margin:0">Meldingen laden…</p></div><div style="margin-top:14px"><div class="row" style="margin-bottom:10px"><h3 style="margin:0">Reviews</h3><button class="pill" id="rp">Meld probleem</button></div>
+   <details class="dsec" data-k="lopers"><summary><h2>Lopers en reviews</h2></summary>${chkBox(r)}<h3>Staat van het pad</h3><div id="rstat"><p class="sample" style="margin:0">Meldingen laden…</p></div><div style="margin-top:14px"><div class="row" style="margin-bottom:10px"><h3 style="margin:0">Reviews</h3><button class="pill" id="rp">Probleem met deze route</button></div>
      ${V.length?V.map(v=>`<div class="rev"><div class="row"><b>${esc(v[0])}</b><span class="stars" aria-label="${v[1]} sterren">${"★".repeat(v[1])}${"☆".repeat(5-v[1])}</span></div><div>${esc(v[2])}</div>${v[3]?`<div class="d">${esc(v[3])}</div>`:""}</div>`).join(""):`<p class="sample">Nog geen reviews.</p>`}
      <form class="rf" id="rf"><b>Jouw review</b><div class="starpick" id="sp" role="group" aria-label="Aantal sterren">${[1,2,3,4,5].map(n=>`<button type="button" data-s="${n}" aria-label="${n} sterren">★</button>`).join("")}</div>
      <textarea id="rt" placeholder="Hoe was de route? Modder, bewegwijzering, uitzicht?" aria-label="Review"></textarea><button class="btn p">Plaats review</button></form></div></details>
@@ -2140,7 +2150,7 @@ function renderDetail(id){
   $("offl2").onclick=()=>saveOffline(r,$("offl2"));
   enrich(r).then(d=>{r._osm=d;gear(r)});watShow(r);weather(r);gear(r);alertsShow(r);setTimeout(()=>{if(location.hash!=="#route-"+r.id)return;if(/…$/.test(($("warn")?.textContent||"").trim()))try{warn(r,{});if(!r.sacok)alpMis(r)}catch{}["surf","water","park"].forEach(k=>{const e=$(k);if(e&&/…$/.test(e.textContent.trim()))e.innerHTML=`<span class="sample" style="margin:0">Niet beschikbaar zonder verbinding.</span>`});const c=$("crowd");if(c&&!c.textContent.trim())$("crowdsec").hidden=true},12000);
   $("nav").onclick=()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch{};riskGate(r,()=>location.hash="nav-"+r.id)};
-  $("shr").onclick=()=>openShare(r);$("watch").onclick=()=>riskGate(r,()=>watchSheet(r));statusShow(r);seasonShow(r,null);
+  $("shr").onclick=()=>openShare(r);$("watch").onclick=()=>riskGate(r,()=>watchSheet(r));$("dopn").onclick=e=>{e.preventDefault();riskGate(r,()=>location.hash="opnemen-"+r.id)};statusShow(r);seasonShow(r,null);
   $("rp").onclick=()=>{$("repr").textContent=r.n;$("sheet").classList.add("on");$("sheet").dataset.id=r.id};
   $("sp").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;star=+b.dataset.s;[...$("sp").children].forEach(c=>c.classList.toggle("on",+c.dataset.s<=star))};
   $("rf").onsubmit=e=>{e.preventDefault();if(!star){toast("Kies eerst een aantal sterren");return}
@@ -2202,7 +2212,7 @@ const opHorloge=r=>store.set("watch.last",{id:r.id,t:Date.now()});
 // je horloge en de app moeten dezelfde route volgen: start je hier vlakbij een andere, dan zeggen we dat
 function horlogeCheck(r){const w=store.get("watch.last",null),q=w&&w.id!==r.id&&Date.now()-w.t<18*36e5&&R.find(x=>x.id===w.id);if(!q||!/^p\d/.test(q.id)||w.ok===r.id||hav(q.trk[0],r.trk[0])>2)return;
   const sh=document.createElement("div");sh.className="sheet on";sh.id="hsheet";sh.innerHTML=`<div class="rsum"><h2 style="margin:0">Op je horloge staat een andere route</h2><p style="margin:0">Naar je horloge stuurde je <b>${esc(q.n)}</b>. De route die je nu start, volgt een andere weg.</p><button class="btn p" id="hzo" style="width:100%">Volg de route van je horloge</button><button class="btn s" id="hno" style="width:100%">Toch deze route</button></div>`;
-  sh.querySelector("#hzo").onclick=()=>{sh.remove();location.hash="nav-"+q.id};sh.querySelector("#hno").onclick=()=>{store.set("watch.last",{...w,ok:r.id});sh.remove()};document.body.appendChild(sh)}
+  sh.querySelector("#hzo").onclick=()=>{sh.remove();location.hash="route-"+q.id;setTimeout(()=>riskGate(q,()=>location.hash="nav-"+q.id),400)};sh.querySelector("#hno").onclick=()=>{store.set("watch.last",{...w,ok:r.id});sh.remove()};document.body.appendChild(sh)}
 function watchSheet(r){let br=store.get("watch.brand","garmin");const sh=document.createElement("div");sh.className="sheet on";
   const draw=()=>{const W=WATCH[br];sh.innerHTML=`<div class="rsum"><div class="row"><h2 style="margin:0">Naar je horloge</h2><button class="pill" id="wcl">Sluiten</button></div>
     <div class="seg" role="tablist">${Object.entries(WATCH).map(([k,v])=>`<button type="button" role="tab" data-br="${k}" aria-selected="${k===br}">${k==="ander"?"Ander":v[0]}</button>`).join("")}</div>
@@ -2778,7 +2788,7 @@ function warn(r,d){
   const st=steep(r);if(st.length)G.push(["⛰️",`${st.length===1?"1 steil stuk":st.length+" steile stukken"} (20% of meer)`,"Op eigen risico, vooral bergaf en bij nat weer: "+st.slice(0,5).map(s=>`km ${nf(s.a)} (${Math.abs(s.g)>=ST_MAX?`>${ST_MAX}`:(s.g>0?"+":"")+Math.round(s.g)}%)`).join(", ")+(st.length>5?" …":"")]);
   (d.z||[]).forEach(z=>G.push([z.c==="nature_reserve"?"🦉":"🚫",z.c==="nature_reserve"?"Natuurreservaat"+(z.n?": "+esc(z.n):""):"Militair of verboden gebied"+(z.n?": "+esc(z.n):""),z.c==="nature_reserve"?"Blijf op de paden, honden aan de leiband.":"Volg de borden, betreed het niet zonder toelating."]));
   if(!d.w)G.push(["🔒","Gesloten en private wegen niet nagekeken","We konden de kaartgegevens nu niet ophalen. Volg de borden ter plaatse."]);
-  G.push(["📣","Pad dicht of gevaarlijk?","Meld het met de knop Meld probleem onderaan. We passen het dezelfde dag aan."]);
+  G.push(["📣","Pad dicht of gevaarlijk?","Meld het onderaan met de knop Probleem met deze route. We passen het dezelfde dag aan."]);
   el.innerHTML=G.map(([i,b,t,raw])=>`<div><i>${i}</i><span><b>${esc(b)}</b><small>${t}</small></span></div>`).join("")+`<p class="sample" style="margin:4px 0 0;font-size:12px">Kan verouderd zijn: borden ter plaatse gaan altijd voor.</p>`;
   if(dmap){ws.forEach(w=>L.polyline(r.trk.slice(w.i,w.j+1).map(q=>[q[0],q[1]]),{color:WK[w.k][2],weight:7,opacity:.95,dashArray:"6 6"}).addTo(dmap));
     st.forEach(s=>L.polyline(r.trk.slice(s.i,s.j+1).map(q=>[q[0],q[1]]),{color:"#ff3b30",weight:3,opacity:.9}).addTo(dmap))}
@@ -3974,7 +3984,7 @@ let mineFixB=0;async function mineFix(){if(!navigator.onLine||mineFixB)return;mi
   if(ch){store.set("mine",mine);build();renderList();const h=/^#route-(p\d+)/.exec(location.hash);if(h)renderDetail(h[1])}}
 setTimeout(()=>mineFix().catch(()=>{}),5000);
 $("psave").onclick=async()=>{if(!await planReady($("psave")))return;const m=planSave();if(!m)return;store.set("plan.draft",null);planReset();toast("Route bewaard bij Bewaard");location.hash="route-"+m.id};
-$("pnav").onclick=async()=>{if(!await planReady($("pnav")))return;const m=planSave();if(!m)return;planReset();try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch{}const r=R.find(x=>x.id===m.id);if(r)await watWacht(r,2500);if(r&&(alpG(r)>=6||sacOnb(r)||watNat(r.wat).length)){/* eerst de waarschuwing, zoals op de routepagina */location.hash="route-"+m.id;setTimeout(()=>riskGate(r,()=>location.hash="nav-"+m.id),400);return}location.hash="nav-"+m.id};
+$("pnav").onclick=async()=>{if(!await planReady($("pnav")))return;const m=planSave();if(!m)return;planReset();try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch{}const r=R.find(x=>x.id===m.id);if(r)await riskWacht(r);if(r&&riskVraag(r)){/* eerst de waarschuwing, zoals op de routepagina */location.hash="route-"+m.id;setTimeout(()=>riskGate(r,()=>location.hash="nav-"+m.id),400);return}location.hash="nav-"+m.id};
 $("pwatch").onclick=async()=>{if(!await planReady($("pwatch")))return;const m=planSave();if(!m)return;const r=R.find(x=>x.id===m.id);if(!r)return;/* verder op de pagina van precies deze route: in de planner kon intussen een andere lus staan, en dan volgde je horloge iets anders dan de app (Jonah, 25/12) */planReset();location.hash="route-"+m.id;setTimeout(()=>riskGate(r,()=>watchSheet(r)),400);toast("Route bewaard, nu naar je horloge")};
 document.querySelectorAll("[data-hm]").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.hm===store.get("plan.hm","mix"));b.onclick=()=>{store.set("plan.hm",b.dataset.hm);document.querySelectorAll("[data-hm]").forEach(x=>x.setAttribute("aria-pressed",x===b));if(disc.start){disc.seed=0;genLoops()}}});
 // Startplaats zoeken (Photon, OpenStreetMap-data); resultaat = meteen start
@@ -3989,9 +3999,10 @@ const KC=.00025;let known=null,knownLayer=null;
 function kAdd(K,t){for(let i=0;i<t.length;i++){const a=t[i],b=t[i+1]||a,n=Math.max(1,Math.ceil(hav(a,b)/.02));for(let k=0;k<n;k++){const la=a[0]+(b[0]-a[0])*k/n,lo=a[1]+(b[1]-a[1])*k/n;K.add(Math.round(la/KC)+"_"+Math.round(lo/KC/1.5))}}}
 const kHit=(K,la,lo)=>{const a=Math.round(la/KC),b=Math.round(lo/KC/1.5);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(K.has((a+i)+"_"+(b+j)))return true;return false};
 // Ontdekmodus als haak: hoeveel van deze run was nieuw voor jou (t.o.v. je eigen eerdere opnames)
-function runNew(pts,id,t0){const K=new Set();recs.all().forEach(y=>{if(y.id!==id&&recs.vanMij(y)&&(y.t0||0)<t0&&y.pts&&y.pts.length>1)kAdd(K,y.pts)});ACTS.forEach(y=>{if(y.t0<t0-3e5)kAdd(K,y.trk)});
-  let n=0,tot=0;const m=[true];for(let i=1;i<pts.length;i++){const d=hav(pts[i-1],pts[i]);tot+=d;const nw=!kHit(K,pts[i][0],pts[i][1]);m.push(nw);if(nw)n+=d}
-  return{p:tot?n/tot:1,km:n,m,first:!K.size}}
+// heel = de volledige run: het deelspoor mist de thuiszone, en dan stond er "100% nieuw, 1,8 km" bij een run van 6,5 km
+function runNew(pts,id,t0,heel){const K=new Set();recs.all().forEach(y=>{if(y.id!==id&&recs.vanMij(y)&&(y.t0||0)<t0&&y.pts&&y.pts.length>1)kAdd(K,y.pts)});ACTS.forEach(y=>{if(y.t0<t0-3e5)kAdd(K,y.trk)});
+  const meet=P=>{let n=0,tot=0;const m=[true];for(let i=1;i<P.length;i++){const d=hav(P[i-1],P[i]);tot+=d;const nw=!kHit(K,P[i][0],P[i][1]);m.push(nw);if(nw)n+=d}return{p:tot?n/tot:1,km:n,m}},u=meet(pts),h=heel?meet(heel):u;
+  return{p:h.p,km:h.km,m:u.m,first:!K.size}}
 let own=null;function ownTracks(){const o=[];try{myActs().forEach(a=>{if(a.pts&&a.pts.length>1)o.push(a.pts)})}catch{}recs.all().forEach(x=>{if(recs.vanMij(x)&&x.pts&&x.pts.length>1&&!o.includes(x.pts))o.push(x.pts)});ACTS.forEach(x=>{if(x.trk)o.push(x.trk)});if(sbProf&&sbProf.founder)ROUTES.forEach(r=>o.push(r.trk));return o}
 function knownFor(st,km){own=new Set();known=new Set();const q=Math.max(8,km*.6);ownTracks().forEach(t=>{if(hav(t[0],st)<q+60)kAdd(own,t)});R.forEach(r=>{if(hav(r.trk[0],st)<q+r.d*.6)kAdd(known,r.trk)});own.forEach(k=>known.add(k))}
 // dezelfde vakjes als getallen voor de lussenzoeker (oudNet in pad.js), enkel wat binnen bereik van de lus ligt
@@ -5406,12 +5417,14 @@ const VIEWS={kaart:"map",ontdek:"list",bewaard:"fav",lopers:"run",jij:"run"};
 {let neer=null;document.addEventListener("pointerdown",e=>{neer=e.target},{capture:true,passive:true});document.addEventListener("click",e=>{const n=neer;neer=null;if(e.isTrusted&&n&&n!==e.target&&e.target.classList?.contains("sheet")){e.stopPropagation();const k=n.isConnected&&e.target.contains(n)&&n.closest?.("button,a,label,[data-go]");if(k)k.click()}},true)}
 function closeSheet(sh){const b=[...sh.querySelectorAll("button,.pill")].find(x=>{const t=x.textContent.trim();/* ook in FR, EN en DE: anders bleef er na wegvegen een onzichtbaar blad achter */return t&&["Sluiten","Annuleer","Klaar"].some(w=>t===w||window.tr&&t===tr(w))||x.matches("[data-cl],[data-x],#rccl,#rclose,#sosx")});
   if(b){b.click();if(!sh.isConnected||!sh.classList.contains("on"))return}if(sh.id)sh.classList.remove("on");else sh.remove()}
-function show(v){
+/* je bewaarde routes openen vanaf Jij: terug gaat naar Jij, niet naar de kaart */var favJij=0;
+function favTerug(v){if(v==="map"||v==="list"||v==="run")favJij=0;if(v!=="fav")return;const b=document.querySelector("#v-fav .tkaart");b.dataset.go=favJij?"jij":"kaart";b.lastElementChild.textContent=favJij?"Jij":"Kaart";b.setAttribute("aria-label",favJij?"Terug naar Jij":"Terug naar de kaart")}
+function show(v){favTerug(v);
   {const S=show.s||(show.s={}),c=((document.querySelector(".view.on")||{}).id||"").slice(2),pg=x=>/^(list|fav|run)$/.test(x);if(c!==v){if(pg(c))S[c]=scrollY;if(pg(v)){const y=S[v]||0;requestAnimationFrame(()=>{if(v==="list"&&window.__listFill)__listFill(y);scrollTo(0,y)})}}}
   document.body.classList.toggle("onmap",v==="map");
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
-  const h0=location.hash.slice(1),tab=VIEWS[h0]===v?h0:Object.keys(VIEWS).find(k=>VIEWS[k]===v);
-  document.querySelectorAll("nav.tabs button").forEach(b=>tab&&b.dataset.v===tab/* de opneemknop heeft geen data-v: zonder tab (routepagina) kleurde die mee */||b.dataset.v==="kaart"&&innerWidth<1000&&(v==="list"||v==="fav")?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  const h0=location.hash.slice(1),tab=v==="fav"&&favJij&&innerWidth<1000?"jij":VIEWS[h0]===v?h0:Object.keys(VIEWS).find(k=>VIEWS[k]===v);
+  document.querySelectorAll("nav.tabs button").forEach(b=>tab&&b.dataset.v===tab/* de opneemknop heeft geen data-v: zonder tab (routepagina) kleurde die mee */||b.dataset.v==="kaart"&&innerWidth<1000&&(v==="list"||v==="fav"&&!favJij)?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
   document.querySelector("nav.tabs").style.display=v==="nav"||v==="rec"||v==="plan"?"none":"";
   const dk=v!=="map"&&v!=="nav"&&v!=="rec"&&v!=="plan";if(document.body.classList.contains("dkp")!==dk){document.body.classList.toggle("dkp",dk);if(innerWidth>=1000&&map)setTimeout(()=>map.invalidateSize({pan:false}),30)}
   /* kaarten van het vorige scherm loslaten, die van dit scherm terug */if(MAPS.some(m=>m._los&&m!==map&&ziet(m))||(ML.los||losR)&&v!=="nav"&&v!=="rec")zuin();else zuinLater();

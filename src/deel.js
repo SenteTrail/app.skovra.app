@@ -5,7 +5,7 @@
 const shSpoor=P=>{const t=homeCut(P);if(!t)return null;let k=0;for(let i=1;i<t.length;i++){const d=hav(t[i-1],t[i]);if(d<.2)k+=d}return k<.5?null:t};
 function shareData(r){const t=r.mine?shSpoor(r.trk):r.trk;return{n:dispN(r),w:r.w,d:r.d,e:r.e,lv:LV[r.l],trk:t||[],kaal:!t,url:r.mine?APPURL:APPURL+"#route-"+r.id,run:false}}
 function shareRec(x){const t=shSpoor(x.pts);
-  const r=x.route&&R.find(y=>y.id===x.route),N=t?runNew(t,x.id,x.t0):{},br=t?(x.sn||[]).map(i=>x.pts[i]).map(q=>q?t.findIndex(p=>p[0]===q[0]&&p[1]===q[1]):-1):[];return{br,n:x.name||"Trailrun",w:new Date(x.t0).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"long"}),d:x.dist/1000,e:runUp(x),time:fmtT(runMov(x)),trk:t||[],kaal:!t,url:r&&!r.mine?APPURL+"#route-"+r.id:APPURL,run:true,nw:N.p,nwKm:N.km,mask:N.m,first:N.first}}
+  const r=x.route&&R.find(y=>y.id===x.route),N=t?runNew(t,x.id,x.t0,x.pts):{},br=t?(x.sn||[]).map(i=>x.pts[i]).map(q=>q?t.findIndex(p=>p[0]===q[0]&&p[1]===q[1]):-1):[];return{br,n:x.name||"Trailrun",w:new Date(x.t0).toLocaleDateString(window.DLC||"nl-BE",{day:"numeric",month:"long"}),d:x.dist/1000,e:runUp(x),time:fmtT(runMov(x)),trk:t||[],kaal:!t,url:r&&!r.mine?APPURL+"#route-"+r.id:APPURL,run:true,nw:N.p,nwKm:N.p*x.dist/1000/* zoals de afstand op je run, dus zonder de stukken zonder gps */,mask:N.m,first:N.first}}
 // story = 9:16 (verhaal, TikTok, Snapchat), post = 4:5 (bericht, chat), sq = 1:1.
 // Onder- en bovenaan een verhaal zetten de apps hun eigen knoppen: daar staat bij ons nooit tekst (boven 250 px, onder 370 px).
 const SHF={story:{H:1920,k:1,top:250,bot:1550,n:2},post:{H:1350,k:.84,top:64,bot:1286,n:2},sq:{H:1080,k:.74,top:54,bot:1030,n:1}};

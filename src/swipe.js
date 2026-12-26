@@ -44,7 +44,7 @@ const swHint=(k,t,el)=>{if(store.get("swh."+k,0)||!("ontouchstart" in window))re
  V.forEach(v=>{const s=$("v-"+v),buur=d=>v==="run"&&location.hash==="#jij"&&sbUser&&$("ptab")?T[T.indexOf(LP.sub)+d]:null;
    swOn(s,{els:()=>{const on=document.querySelector(".view.on");return on&&on.id!=="v-map"?[SW.sub?$("ptab"):on.querySelector(".wrap")]:[]},
      has:d=>{SW.sub=buur(d);return!!SW.sub||d<0},
-     go:d=>{if(SW.sub){lpTab(SW.sub);return}return swHash("kaart")}})})}
+     go:d=>{if(SW.sub){lpTab(SW.sub);return}return swHash(v==="fav"&&favJij?"jij":"kaart")}})})}
 
 // --- routepagina: vegen naar de vorige of volgende route van de lijst waar je vandaan komt ---
 let RCX=null;

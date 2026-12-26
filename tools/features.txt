@@ -364,3 +364,4 @@ id="sklas"|keuze Klassieke kaart (Instellingen, Hulp en meer), blijft bestaan
 function zkBijna(|zoeken vindt ook iets met een tikfout
 const lpKent=()=>|Lopers/Jij: wacht of geen verbinding, nooit "niemand" zolang de server niet antwoordde
 id="tabdot"|stip op de knop Lopers bij nieuws of een aanvraag
+async function riskWacht(|elke weg naar de start toont eerst wat je tegenkomt, ook doorwaadplaatsen en als nakijken niet lukt

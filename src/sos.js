@@ -59,7 +59,8 @@ let sosEl=null,sosEC=[],sosNo=0;
 // 112 werkt in heel Europa; in de VS en Canada is het 911. Zonder plek: 112, daar zijn onze routes
 const sosNr=p=>p&&p.lo>-170&&p.lo<-52&&p.la>24.5&&p.la<75&&!(p.la>59&&p.lo>-73)?"911":"112";
 function sosDraw(){const e=sosEl;if(!e||!e.isConnected)return;const p=sosPos(),q=s=>e.querySelector(s);
-  const nr=sosNr(p),a=q("#sosnr");if(a.dataset.n!==nr){a.dataset.n=nr;a.href="tel:"+nr;a.innerHTML=`<b>Bel ${nr}</b><span>${nr==="112"?"Europees noodnummer. Lees je plek hieronder voor.":"Noodnummer. Lees je plek hieronder voor."}</span>`}
+  const nr=sosNr(p),a=q("#sosnr");/* zonder plek staat er niets om voor te lezen */const lees=p?"Lees je plek hieronder voor.":"Zeg duidelijk waar je bent.",dn=nr+(p?1:0);if(a.dataset.n!==dn){a.dataset.n=dn;a.href="tel:"+nr;a.innerHTML=`<b>Bel ${nr}</b><span>${(nr==="112"?"Europees noodnummer. ":"Noodnummer. ")+lees}</span>`}
+  /* zonder plek zegt de sms enkel "Ik heb hulp nodig": dan belooft de knop ook geen plek */{const b=q("#sossms>span"),t=(p||!sosNo?"Sms mijn plek":"Sms om hulp")+(q("#sossms .sosw")?" naar":"");if(b&&b.dataset.t!==t){b.dataset.t=t;b.textContent=t}}
   q("#sospl").innerHTML=p?`<b translate="no">${sosLL(p)}</b><small><span>${sosAge(p)}</span>${p.acc?` · <span translate="no">±${Math.round(p.acc)} m</span>`:""}${p.alt!=null?` · <span>${Math.round(p.alt)} m hoog</span>`:""} · <span>tik om te kopiëren</span></small>`:sosNo?`<b>Locatie uit</b><small>Tik om ze aan te zetten. Zeg anders zelf waar je bent.</small>`:`<b>Je plek zoeken…</b><small>Ga als het kan naar een plek met vrij zicht op de lucht.</small>`;
   const R1=sosReach(sosEC),box=q("#sosau"),Q=sosQ,nm=R1.map(c=>esc(c.name)).join(", ");let h="";
   if(Q&&Q.off)h=`<p class="sosm">${sosBusy?"We laten je contacten weten dat je oké bent…":"Nog niet doorgegeven dat je oké bent. We blijven proberen zolang de app open is."}</p>`;
